@@ -2146,10 +2146,7 @@ def run(args):
                 raise SystemExit(f'{exc}; give --function Class::Name') from None
         print(f'permute: mutating {qualified} (from the unit, community name or bound symbol)')
     unit = Unit(text, qualified, args.also or (), params)
-    files = {name: REPO / name for name in pipeline.TOOL_FILES + REMOTE_TOOLS}
-    files.update({name: source_root / name for name in closure})
-    files[task['recipe']] = REPO / task['recipe']
-    files[task['symbols_repo'] or pipeline.PRIVATE_SYMBOLS] = task['symbols_local']
+    files = host_files(task, source_root, closure)
     if args.dry_run:
         return dry_run(unit, lint, random.Random(args.seed), args.batch)
     import runners
@@ -2344,6 +2341,21 @@ def mutate_cmd(args):
     sys.stdout.write(unit.with_body(unit.body_of(tree)))
     print(f'mutations: {", ".join(applied)}', file=sys.stderr)
     return 0
+
+
+def host_files(task, source_root, closure):
+    """{copy path: local path} of everything the baseline unit_build run needs on the host."""
+    import pipeline
+    import toolsets
+    files = {name: REPO / name for name in pipeline.TOOL_FILES + REMOTE_TOOLS}
+    files.update({name: source_root / name for name in closure})
+    files[task['recipe']] = REPO / task['recipe']
+    # Without its pin file the host takes a recipe for another compiler as the default toolset and refuses the spec.
+    toolset = task.get('toolset', toolsets.DEFAULT)
+    if toolset != toolsets.DEFAULT:
+        files[toolsets.pin_path(toolset)] = REPO / toolsets.pin_path(toolset)
+    files[task['symbols_repo'] or pipeline.PRIVATE_SYMBOLS] = task['symbols_local']
+    return files
 
 
 def main(argv=None):

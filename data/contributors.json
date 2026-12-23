@@ -178,8 +178,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 177,
-      "matched_bytes": 14397
+      "verified_matches": 176,
+      "matched_bytes": 14356
     },
     "profunctorial": {
       "handle": "profunctorial",
@@ -223,8 +223,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2091,
-      "matched_bytes": 96629
+      "verified_matches": 2102,
+      "matched_bytes": 97538
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -259,8 +259,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 28286,
-      "matched_bytes": 1505239
+      "verified_matches": 28542,
+      "matched_bytes": 1507287
     },
     "struggle387": {
       "handle": "struggle387",
@@ -304,8 +304,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 776,
-      "matched_bytes": 145169
+      "verified_matches": 832,
+      "matched_bytes": 153626
     },
     "v-macrev": {
       "handle": "v-macrev",
@@ -367,8 +367,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 3773,
-      "matched_bytes": 543918
+      "verified_matches": 3911,
+      "matched_bytes": 564695
     }
   }
 }

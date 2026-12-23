@@ -34,7 +34,8 @@ REPOSITORY = repo_slug.current_slug()
 BOARD_ISSUE = 3534  # the board issue's number; SR_BOT_BOARD overrides it and 0 turns the board off
 TICK_EVERY = 120  # seconds between looks at the board for a command
 POST_EVERY = 900  # seconds between posts that only say "still here"
-HURRIED_DRAIN = 3600  # seconds a restart asked for with /update waits for running PRs (a normal one: about 12 h)
+# Seconds a restart waits for running PRs. Another wait set by the operator holds until somebody asks with /update.
+HURRIED_DRAIN = 3600
 QUIET_AFTER = 3 * 3600  # a bot that has not posted for this long is reported
 BEHIND_AFTER = 12 * 3600  # so is one that lacks a tools/ change that has been on main for this long
 RETIRED_AFTER = 7 * 86400  # a bot quiet for this long is taken for retired and no longer reported

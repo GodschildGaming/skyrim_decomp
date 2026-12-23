@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import picture_style as look  # noqa: E402
 import progress_io  # noqa: E402
 import record_store  # noqa: E402
-from scoped_memo import memoized  # noqa: E402
+from scoped_memo import memo_scope, memoized  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'docs/progress.svg'
@@ -110,34 +110,28 @@ def load(root):
     return progress, scope
 
 
-def unit_of(fn, root):
-    """(area, class) of an accepted function's unit, read from its match record."""
-    return memoized(('unit_of', str(root), fn.get('report')), lambda: _unit_of(fn, root))
-
-
-def _unit_of(fn, root):
+def unit_in(text):
+    """(area, class) of the unit a match record names."""
     try:
-        record = json.loads(record_store.read_text(root / fn['report']))
+        record = json.loads(text)
         parts = record['source']['compiled'].split('/')
         if parts[0] == 'reconstruction' and len(parts) > 2:
             # A second unit of a split class is `<Class>_<lowest rva>`; it counts for the class.
             return parts[1], re.sub(r'_[0-9a-f]{3,8}$', '', parts[-1].rsplit('.', 1)[0])
-    except (KeyError, OSError, ValueError):
+    except (AttributeError, KeyError, TypeError, ValueError):
         pass
     return 'unknown', None
 
 
 def units_of(fns, root):
-    """`unit_of` for each function, in the order given.
+    """(area, class) of each accepted function's unit, in the order given, read from the match records in bulk.
 
-    The inventory is not in shard order and the shard cache holds a fraction of the shards, so
-    reading the records in inventory order decompresses most shards many times over. The result
-    does not depend on the order records are read in.
+    Inside a `memo_scope` a record is read once, however many pictures ask for it.
     """
-    found = {}
-    for fn in sorted(fns, key=lambda fn: record_store.shard_key(root / str(fn.get('report') or ''))):
-        found.setdefault(fn.get('report'), unit_of(fn, root))
-    return [found[fn.get('report')] for fn in fns]
+    found = memoized(('units_of', str(root)), dict)  # filled here only
+    missing = {fn['report'] for fn in fns if fn.get('report')} - found.keys()
+    found.update((path, unit_in(text)) for path, text in record_store.read_many(root, missing))
+    return [found.get(fn.get('report'), ('unknown', None)) for fn in fns]
 
 
 TRACKED_MAP = object()
@@ -472,7 +466,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--check', action='store_true', help='fail when a picture is out of date')
     args = ap.parse_args(argv)
-    pictures = ((OUTPUT, render()), (MAP_OUTPUT, render_map()))
+    with memo_scope():
+        pictures = ((OUTPUT, render()), (MAP_OUTPUT, render_map()))
     if args.check:
         stale = [path.relative_to(ROOT) for path, svg in pictures if not path.exists() or path.read_text() != svg]
         if stale:

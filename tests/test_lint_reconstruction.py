@@ -85,6 +85,25 @@ class LintTests(unittest.TestCase):
                 expected = [] if allowed else [f'{path}: header must declare a free function with a name-origin label']
                 self.assertEqual(problems, expected)
 
+    def test_free_function_header_accepts_a_function_of_a_named_namespace(self):
+        path = 'reconstruction/misc/FreeFunction_1234.h'
+        for label, declaration, allowed in (
+                ('RunExample', 'namespace Tools\n{\nclass Part;\nvoid RunExample();\n}', True),
+                ('Tools::RunExample', 'namespace Tools {\nstruct Part { int a; };\nvoid RunExample();\n}', True),
+                ('A::B::RunExample', 'namespace A::B {\nvoid RunExample();\n}', True),
+                ('A::B::RunExample', 'namespace A {\nnamespace B {\nvoid RunExample();\n}\n}', True),
+                ('RunExample', 'namespace Tools {\nint value;\n}\nvoid RunExample();', True),
+                ('Other::RunExample', 'namespace Tools {\nvoid RunExample();\n}', False),
+                ('RunExample', 'namespace Tools {\nvoid DifferentName();\n}', False),
+                ('RunExample', 'namespace Tools {\nclass Owner {\npublic:\n    void RunExample();\n};\n}', False),
+                ('RunExample', 'namespace {\nvoid RunExample();\n}', False),
+                ('RunExample', 'namespace Tools {\n/*\nvoid RunExample();\n*/\n}', False)):
+            with self.subTest(label=label, declaration=declaration):
+                (self.root / path).write_text(f'// Source exposure: binary-analysis\n// {label}: GUESS(low)\n'
+                                              f'#pragma once\n{declaration}\n')
+                expected = [] if allowed else [f'{path}: header must declare a free function with a name-origin label']
+                self.assertEqual(lint.lint_file(self.root, path, BUILD), expected)
+
     def test_standard_instantiation_unit_passes(self):
         header = ("// Source exposure: binary-analysis\n"
                   "// Labels: v2\n"

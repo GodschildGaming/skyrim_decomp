@@ -496,7 +496,7 @@ class LoopBoard:
 class LoopTests(PoolTests):
     """The poll loop with a board. Only the tests below run: the inherited ones belong to their own module."""
 
-    def drain(self, board, landing=False, elapsed=bot_status.HURRIED_DRAIN + 1):
+    def drain(self, board, landing=False, elapsed=bot_status.HURRIED_DRAIN + 1, timeout=40000):
         release, first = threading.Event(), threading.Event()
         self.addCleanup(release.set)
         marker = Path(tempfile.mkdtemp()) / 'pin'
@@ -526,7 +526,7 @@ class LoopTests(PoolTests):
                 release.set()
             self.assertLess(len(ticks), 500)
             time.sleep(0.01)
-        self.assertEqual(pr_bot.poll(bot, 0, restart_on=marker, drain_timeout=40000, workers=1, sleep=sleep,
+        self.assertEqual(pr_bot.poll(bot, 0, restart_on=marker, drain_timeout=timeout, workers=1, sleep=sleep,
                                      clock=lambda: now[0], board=board,
                                      force_exit=lambda: forced.append(bot.land_lock.locked())), 0)
         self.assertTrue(all(forced), 'nothing can start to land between the cut and the exit')
@@ -537,6 +537,12 @@ class LoopTests(PoolTests):
         self.assertTrue(self.drain(LoopBoard(hurry=True)))
         self.assertFalse(self.drain(LoopBoard(hurry=True), landing=True))
         self.assertTrue(self.drain(LoopBoard(hurry=True), landing=True, elapsed=40001))
+
+    def test_without_a_set_wait_every_drain_is_short_but_never_cuts_a_landing(self):
+        self.assertTrue(self.drain(LoopBoard(), timeout=None))
+        self.assertFalse(self.drain(LoopBoard(), timeout=None, elapsed=bot_status.HURRIED_DRAIN - 1))
+        self.assertFalse(self.drain(LoopBoard(), timeout=None, landing=True))
+        self.assertTrue(self.drain(LoopBoard(), timeout=None, landing=True, elapsed=10 ** 6))
 
     def test_a_requested_restart_drains_and_exits_and_the_board_hears_of_the_drain(self):
         board = LoopBoard(hurry=True, restart=True)

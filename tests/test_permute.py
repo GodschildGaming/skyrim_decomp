@@ -14,6 +14,8 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools' / 'verifier'))
 import permute  # noqa: E402
+import pipeline  # noqa: E402
+import toolsets  # noqa: E402
 
 # An original toy unit: a counter with a lookup, written for these tests.
 UNIT = '''// toy unit
@@ -796,6 +798,33 @@ bool Toy::Load(int a_slot)
     return a_slot > 0;
 }
 '''
+
+
+class HostFiles(unittest.TestCase):
+    def stage(self, root, recipe):
+        """The spec of a unit built with `recipe`, and a host copy of the pin and recipe files the permuter sends."""
+        toolset = toolsets.toolset_of_recipe(ROOT, recipe)
+        task = {'task_id': 'toy', 'build_id': 'toy', 'compiled': 'reconstruction/toy/Toy.cpp', 'recipe': recipe,
+                'toolset': toolset, 'symbols_repo': None, 'symbols_local': ROOT / 'builds/target.json', 'functions': []}
+        files = permute.host_files(task, ROOT, ())
+        for name in (n for n in files if n.endswith(('.sha256', '.json'))):
+            staged = Path(root) / name
+            staged.parent.mkdir(parents=True, exist_ok=True)
+            staged.write_bytes(Path(files[name]).read_bytes())
+        return pipeline.unit_spec(task, files, 'toy')
+
+    def test_the_host_finds_the_pins_of_another_compiler(self):
+        with tempfile.TemporaryDirectory() as root:
+            spec = self.stage(root, 'reconstruction/recipes/msvc-19.00.23918-o2-fpfast.json')
+            self.assertEqual(spec['toolset'], '19.00.23918')
+            found, pins, _ = toolsets.pins_for_recipe(root, spec['recipe'])
+            self.assertEqual((found, pins), (spec['toolset'], spec['pins']))
+
+    def test_the_default_compiler_sends_no_extra_pin_file(self):
+        with tempfile.TemporaryDirectory() as root:
+            spec = self.stage(root, 'reconstruction/recipes/msvc-19.16.27054-o2.json')
+            self.assertNotIn('pins', spec)
+            self.assertFalse([name for name in spec['files'] if name.startswith(toolsets.PIN_DIR + '/')])
 
 
 class DefinitionName(unittest.TestCase):

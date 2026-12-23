@@ -161,6 +161,17 @@ class RecordTests(GateFixture, unittest.TestCase):
                 build_index.update_index(self.data, [fn], self.root)
                 self.assertEqual(path.read_text(), full)
 
+    def test_a_refused_record_does_not_stop_the_others_of_its_batch(self):
+        built = []
+
+        def build(root, task, ci_run, out):
+            if task == 'bad':
+                raise ValueError('refused')
+            built.append((task, ci_run))
+        with mock.patch.object(record, 'build_match_record', build), mock.patch.object(record.sys, 'stderr'):
+            record.build_match_records(self.root, [['a', 1], ['bad', 2], ['c', 3]], self.root)
+        self.assertEqual(built, [('a', 1), ('c', 3)])
+
     def test_an_unpublished_function_is_still_refused(self):
         self.data['functions'].remove(self.fn)
         self.save()

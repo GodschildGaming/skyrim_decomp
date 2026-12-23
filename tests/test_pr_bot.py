@@ -1931,6 +1931,7 @@ class NewFunctionRecordTests(unittest.TestCase):
             {'rva': 0x10, 'status': 'mapped'}, {'rva': 0x20, 'status': 'matched'}]}))
         self.calls, self.bind_code, self.record_ok = [], 0, {0x10: True, 0x20: True}
         self.confirm_codes, self.refusals = [], {}
+        self.batched, self.single = [], []  # functions in batch calls; task directories of single record calls
         bot = pr_bot.Bot(root=ROOT, work=self.work)
         bot.tree, bot.run = self.tree, self.fake_run
         self.bot = bot
@@ -1956,18 +1957,29 @@ class NewFunctionRecordTests(unittest.TestCase):
                 self.set_task(public)
         if argv[1].endswith('wine_confirm.py') and self.confirm_codes:
             code = self.confirm_codes.pop(0)
-        if argv[1] == '-c':
+        if argv[1:3] == ['-c', pr_bot.RECORDS_CALL]:
+            for task, ci_run in json.loads(kw['input']):
+                rva = json.loads((Path(task) / 'task.json').read_text())['functions'][0]['rva']
+                self.batched.append(int(rva, 0))
+                self.assertEqual(ci_run['row']['status'], 'pass')
+                if self.record_ok[int(rva, 0)] and not self.refusals.get(int(rva, 0)):
+                    self.write_record(argv[4], rva)
+        elif argv[1] == '-c':
+            self.single.append(argv[4])
             rva = json.loads((Path(argv[4]) / 'task.json').read_text())['functions'][0]['rva']
             if self.refusals.get(int(rva, 0)):
                 self.refusals[int(rva, 0)] -= 1
                 code = 1
             elif self.record_ok[int(rva, 0)]:
-                dest = Path(argv[5]) / 'b' / f'{rva}.json'
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_text('{}')
+                self.write_record(argv[5], rva)
             else:
                 code = 1
         return subprocess.CompletedProcess(argv, code, b'', b'')
+
+    def write_record(self, out, rva):
+        dest = Path(out) / 'b' / f'{rva}.json'
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text('{}')
 
     def build(self, rvas=(0x10, 0x20)):
         return self.bot.build_records('7-aaaaaaaa/records', {}, set(rvas), self.state)
@@ -2002,6 +2014,23 @@ class NewFunctionRecordTests(unittest.TestCase):
         self.assertIn('--confirm', batch[0])
         self.assertEqual(sum(a.endswith('confirm-0x10') or a.endswith('confirm-0x20') for a in batch[0]), 2)
         self.assertLess(self.calls.index(batch[0]), self.calls.index(self.seen('wine_confirm.py')[0]))
+
+    def test_records_are_built_in_batches_and_only_a_missing_one_again_by_itself(self):
+        self.refusals = {0x10: 1}
+        out, failed = self.build()
+        self.assertEqual((failed, sorted(self.batched)), (set(), [0x10, 0x20]))
+        self.assertEqual({Path(task).name for task in self.single}, {'confirm-0x10'})
+
+    def test_a_batch_that_times_out_leaves_every_record_to_its_own_call(self):
+        plain = self.fake_run
+
+        def run(argv, **kw):
+            if pr_bot.RECORDS_CALL in argv:
+                raise subprocess.TimeoutExpired('python', 1)
+            return plain(argv, **kw)
+        self.bot.run = run
+        out, failed = self.build()
+        self.assertEqual((failed, len(self.single)), (set(), 2))
 
     def test_a_record_refused_for_its_kept_confirmation_is_confirmed_again_before_it_counts(self):
         self.refusals = {0x10: 1}

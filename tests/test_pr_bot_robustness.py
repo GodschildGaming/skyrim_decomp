@@ -1190,7 +1190,7 @@ class PoolTests(WorkDir):
         # A longer configured stage lengthens the cap with it.
         self.assertGreater(pr_bot.drain_cap(dict(config, compare_timeout=100000)), 100000 + config['model_timeout'])
 
-    def test_a_drain_without_a_timeout_argument_waits_out_a_long_stage(self):
+    def test_a_drain_without_a_timeout_argument_waits_out_a_stage_of_less_than_an_hour(self):
         release, started = threading.Event(), threading.Event()
         self.addCleanup(release.set)
         marker = Path(tempfile.mkdtemp()) / 'pin'
@@ -1202,7 +1202,6 @@ class PoolTests(WorkDir):
             release.wait(10)
         bot = self.pool_bot(lambda *a: self.prs(1), long_stage)
         bot.work.mkdir(parents=True, exist_ok=True)
-        config = bot.config
 
         def sleep(seconds):
             ticks.append(1)
@@ -1211,7 +1210,7 @@ class PoolTests(WorkDir):
                 marker.write_text('new')
                 now[0] = 100.0
             elif len(ticks) == 2:
-                now[0] = 100.0 + config['compare_timeout'] + config['model_timeout']
+                now[0] = 100.0 + pr_bot.bot_status.HURRIED_DRAIN - 1
             else:
                 release.set()
         self.assertEqual(pr_bot.poll(bot, 0, restart_on=marker, workers=1, sleep=sleep, clock=lambda: now[0],

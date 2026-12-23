@@ -105,7 +105,8 @@ FREE_FUNCTION_UNIT = re.compile(rf'{FREE_FUNCTION_PREFIX}[0-9a-f]+')
 FREE_FUNCTION_TOKENS = re.compile(
     r'^[ \t]*(?:extern[ \t]+"C"[ \t]+)?[A-Za-z_][\w:<>.,\s*&]*?[\s*&]'
     r'(?P<name>[A-Za-z_]\w*)\s*\([^;{}]*\)[^;{}]*;'
-    r'|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|[{}]', re.M)
+    r'|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\''
+    r'|\bnamespace\s+(?P<namespace>[A-Za-z_]\w*(?:::[A-Za-z_]\w*)*)\s*\{|[{}]', re.M)
 # A second unit of a split class is named `<Class>_<lowest rva>`; the class it declares is the base.
 SPLIT_TAG = re.compile(r'_[0-9a-f]{3,8}$')
 CODEGEN_DECLSPEC = r'naked|code_seg|allocate|safebuffers'
@@ -883,13 +884,15 @@ def free_function_header_problems(blob, name, header):
     labelled = {n.strip() for line in header.splitlines()
                 if (label := LABEL_LINE.match(line)) and ORIGIN_LABEL.search(label['labels'])
                 for n in label['names'].split(',')}
-    depth = 0
+    # The open braces: a namespace's name, or None for a class, a body or an anonymous namespace. A function of a
+    # named namespace is a free function; its label may give the plain or the qualified name.
+    scopes = []
     for token in FREE_FUNCTION_TOKENS.finditer(code):
-        if token[0] == '{':
-            depth += 1
+        if token['namespace'] or token[0] == '{':
+            scopes.append(token['namespace'])
         elif token[0] == '}':
-            depth -= 1
-        elif depth == 0 and token['name'] in labelled:
+            del scopes[-1:]
+        elif token['name'] and None not in scopes and labelled & {token['name'], '::'.join([*scopes, token['name']])}:
             return []
     return [f'{name}: header must declare a free function with a name-origin label']
 

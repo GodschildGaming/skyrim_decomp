@@ -468,6 +468,18 @@ class UnitReadOrderTests(unittest.TestCase):
         self.assertEqual(reads, 3)
         self.assertEqual(units, [('Alpha' if i % 2 else 'Beta', f'Class{i % 4}') for i in range(12)])
 
+    def test_two_pictures_in_one_scope_read_the_records_once(self):
+        def twice():
+            with gen.memo_scope():
+                return gen.units_of(self.fns, self.root), gen.units_of(self.fns, self.root)
+        (first, second), reads = self.count_decompressions(twice)
+        self.assertEqual((first, reads), (second, 3))
+
+    def test_a_function_without_a_usable_record_has_no_known_unit(self):
+        (self.root / 'reports/b1/0x900000.json').write_text('[]')
+        fns = [dict(report=r) for r in (None, 'reports/b1/0x800000.json', 'reports/b1/0x900000.json')] + [{}]
+        self.assertEqual(gen.units_of(fns, self.root), [('unknown', None)] * 4)
+
     def test_stats_match_the_per_function_reading(self):
         stats, _ = self.count_decompressions(lambda: gen.stats(dict(functions=self.fns), self.root))
         self.assertEqual(stats['areas'], {'Alpha': 6, 'Beta': 6})

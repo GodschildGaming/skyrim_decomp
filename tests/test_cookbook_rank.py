@@ -1,6 +1,7 @@
 """Cookbook ranking: the committed section is current, the format is stable and hits are collected."""
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -103,6 +104,17 @@ class RankTest(unittest.TestCase):
             before = (root / 'docs' / 'cookbook-hits.json').read_text()
             cookbook_rank.main(['--repo', str(root), '--collect', str(root / 'tasks')])
             self.assertEqual((root / 'docs' / 'cookbook-hits.json').read_text(), before)
+
+    def test_git_finds_the_same_header_hits_as_reading_every_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = repo(tmp)
+            (root / 'reconstruction' / 'a' / 'A.cpp').write_text('// Cookbook: 0x50 1, 2\n\nint x;\n')
+            (root / 'reconstruction' / 'a' / 'B.h').write_text('int y;\n// Cookbook: 0x60 1\n')
+            (root / 'reconstruction' / 'a' / 'notes.md').write_text('// Cookbook: 0x70 1\n')
+            every = cookbook_rank.header_hits(root)
+            subprocess.run(['git', 'init', '-q', str(root)], check=True, capture_output=True)
+            self.assertEqual([p.name for p in cookbook_rank.files_with_hits(root)], ['A.cpp', 'B.h', 'notes.md'])
+            self.assertEqual((every, cookbook_rank.header_hits(root)), ({'0x50': {1, 2}},) * 2)
 
     def test_header_line_is_free_of_the_header_budget(self):
         from lint_reconstruction import counted_header_lines

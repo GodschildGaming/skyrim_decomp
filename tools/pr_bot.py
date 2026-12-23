@@ -385,6 +385,11 @@ sys.path.insert(0, sys.argv[1] + '/tools')
 import record
 record.build_match_record(sys.argv[1], sys.argv[2], json.loads(sys.argv[4]), sys.argv[3])
 """
+RECORDS_CALL = """import json, sys
+sys.path.insert(0, sys.argv[1] + '/tools')
+import record
+record.build_match_records(sys.argv[1], json.load(sys.stdin), sys.argv[2])
+"""
 
 
 def stderr_tail(raw, limit=160):
@@ -5676,6 +5681,11 @@ class Bot:
         (task / 'task.json').write_text(json.dumps(dict(info, functions=full), indent=2) + '\n')
         return None if bound.returncode else dict(info, functions=full)
 
+    def bind_unit_maps(self, units):
+        """`bind_unit_map` of each (task, info, wanted), several at a time, in the order given."""
+        with ThreadPoolExecutor(max_workers=self.record_workers(units)) as pool:
+            return list(pool.map(lambda unit: self.bind_unit_map(*unit), units))
+
     def rebind_without_stale_hints(self, task, info, wanted, bind, bound):
         """Bind again without the recorded-symbol hints that the unit's own text has outgrown; else `bound` as it was.
 
@@ -5798,12 +5808,14 @@ class Bot:
         built |= unchanged
         out.mkdir(parents=True, exist_ok=True)
         jobs = []  # (rva, confirm directory, unit info) of every function that needs a confirmation
+        tasks = []  # (task directory, its info, the functions wanted from it)
         for task in sorted((self.tree / '.local/tasks').glob(f'prbot-{tag.split("/")[0]}-*')):
             info = json.loads((task / 'task.json').read_text())
             wanted = {int(str(fn['rva']), 0) for fn in info['functions']} & set(rvas) - carried - unchanged
             if not wanted:
                 continue
-            info = self.bind_unit_map(task, info, wanted)
+            tasks.append((task, info, wanted))
+        for (task, _, wanted), info in zip(tasks, self.bind_unit_maps(tasks)):
             if info is None:
                 failed |= wanted
                 continue
@@ -5818,15 +5830,30 @@ class Bot:
                 jobs.append((rva, dest, info))
         self.confirm_all([dest for _, dest, _ in jobs])
 
+        def made_at(job):
+            return out / job[2]['build_id'] / f'0x{job[0]:x}.json'
+
+        def ci_of(rva):
+            return dict(run=ci['run'], report=ci['report'], row=ci['rows'][str(rva)],
+                        map_status=ci['map'].get(str(rva)))
+
+        def make_batch(batch):
+            """Build many records in one process. Only a speed-up: `make` builds any that is missing afterwards."""
+            try:
+                self.run([sys.executable, '-c', RECORDS_CALL, self.tree, out], cwd=self.tree, check=False,
+                         input=json.dumps([[str(dest), ci_of(rva)] for rva, dest, _ in batch]).encode(),
+                         timeout=self.config['compare_timeout'])
+            except subprocess.TimeoutExpired:
+                pass
+
         def make(job):
             rva, dest, info = job
-            row = ci['rows'].get(str(rva))
-            made = out / info['build_id'] / f'0x{rva:x}.json'
-            made.unlink(missing_ok=True)
-            if row is None:
+            made = made_at(job)
+            if str(rva) not in ci['rows']:
                 return rva, False
-            call = [sys.executable, '-c', RECORD_CALL, self.tree, dest, out, json.dumps(
-                dict(run=ci['run'], report=ci['report'], row=row, map_status=ci['map'].get(str(rva))))]
+            if made.is_file():
+                return rva, True
+            call = [sys.executable, '-c', RECORD_CALL, self.tree, dest, out, json.dumps(ci_of(rva))]
             built_run = self.run(call, cwd=self.tree, check=False, timeout=self.config['compare_timeout'])
             if built_run.returncode or not made.is_file():
                 # The kept confirmation may be unusable here (made on another host, or half fetched). Confirm
@@ -5843,7 +5870,11 @@ class Bot:
                 print(f'{stamp()} record 0x{rva:x} refused: {stderr_tail(built_run.stderr)}', file=sys.stderr, flush=True)
                 return rva, False  # the validator's refusal leaves the function drafted
             return rva, True
-        with ThreadPoolExecutor(max_workers=self.record_workers(jobs)) as pool:
+        for job in jobs:
+            made_at(job).unlink(missing_ok=True)
+        workers, known = self.record_workers(jobs), [job for job in jobs if str(job[0]) in ci['rows']]
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            list(pool.map(make_batch, filter(None, (known[i::workers] for i in range(workers)))))
             for rva, ok in pool.map(make, jobs):
                 (built if ok else failed).add(rva)
         # A function with no task directory in the tree was never confirmed at all; leaving it out of `failed`
@@ -7454,10 +7485,14 @@ class Bot:
         A map is content-addressed, so binding the same task again gives the file the record names; the
         record step still checks its hash.
         """
+        units = []
         for task in sorted((self.tree / '.local/tasks').glob(f'prbot-{number}-{head[:8]}-*')):
             info = json.loads((task / 'task.json').read_text())
             wanted = {int(str(fn['rva']), 0) for fn in info['functions']} & set(rvas)
-            if wanted and self.bind_unit_map(task, info, wanted) is None:
+            if wanted:
+                units.append((task, info, wanted))
+        for (task, *_), info in zip(units, self.bind_unit_maps(units)):
+            if info is None:
                 raise Stop(f'could not bind the unit symbol map of {task.name} again')
 
     def settle_ci_debt(self, host1):
@@ -9227,7 +9262,7 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     and the other housekeeping run beside the loop (`housekeeping`), never in it; `await_housekeeping`
     (default: when `rounds` is set) makes each tick wait for a pass it started, so a test counts exactly.
     `restart_on` names a deploy marker file: once its text differs from what it held at start the loop stops
-    taking new work, lets the running PRs finish up to `drain_timeout` seconds (default `drain_cap`) and exits,
+    taking new work, lets the running PRs finish up to `drain_timeout` seconds and exits,
     so a busy queue (which is never idle at the `restart_after` check) still moves onto the newly pinned
     revision when the supervisor restarts it. With `restart_on` unset (for example `pr_bot_run.sh`),
     `restart_after` stops taking new work and drains running work without forcing exit; with `restart_on` set,
@@ -9235,7 +9270,8 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     `watcher` (see pr_bot_deploy.MainWatcher) is looked at every `watch_every` seconds beside the loop and pins a
     new origin/main itself, so the pin watch above sees a merged fix within a tick instead of at the next restart.
     `board` (see bot_status.Board) posts this bot's state to the status issue and takes `/update` from it, beside the
-    loop. After an `/update` a drain lasts at most bot_status.HURRIED_DRAIN, but is not cut during a landing.
+    loop. Without a `drain_timeout`, or after an `/update`, a drain lasts at most bot_status.HURRIED_DRAIN but is not
+    cut during a landing; `drain_cap` is then the limit for a stuck landing.
     """
     with open(bot.work / 'poll.lock', 'a+') as lock:
         try:
@@ -9286,6 +9322,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
           watcher=None, watch_every=WATCH_MAIN_EVERY, drain_timeout=None, force_exit=None, clock=None, board=None):
     if await_housekeeping is None:
         await_housekeeping = rounds is not None
+    soon = drain_timeout is None  # the operator set no wait of their own
     if drain_timeout is None:
         drain_timeout = drain_cap(bot.config)
     now_fn = (lambda: time.time()) if clock is None else clock
@@ -9366,10 +9403,11 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 tail = ' and housekeeping' if maint is not None else ''
                 print(f'{stamp()} poll: restart_after ({restart_after}s) reached; taking no new work until '
                       f'{len(inflight)} running PR(s){tail} finish, then restarting', flush=True)
-            cap = min(drain_timeout, bot_status.HURRIED_DRAIN) if board is not None and board.hurry else drain_timeout
+            hurry = soon or board is not None and board.hurry
+            cap = min(drain_timeout, bot_status.HURRIED_DRAIN) if hurry else drain_timeout
             drained = tick_now - drain_started if draining else 0
-            # An /update shortens the wait, but never cuts a merge or a push of records to main: the lock those take is
-            # held from here to the exit, so none can start either. The full cap is for a stuck worker and goes anyway.
+            # The short wait costs a cut PR the step it is on (finished steps are saved). It never cuts a merge or a push
+            # of records to main: the lock those take is held from here to the exit, so none can start either. The full cap is for a stuck worker and goes anyway.
             if draining and drained >= cap and (bot.land_lock.acquire(blocking=False) or drained >= drain_timeout):
                 waiting = sorted(inflight)
                 tail = ' and housekeeping' if maint is not None else ''
@@ -9816,7 +9854,7 @@ def main(argv=None):
                    'take no new work, let the running PRs finish, then exit for the supervisor to restart')
     p.add_argument('--drain-timeout', type=int,
                    help='--poll with --restart-on: maximum seconds to wait for running work after a new revision is '
-                        'pinned before forcing exit (default: longer than the longest single stage)')
+                        'pinned before forcing exit (default: one hour, or longer while a PR is landing)')
     p.add_argument('--watch-main', type=int, metavar='SECONDS',
                    help='--poll with --restart-on: every SECONDS pin a new origin/main after the deploy replay, '
                         'so a merged fix reaches the bot without waiting for the supervisor restart (needs '

@@ -137,8 +137,9 @@ replayed again until `origin/main` moves, except that a head whose replay skippe
 after 10 minutes. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
 and, after the restart, `running revision ...`; the time between the first and the last is the deploy latency.
 
-If a PR is still running after the drain timeout, the bot forces the exit. The default is the longest single
-stage plus 900 seconds (about 12 hours with the default settings). `pr_bot.py --poll --drain-timeout SECONDS`
+If a PR is still running after the drain timeout, the bot forces the exit. The default is one hour: until the exit
+no new PR is taken, and a PR that is cut off only repeats the step it was on. A merge under way is not cut, up to the
+longest single stage plus 900 seconds (about 12 hours). `pr_bot.py --poll --drain-timeout SECONDS`
 sets another limit when you start the bot yourself; the service does not pass it. The hourly
 `--restart-after` restart never drains: the bot keeps taking PRs and exits only when nothing is running.
 

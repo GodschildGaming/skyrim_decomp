@@ -145,17 +145,17 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 215 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 213 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 485 | 453 | 93.4% | 4 | 0 | 28 | 0 | 11195 |
 | B: Shaders and materials | 520 | 419 | 80.6% | 30 | 8 | 63 | 0 | 56070 |
-| C: Batching, passes, camera, culling | 367 | 322 | 87.7% | 13 | 2 | 30 | 0 | 23323 |
+| C: Batching, passes, camera, culling | 367 | 322 | 87.7% | 14 | 2 | 29 | 0 | 21896 |
 | D: Image space, sky, water system | 818 | 766 | 93.6% | 9 | 1 | 42 | 0 | 45595 |
 | E: Shadows | 133 | 108 | 81.2% | 1 | 0 | 24 | 0 | 41226 |
-| **Total A-E** | 2323 | 2068 | 89.0% | 57 | 11 | 187 | 0 | 177409 |
-| Adjacent, not assigned | 1253 | 1104 | 88.1% | 66 | 10 | 73 | 0 | 82836 |
+| **Total A-E** | 2323 | 2068 | 89.0% | 58 | 11 | 186 | 0 | 175982 |
+| Adjacent, not assigned | 1253 | 1105 | 88.2% | 66 | 9 | 73 | 0 | 82585 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -247,7 +247,7 @@ Scope: render passes, batch renderer, accumulators, camera, frustum, culling, po
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| C1 Render passes, batch renderer, accumulators | 138 | 121 | 6 | 0 | 11 | 0 | absent from the ready queue (6) | bsshader |
+| C1 Render passes, batch renderer, accumulators | 138 | 121 | 7 | 0 | 10 | 0 | absent from the ready queue (6) | bsshader |
 | C2 Camera, frustum, culling, occlusion and portals | 229 | 201 | 7 | 2 | 19 | 0 | absent from the ready queue (17) | gamebryo |
 
 <details><summary>Classes of workstream C with unmatched functions</summary>
@@ -255,7 +255,7 @@ Scope: render passes, batch renderer, accumulators, camera, frustum, culling, po
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | BSShaderAccumulator | C1 | 49 | 45 | 2 | 0 | 2 | 0 | 145 |
-| BSBatchRenderer | C1 | 37 | 27 | 2 | 0 | 8 | 0 | 0 |
+| BSBatchRenderer | C1 | 37 | 27 | 3 | 0 | 7 | 0 | 0 |
 | NiAlphaAccumulator | C1 | 12 | 11 | 1 | 0 | 0 | 0 | 12 |
 | BSShaderProperty::RenderPassArray | C1 | 7 | 6 | 1 | 0 | 0 | 0 | 0 |
 | CullJob_SetupDeferredAppend | C1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
@@ -354,9 +354,9 @@ Scope: listed for context, owned by the general rounds.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| X1 Particle systems and emitters | 771 | 717 | 35 | 7 | 12 | 0 | absent from the ready queue (11) | gamebryo |
+| X1 Particle systems and emitters | 771 | 717 | 36 | 6 | 12 | 0 | absent from the ready queue (11) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 37 | 5 | 1 | 6 | 0 | absent from the ready queue (6) | thirdparty |
-| X3 Game cameras and camera states | 165 | 126 | 7 | 2 | 30 | 0 | absent from the ready queue (30) | skyrim |
+| X3 Game cameras and camera states | 165 | 127 | 6 | 2 | 30 | 0 | absent from the ready queue (30) | skyrim |
 | X4 Render-related forms, decals, effects, grass and LOD | 268 | 224 | 19 | 0 | 25 | 0 | absent from the ready queue (23) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
@@ -364,7 +364,7 @@ Scope: listed for context, owned by the general rounds.
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | NiPSysEmitterCtlr | X1 | 27 | 23 | 2 | 1 | 1 | 0 | 30 |
-| NiParticleSystem | X1 | 25 | 15 | 5 | 3 | 2 | 0 | 0 |
+| NiParticleSystem | X1 | 25 | 15 | 6 | 2 | 2 | 0 | 0 |
 | BSParticleSystemManager | X1 | 21 | 16 | 3 | 0 | 2 | 0 | 0 |
 | NiPSysGravityModifier | X1 | 15 | 13 | 1 | 1 | 0 | 0 | 0 |
 | NiPSysMeshEmitter | X1 | 14 | 11 | 1 | 0 | 2 | 0 | 33 |
@@ -399,7 +399,7 @@ Scope: listed for context, owned by the general rounds.
 | PlayerCamera | X3 | 55 | 39 | 4 | 1 | 11 | 0 | 144 |
 | DragonCameraState | X3 | 14 | 12 | 0 | 0 | 2 | 0 | 0 |
 | HorseCameraState | X3 | 13 | 8 | 0 | 0 | 5 | 0 | 6 |
-| LocalMapCamera | X3 | 12 | 9 | 1 | 0 | 2 | 0 | 0 |
+| LocalMapCamera | X3 | 12 | 10 | 0 | 0 | 2 | 0 | 0 |
 | FreeCameraState | X3 | 10 | 8 | 1 | 0 | 1 | 0 | 0 |
 | VATSCameraState | X3 | 9 | 7 | 0 | 0 | 2 | 0 | 0 |
 | TweenMenuCameraState | X3 | 8 | 6 | 0 | 0 | 2 | 0 | 0 |
