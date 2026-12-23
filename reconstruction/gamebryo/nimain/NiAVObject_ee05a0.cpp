@@ -12,14 +12,10 @@
 void NiAVObject::LoadBinary(NiStream& stream)
 {
     NiObjectNET::LoadBinary(stream);
-    NiBinaryStream* input = stream.input;
-    unsigned componentSize = 4;
-    input->_absoluteCurrentPos += input->_readFn(input, &flags, 4, &componentSize, 1);
+    stream.input->ReadValue(&flags);
     local.translate.LoadBinary(stream);
     local.rotate.LoadBinary(stream);
-    input = stream.input;
-    componentSize = 4;
-    input->_absoluteCurrentPos += input->_readFn(input, &local.scale, 4, &componentSize, 1);
+    stream.input->ReadValue(&local.scale);
     if (stream.version < 0x44)
     {
         stream.ReadMultipleLinkIDs();

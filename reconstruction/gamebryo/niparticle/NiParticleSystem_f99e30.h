@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; Fallout 4 sibling; target listing).
-// Code origin: original reconstruction from the pinned image listing and CrashLogger PDB layout.
+// Code origin: original reconstruction of the layouts and helpers; virtual declarations from the community headers and the cited sibling file.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSGeometry, NiParticles, NiPSysData, NiPSysModifier, NiParticleSystem, NiParticleSystem::PerformSystemReset, NiBound, BSGeometry::modelBound, NiParticles::particleData, NiParticleSystem::modifierList, NiParticleSystem::lastUpdate, NiParticleSystem::resetSystem, NiParticleSystem::dynamicBounds, NiParticleSystem::isWorldspace, NiPSysData::addedParticleCount, NiPSysData::addedParticlesBase: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_niPointZero, g_psysCtlrRTTI, CastPSysCtlr, NiPSysData::ClearAllParticles, NiPSysModifierCtlr::Reset: GUESS(low)

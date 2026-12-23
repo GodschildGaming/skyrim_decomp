@@ -1,9 +1,9 @@
 // Source exposure: mixed (target listings; community declarations; Fallout 4 sibling).
-// Code origin: shared target-checked scene and stream declarations.
+// Code origin: shared scene and stream declarations from community headers; only the members and slots the including units use are checked on the target.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiRTTI, NiRefObject, NiObject, NiObjectNET, NiAVObject, NiTimeController, NiPoint3, NiMatrix3, NiTransform, NiStream, NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ReadMultipleLinkIDs, ReadLinkID: GUESS(low); from comments in the cited sibling file
+// ReadMultipleLinkIDs, ReadLinkID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); named in comments of the cited file
 // MatchesRuntimeType: GUESS(low); tests the observed runtime-type ancestor chain
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ba0000_3_o2.cpp:656
 #pragma once
@@ -158,6 +158,12 @@ class NiBinaryStream
 public:
     virtual ~NiBinaryStream();
     using ReadFn = std::uint32_t(NiBinaryStream*, void*, std::uint32_t, std::uint32_t*, std::uint32_t);
+    // Reads one four-byte value and advances the stream position by the bytes read.
+    void ReadValue(void* value)
+    {
+        std::uint32_t componentSize = 4;
+        _absoluteCurrentPos += _readFn(this, value, 4, &componentSize, 1);
+    }
     std::uint32_t _absoluteCurrentPos;
     std::uint32_t unk0C;
     ReadFn* _readFn;

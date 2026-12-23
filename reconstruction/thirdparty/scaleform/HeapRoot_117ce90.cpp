@@ -15,7 +15,7 @@ int Scaleform::HeapPT::HeapRoot::DestroyArena(std::uint64_t arena)
     int result;
     if (ArenaIsEmpty(arena))
     {
-        pArenas[arena - 1]->Dtor(0);
+        pArenas[arena - 1]->~SysAllocPaged();
         AllocBookkeeper.Free(pArenas[arena - 1], 0x168);
         pArenas[arena - 1] = nullptr;
         result = 0;

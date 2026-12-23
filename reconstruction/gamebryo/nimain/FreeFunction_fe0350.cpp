@@ -15,18 +15,18 @@ void BSAttachTechniques::KillAll()
         unsigned remaining = g_techniques.capacity;
         if (remaining)
         {
-            TechniqueEntry* next = g_techniques.entries + 1;
+            TechniqueEntry* following = g_techniques.entries + 1;
             do
             {
                 --remaining;
-                TechniqueEntry& entry = next[-1];
+                TechniqueEntry& entry = following[-1];
                 if (entry.next)
                 {
                     ReleaseTechnique(entry.key, entry.value);
                     entry.next = nullptr;
                     entry.~TechniqueEntry();
                 }
-                ++next;
+                ++following;
             } while (remaining);
         }
     }
