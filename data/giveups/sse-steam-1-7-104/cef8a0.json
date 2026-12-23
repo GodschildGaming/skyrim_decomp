@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcef8a0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "Adapted the priority insertion of the Fallout 4 sibling body without its lock and with Skyrim limits",
+        "Moved the insertion into an inline push helper, which helped most",
+        "Tried reading the context without a snapshot, a stack reference, and a stack pointer with an element-size expression"
+      ],
+      "still_differs": "Registers, the boundary of the inlined array helper and the lifetime of the exception state differ",
+      "suspected_cause": "The array growth helper is probably split between inline and called code differently",
+      "best_similarity": 75.24,
+      "model": "gpt-6.1-sol",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      },
+      "similarity_basis": "aligned matching bytes of the best compare"
+    }
+  ]
+}

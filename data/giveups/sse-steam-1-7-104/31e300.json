@@ -19,6 +19,24 @@
         "ref": "drafts/sse-steam-1-7-104/31e300.cpp"
       },
       "similarity_basis": "comparator exact byte coverage"
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Adapted the occupied-entry callback and state clear of the Fallout 4 sibling body",
+        "Declared the callback, then the whole method, as nonthrowing; both changed the code",
+        "Tried a generic callback helper and an explicit allocation-context constructor argument"
+      ],
+      "still_differs": "The code bytes all agree, but the exception state map has a different number of entries",
+      "suspected_cause": "A temporary or helper with its own cleanup range that leaves no trace in the code itself",
+      "best_similarity": 100.0,
+      "model": "gpt-6.1-sol",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      },
+      "similarity_basis": "aligned matching bytes of the best compare"
     }
   ]
 }

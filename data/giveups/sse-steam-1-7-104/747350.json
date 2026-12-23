@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x747350",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the owner lookup and story-event flow of the Fallout 4 sibling body with Skyrim handles and event layout",
+        "Held one owning resolved reference plus a raw event-owner local",
+        "Inlined the singleton access, which helped most; named lookup options and a named location result made it worse"
+      ],
+      "still_differs": "Saved registers differ, there is one extra instruction, and some loads are ordered differently",
+      "suspected_cause": "The lifetime of the resolved owner reference around the event construction",
+      "best_similarity": 83.5,
+      "model": "gpt-6.1-sol",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      },
+      "similarity_basis": "aligned matching bytes of the best compare"
+    }
+  ]
+}
