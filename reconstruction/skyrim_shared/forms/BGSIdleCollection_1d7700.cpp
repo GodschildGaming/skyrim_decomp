@@ -8,7 +8,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "BGSIdleCollection_1d7700.h"
 
-// ReclaimIdleStorage: GUESS(low); the initialized forms heap owns this array.
+// ReclaimIdleStorage: GUESS(low); returns the array to the initialized global memory manager.
 // noexcept: the target has a terminate state covering only initialization and release.
 inline void ReclaimIdleStorage(void* storage) noexcept
 {
@@ -19,7 +19,7 @@ inline void ReclaimIdleStorage(void* storage) noexcept
     g_memoryManager.Deallocate(storage, false);
 }
 
-// Releases the idle array in the forms allocation context.
+// Releases the idle array under allocation context 101, whose meaning is unknown.
 void BGSIdleCollection::ClearDataComponent()
 {
     AllocationContextScope context(101);

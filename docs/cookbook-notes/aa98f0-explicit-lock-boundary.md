@@ -19,6 +19,6 @@ The exception-enabled recipe added cleanup state and increased the function exte
 
 ## Spelling that fixed it
 
-The function acquires and releases the critical section explicitly, retaining the section pointer in a local for the paired calls. This is an ordinary lock boundary for the target's exception-disabled library code. The same update operations and early disabled-check return remain. This removes the scoped-lock object's lifetime and produces the target's register assignment; the full comparator, including unwind data, passes.
+The function acquires and releases the critical section explicitly, retaining the section pointer in a local for the paired calls. This spelling was chosen because it matches; nothing else shows whether the original used a scoped lock. The same update operations and early disabled-check return remain. This removes the scoped-lock object's lifetime and produces the target's register assignment; the full comparator, including unwind data, passes.
 
 The source is adapted from the sibling's reconstructed body. Its SDK-attributed declarations were not reused; the fields came from independent community declarations and the target accesses. This is evidence for this function, not a general instruction to remove scope guards.

@@ -1,8 +1,12 @@
 // Source exposure: mixed (community declarations; Fallout 4 sibling; target listing).
 // Code origin: original reconstruction from the pinned image listing and CrashLogger PDB layout.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiObject, NiObjectNET, NiAVObject, BSGeometry, NiParticles, NiParticlesData, NiPSysData, NiPSysModifier, NiTimeController, NiParticleSystem, NiParticleSystem::PerformSystemReset, NiRTTI, NiPoint3, NiBound, BSGeometry::modelBound, NiParticles::particleData, NiParticleSystem::modifierList, NiParticleSystem::lastUpdate, NiPSysData::addedParticleCount, NiPSysData::addedParticlesBase: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_niPointZero, NiPointer, NiTListItem, NiTPointerList, NiPSysModifierCtlr, g_psysCtlrRTTI, CastPSysCtlr, NiPSysData::ClearAllParticles, NiPSysModifierCtlr::Reset: GUESS(low)
+// BSGeometry, NiParticles, NiPSysData, NiPSysModifier, NiParticleSystem, NiParticleSystem::PerformSystemReset, NiBound, BSGeometry::modelBound, NiParticles::particleData, NiParticleSystem::modifierList, NiParticleSystem::lastUpdate, NiParticleSystem::resetSystem, NiParticleSystem::dynamicBounds, NiParticleSystem::isWorldspace, NiPSysData::addedParticleCount, NiPSysData::addedParticlesBase: CRASHLOGGER_PDB(59818@2026.10.24)
+// g_niPointZero, g_psysCtlrRTTI, CastPSysCtlr, NiPSysData::ClearAllParticles, NiPSysModifierCtlr::Reset: GUESS(low)
+// NiTListItem, NiTPointerList, NiPSysModifier::Update, NiPSysModifier::Initialize, NiInterpolator, NiBlendInterpolator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c50000_8_o2_mnipoint3copy.cpp:8
+// NiPSysModifierCtlr, GetInterpolatorCount, GetInterpolatorID, GetInterpolatorIndex, GetInterpolatorIndexFx, GetInterpolator, SetInterpolator, ResetTimeExtrema, GetCtlrID, CreatePoseInterpolator, SynchronizePoseInterpolator, CreateBlendInterpolator, GuaranteeTimeRange, InterpolatorIsCorrectType, TargetIsRequired: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// The cited sibling file attributes its bound setter and runtime-type cast to an SDK; neither was taken. The setter here and the cast in the source file were reconstructed independently.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427d0000_2_o2.cpp:451 resembles NiBound::SetCenterAndRadius (not opened; existing independently reconstructed helper).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326 resembles NiTPointerList::GetNext (not opened; existing independently reconstructed helper).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ca0000_b_o2.cpp:136 resembles NiTPointerList::GetNext (not opened; existing independently reconstructed helper).
@@ -19,6 +23,7 @@ struct NiBound
 {
     NiPoint3 center;
     float radius;
+    // Replaces the sphere with the given centre and radius.
     void SetCenterAndRadius(const NiPoint3& point, float value)
     {
         center.x = point.x;
@@ -27,6 +32,8 @@ struct NiBound
         radius = value;
     }
 };
+static_assert(sizeof(NiBound) == 0x10, "NiBound size");
+static_assert(offsetof(NiBound, radius) == 0x0C, "NiBound::radius offset");
 class NiPSysData : public NiObject
 {
 public:
@@ -36,6 +43,9 @@ public:
     std::uint16_t addedParticlesBase;
     std::uint32_t unkA4;
 };
+static_assert(sizeof(NiPSysData) == 0xA8, "NiPSysData size");
+static_assert(offsetof(NiPSysData, addedParticleCount) == 0xA0, "NiPSysData::addedParticleCount offset");
+static_assert(offsetof(NiPSysData, addedParticlesBase) == 0xA2, "NiPSysData::addedParticlesBase offset");
 class NiPSysModifier : public NiObject
 {
 public:
@@ -79,6 +89,7 @@ struct NiTPointerList
     NiTListItem<T>* tail;  // 08
     std::uint64_t   count; // 10
 
+    // Returns the element at the position and advances the position.
     const T& GetNext(NiTListItem<T>*& a_pos) const
     {
         const T& element = a_pos->element;

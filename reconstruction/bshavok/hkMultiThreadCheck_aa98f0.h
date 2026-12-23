@@ -4,6 +4,7 @@
 // hkMultiThreadCheck, threadId, markCount, markBitStack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // markForWriteImpl: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // stackTraceId: CRASHLOGGER_PDB(59818@2026.10.24)
+// The cited sibling file attributes its class declaration, lock helpers and enabled test to an SDK; none was copied. Fields and the unmarked value are in the community header; the enabled test states the same condition, which the target shows.
 // g_threadCheckSection, ThreadCheck_GetThreadId: GUESS(low); names describe the observed operations
 #pragma once
 #include <cstdint>

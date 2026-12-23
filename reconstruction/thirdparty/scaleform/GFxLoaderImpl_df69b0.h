@@ -1,14 +1,17 @@
-// Source exposure: mixed (CrashLogger PDB; Fallout 4 sibling; target listing).
-// Code origin: existing target-derived Lock, Unlock and Locker helpers resemble src/RE/G/GAtomic.cpp (not opened); sibling class names as labelled.
-// CriticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, GLock, GMemoryHeap, GMemoryHeap::Slot01, GMemoryHeap::Slot02, GMemoryHeap::Slot03, GMemoryHeap::Slot04, GMemoryHeap::Slot05, GMemoryHeap::Slot06, GMemoryHeap::Slot07, GMemoryHeap::Slot08, GMemoryHeap::Slot09, GMemoryHeap::Slot0A, GMemoryHeap::Slot0B, g_globalHeap3275ae0, LoadProcessNode, LoadProcessNode::prev, LoadProcessNode::next, LoadProcessNode::value, LoadProcessList, LoadProcessList::sentinel, block, section, unk00: GUESS(low)
-// EnterCriticalSection, LeaveCriticalSection: Windows API names
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_f_f4.cpp:78
-// UnRegisterLoadProcess: CRASHLOGGER_PDB(59818@2026.10.24)
-// LoadProcesses, LoadProcessesLock: GUESS(low); observed loader list and lock; names follow sibling vocabulary
-// GFxLoaderImpl, GFxLoaderTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GLock::cs, GLock::Lock, GLock::Unlock, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Source exposure: mixed (CrashLogger PDB; community declarations; Fallout 4 sibling; target listing).
+// Code origin: existing target-derived Lock, Unlock and Locker helpers resemble src/RE/G/GAtomic.cpp (not opened); the loader body in the source file is adapted.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_f_f4.cpp:78
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14203be90.cpp:78 resembles Locker::~Locker (not opened; existing target-derived helper).
+// GFxLoaderImpl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// UnRegisterLoadProcess: CRASHLOGGER_PDB(59818@2026.10.24)
+// LoadProcessNode, LoadProcessList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// LoadProcesses, LoadProcessesLock: GUESS(low); from the cited sibling file, which calls this class LoaderImpl
+// GLock, GLock::Locker, GLock::Locker::lock, GLock::Lock, GLock::Unlock, GLock::cs, GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EnterCriticalSection, LeaveCriticalSection: Windows API names
+// CriticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low)
+// GMemoryHeap::Slot01, GMemoryHeap::Slot02, GMemoryHeap::Slot03, GMemoryHeap::Slot04, GMemoryHeap::Slot05, GMemoryHeap::Slot06, GMemoryHeap::Slot07, GMemoryHeap::Slot08, GMemoryHeap::Slot09, GMemoryHeap::Slot0A, GMemoryHeap::Slot0B: GUESS(low)
+// g_globalHeap3275ae0, LoadProcessNode::prev, LoadProcessNode::next, LoadProcessNode::value, LoadProcessList::prev, LoadProcessList::next, GFxLoaderTask, unk00: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -85,3 +88,5 @@ public:
     LoadProcessList LoadProcesses;
     GLock LoadProcessesLock;
 };
+static_assert(offsetof(GFxLoaderImpl, LoadProcesses) == 0x38, "LoadProcesses sits at 0x38");
+static_assert(offsetof(GFxLoaderImpl, LoadProcessesLock) == 0x48, "LoadProcessesLock sits at 0x48");

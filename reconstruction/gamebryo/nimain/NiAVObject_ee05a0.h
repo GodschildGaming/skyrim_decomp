@@ -1,8 +1,13 @@
-// Source exposure: mixed (target listings and community declarations).
+// Source exposure: mixed (target listings; community declarations; Fallout 4 sibling).
 // Code origin: shared target-checked scene and stream declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiRTTI, NiRefObject, NiObject, NiObjectNET, NiAVObject, NiTimeController, NiPoint3, NiMatrix3, NiTransform, NiStream, NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReadMultipleLinkIDs, ReadLinkID: GUESS(low); from comments in the cited sibling file
+// MatchesRuntimeType: GUESS(low); tests the observed runtime-type ancestor chain
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ba0000_3_o2.cpp:656
 #pragma once
+#include <cstddef>
 #include <cstdint>
 class BSDynamicTriShape;
 class NiRTTI;
@@ -19,12 +24,8 @@ class BSTriShape;
 class NiCloningProcess;
 class NiControllerManager;
 class NiGeometry;
-class NiNode;
 class NiObjectGroup;
 class NiParticles;
-class NiRTTI;
-class NiStream;
-class NiSwitchNode;
 class NiTriBasedGeom;
 class NiTriShape;
 class NiTriStrips;
@@ -33,9 +34,6 @@ class bhkBlendCollisionObject;
 class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;
 class bhkRigidBody;
-class NiCloningProcess;
-class NiObjectGroup;
-class NiControllerManager;
 class NiUpdateData;
 class BSFixedString;
 class NiAlphaProperty;
@@ -57,6 +55,7 @@ public:
 class NiObject : public NiRefObject
 {
 public:
+    // Reports whether this object is of the given runtime type or derives from it.
     bool MatchesRuntimeType(const NiRTTI* type) const
     {
         for (const NiRTTI* current = GetRTTI(); current; current = current->baseRTTI)
@@ -104,7 +103,6 @@ public:
 };
 static_assert(sizeof(NiObject) == 0x10, "NiObject community size");
 
-// MatchesRuntimeType: GUESS(low); tests the observed runtime-type ancestor chain
 template <class T>
 class NiPointer
 {
@@ -152,6 +150,9 @@ public:
 
 };
 static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET community size");
+static_assert(offsetof(NiObjectNET, controllers) == 0x18, "NiObjectNET::controllers offset");
+static_assert(sizeof(NiTimeController) == 0x48, "NiTimeController size");
+static_assert(offsetof(NiTimeController, next) == 0x40, "NiTimeController::next offset");
 class NiBinaryStream
 {
 public:
