@@ -1,8 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB; Fallout 4 sibling; target listing).
 // Code origin: existing target-derived Lock, Unlock and Locker helpers resemble src/RE/G/GAtomic.cpp (not opened); sibling class names as labelled.
-// GFxLoaderImpl: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxLoaderImpl::lock: CRASHLOGGER_PDB(59818@2026.10.24)
-// CriticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, GLock, GMemoryHeap, GMemoryHeap::Slot01, GMemoryHeap::Slot02, GMemoryHeap::Slot03, GMemoryHeap::Slot04, GMemoryHeap::Slot05, GMemoryHeap::Slot06, GMemoryHeap::Slot07, GMemoryHeap::Slot08, GMemoryHeap::Slot09, GMemoryHeap::Slot0A, GMemoryHeap::Slot0B, g_globalHeap3275ae0, LoadProcessNode, LoadProcessNode::prev, LoadProcessNode::next, LoadProcessNode::value, LoadProcessList, LoadProcessList::sentinel, GFxLoaderImpl::UnRegisterLoadProcess, GFxLoaderImpl::loadProcesses, proc, block, section, unk00: GUESS(low)
+// CriticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, GLock, GMemoryHeap, GMemoryHeap::Slot01, GMemoryHeap::Slot02, GMemoryHeap::Slot03, GMemoryHeap::Slot04, GMemoryHeap::Slot05, GMemoryHeap::Slot06, GMemoryHeap::Slot07, GMemoryHeap::Slot08, GMemoryHeap::Slot09, GMemoryHeap::Slot0A, GMemoryHeap::Slot0B, g_globalHeap3275ae0, LoadProcessNode, LoadProcessNode::prev, LoadProcessNode::next, LoadProcessNode::value, LoadProcessList, LoadProcessList::sentinel, block, section, unk00: GUESS(low)
 // EnterCriticalSection, LeaveCriticalSection: Windows API names
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_f_f4.cpp:78
 // UnRegisterLoadProcess: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -73,19 +71,6 @@ static_assert(offsetof(LoadProcessNode, next) == 0x08, "next sits at 0x08");
 static_assert(offsetof(LoadProcessNode, value) == 0x10, "value sits at 0x10");
 
 struct LoadProcessList {
-    void Remove(void* proc)
-    {
-        LoadProcessNode* const sentinel = reinterpret_cast<LoadProcessNode*>(this);
-        for (LoadProcessNode* node = next; node != sentinel; node = node->next) {
-            if (node->value == proc) {
-                node->prev->next = node->next;
-                node->next->prev = node->prev;
-                g_globalHeap3275ae0->Free(node);
-                break;
-            }
-        }
-    }
-
     LoadProcessNode* prev;
     LoadProcessNode* next;
 };
