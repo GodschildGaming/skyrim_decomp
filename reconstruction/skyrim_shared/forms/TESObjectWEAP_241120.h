@@ -23,17 +23,25 @@ public:
     struct Data
     {
         std::uint8_t unknown00[0x35];  // 00
-        std::uint8_t animationType;  // 35
+        std::uint8_t animationType;     // 35
     };
 
     bool Function241120() const;  // compared: 0x241120
 
+    // guess: any weapon type that shoots.
     bool IsRangedType() const
     {
-        return weaponData.animationType == kBow || weaponData.animationType == kStaff ||
-               weaponData.animationType == kCrossbow;
+        switch (static_cast<WEAPON_TYPE>(weaponData.animationType)) {
+        case kBow:
+        case kStaff:
+        case kCrossbow:
+            return true;
+        default:
+            return false;
+        }
     }
 
+    // guess: the weapon types that use ammunition.
     bool IsBowOrCrossbow() const
     {
         switch (static_cast<WEAPON_TYPE>(weaponData.animationType)) {
