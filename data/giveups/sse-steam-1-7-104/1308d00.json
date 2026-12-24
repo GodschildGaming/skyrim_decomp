@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1308d00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "scope guard with a null test around an early return of the empty string",
+        "pointer kept raw, in shared_ptr, unique_ptr, an atomic and small wrappers",
+        "text getter as a member, a static helper, nested accessors and several comparison orders",
+        "about 4300 combinations of these in local compiles"
+      ],
+      "still_differs": "only the register that holds the attached record pointer; size, control flow and everything else agree",
+      "suspected_cause": "an inline accessor or lock type of the original that is not found yet; shared by the five functions of this shape",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

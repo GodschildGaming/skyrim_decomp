@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4faf20",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "typed copy of the request pointer passed to the handler by reference, by const reference and as a temporary",
+        "raw pointer beside the smart pointer",
+        "a handler defined in the same unit, which gives the wanted ownership code in a local compile"
+      ],
+      "still_differs": "with the handler only declared, the request pointer is read again after the handler call instead of being kept",
+      "suspected_cause": "the original handler was visible in the same source file; this function needs that handler reconstructed in the same unit, not a stand-in body",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

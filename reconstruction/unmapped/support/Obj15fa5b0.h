@@ -1,0 +1,19 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction written from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Obj15fa5b0, Obj15fa5b0::Function15fa5b0, Obj15fa5b0::unk08: GUESS(low) STANDIN; original owner is unknown
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+class Obj15fa5b0
+{
+public:
+    // Sets the given flags.
+    void Function15fa5b0(std::uint32_t mask);
+
+    std::uint8_t unknown00[0x8];  // 00
+    std::uint32_t unk08;  // 08
+};
+static_assert(offsetof(Obj15fa5b0, unk08) == 0x8, "Obj15fa5b0::unk08 offset");

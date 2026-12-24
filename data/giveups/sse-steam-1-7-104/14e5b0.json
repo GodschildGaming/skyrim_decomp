@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14e5b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "assignment and memcpy into integer, float, enum and struct destinations",
+        "about 2100 combinations of element, copy and swap spellings in local compiles, most of them also under other option sets",
+        "the shared BSStorageWord swap helper",
+        "an in-place swap through a volatile reference, which gives the wanted accesses but has no evidence besides them, so it was not submitted"
+      ],
+      "still_differs": "the stored value is read back before the swap; a plain spelling keeps it in a register",
+      "suspected_cause": "the original swap helper and its parameter type; the 16-bit, wide and three-field readers of the same object behave the same way",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
