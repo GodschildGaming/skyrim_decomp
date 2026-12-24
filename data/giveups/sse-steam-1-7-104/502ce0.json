@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x502ce0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "body adapted from the Fallout 4 decompilation with Skyrim layouts",
+        "corner sum in sequence, in a loop, and through helper functions",
+        "vector operator spellings, index types and element accessors",
+        "fast floating-point recipe"
+      ],
+      "still_differs": "same size; in the triangle-centre sum one array pointer is loaded later and into another register (local listing diff, not a scored compare)",
+      "suspected_cause": "unknown spelling of the inlined triangle-centre helper",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/502ce0-triangle-centre-reload.md"
+      }
+    }
+  ]
+}
