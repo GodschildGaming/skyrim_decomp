@@ -113,8 +113,10 @@ the service checks `origin/main`, skips commits that change only reconstruction
 content, reports, charts or inventory data since the pinned revision, and tests
 any bot/tooling/policy change in a disposable worktree before updating its
 approved revision pin.
-The default replay selects ten recently updated PRs plus open heads with a
-saved bot error. Change `dry_run_sample` to adjust it. The replay refuses
+The replay looks for up to ten recently updated PRs of at most 40 changed files, plus open heads of
+that size with a saved bot error, and ends once the new version did real work on three of them. Change
+`dry_run_sample` to adjust the ten. If no small PR tested anything, it goes on with the smallest
+of the larger ones until one does. The replay refuses
 GitHub writes and paid work. It skips a PR whose head moved, that has to wait, or
 whose `gh` call hit a rate limit, 5xx, network error or timeout. Any other error
 fails it, as does a replay that skipped every PR. A failed update keeps the previous
@@ -128,12 +130,12 @@ the bot, and is tried again at a later restart. On a connection too slow for tha
 is left alone, and so is the anonymous sibling, which stays a manual step. Set `SR_BOT_FETCH_SOURCES=0` in
 `[extra_env]` to turn this off.
 
-One replay may take 3600 seconds. To change that limit, set `SR_BOT_DRY_RUN_TIMEOUT`
+One replay may take 300 seconds. To change that limit, set `SR_BOT_DRY_RUN_TIMEOUT`
 to a positive number of seconds in `[extra_env]`. It applies to the replay at startup
 and to the replays the running bot makes. The heads with a saved bot error run first.
-Once half of the limit is gone, the replay starts no further PR if none failed and the new version did real work on at
-least three PRs; it then passes. Heads with a saved bot error still run until three quarters of the limit. Skipped, conflicting and already settled PRs do not count. If a PR
-failed, it stops then and reports the failure. A replay that reaches the limit is stopped and counts as failed.
+Once half of the limit is gone, one PR with real work is enough. Skipped, conflicting and already settled PRs do not
+count. If a PR failed, the replay fails whatever the others did. A replay that reaches the limit is stopped and counts as failed.
+Versions from before this limit replay far more, so going back to one needs `SR_BOT_DRY_RUN_TIMEOUT = "3600"`.
 
 While it runs, a bot that has a pin file and a source checkout (`SR_BOT_SRC`, set by the service) also looks at
 `origin/main` every minute, whatever its command line says: the service wrapper runs from the operator's checkout

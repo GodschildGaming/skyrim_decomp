@@ -242,7 +242,7 @@ class Board:
         if self.opened or not isinstance(request, dict):
             return
         if self.running and self.running != request.get('from'):
-            self.close(f'updated from {link(request.get("from"))} to {link(self.running)}, running since '
+            self.close(f'updated from {link(request.get("from"))} to {link(self.running)}, restarted '
                        f'{utc(self.started)}')
         elif request.get('restarted'):
             self.close(f'restarted {utc(self.started)}, but still runs {link(self.running)}')

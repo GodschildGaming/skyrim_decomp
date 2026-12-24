@@ -749,10 +749,10 @@ def apply(root, data, new, target, prepared, tolerated, when, *, rebuild_index=T
 
 
 # Explicit model IDs and the Opus harness alias; unknown versions are not admitted.
-OPUS_MODELS = frozenset(('opus', 'claude-opus-5-5'))
+OPUS_MODELS = frozenset(('opus', 'claude-opus-5-5', 'claude-opus-5-6'))
 ADMITTING_PHRASES = {'gpt-6.1-terra': 'Terra class as the Reviewer'}
 SOL_MODEL = 'gpt-6.1-sol'
-SONNET_MODEL = 'claude-sonnet-5-5'
+SONNET_MODELS = frozenset(('claude-sonnet-5-5', 'claude-sonnet-5-6'))
 GEMINI_STRONG_MODELS = frozenset(('gemini-4-neon-xhigh', 'gemini-4-neon-high', 'gemini-4-neon-medium'))
 GEMINI_REVIEW_MODELS = frozenset(('gemini-4-hydrogen-xhigh', 'gemini-4-hydrogen-high', 'gemini-4-hydrogen-medium'))
 
@@ -760,7 +760,7 @@ GEMINI_REVIEW_MODELS = frozenset(('gemini-4-hydrogen-xhigh', 'gemini-4-hydrogen-
 def reviewer_admitted(root, model, profile):
     if model in OPUS_MODELS:
         return True
-    if model in (SOL_MODEL, SONNET_MODEL) or model in GEMINI_STRONG_MODELS:
+    if model == SOL_MODEL or model in SONNET_MODELS or model in GEMINI_STRONG_MODELS:
         return strong_reviewer_admitted(root, model, profile)
     if model in GEMINI_REVIEW_MODELS:
         path = Path(root) / 'docs/verification.md'
@@ -782,7 +782,7 @@ def strong_reviewer_admitted(root, model, profile):
     if not path.is_file():
         return False
     text = path.read_text()
-    if model == SONNET_MODEL:
+    if model in SONNET_MODELS:
         # Admitted under every profile; the rule text must still say so.
         return 'Sonnet class as a Reviewer' in text
     if model in GEMINI_STRONG_MODELS:

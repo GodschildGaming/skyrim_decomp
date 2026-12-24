@@ -146,15 +146,17 @@ reasons: synthetic
     def test_sonnet_is_admitted_exactly_under_every_profile(self):
         self.write('docs/verification.md', (ROOT / 'docs/verification.md').read_text())
         for profile in ('cheap', 'full', 'claude-low'):
-            for model, admitted in (('claude-sonnet-5-5', True), ('sonnet', False), ('claude-sonnet-5-4', False)):
+            for model, admitted in (('claude-sonnet-5-5', True), ('claude-sonnet-5-6', True), ('claude-opus-5-6', True),
+                                    ('sonnet', False), ('claude-sonnet-5-4', False), ('claude-opus-5-4', False),
+                                    ('claude-sonnet-5-7', False), ('claude-haiku-5-5', False)):
                 with self.subTest(model=model, profile=profile):
                     self.assertEqual(af.reviewer_admitted(self.root, model, profile), admitted)
                     self.assertEqual(af.strong_reviewer_admitted(self.root, model, profile), admitted)
         self.write('.local/flow/events.jsonl', json.dumps({'event': 'session-start', 'profile': 'cheap'}) + '\n')
-        self.write_review(model='claude-sonnet-5-5')
+        self.write_review(model='claude-sonnet-5-6')
         af.accept(self.root, 'synthetic-fixture', self.fn['rva'], self.root / REVIEW_FILE,
                   'approve', when=WHEN, profile='cheap')
-        self.assertEqual(json.loads((self.root / REVIEW).read_text())['reviewer_model'], 'claude-sonnet-5-5')
+        self.assertEqual(json.loads((self.root / REVIEW).read_text())['reviewer_model'], 'claude-sonnet-5-6')
 
     def test_gemini_4_neon_is_strong_reviewer_and_hydrogen_is_ordinary_reviewer(self):
         self.write('docs/verification.md', (ROOT / 'docs/verification.md').read_text())

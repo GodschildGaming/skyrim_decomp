@@ -132,7 +132,8 @@ A function is accepted only when ALL of these hold:
    The Reviewer lists these as `naming_findings` for the function and still approves if no blocking ground holds.
    They are published (next item), so they hold no code, bytes, disassembly or private paths.
 
-   **Admitted Reviewer classes.** The Opus class is admitted. The Terra class as the Reviewer
+   **Admitted Reviewer classes.** The Opus class is admitted, as `claude-opus-5-5` and
+   `claude-opus-5-6`. The Terra class as the Reviewer
    is admitted only as `gpt-6.1-terra` under the `claude-low` profile, through the maintainer's
    Codex subscription and within the exposure in `docs/authorizations.md`. Its blind calibration
    against Opus at revision `2209f4b` covered 67 functions: 60 agreed, 7 were stricter, none
@@ -141,7 +142,8 @@ A function is accepted only when ALL of these hold:
    `.local/reviews/review-p19-wave2-{1..4}.md`. This was one wave at one revision, mostly small
    functions, with only 4 reference rejects.
 
-   The Sonnet class as a Reviewer is admitted only as `claude-sonnet-5-5`, under every profile
+   The Sonnet class as a Reviewer is admitted only as `claude-sonnet-5-5` and
+   `claude-sonnet-5-6`, under every profile
    (including `cheap` and `claude-low`), for any review (ordinary, delta and full) and for the
    strong duties below, by maintainer decision WITHOUT a calibration (`docs/authorizations.md`,
    Notes). The alias `sonnet` is not admitted.

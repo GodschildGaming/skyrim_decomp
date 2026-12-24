@@ -132,7 +132,7 @@ CHECK_JOBS = ('check', 'Infrastructure checks / check')
 REVIEW_MODEL = 'gpt-6.1-terra'
 # Fallback reviewer when codex fails for an account or capacity reason; read-only tools only.
 CLAUDE_BIN = shutil.which('claude') or str(Path.home() / '.local/bin/claude')
-CLAUDE_REVIEW_MODEL = 'claude-sonnet-5-5'
+CLAUDE_REVIEW_MODEL = 'claude-sonnet-5-6'
 AGY_BIN = shutil.which('agy') or 'agy'
 AGY_REVIEW_MODEL = 'gemini-4-neon-high'
 AGY_EFFORT_SUFFIX = re.compile(r'-(?:low|medium|high|xhigh|max)$')
@@ -3481,16 +3481,18 @@ class Bot:
         units = self_review.changed_units(self.changed_files(number))
         if not units:
             return {}
-        texts = {}
         with self.root_lock:
             self.fetch_missing_head(number, head)
             base = self.run(['git', 'merge-base', 'origin/main', head]).stdout.decode().strip()
-            for unit in units:
-                texts[unit] = tuple([shown.stdout.decode('utf-8', 'replace') for suffix in self_review.UNIT_SUFFIXES
-                                     if (shown := self.run(['git', 'show', f'{ref}:{unit[:-4]}{suffix}'],
-                                                           check=False)).returncode == 0]
-                                    for ref in (head, base))
-        return texts
+            specs = {(unit, ref): [f'{ref}:{unit[:-4]}{suffix}' for suffix in self_review.UNIT_SUFFIXES]
+                     for unit in units for ref in (head, base)}
+            # One git process for all of them: one each took about 7 minutes on Windows for a PR of 1,896 units.
+            blobs = self._cat_file_batch(self.run, list(dict.fromkeys(s for group in specs.values() for s in group)))
+        if blobs is None:
+            raise Stop(f'could not read the changed units of PR #{number}')
+        return {unit: tuple([blobs[spec].decode('utf-8', 'replace') for spec in specs[unit, ref]
+                             if blobs[spec] is not None] for ref in (head, base))
+                for unit in units}
 
     def self_review_expected(self, pr):
         """{unit: {rva: claimed on base}} the PR's changed units claim at head, as `self-review` lists them."""
@@ -3721,6 +3723,8 @@ class Bot:
         """Read git blob objects in one `git cat-file --batch` call; None on error, missing entries mapped to None."""
         if not specs:
             return {}
+        if any('\n' in spec for spec in specs):
+            return None  # git would read one such name as several requests, and every later answer would shift
         payload = ('\n'.join(specs) + '\n').encode('utf-8')
         res = run(['git', 'cat-file', '--batch'], input=payload, check=False)
         if res.returncode != 0:
@@ -3749,7 +3753,7 @@ class Bot:
                 return None
             out[spec] = data[pos:end]
             pos = end + 1
-        return out
+        return out if pos == len(data) else None
 
     def is_comment_only_pr(self, pr, files=None):
         """True when a PR only edits comments in existing reconstruction/ .h/.cpp files with unchanged claims.
@@ -9792,11 +9796,14 @@ def is_transient_gh_failure(exc):
 
 
 def dry_run_sample(bot, directory, limit, skipped=None):
-    """The most recently updated open PRs the bot would process, plus heads with a saved bot error.
+    """The most recently updated small open PRs the bot would process, plus small heads with a saved bot error.
 
-    The number of a PR that should have been sampled but could not be is appended to `skipped`.
+    A PR of more than REPLAY_MAX_FILES files runs the same code for much longer. Those looked at come last,
+    marked `large`: the replay runs them, smallest first, only while nothing has tested the candidate. The number of a PR that should
+    have been sampled but could not be is appended to `skipped`.
     """
     skipped = [] if skipped is None else skipped
+    large, looks = [], 0
     pages = bot.gh_json('api', '--paginate', '--slurp',
                         f'repos/{REPOSITORY}/pulls?state=open&sort=updated&direction=desc&per_page=100')
     selected, recent, known, seen = [], 0, {}, set()
@@ -9804,7 +9811,7 @@ def dry_run_sample(bot, directory, limit, skipped=None):
         number, head = row['number'], row['head']['sha']
         key = directory / f'pr{number}-{head[:12]}.json'
         blocked = (read_json(key) or {}).get('blocked') == 'bot-error'
-        if number in seen or (recent >= limit and not blocked):
+        if number in seen or ((recent >= limit or looks >= REPLAY_LOOKS) and not blocked):
             continue
         pr = dict(number=number, headRefOid=head, author=row.get('user'), baseRefName=row['base']['ref'],
                   isDraft=row.get('draft'), labels=row.get('labels'))
@@ -9813,9 +9820,10 @@ def dry_run_sample(bot, directory, limit, skipped=None):
             eligible = bool(pollable([pr], bot.maintainers))
             if not blocked and not eligible:
                 continue
-            # The paginated REST listing is ordered but omits mergeability.
+            looks += 1
+            # The paginated REST listing is ordered but omits mergeability and size.
             live = bot.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json',
-                               'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,state')
+                               'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,state,changedFiles')
         except GhFailure as exc:
             if not is_transient_gh_failure(exc):
                 raise
@@ -9826,13 +9834,19 @@ def dry_run_sample(bot, directory, limit, skipped=None):
         if live.pop('state', None) != 'OPEN' or live['headRefOid'] != head:
             skipped.append(number)
             continue
-        selected.append({**pr, **live, 'saved_error': blocked})
         seen.add(number)
+        found = {**pr, **live, 'saved_error': blocked}
+        if live.get('changedFiles', 0) > REPLAY_MAX_FILES:
+            large.append(found)
+            continue
+        selected.append(found)
         recent += eligible
-    return selected
+    return selected + [{**pr, 'large': True} for pr in large]
 
 
-REPLAY_MIN_PRS = 3  # a sampled replay that stops early must have tested the candidate on at least this many PRs
+REPLAY_PRS = 3  # a sampled replay ends once this many PRs ran the candidate's own code
+REPLAY_MAX_FILES = 40  # a PR that changes more files is replayed only when no smaller one tested anything
+REPLAY_LOOKS = 30  # recent PRs whose size is looked up for one sample; each is one GitHub call
 
 
 def dry_run_open_prs(bot, seed=None, sample_limit=None):
@@ -9845,11 +9859,10 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
     a replay in which every PR was skipped, because it ran none of the candidate. With no PR to sample it passes.
     Every skip is temporary, so that last case also sets `bot.replay_ran_nothing`: the deploy tries again later.
 
-    A sampled replay runs the heads with a saved bot error first. Once half of the deploy's time limit is gone it
-    starts no further PR if the candidate did real work on REPLAY_MIN_PRS, or if one already failed; saved-error heads
-    still run until three quarters.
-    The deploy kills a replay at the limit and drops all its results, so a slow host with large PRs open could never
-    take an update.
+    A sampled replay runs the heads with a saved bot error first and ends once the candidate did real work on
+    REPLAY_PRS of them. Once half of the deploy's time limit is gone, or only large PRs are left, one such PR is
+    enough. The deploy kills a
+    replay at the limit and drops all its results, so without this a slow host could never take an update.
     """
     began = time.monotonic()
     budget = pr_bot_deploy.dry_run_timeout_from_env() / 2 if sample_limit is not None else None
@@ -9873,13 +9886,13 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
               flush=True)
     failures, skipped, reasons = 0, len(unsampled), []
     tested = 0  # PRs that say something about the candidate: not skipped, and more than a look at saved state
-    ordered = sorted(outside_first(prs, bot.maintainers), key=lambda pr: not pr.get('saved_error'))
+    ordered = sorted(outside_first(prs, bot.maintainers), key=lambda pr: (
+        pr.get('changedFiles', 0) if pr.get('large') else 0, not pr.get('saved_error')))
     for done, pr in enumerate(ordered):
         spent = time.monotonic() - began
-        if budget is not None and spent >= budget and (failures or tested >= REPLAY_MIN_PRS and (
-                not pr.get('saved_error') or spent >= 1.5 * budget)):
+        if budget is not None and tested + failures >= (1 if spent >= budget or pr.get('large') else REPLAY_PRS):
             left = sum(bool(pr.get('saved_error')) for pr in ordered[done:])
-            print(f'{stamp()} dry run: {spent / 60:.0f} min gone; stopping after {done} of {len(prs)} PR(s), '
+            print(f'{stamp()} dry run: {spent:.0f} s gone; stopping after {done} of {len(prs)} PR(s), '
                   f'{tested} tested, {failures} failed, {left} with a saved bot error left out', flush=True)
             break
         try:

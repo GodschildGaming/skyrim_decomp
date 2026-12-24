@@ -65,14 +65,14 @@ class FallbackTests(unittest.TestCase):
         state.once = lambda key, fn: state.data.setdefault(key, fn())
         text = self.bot.reviewed(state, 'review_text', lambda: self.bot.run_model('prompt', self.out))
         self.assertEqual(self.names(), ['codex', 'claude'])
-        self.assertEqual(state.data['reviewer'], 'claude-sonnet-5-5')
+        self.assertEqual(state.data['reviewer'], 'claude-sonnet-5-6')
         claude = self.calls[1]
         self.assertEqual(claude[2]['input'], b'prompt')
         self.assertEqual(claude[2]['cwd'], self.dir)
         self.assertEqual(claude[1][claude[1].index('--tools') + 1], 'Read,Grep,Glob')
         self.assertLessEqual({'--strict-mcp-config', '--disable-slash-commands'}, set(claude[1]))  # no operator extras
         self.assertNotIn('--mcp-config', claude[1])
-        self.assertIn('claude-sonnet-5-5', claude[1])
+        self.assertIn('claude-sonnet-5-6', claude[1])
 
     def test_a_review_cached_by_an_earlier_process_is_reused_on_a_fresh_thread(self):
         state = FakeState()

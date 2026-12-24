@@ -2221,10 +2221,11 @@ class DryRunTests(Replay):
                 with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
                     self.assertEqual(pr_bot.dry_run_open_prs(bot, sample_limit=5), expected, out.getvalue())
 
-    def timed_replay(self, outcomes, minutes, sample_limit=10, errors=(), unsampled=()):
+    def timed_replay(self, outcomes, minutes, sample_limit=10, errors=(), unsampled=(), large=()):
         """(failures, PRs run, output) of a replay whose PRs each take `minutes`, under a one-hour limit."""
         bot, clock, ran = self.w.bot(dry_run=True), [0.0], []
-        prs = [dict(number=n, headRefOid=f'{n:040x}', author=dict(login='alice'), saved_error=n in errors)
+        prs = [dict(number=n, headRefOid=f'{n:040x}', author=dict(login='alice'), saved_error=n in errors,
+                    large=n in large, changedFiles=1000 - n)
                for n in outcomes]
 
         def sample(_bot, _directory, _limit, skipped):
@@ -2250,36 +2251,46 @@ class DryRunTests(Replay):
             failures = pr_bot.dry_run_open_prs(bot, sample_limit=sample_limit)
         return failures, ran, out.getvalue()
 
-    def test_a_slow_replay_stops_at_half_its_time_and_passes(self):
+    def test_a_replay_ends_after_three_tested_prs_or_one_at_half_its_time(self):
         spend, moved = pr_bot.WouldSpend('review'), pr_bot.HeadMoved('head changed')
-        failures, ran, out = self.timed_replay({n: spend for n in range(1, 11)}, 8)
+        failures, ran, out = self.timed_replay({n: spend for n in range(1, 11)}, 2)
+        self.assertEqual((failures, ran), (0, [1, 2, 3]))
+        self.assertIn('stopping after 3 of 10 PR(s), 3 tested, 0 failed, 0 with a saved bot error left out', out)
+        # A slow host passes on fewer, but never on none; a skipped PR says nothing.
+        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 20)[1], [1, 2])
+        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 40)[1], [1])
+        failures, ran, _ = self.timed_replay({1: moved, 2: moved, 3: moved, 4: spend, 5: spend}, 20)
         self.assertEqual((failures, ran), (0, [1, 2, 3, 4]))
-        self.assertIn('stopping after 4 of 10 PR(s), 4 tested, 0 failed, 0 with a saved bot error left out', out)
-        # Fast enough: every PR is run.
-        self.assertEqual(self.timed_replay({n: spend for n in range(1, 11)}, 2)[1], list(range(1, 11)))
-        # Three PRs must have run; a skipped one says nothing.
-        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 20)[1], [1, 2, 3])
-        failures, ran, _ = self.timed_replay({1: moved, 2: spend, 3: moved, 4: spend, 5: spend, 6: spend}, 20)
-        self.assertEqual((failures, ran), (0, [1, 2, 3, 4, 5]))
-        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 20, unsampled=(8, 9))[1], [1, 2, 3])
+        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 2, unsampled=(8, 9))[1], [1, 2, 3])
         # A settled or conflicting PR runs next to nothing of the candidate; a rejected or blocked one does.
         outcomes = {1: dict(done=True, blocked='stale'), 2: dict(blocked='conflict'), 3: dict(blocked='stale'),
                     4: pr_bot.Rejected('rule'), 5: None, 6: spend}
-        self.assertEqual(self.timed_replay(outcomes, 20)[1], [1, 2, 3, 4, 5])
+        self.assertEqual(self.timed_replay(outcomes, 2)[1], [1, 2, 3, 4, 5])
         # A failure is never cut short into a pass, and is reported before the deploy's limit drops it.
-        failures, ran, _ = self.timed_replay({1: spend, 2: AttributeError('broken'), 3: spend, 4: spend, 5: spend}, 20)
-        self.assertEqual((failures, ran), (1, [1, 2]))
-        # Heads on which a bot failed before come first, and run past the half.
-        failures, ran, _ = self.timed_replay({n: spend for n in range(1, 10)}, 20, errors=(4, 6))
+        broken = AttributeError('broken')
+        failures, ran, _ = self.timed_replay({1: spend, 2: broken, 3: spend, 4: spend, 5: spend}, 2)
+        self.assertEqual((failures, ran), (1, [1, 2, 3]))
+        self.assertEqual(self.timed_replay({1: broken, 2: spend, 3: spend}, 40)[:2], (1, [1]))
+        # Heads on which a bot failed before come first; many of them must not bring the timeout back.
+        failures, ran, _ = self.timed_replay({n: spend for n in range(1, 10)}, 2, errors=(4, 6))
         self.assertEqual((failures, ran), (0, [4, 6, 1]))
-        failures, ran, _ = self.timed_replay({n: spend for n in range(1, 10)}, 11, errors=(4, 6, 8, 9))
-        self.assertEqual((failures, ran), (0, [4, 6, 8, 9]))
-        # Many of them must not bring the timeout back.
         failures, ran, out = self.timed_replay({n: spend for n in range(1, 13)}, 7, errors=range(1, 13))
-        self.assertEqual((failures, ran), (0, [1, 2, 3, 4, 5, 6, 7]))
-        self.assertIn('5 with a saved bot error left out', out)
+        self.assertEqual((failures, ran), (0, [1, 2, 3]))
+        self.assertIn('9 with a saved bot error left out', out)
         # A full dry run by hand has no limit.
         self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 20, sample_limit=None)[1], [1, 2, 3, 4, 5])
+
+    def test_large_prs_run_only_when_no_small_one_tested_the_candidate(self):
+        spend, settled = pr_bot.WouldSpend('review'), dict(done=True)
+        self.assertEqual(self.timed_replay({1: spend, 5: settled, 9: settled}, 1, large=(1,))[1], [5, 9, 1])
+        # Smallest first (here the highest number), and on through settled ones until one tests the candidate.
+        self.assertEqual(self.timed_replay({1: spend, 2: spend, 9: settled}, 1, large=(1, 2))[1], [9, 2])
+        many = {1: spend, 2: spend, **{n: settled for n in range(3, 10)}}
+        self.assertEqual(self.timed_replay(many, 1, large=range(1, 9))[1], [9, 8, 7, 6, 5, 4, 3, 2])
+        self.assertEqual(self.timed_replay({1: spend, 5: spend, 9: settled}, 1, large=(1,))[1], [5, 9])
+        # A fault that only the large one shows still fails the update.
+        broken = AttributeError('broken')
+        self.assertEqual(self.timed_replay({1: broken, 9: dict(blocked='conflict')}, 1, large=(1,))[:2], (1, [9, 1]))
 
     def test_dry_run_sample_skips_transient_gh_failure_on_one_pr(self):
         real = self.w.bot(dry_run=True)

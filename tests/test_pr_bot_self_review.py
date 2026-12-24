@@ -255,12 +255,14 @@ class SelfReviewGateTests(unittest.TestCase):
         bot.changed_files = lambda number: [dict(filename=UNIT, status='modified')]
         shown = {f'{HEAD}:{UNIT}': b'// 0x10 B::A\n// 0x20 B::C\n', f'{BASE}:{UNIT}': b'// 0x10 B::A\n'}
 
-        def run(argv, check=True, **kwargs):
+        def run(argv, check=True, input=None, **kwargs):
             argv = [str(a) for a in argv]
             if argv[:2] == ['git', 'merge-base']:
                 return subprocess.CompletedProcess(argv, 0, BASE.encode() + b'\n', b'')
-            if argv[:2] == ['git', 'show']:
-                return subprocess.CompletedProcess(argv, 0 if argv[2] in shown else 128, shown.get(argv[2], b''), b'')
+            if argv == ['git', 'cat-file', '--batch']:
+                out = b''.join(b'%s blob %d\n%s\n' % (b'0' * 40, len(shown[spec]), shown[spec]) if spec in shown
+                               else spec.encode() + b' missing\n' for spec in input.decode().splitlines())
+                return subprocess.CompletedProcess(argv, 0, out, b'')
             return subprocess.CompletedProcess(argv, 0, b'', b'')
 
         bot.run = run

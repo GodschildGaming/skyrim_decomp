@@ -2,8 +2,10 @@
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from unittest import mock
 
@@ -116,6 +118,55 @@ class ClaimFirstMatchedExemptionTests(unittest.TestCase):
             with mock.patch.object(bot, 'progress_inventory', return_value=inv), \
                     mock.patch.object(bot, 'changed_unit_texts', return_value=texts):
                 return bot.claim_first_problems({'number': number, 'author': {'login': 'contrib'}}, functions=functions)
+
+    def _unit_texts(self, files, *, status=0):
+        """changed_unit_texts over `files` ({spec: text}, head `h`, base `b`), and the git commands it ran."""
+        calls = []
+
+        def run(argv, input=None, check=True, **_):
+            calls.append(argv[1])
+            out = b'b\n' if argv[1] == 'merge-base' else b''
+            if argv[1:] == ['cat-file', '--batch']:
+                for spec in input.decode().splitlines():
+                    blob = files.get(spec)
+                    out += (f'{spec} missing\n'.encode() if blob is None
+                            else f'{"0" * 40} blob {len(blob.encode())}\n'.encode() + blob.encode() + b'\n')
+                return subprocess.CompletedProcess(argv, status, out, b'')
+            return subprocess.CompletedProcess(argv, 0, out, b'')
+
+        bot = object.__new__(pr_bot.Bot)
+        bot.root_lock, bot.run = threading.Lock(), run
+        names = ('reconstruction/a.h', 'reconstruction/a.cpp', 'reconstruction/n.cpp', 'docs/x.md')
+        bot.changed_files = lambda _number: [{'filename': name} for name in names]
+        return bot.changed_unit_texts({'number': 7, 'headRefOid': 'h'}), calls
+
+    def test_unit_texts_are_read_in_one_git_call(self):
+        texts, calls = self._unit_texts({
+            'h:reconstruction/a.h': 'new h\n', 'h:reconstruction/a.cpp': 'new cpp \u00e9\n',
+            'b:reconstruction/a.h': 'old h\n', 'b:reconstruction/a.cpp': '',
+            'h:reconstruction/n.cpp': 'added\n'})
+        # Header first; an empty file counts as a text; a file missing at one side is left out of that side.
+        self.assertEqual(texts, {'reconstruction/a.cpp': (['new h\n', 'new cpp \u00e9\n'], ['old h\n', '']),
+                                 'reconstruction/n.cpp': (['added\n'], [])})
+        self.assertNotIn('show', calls)
+        self.assertEqual(calls.count('cat-file'), 2)  # is the head here, then every text
+
+    def test_unreadable_unit_texts_stop_instead_of_passing_as_empty(self):
+        with self.assertRaises(pr_bot.Stop):
+            self._unit_texts({}, status=128)
+
+    def test_batch_read_refuses_answers_it_cannot_assign(self):
+        def answer(out):
+            return lambda argv, **_: subprocess.CompletedProcess(argv, 0, out, b'')
+
+        one = b'0' * 40 + b' blob 2\nhi\n'
+        read = pr_bot.Bot._cat_file_batch
+        self.assertEqual(read(answer(one), ['h:a.h']), {'h:a.h': b'hi'})
+        # A name with a line break is several requests to git: each later file would get its neighbour's text.
+        self.assertIsNone(read(answer(one + one), ['h:a\nh:b.h']))
+        self.assertIsNone(read(answer(one + one), ['h:a.h']))  # more answers than requests
+        self.assertIsNone(read(answer(one[:-2]), ['h:a.h']))  # cut off
+        self.assertIsNone(read(answer(b'0' * 40 + b' tree 2\nhi\n'), ['h:a.h']))
 
     HEADER = 'class A { void Old(); void New(); };\n'
     BASE = '// 0x1000 A::Old\n#include "A.h"\nvoid A::Old()\n{\n    Call(1);\n}\n'
