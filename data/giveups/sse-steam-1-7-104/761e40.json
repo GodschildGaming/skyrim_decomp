@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x761e40",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "plain first draft from the listing",
+        "reshaped branches and loops after reading the candidate listing",
+        "pointer locals for the append slot, inline element helpers, other case and branch order",
+        "a round over several functions, logged together: shared append and erase templates, standard algorithms for the walks",
+        "a round over several functions, logged together: inline helpers, one getter per branch, a pointer loop"
+      ],
+      "still_differs": "the original threads the loop exit and also walks a pointer to one field",
+      "suspected_cause": "the original iterator or record method",
+      "best_similarity": 32.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/761e40/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6651e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft",
+        "destructor run through a small inline helper",
+        "destructor run through the standard library helper",
+        "file pointer held in a local before destruction",
+        "compare-and-swap in an inline helper that returns whether it swapped",
+        "both tests return early",
+        "result kept in a local set before the destructor runs",
+        "previous flag value held in a local",
+        "own storage held in a local and destroyed through the argument"
+      ],
+      "still_differs": "the draft is one byte shorter; it uses another register for the destructor call",
+      "suspected_cause": "the original release helper",
+      "best_similarity": 87.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/6651e0/1"
+      }
+    }
+  ]
+}

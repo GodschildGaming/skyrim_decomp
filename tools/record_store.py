@@ -221,9 +221,17 @@ def remove(path):
         _write_pack(pack, entries)
 
 
+def loose_text(path):
+    """A loose record's text with LF line ends: git does not normalise what is inside a shard, and Python on Windows
+    writes CRLF unless told otherwise."""
+    return path.read_bytes().decode().replace('\r\n', '\n')
+
+
 def _write_pack(pack, entries):
     pack = Path(pack)
     if entries:
+        # A Windows bot stored 104 records with CRLF on 2026-12-23; a pack is put right when it is next written.
+        entries = {name: text.replace('\r\n', '\n') for name, text in entries.items()}
         pack.parent.mkdir(parents=True, exist_ok=True)
         tmp = pack.with_name(pack.name + '.tmp')
         tmp.write_bytes(encode(entries))
@@ -251,7 +259,7 @@ def pack_build(build_dir, keep_loose=False):
     for pack, files in groups.items():
         entries = dict(load_shard(pack))
         for name, entry in files.items():
-            entries[name] = entry.read_bytes().decode()
+            entries[name] = loose_text(entry)
         _write_pack(pack, entries)
     if not keep_loose:
         for entry in loose.values():
@@ -286,7 +294,7 @@ def fold(root, rel_names):
             for name in group:
                 loose = build / name
                 if loose.is_file():
-                    text = loose.read_bytes().decode()
+                    text = loose_text(loose)
                     if entries.get(name) != text:
                         entries[name] = text
                         changed = True
@@ -325,8 +333,10 @@ def verify_build(build_dir):
                 problems.append(f'{pack.name}: {name} belongs in another shard')
             elif not isinstance(text, str):
                 problems.append(f'{pack.name}: {name} is not text')
+            elif '\r' in text:
+                problems.append(f'{pack.name}: {name} has Windows line ends')
             loose = build_dir / name
-            if loose.is_file() and loose.read_bytes().decode() != text:
+            if loose.is_file() and loose_text(loose) != text:
                 problems.append(f'{name}: loose file overrides a different packed copy; run pack')
     return problems
 

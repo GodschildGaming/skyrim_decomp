@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x212fe0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "plain first draft from the listing",
+        "fast floating point recipe",
+        "extents stored member by member",
+        "C library float absolute value under the default recipe",
+        "integer-style absolute value name under the fast float recipe"
+      ],
+      "still_differs": "the length agrees, but the two absolute values are computed in another order",
+      "suspected_cause": "the engine's own absolute value helper",
+      "best_similarity": 52.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/212fe0/1"
+      }
+    }
+  ]
+}

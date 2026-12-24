@@ -10,6 +10,7 @@
 #pragma once
 
 #include <cstdint>
+#include <memory>
 
 #include "../bscore/AutoMemContext.h"
 
@@ -30,8 +31,9 @@ public:
     void Function3b8400();
 };
 
-extern JobList* g_jobList219e7d8;
-extern JobList* g_jobList219e7e0;
+// Two job lists that this function releases; JobList_173e980.cpp defines them.
+extern std::unique_ptr<JobList> g_jobList219e7d8;
+extern std::unique_ptr<JobList> g_jobList219e7e0;
 extern ShutdownTarget21a05f0* g_shutdownTarget21a05f0;
 
 // callees not compared here, named after their addresses

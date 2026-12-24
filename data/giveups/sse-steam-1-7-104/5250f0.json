@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5250f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft: globals then two list walks",
+        "wind scaled through an inline vector setter",
+        "vector setter takes the three components by value",
+        "read the three wind components into locals before scaling",
+        "scaled temporary point from a multiply operator",
+        "copy the wind point and multiply it in place",
+        "world scale written as a literal constant",
+        "count the update after storing the wind",
+        "gravity value stored before the timer step"
+      ],
+      "still_differs": "same length; the global reads and writes are in another order",
+      "suspected_cause": "the order of the assignments and the vector type",
+      "best_similarity": 66.8,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/5250f0/1"
+      }
+    }
+  ]
+}

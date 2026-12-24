@@ -10,6 +10,8 @@ import tempfile
 import threading
 import time
 
+import bounded_run
+
 
 DRY_RUN_TIMEOUT = 300  # seconds; override with SR_BOT_DRY_RUN_TIMEOUT
 PIPE_DRAIN = 10  # seconds to read what is left after the replay exits; a surviving grandchild can hold a pipe open
@@ -84,11 +86,27 @@ def run_echoed(argv, timeout):
     return subprocess.CompletedProcess(argv, process.returncode, ''.join(stdout), ''.join(stderr))
 
 
+def drop_worktree(source, code):
+    """Forget the replay's checkout, whose files Python has deleted. Never raises an error of its own: the result of the
+    replay stands. (`git worktree remove` used to delete the files too, with a time limit; a Windows bot then lost an
+    update that had passed, WinError 145.)"""
+    if code.parent.exists():
+        print(f'could not delete all of {code.parent}; delete it by hand', file=sys.stderr, flush=True)
+    if code.exists():
+        return  # git would delete the files itself, with a time limit
+    try:
+        # Twice --force: an interrupted `git worktree add` leaves the entry locked.
+        bounded_run.run(['git', '-C', str(source), 'worktree', 'remove', '--force', '--force', str(code)],
+                        capture_output=True, timeout=120)
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f'could not drop the worktree entry of {code}: {type(exc).__name__}', file=sys.stderr, flush=True)
+
+
 def deploy(revision, root, source, python, pin=None, sample_limit=10, allow_stale=False, label=None,
            dry_run_timeout=DRY_RUN_TIMEOUT):
     def git(*args, check=True, quiet=False):
-        return subprocess.run(['git', '-C', str(source), *map(str, args)], check=check,
-                              capture_output=quiet, text=True, timeout=120)
+        return bounded_run.run(['git', '-C', str(source), *map(str, args)], check=check,
+                               capture_output=quiet, text=True, timeout=120)
 
     if git('fetch', '-q', 'origin', revision, check=False, quiet=True).returncode:
         git('fetch', '-q', 'origin', check=False, quiet=True)
@@ -99,11 +117,12 @@ def deploy(revision, root, source, python, pin=None, sample_limit=10, allow_stal
         if not allow_stale:
             raise ValueError(f'{sha} does not contain origin/main; deploy origin/main or pass --allow-stale')
         print(f'warning: {sha} does not contain origin/main', file=sys.stderr, flush=True)
-    with tempfile.TemporaryDirectory(prefix='pr-bot-deploy-') as tmp:
-        scratch = Path(tmp)
-        code = scratch / 'code'
-        git('worktree', 'add', '-q', '--detach', code, sha)
-        try:
+    code = None
+    try:
+        with tempfile.TemporaryDirectory(prefix='pr-bot-deploy-', ignore_cleanup_errors=True) as tmp:
+            scratch = Path(tmp).resolve()  # git keeps the resolved path
+            code = scratch / 'code'
+            git('worktree', 'add', '-q', '--detach', code, sha)
             argv = [str(python), '-u', str(code / 'tools/pr_bot.py'), '--dry-run', '--root', str(root),
                     '--work', str(scratch / 'work'), '--sample-limit', str(sample_limit)]
             seed = root / '.local/pr-bot/state'
@@ -121,8 +140,9 @@ def deploy(revision, root, source, python, pin=None, sample_limit=10, allow_stal
             if done.returncode:
                 reason = dry_run_reason(done.stdout, done.stderr, done.returncode)
                 raise ValueError(f'dry run of {sha[:12]} failed ({reason}); candidate was not deployed')
-        finally:
-            git('worktree', 'remove', '--force', code)
+    finally:
+        if code is not None:
+            drop_worktree(source, code)
     if pin is not None:
         write_pin(pin, sha)
         print(f'pinned {sha}; the bot can restart on the approved revision', flush=True)
@@ -202,7 +222,7 @@ class MainWatcher:
     REPLAY_RETRY_AFTER.
     """
 
-    def __init__(self, root, source, python, pin, sample_limit=10, deploy_fn=deploy, run=subprocess.run,
+    def __init__(self, root, source, python, pin, sample_limit=10, deploy_fn=deploy, run=bounded_run.run,
                  clock=time.time, log=print, dry_run_timeout=DRY_RUN_TIMEOUT):
         self.root, self.source, self.python, self.pin = root, source, python, pin
         self.dry_run_timeout = dry_run_timeout

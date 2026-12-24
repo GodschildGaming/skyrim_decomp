@@ -4,7 +4,7 @@
 // FindTriangleForLocationWaterFilter: EXE_RTTI
 // FindTriangleForLocationFilter, IsValidTri: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmeshTriangle, BSNavmeshTriangle::vertices, BSNavmeshTriangle::triangles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSNavmeshTriangle::flags, BSNavmeshTriangle::IsWater, BSNavmeshTriangle::kWaterBit, NavmeshTriangles, NavmeshTriangles::unk00, NavmeshTriangles::triangles, FindTriangleForLocationWaterFilter::maxAbove, FindTriangleForLocationWaterFilter::maxBelow, FindTriangleForLocationWaterFilter::waterHeight, FindTriangleForLocationWaterFilter::kMaxBelowWater: GUESS(low) STANDIN
+// BSNavmeshTriangle::flags, BSNavmeshTriangle::IsWater, BSNavmeshTriangle::kWaterBit, NavmeshTriangles, NavmeshTriangles::unk00, NavmeshTriangles::GetTriangle, a_index, NavmeshTriangles::triangles, FindTriangleForLocationWaterFilter::maxAbove, FindTriangleForLocationWaterFilter::maxBelow, FindTriangleForLocationWaterFilter::waterHeight, FindTriangleForLocationWaterFilter::kMaxBelowWater: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -28,6 +28,9 @@ static_assert(sizeof(BSNavmeshTriangle) == 0x10, "BSNavmeshTriangle size");
 // The part of a navmesh the filter reads: its triangle data.
 struct NavmeshTriangles
 {
+    // Returns the triangle at an index of the triangle array.
+    const BSNavmeshTriangle* GetTriangle(std::uint16_t a_index) const { return triangles + a_index; }
+
     std::uint8_t unk00[0x28];      // 00
     BSNavmeshTriangle* triangles;  // 28
 };

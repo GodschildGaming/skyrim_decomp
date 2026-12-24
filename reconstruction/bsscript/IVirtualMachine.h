@@ -244,9 +244,9 @@ namespace BSScript
     {
         T* result = nullptr;
         if (a_value.type.IsObject()) {
-            Object* object = a_value.GetObject().get();
-            if (object && g_objectHandlePolicy->HandleIsType(VMTypeIDOf<T>::value, object->GetHandle())) {
-                object = a_value.GetObject().get();
+            BSTSmartPointer<Object>& objectPtr = a_value.GetObject();
+            if (objectPtr && g_objectHandlePolicy->HandleIsType(VMTypeIDOf<T>::value, objectPtr->GetHandle())) {
+                Object* object = a_value.GetObject().get();
                 if (object) {
                     VMHandle handle = object->GetHandle();
                     if (g_objectHandlePolicy->IsHandleObjectAvailable(handle)) {
@@ -263,7 +263,14 @@ namespace BSScript
     template <class T>
     T UnpackArgument(const StackFrame& a_frame, std::uint32_t a_index, std::uint32_t a_page, IVirtualMachine& a_vm)
     {
-        return a_index < a_frame.size ? UnpackObject<std::remove_pointer_t<T>>(a_frame.parent->GetStackFrameVariable(&a_frame, a_index, a_page), a_vm) : nullptr;
+        T result;
+        if (a_index < a_frame.size) {
+            Variable& value = a_frame.parent->GetStackFrameVariable(&a_frame, a_index, a_page);
+            result = UnpackObject<std::remove_pointer_t<T>>(value, a_vm);
+        } else {
+            result = nullptr;
+        }
+        return result;
     }
 
     // Packs a native form into a script value: finds the script object bound to its handle, or makes and binds

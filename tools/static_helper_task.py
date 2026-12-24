@@ -80,13 +80,30 @@ def as_external(blob, index):
     return bytes(patched)
 
 
-def binding_config(repo, task_dir):
-    """{"image", "objdump"} for name binding: the verifier config, else the standing runner's image."""
+def binding_config(repo, task_dir, image=None):
+    """{"image", "objdump"} for name binding: the verifier config, with the image `attempt` would use.
+
+    A config that names no image takes the local runner host's (pipeline.binding_image), as `attempt` does:
+    bound without an image, a helper loses references and reads as "no symbol". With no image anywhere the
+    config is returned as it is; `attempt` refuses such a host before it compiles. A caller that already has
+    its image passes it as `image`, and no runners config is looked up.
+    """
+    import pipeline
+    import runners
+    config = {}
     for root in (Path(task_dir).parent.parent, Path(repo) / '.local'):
         path = root / 'verifier' / 'config.json'
         if path.is_file():
-            return json.loads(path.read_text())
-    return {}
+            config = json.loads(path.read_text())
+            break
+    if image:
+        return dict(config, image=image)
+    if config.get('image'):
+        return config
+    try:
+        return pipeline.binding_image(task_dir, config, runners.for_attempt(), repo=repo)[0]
+    except (pipeline.PipelineError, runners.RunnerError):
+        return config
 
 
 def frame_handler(repo, build_id, obj):

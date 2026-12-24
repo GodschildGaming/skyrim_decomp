@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xe45dd0 Obje45dd0::Functione45dd0
 // CI hash: 0xe45dd0 ?Functione45dd0@Obje45dd0@@QEAAX_K0@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obje45dd0.h"
 
 void Obje45dd0::Functione45dd0(std::uint64_t a_arg1, std::uint64_t a_arg2)

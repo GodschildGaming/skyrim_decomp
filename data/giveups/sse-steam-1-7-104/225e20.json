@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x225e20",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "strcmp against an external constant",
+        "the same with the arguments swapped",
+        "memcmp over a sized external constant",
+        "comparison helpers with an index and with two pointers",
+        "fixed-length comparison helpers over a sized external constant"
+      ],
+      "still_differs": "the draft compares the node name in a loop of another form",
+      "suspected_cause": "the original compares against a literal, whose length the compiler uses; the project does not publish game text",
+      "best_similarity": 72.15,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

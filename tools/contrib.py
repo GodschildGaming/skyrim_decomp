@@ -834,6 +834,7 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
     """Compile one unit with the recipe's flags and the build-path checks of the verifier
     (tools/verifier/unit_build.py): cleared environment, /showIncludes equal to the closure."""
     import unit_build
+    from object_shape import object_problem
     from source_digest import include_closure, recipe_flag_problem
     # The compiler reports opened files from the real working directory, so compare against that.
     from digest_v2 import tu_digest
@@ -898,6 +899,13 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
         errors = [line.strip() for line in rest if re.search(r'\berror [A-Z]+\d+', line)][:8]
         raise Stop(COMPILE, 'compile failed', 'fix the errors and run compare again',
                    errors=errors, log=str(out_dir / 'compile.log'))
+    problem = object_problem(obj.read_bytes())
+    if problem:
+        obj.unlink()
+        raise Stop(COMPILE, f'the compiled object has {problem}',
+                   'write the code without section attributes, pragmas or linker settings, and without headers that '
+                   'add libraries; if it has none, open an issue',
+                   object_problem=problem)
     if flavour == 'native' or (flavour == 'override' and ctx.windows):
         repo_files, tool_count, outside = classify_windows(opened, root, roots)
     else:
@@ -1008,31 +1016,10 @@ def add_funclet_references(image_bytes, rva, refs, names, img=None):
     return None
 
 
-def switch_table_offset(image_bytes, code, rva, stopped):
-    """Offset of the first switch table in the function's own range, or None.
-
-    MSVC puts the tables after the code, and the recorded range can hold them. `stopped` is where decoding
-    failed. A table is what an image-base-relative operand of an instruction before it names, inside the
-    range, when it starts with a run of addresses in the range (`export_pack.tables_in_range`).
-    """
-    import export_pack
-    import imagemodel
-    img = export_pack.ImageFacts(blob=image_bytes)
-    end = rva + len(code)
-    fields = imagemodel.field_records(code, rva, len(code), img.pe.image_base, end, table_start=stopped)[0]
-    first = None
-    for offset, _width, kind, _tail, target in fields:
-        if first is not None and offset >= first:
-            break  # table data that happened to decode
-        if (kind == 'ADDR32NB' and rva + offset < target < end and target - rva <= stopped
-                and export_pack.tables_in_range(img, rva, end, {target})):
-            first = min(target - rva, first if first is not None else target - rva)
-    return first
-
-
 def build_pack(image_bytes, rva, size, identity, names):
     """Pack of one function from the image: its bytes, instruction boundaries and the targets of its
     calls, jumps and rip-relative references with any public name. Private (game-derived)."""
+    from bind import switch_table_offset
     from pecoff import PeImage
     import x64
     image = PeImage(image_bytes)
@@ -1049,7 +1036,7 @@ def build_pack(image_bytes, rva, size, identity, names):
                 stopped += decoded[stopped].length
         except x64.DecodeError:
             pass
-        table = switch_table_offset(image_bytes, code, rva, stopped)
+        table = switch_table_offset(code, rva, image.image_base)
         if table == stopped or table in decoded:  # never inside an instruction
             insns = [(off, ins) for off, ins in decoded.items() if off < table]
             note = f'instructions end at the switch table at +0x{table:x}'
@@ -3633,6 +3620,33 @@ def cmd_facts(ctx, args):
     return OK, {'rva': f'0x{rva:x}', 'pdb_facts': lines, 'giveups': earlier}, f'{ctx.cli} start 0x{rva:x}'
 
 
+def cmd_callers(ctx, args):
+    import callers
+    import claimable
+    from pecoff import PeImage
+    rva = parse_rva(args.rva)
+    data = inventory(ctx.repo)
+    exe = require_exe(ctx, target_manifest(ctx.repo))
+    sizes = {**claimable.published_sizes(ctx.repo), **{f['rva']: f['size'] for f in data['functions'] if f.get('size')}}
+    image = PeImage(Path(exe['path']).read_bytes())
+    rows, unconfirmed = callers.find(image, rva, sizes)
+    is_start = rva in sizes or any(begin == rva and callers.chain_start(image, begin, info) == rva
+                                   for begin, _end, info in image.runtime_functions())
+    names = public_names(ctx.repo, data)
+    for row in rows:
+        row.update(rva=f'0x{row["rva"]:x}', name=next(iter(names.get(row['rva'], [])), None))
+        counts = [f'{row[kind]} {kind[:-1] if row[kind] == 1 else kind}' for kind in ('calls', 'jumps') if row[kind]]
+        ctx.say(f'{row["rva"]} {row["name"] or "(no public name)"}: {", ".join(counts)}')
+    ctx.say(f'{len(rows)} direct callers of 0x{rva:x}. Calls through a pointer, such as a vtable, are not found.')
+    if not is_start:
+        ctx.say(f'0x{rva:x} is not the start of a known function; check the address.')
+    if unconfirmed:
+        ctx.say(f'{len(unconfirmed)} more places have the bytes of such a branch but were not reached as code: '
+                + ', '.join(f'0x{site:x}' for site in unconfirmed))
+    return OK, {'rva': f'0x{rva:x}', 'known_start': is_start, 'callers': rows,
+                'unconfirmed': [f'0x{site:x}' for site in unconfirmed]}, None
+
+
 def cmd_start(ctx, args):
     return start(ctx, args)
 
@@ -3745,7 +3759,7 @@ def static_helper_inputs(ctx, root, tdir, task, fn, built, exe, fdir):
         if found is None:
             return None
         work = fdir / 'static-helper'
-        config = dict(static_helper_task.binding_config(root, tdir), image=str(exe))
+        config = static_helper_task.binding_config(root, tdir, image=str(exe))
         objdump = find_objdump(ctx)
         if objdump:
             config['objdump'] = objdump
@@ -3954,6 +3968,40 @@ def bind_attempt(root, tdir, out, exe, objdump):
     return report, lines + bind.describe(report, tdir)
 
 
+def helper_name_advisories(ctx, root, tdir, task, candidate):
+    """A line for each name the candidate object uses that ends in `_<rva>` of another known function.
+
+    `bind` binds a stand-in name by position and never reads it, so a helper named for the wrong function
+    passes. The ending often means something else (the caller, another build's address), so this is only
+    advice: endings that are no known function, or are a function of this task, say nothing.
+    """
+    try:
+        import bind
+        import claimable
+
+        map_name = task.get('symbols', 'symbols.json')
+        bound = json.loads(((Path(root) if map_name.startswith('reports/') else tdir) / map_name).read_text())['symbols']
+        used = sorted(s.name for s in bind.CoffObject(Path(candidate).read_bytes()).symbols.values()
+                      if not s.name.startswith(('??', '__imp_')) and isinstance((bound.get(s.name) or {}).get('rva'), int))
+        demangled = bind.Names(bind.find_undname())
+        demangled.load(used)
+        own = {parse_rva(fn['rva']) for fn in task['functions']}
+        odd = []
+        for name in used:
+            m = re.search(r'_(?:0x)?([0-9a-fA-F]+)\Z', bind.member(demangled(name)) or '')
+            if m and (named := int(m.group(1), 16)) != bound[name]['rva'] and named not in own:
+                odd.append((name, named, bound[name]['rva']))
+        if not odd:
+            return []
+        known = {fn['rva'] for fn in inventory(root)['functions']}
+        if any(named not in known for _name, named, _at in odd):
+            known |= set(claimable.published_sizes(root))  # published functions the inventory does not hold
+        return [f'name advisory (no verdict change): {name} ends in {named:#x}, another function, '
+                f'but is bound to {at:#x}' for name, named, at in odd if named in known]
+    except Exception:  # an advisory check must never stop `compare` or `preflight`
+        return []
+
+
 def count_attempts(root, task, results, history, digest):
     from bind import fallback_qualified, header_declarations
     from pr_autofix import function_span
@@ -4079,6 +4127,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     _, bind_lines = bind_attempt(root, tdir, out, exe, objdump)
     timer.lap('bind')
     task = json.loads((tdir / 'task.json').read_text())
+    name_advisories = helper_name_advisories(ctx, root, tdir, task, out / 'candidate.obj')
     task['recipe'] = recipe
     results, current, eh_notes = [], {}, {}
     for fn in task['functions']:
@@ -4129,7 +4178,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
                'compiler': 'pinned' if built['compiler'] in ('wine', 'native') else 'override',
                'image_sha256_pinned': True, 'comparator': first.get('comparator'),
                'contract_version': first.get('contract_version'), 'functions': results,
-               'refused_headers': refused,
+               'refused_headers': refused, 'name_advisories': name_advisories,
                'bind': [line.strip() for line in bind_lines], 'retry': retry_notes, 'practice': task.get('contrib', {}).get('practice', False),
                'private_dir': str(out)}
     passed = sum(r['result'] == 'pass' for r in results)
@@ -4154,6 +4203,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     for line in retry_notes:
         say('  ' + line)
     for line in bind_lines:
+        say(line)
+    for line in name_advisories:
         say(line)
     if objdump:
         for r in results:
@@ -4537,7 +4588,15 @@ def cmd_preflight(ctx, args):
                 f'{len(warnings)} warning(s)')
         if details_lines:
             ctx.say(details_lines[0] + (' (use --verbose for all findings)' if len(details_lines) > 1 else ''))
+    # From each task's last compiled candidate and its symbol map; no game image is needed.
+    name_advisories = list(dict.fromkeys(
+        line for tdir, task in picked
+        for candidate in sorted((tdir / 'runs').glob('[0-9][0-9][0-9]/candidate.obj'))[-1:]
+        for line in helper_name_advisories(ctx, ctx.repo, tdir, task, candidate)))
+    for line in name_advisories:
+        ctx.say(line)
     return (FAILED if problems else OK), dict(problems=problems, blockers=problems, label_findings=labels,
+                                            name_advisories=name_advisories,
                                             project_reconfirmation=reconfirmation, origin_findings=origin,
                                             warnings=warnings, dependent_recheck=dependents), \
         'fix the listed findings' if problems else f'{ctx.cli} compare'
@@ -4629,6 +4688,21 @@ def submit_preflight(ctx, push, internal=False):
                 blockers=blockers, actions=actions)
 
 
+def compact_origin(origin):
+    """The origin findings with repeats (one helper in several units) once and the trivial ones (one-statement
+    accessors) as one line of counts per source."""
+    trivial = [x for x in origin if '(trivial, same as community' in x]
+    listed = set(trivial)
+    kept = [x for x in dict.fromkeys(origin) if x not in listed]
+    if not trivial:
+        return kept
+    sources = Counter(x.partition(' ~ ')[2].partition(' ')[0] for x in trivial)
+    return kept + [
+        f'{len(trivial)} trivial bodies, same as community, not listed because the description would be too long '
+        f'(`python tools/check_origin.py <unit files>` lists them): '
+        + ', '.join(f'{source} {n}' for source, n in sources.most_common())]
+
+
 def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
     template = (ctx.repo / '.github/PULL_REQUEST_TEMPLATE/function.md').read_text()
     summaries = summary if isinstance(summary, list) else [summary]
@@ -4686,6 +4760,9 @@ def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
         # GitHub refuses a description over 65,536 characters; a bulk PR keeps the counts and the holds list.
         return pr_body(ctx, task, summary, argparse.Namespace(**dict(vars(args), compact_body=True)), labels, origin,
                        claim_numbers)
+    if len(template) >= batch_claims.BODY_LIMIT and compact_origin(origin) != origin:
+        # The bot runs the origin check itself; a trivial body needs no declaration, so its line is the first to go.
+        return pr_body(ctx, task, summary, args, labels, compact_origin(origin), claim_numbers)
     return template
 
 
@@ -4776,6 +4853,40 @@ def submit_task_blockers(ctx, tdir, task):
     return blockers, summary
 
 
+def hand_vtable_blockers(ctx, picked, base, files):
+    """The bot refuses a virtual table set up by hand before any review; say it here first, where the image is.
+
+    `picked` are the (folder, task) pairs of the submit and `files` its (status, name) rows. A check that cannot run
+    blocks nothing: the bot runs it again."""
+    import vtable_check
+    from source_digest import include_closure
+    names, closures = {}, {}
+    try:
+        info, _how = resolve_exe(ctx, target_manifest(ctx.repo))
+        if info is None or info['status'] != 'ok':
+            return []
+        image = vtable_check.Image(Path(info['path']).read_bytes())
+    except (OSError, ValueError, KeyError, struct.error):
+        return []
+    for tdir, task in picked:
+        try:
+            symbols = json.loads((tdir / 'symbols.json').read_text())['symbols']
+            closures[tdir] = include_closure(ctx.repo, task['compiled'])
+            names[tdir] = vtable_check.hand_written(image, symbols)
+        except (OSError, ValueError, KeyError, struct.error):
+            continue  # the compare and digest blockers already say what is missing
+    if not any(names.values()):
+        return []
+    fork = git(ctx, 'merge-base', base, 'HEAD', check=False) or base
+    files = [(status, name) for status, name in files if name.startswith('reconstruction/')]
+    texts = {name: (ctx.repo / name).read_text(errors='replace') for status, name in files
+             if status != 'D' and (ctx.repo / name).is_file()}
+    old = {name: git_blob(ctx, fork, name) for _status, name in files}
+    old = {name: blob.decode('utf-8', 'replace') for name, blob in old.items() if blob is not None}
+    return list(dict.fromkeys(line for tdir, found in names.items()
+                              for line in vtable_check.findings(found, closures[tdir], texts, old)))
+
+
 def submit_branch(ctx, allow_default=False):
     ref = git(ctx, 'symbolic-ref', '--quiet', 'HEAD', check=False)
     default = ref.casefold() in ('refs/heads/main', 'refs/heads/master')
@@ -4845,6 +4956,7 @@ def cmd_submit(ctx, args):
     details = {}
     problems = intake_problems(ctx, base, head=None, files=files, details=details)
     blockers += problems
+    blockers += hand_vtable_blockers(ctx, picked, base, files)
     labels, origin = details.get('label_findings', []), details.get('origin_findings', [])
     warnings += details.get('warnings', [])
     from contrib_validation import project_reconfirmation
@@ -5590,6 +5702,8 @@ def parser():
     s.add_argument('--exe')
     s = sub.add_parser('facts')
     s.add_argument('rva')
+    s = sub.add_parser('callers', help='list the functions that call or jump to this one, from your own local image')
+    s.add_argument('rva')
     s = sub.add_parser('decomp')
     s.add_argument('rva')
     s = sub.add_parser('feedback')
@@ -5734,7 +5848,7 @@ def parser():
 
 
 COMMANDS = {'sheet': cmd_sheet, 'lessons': cmd_lessons, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'claim': cmd_claim, 'release': cmd_release,
-            'start': cmd_start, 'facts': cmd_facts, 'decomp': cmd_decomp, 'compare': cmd_compare, 'bind': cmd_bind,
+            'start': cmd_start, 'facts': cmd_facts, 'callers': cmd_callers, 'decomp': cmd_decomp, 'compare': cmd_compare, 'bind': cmd_bind,
             'note': cmd_note, 'lesson': cmd_lesson, 'submit': cmd_submit,
             'preflight': cmd_preflight, 'intake': cmd_intake, 'go': cmd_go, 'feedback': cmd_feedback,
             'self-review': cmd_self_review}

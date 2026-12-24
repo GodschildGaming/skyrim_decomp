@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xcc9990 BSSoundHandle::GetDuration
-// 0xccbfd0 BSSoundHandle::GetDurationById (a free function in this unit, no PDB name)
+// GetDurationById: callee at 0xccbfd0, declared only; reconstructed as BSAudioManager::GetDuration in bsaudio/BSAudioManager_ccbc20.cpp
 // Adapted bodies: none
 #include "BSSoundHandle_cc9990.h"
 

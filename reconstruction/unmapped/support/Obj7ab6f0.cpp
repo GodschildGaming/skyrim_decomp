@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x7ab6f0 Obj7ab6f0::Function7ab6f0
 // CI hash: 0x7ab6f0 ?Function7ab6f0@Obj7ab6f0@@QEAAEXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj7ab6f0.h"
 std::uint8_t Obj7ab6f0::Function7ab6f0()
 {

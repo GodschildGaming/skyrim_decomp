@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through GASObject.h, CommonLibSSE-NG declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ASGCReleasedc3a70, ASGCReleasedc3a70::ReleaseChildren, ASGCReleasedc3a70::unk68, ASGCReleasedc3a70::tableA, ASGCReleasedc3a70::tableB, ASGCReleasedc3a70::children, a_collector, child, count, i, refCount: GUESS(low) STANDIN; the class is not identified, only that it derives from GASObject and holds two member tables and a child list
+// ASGCReleasedc3a70, ASGCReleasedc3a70::ReleaseChildren, ASGCReleasedc3a70::Walk1Children, ASGCReleasedc3a70::unk68, ASGCReleasedc3a70::tableA, ASGCReleasedc3a70::tableB, ASGCReleasedc3a70::children, a_collector, child, count, i, refCount: GUESS(low) STANDIN; the class is not identified, only that it derives from GASObject and holds two member tables and a child list
 #pragma once
 
 #include <cstddef>
@@ -16,6 +16,7 @@ class ASGCReleasedc3a70 : public GASObject
 {
 public:
     void ReleaseChildren(GASRefCountCollector* a_collector);
+    void Walk1Children(GASRefCountCollector* a_collector);
 
     std::uint64_t unk68;  // 68
     GCMemberTable tableA;  // 70

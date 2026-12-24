@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x98c580 Obj98c580::operator++
 // CI hash: 0x98c580 ??EObj98c580@@QEAAAEAV0@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj98c580.h"
 Obj98c580& Obj98c580::operator++()
 {

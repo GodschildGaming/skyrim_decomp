@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xcfa480 Objcfa480::operator++
 // CI hash: 0xcfa480 ??EObjcfa480@@QEAAAEAV0@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objcfa480.h"
 Objcfa480& Objcfa480::operator++()
 {

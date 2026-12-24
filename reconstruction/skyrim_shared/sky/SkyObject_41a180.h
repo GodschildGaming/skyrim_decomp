@@ -13,6 +13,7 @@
 class SkyObject
 {
 public:
+    SkyObject();  // compared in SkyObject_41a150.cpp
     virtual ~SkyObject();
 
     NiPointer<NiRefObject> unk08;  // 08

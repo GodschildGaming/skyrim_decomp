@@ -1,0 +1,10 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; names from the 2013 linker map).
+// Code origin: original reconstruction written from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// pTypeCheckBool: SYMBOLS(tesv-2013-map)
+#pragma once
+#include "BGSPackageDataTypeCheck.h"
+#include "BGSProcedureParamInfo.h"
+
+// Checks a yes-or-no value. The parameter table of the pursue procedure, filled by 0x840b0, reads it.
+extern const BGSPackageDataTypeCheck<BGSPackageDataBool, BGSPackageDataBool>* pTypeCheckBool;

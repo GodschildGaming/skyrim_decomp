@@ -422,18 +422,43 @@ class OperatorTests(unittest.TestCase):
                 self.assertIs(bot.for_slot(1).pr_claims, bot.pr_claims)
                 api.assert_called_once()
 
-    def test_maintainer_override_and_api_failure_fallback(self):
-        with patch.dict(os.environ, {'GH_TOKEN': 'fake', 'SR_MAINTAINERS': ' Second-Maintainer, ADMIN, '}, clear=True):
-            bot = pr_bot.Bot()
-            with patch.object(bot, 'run', side_effect=self.user), patch.object(bot, 'gh_json') as api:
-                bot.authenticate()
-                self.assertEqual(bot.maintainers, {'second-maintainer', 'admin'})
-                api.assert_not_called()
+    def test_configured_maintainers_add_to_the_github_list_and_replace_only_a_failed_lookup(self):
+        rows = [[dict(login='New-Maintainer', permissions={'maintain': True})]]
+        setting = {'GH_TOKEN': 'fake', 'SR_MAINTAINERS': ' Second-Maintainer, ADMIN, '}
+        for lookup, expected, said in (
+                ({'return_value': rows}, {'second-maintainer', 'admin', 'new-maintainer'}, 'lacks new-maintainer'),
+                ({'side_effect': pr_bot.GhFailure}, {'second-maintainer', 'admin'}, 'only SR_MAINTAINERS')):
+            with self.subTest(said=said), patch.dict(os.environ, setting, clear=True):
+                bot = pr_bot.Bot()
+                with (patch.object(bot, 'run', side_effect=self.user), patch.object(bot, 'gh_json', **lookup),
+                      contextlib.redirect_stderr(io.StringIO()) as err):
+                    bot.authenticate()
+                self.assertEqual(bot.maintainers, expected)
+                self.assertEqual(bot.pr_claims.maintainers, expected)
+                self.assertIn(said, err.getvalue())
         with patch.dict(os.environ, {'GH_TOKEN': 'fake'}, clear=True):
             bot = pr_bot.Bot(dry_run=True)
             with patch.object(bot, 'run', side_effect=self.user), patch.object(bot, 'gh_json', side_effect=pr_bot.GhFailure):
                 bot.authenticate()
                 self.assertEqual(bot.maintainers, pr_bot.repo_slug.LEGACY_MAINTAINERS)
+
+    def test_poll_clears_git_locks_only_in_its_own_trees_and_only_when_it_holds_the_poll_lock(self):
+        with tempfile.TemporaryDirectory() as path:
+            bot = Mock(work=Path(path))
+            stale = [bot.work / name / '.git/index.lock' for name in ('tree', 'tree-1')]
+            other = bot.work / 'source/.git/index.lock'
+            for lock in (*stale, other):
+                lock.parent.mkdir(parents=True)
+                lock.touch()
+            with (patch.object(pr_bot, '_poll', return_value=0) as poll, contextlib.redirect_stdout(io.StringIO()),
+                  contextlib.redirect_stderr(io.StringIO())):
+                with patch.object(pr_bot.fcntl, 'flock', side_effect=OSError):
+                    self.assertEqual(pr_bot.poll(bot, 0), 1)
+                self.assertTrue(all(lock.exists() for lock in stale))
+                poll.side_effect = lambda *args: self.assertFalse(any(lock.exists() for lock in stale)) or 0
+                self.assertEqual(pr_bot.poll(bot, 0), 0)
+            poll.assert_called_once()
+            self.assertTrue(other.exists())
 
     def whoami(self, access, *, token=True, maintainers='second-maintainer', accounts=1):
         calls = []
@@ -447,6 +472,8 @@ class OperatorTests(unittest.TestCase):
             if argv[1:3] == ['auth', 'status']:
                 self.assertNotIn('GH_TOKEN', kwargs['env'])
                 return subprocess.CompletedProcess(argv, 0, str(accounts).encode(), b'')
+            if argv[-1] == f'repos/{pr_bot.REPOSITORY}/collaborators?per_page=100':
+                return subprocess.CompletedProcess(argv, 1, b'', b'not allowed to list collaborators')
             endpoint = f'repos/{pr_bot.REPOSITORY}/collaborators/second-maintainer/permission'
             self.assertEqual(argv, ['gh', 'api', endpoint])
             return subprocess.CompletedProcess(argv, 0, json.dumps(access).encode(), b'')
@@ -467,7 +494,7 @@ class OperatorTests(unittest.TestCase):
                 self.assertEqual(code, 0)
                 self.assertIn(f'Login second-maintainer | permission {permission} | maintainer yes', out)
                 self.assertIn('SR_BOT_LOGIN and GH_TOKEN', err)
-                self.assertEqual([call[1] for call in calls], ['api', 'api', 'auth'])
+                self.assertEqual([call[1] for call in calls], ['api', 'api', 'api', 'auth'])
 
     def test_whoami_requires_rights_and_bot_membership(self):
         code, out, err, calls = self.whoami({'permission': 'write', 'role_name': 'write'})
@@ -479,7 +506,7 @@ class OperatorTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn('permission admin | maintainer no', out)
         self.assertIn('outside the bot maintainer set', err)
-        self.assertEqual(len(calls), 2)
+        self.assertEqual(len(calls), 3)
 
     def test_whoami_does_not_query_permission_for_an_unauthenticated_user(self):
         code, out, err, calls = self.whoami({}, token=False)

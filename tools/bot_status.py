@@ -28,6 +28,7 @@ import sys
 import threading
 import time
 
+import bounded_run
 import repo_slug
 
 REPOSITORY = repo_slug.current_slug()
@@ -528,7 +529,7 @@ def main(argv=None):
         return 0
 
     def run(argv, **options):
-        return subprocess.run(argv, capture_output=True, **options)
+        return bounded_run.run(argv, capture_output=True, **options)
     check(gh_api(run), issue, time.time(), args.post)
     return 0
 

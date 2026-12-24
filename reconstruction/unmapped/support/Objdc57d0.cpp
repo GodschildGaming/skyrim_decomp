@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xdc57d0 Objdc57d0::Functiondc57d0
 // CI hash: 0xdc57d0 ?Functiondc57d0@Objdc57d0@@QEAA_NXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objdc57d0.h"
 bool Objdc57d0::Functiondc57d0()
 {

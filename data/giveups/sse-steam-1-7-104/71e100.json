@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x71e100",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft: guarded binary search over the sorted reaction array",
+        "unsigned middle index",
+        "name the middle entry and keep one result variable",
+        "declare the result after the search",
+        "read the array pointer into a local before indexing the found entry",
+        "declare the found flag before the index",
+        "split the search into a found-or-insert-index helper and a wrapper returning the index",
+        "pass the form id to the search by reference"
+      ],
+      "still_differs": "same length; the object and the found flag are in each other's registers",
+      "suspected_cause": "the search helper that returns the flag and the index",
+      "best_similarity": 77.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/71e100/1"
+      }
+    }
+  ]
+}

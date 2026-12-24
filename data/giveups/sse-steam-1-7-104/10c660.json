@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10c660",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "a member whose inline destructor frees its block",
+        "the clear and the free in one inline destructor of a member",
+        "the same with a defaulted outer destructor",
+        "one noexcept cleanup method"
+      ],
+      "still_differs": "the code agrees; the exception data has one state for both calls where the candidate has two states or an extra end entry",
+      "suspected_cause": "both calls sit in one inlined cleanup layer of a container class",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

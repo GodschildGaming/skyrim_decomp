@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "ConsoleFunctions_370110.h"
 
-// The largest far clip distance the command sets, and the one a non-positive distance selects.
+// The largest far clip distance the command sets, and the one a non-positive distance selects
 constexpr float kMaxClipDistance = 163840.0f;
 
 // Reads a far clip distance, falling back to the largest one when it is not positive and capping it there otherwise.

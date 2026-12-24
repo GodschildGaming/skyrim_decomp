@@ -25,7 +25,8 @@ Every other hit is `similar`: the token similarity reached the threshold, which 
 say whether the body was adapted or written independently. That judgement belongs to the unit's
 declared header line (`Adapted bodies:`), which a Reviewer checks. Each `similar` hit is shown with
 whether the unit's leading comment names the upstream file (for the FNV clone: a `Sibling source:`
-line with that path), and whether it declares that resemblance as not opened while drafting.
+line with that path; for a sibling's copy of a library outside its CC0 licence, where the lint refuses
+that line: `library_copy_declared`), and whether it declares that resemblance as not opened while drafting.
 A `similar` hit on a short inline helper (at most 72 tokens on both sides, no loop, `switch`,
 `goto`, `try`, `new`, `delete`, `throw` or string literal, at most two `if`: a refcount release, a
 spin lock unlock, a component-wise vector operator) is marked `short helper`, since such bodies have
@@ -54,6 +55,7 @@ import re
 import subprocess
 import sys
 from fo4_private import GAME_DIRS
+from lint_reconstruction import COMMUNITY_LABEL, LABEL_LINE, LIBRARY_NOTICES, SIBLING_SOURCES, outside_cc0
 
 ROOT = Path(__file__).resolve().parents[1]
 PARSER_VERSION = 2
@@ -458,14 +460,16 @@ def leading_comment(text):
     return '\n'.join(lines)
 
 
-def declared(header, repo, rel, method):
+def declared(header, repo, rel, method, text=None):
     """Whether a unit's leading comment names both the method and the upstream file of a hit (for
     the FNV clone, a `Sibling source:` line with that path). Lexical: it does not check that the
-    two mentions belong to one sentence."""
+    two mentions belong to one sentence. `text` is the whole unit, where labels may stand further down."""
     flat = re.sub(r'\s*\n//\s*', ' ', header)
     if not re.search(rf'(?<![\w~]){re.escape(method.lstrip("~"))}(?!\w)', flat):
         return False
     if repo in SIBLINGS:
+        if outside_cc0(repo, rel):  # the lint refuses a `Sibling source:` line here, so none counts
+            return library_copy_declared(header, repo, rel, method, header if text is None else text)
         return bool(re.search(rf'Sibling source:\s*{re.escape(repo)}@\w+\s+{re.escape(rel)}\b', header))
     base = rel.rsplit('/', 1)[-1]
     return rel in flat or bool(re.search(rf'(?<![\w.]){re.escape(base)}\b', flat))
@@ -473,31 +477,63 @@ def declared(header, repo, rel, method):
 
 NOT_OPENED = re.compile(r'\bnot (?:opened|consulted|read|copied|adapted)\b|\bnothing (?:was )?(?:adapted|copied)\b'
                         r'|\bwritten independently\b', re.I)
+FILE_NOT_OPENED = re.compile(r'\bnot (?:opened|consulted|read)\b', re.I)
+
+
+def sentences(header):
+    """The leading comment as one line of text, cut at the ends of its sentences."""
+    return re.split(r'(?<=\.)\s+(?=[A-Z`(])', re.sub(r'\s*\n//\s*', ' ', header))
 
 
 def declared_not_opened(header, rel, method):
     """Whether a sentence of the leading comment that names the method or the upstream file also
     says the upstream body was not opened, copied or adapted. Lexical, like `declared`: it records
     the header's own claim, which a Reviewer judges, and proves nothing about the drafting."""
-    flat = re.sub(r'\s*\n//\s*', ' ', header)
     base = rel.rsplit('/', 1)[-1]
     short = method.lstrip('~')
-    for sentence in re.split(r'(?<=\.)\s+(?=[A-Z`(])', flat):
+    for sentence in sentences(header):
         names = re.search(rf'(?<![\w~]){re.escape(short)}(?!\w)', sentence) or base in sentence
         if names and NOT_OPENED.search(sentence):
             return True
     return False
 
 
+def library_label(text, method):
+    """Whether a label line of `text` gives `method` the COMMUNITY label of a library that
+    PROVENANCE.md records (`LIBRARY_NOTICES`). Every other repository is a source of names, or needs its record first."""
+    word = re.compile(rf'(?<!\w){re.escape(method.lstrip("~"))}(?!\w)')
+    lines = (LABEL_LINE.match(line) for line in text.splitlines() if 'COMMUNITY(' in line)
+    return any(m and word.search(m.group('names'))
+               and any(label.group(1) in LIBRARY_NOTICES for label in COMMUNITY_LABEL.finditer(m.group('labels')))
+               for m in lines)
+
+
+def library_copy_declared(header, repo, rel, method, text):
+    """Whether the unit declares a resemblance to a sibling's copy of a library that the sibling's CC0
+    licence does not cover (the lint's list, `outside_cc0`). The lint refuses a `Sibling source:` line there,
+    since such a body comes from the library itself, so instead one sentence of the leading comment names
+    the method, the repository at its pin and the path with its line and says that the file was not opened, and the
+    method carries a recorded library's COMMUNITY label. No other path is accepted this way. Lexical: whether the
+    sentence is true, and whether the label names the library this file holds, a Reviewer judges."""
+    parts = [re.compile(rf'(?<![\w~]){re.escape(method.lstrip("~"))}(?!\w)'),
+             re.compile(rf'(?<![\w./-]){re.escape(repo)}@{SIBLING_SOURCES[repo][0]}[0-9a-f]*\b'),
+             re.compile(rf'(?<![\w./]){re.escape(rel)}:\d+'), FILE_NOT_OPENED] if outside_cc0(repo, rel) else []
+    # An empty line, a list item and a line such as `// Resemblance: ...` start afresh.
+    fields = re.split(r'\n//[ \t]*(?=\n|- |[A-Z][\w -]*:\s)', header)
+    return bool(parts) and library_label(text, method) and any(
+        all(part.search(sentence) for part in parts) for field in fields for sentence in sentences(field))
+
+
 def check_unit(files, clones, threshold=DEFAULT_THRESHOLD, root=ROOT):
     """[{function, line, file, repo, path, upstream_line, similarity, trivial, short_helper, declared,
     not_opened}], best match per (unit function, repo) at or above the threshold."""
     root = Path(root)
-    header = '\n'.join(leading_comment(Path(f).read_text()) for f in files)
+    texts = [Path(f).read_text() for f in files]
+    header = '\n'.join(leading_comment(text) for text in texts)
     hits = []
-    for f in files:
+    for f, text in zip(files, texts):
         rel = Path(f).relative_to(root).as_posix() if Path(f).is_relative_to(root) else str(f)
-        for fn in functions(clean(Path(f).read_text())):
+        for fn in functions(clean(text)):
             ours = normalise(fn['body'], fn['params'])
             label = f'{fn["class"]}::{fn["name"]}' if fn['class'] else fn['name']
             for clone in clones:
@@ -510,7 +546,7 @@ def check_unit(files, clones, threshold=DEFAULT_THRESHOLD, root=ROOT):
                     continue
                 is_trivial = trivial(ours) and trivial(best[3])
                 helper = not is_trivial and short_helper(ours) and short_helper(best[3])
-                named = None if is_trivial else declared(header, clone.repo, best[1], fn['name'])
+                named = None if is_trivial else declared(header, clone.repo, best[1], fn['name'], '\n'.join(texts))
                 hits.append({'function': label, 'file': rel, 'line': fn['line'], 'repo': clone.repo,
                              'revision': (clone.head or '')[:7], 'licence': clone.licence, 'path': best[1],
                              'upstream_line': best[2], 'similarity': round(best[0], 3), 'trivial': is_trivial,
@@ -549,6 +585,8 @@ def describe(hit, no_sibling_names=False):
         kind += (('; header names it and the upstream file and declares it not opened' if hit.get('not_opened')
                   else '; header names it and the upstream file') if hit['declared']
                  else '; header does NOT name it with the upstream file')
+        if outside_cc0(hit['repo'], hit['path']):
+            kind += '; library code outside the CC0 licence of that repository'
     return (f'{hit["function"]} ~ {hit["repo"]}@{hit["revision"]} {hit["path"]}:{hit["upstream_line"]} '
             f'similarity {hit["similarity"]:.2f} ({kind})')
 

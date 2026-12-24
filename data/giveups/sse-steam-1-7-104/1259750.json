@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1259750",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "optional members whose inline destructor clears an engaged flag",
+        "the same with a trivially destroyed payload and a separate reset method",
+        "a polymorphic payload with an inline virtual destructor"
+      ],
+      "still_differs": "the target keeps an exception frame although no call is left; the candidate has none",
+      "suspected_cause": "a payload cleanup call that the optimiser removes after the frame was decided",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7baad0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "find with a flag index then shared BSTArray Add",
+        "search loop written in the function body",
+        "search reads the array storage through the array each pass",
+        "list accessed through a local reference to the array member",
+        "storage pointer taken inside the loop body",
+        "search moved into an inline helper taking the array",
+        "search with an equality functor and the size read once",
+        "shared symbol-named array header: its Find functor and Add",
+        "handle element typed as the shared BSPointerHandle with an equality operator"
+      ],
+      "still_differs": "the search agrees; the draft stores straight into the new array slot",
+      "suspected_cause": "the handle element type and the append form of the array",
+      "best_similarity": 88.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/7baad0/1"
+      }
+    }
+  ]
+}

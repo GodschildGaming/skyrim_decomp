@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x326aa0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft: templated quicksort with inline partition",
+        "value accessor, pivot pointer with per-pass copy, hand-written swap",
+        "compare with less-or-equal, element first",
+        "pivot held by reference, standard swap",
+        "array view with a typed float data pointer"
+      ],
+      "still_differs": "the draft is 17 bytes shorter; the original reads the array storage again after each swap",
+      "suspected_cause": "the element accessor and swap helper of the original sort",
+      "best_similarity": 14.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/326aa0/1"
+      }
+    }
+  ]
+}

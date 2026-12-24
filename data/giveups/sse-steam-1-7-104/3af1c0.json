@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3af1c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "plain first draft from the listing",
+        "slot clear written in the one-slot function, which the all-slots loop calls",
+        "entry loop with begin and end read once; slot bound as at most 7, signed loop counter",
+        "range loop over the array with begin and end helpers"
+      ],
+      "still_differs": "the array begin and end steps are not inlined as in the original",
+      "suspected_cause": "the engine array's own iterator methods",
+      "best_similarity": 39.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/3af1c0/1"
+      }
+    }
+  ]
+}

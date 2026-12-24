@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through GASObject.h, CommonLibSSE-NG declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ASGCReleasede1b40, ASGCReleasede1b40::ReleaseChildren, ASGCReleasede1b40::unk68, ASGCReleasede1b40::unk70, ASGCReleasede1b40::unk78, ASGCReleasede1b40::unk80, ASGCReleasede1b40::unk88, ASGCReleasede1b40::unk90, ASGCReleasede1b40::unk98, ASGCReleasede1b40::unkA0, ASGCReleasede1b40::unkA8, ASGCReleasede1b40::unkB0, ASGCReleasede1b40::unkB8, ASGCReleasede1b40::unkC0, ASGCReleasede1b40::unkC8, ASGCReleasede1b40::unkD0, ASGCReleasede1b40::unkD8, ASGCReleasede1b40::unkE0, ASGCReleasede1b40::unkE8, ASGCReleasede1b40::unkF0, ASGCReleasede1b40::unkF8, ASGCReleasede1b40::unk100, ASGCReleasede1b40::unk108, ASGCReleasede1b40::tableA, ASGCReleasede1b40::tableB, ASGCReleasede1b40::children, a_collector, child, count, i, refCount: GUESS(low) STANDIN; the class is not identified, only that it derives from GASObject and holds two member tables and a child list
+// ASGCReleasede1b40, ASGCReleasede1b40::ReleaseChildren, ASGCReleasede1b40::Walk1Children, ASGCReleasede1b40::unk68, ASGCReleasede1b40::unk70, ASGCReleasede1b40::unk78, ASGCReleasede1b40::unk80, ASGCReleasede1b40::unk88, ASGCReleasede1b40::unk90, ASGCReleasede1b40::unk98, ASGCReleasede1b40::unkA0, ASGCReleasede1b40::unkA8, ASGCReleasede1b40::unkB0, ASGCReleasede1b40::unkB8, ASGCReleasede1b40::unkC0, ASGCReleasede1b40::unkC8, ASGCReleasede1b40::unkD0, ASGCReleasede1b40::unkD8, ASGCReleasede1b40::unkE0, ASGCReleasede1b40::unkE8, ASGCReleasede1b40::unkF0, ASGCReleasede1b40::unkF8, ASGCReleasede1b40::unk100, ASGCReleasede1b40::unk108, ASGCReleasede1b40::tableA, ASGCReleasede1b40::tableB, ASGCReleasede1b40::children, a_collector, child, count, i, refCount: GUESS(low) STANDIN; the class is not identified, only that it derives from GASObject and holds two member tables and a child list
 #pragma once
 
 #include <cstddef>
@@ -16,6 +16,7 @@ class ASGCReleasede1b40 : public GASObject
 {
 public:
     void ReleaseChildren(GASRefCountCollector* a_collector);
+    void Walk1Children(GASRefCountCollector* a_collector);
 
     std::uint64_t unk68;  // 68
     std::uint64_t unk70;  // 70

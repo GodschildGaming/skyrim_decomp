@@ -6,7 +6,8 @@
 // INPUT_CONTEXT_ID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kNone: OBSERVED; value from the constructor's store, community headers for other runtimes differ
 // GRefCountImplCore, GRefCountImpl, GRefCountBase, GPtr, FxDelegateHandler, CallbackProcessor, _refCount, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxMovieView, FxDelegate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxMovieView, FxDelegate, GFxValue, GFxMovieView::GetMovieDef, GFxMovieView::GetCurrentFrame, GFxMovieView::HasLooped, GFxMovieView::GotoFrame, GFxMovieView::GotoLabeledFrame, GFxMovieView::SetPlayState, GFxMovieView::GetPlayState, GFxMovieView::SetVisible, GFxMovieView::GetVisible, GFxMovieView::IsAvailable, GFxMovieView::CreateString, GFxMovieView::CreateStringW, GFxMovieView::CreateObject, GFxMovieView::CreateArray, GFxMovieView::CreateFunction, GFxMovieView::SetVariable, GFxMovieView::GetVariable, GFxMovieView::SetVariableArray, GFxMovieView::SetVariableArraySize, GFxMovieView::GetVariableArraySize, GFxMovieView::GetVariableArray, GFxMovieView::Invoke: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxMovieView::InvokeFormat, a_methodName, a_result, a_args, a_numArgs: GUESS(low); the community header calls both methods Invoke
 // IMenu::IMenu: CRASHLOGGER_PDB(59818@2026.10.24)
 // DialogueMenu, DialogueMenuData, BSTEventSinkMenuOpenClose, EventSourceHolder219E5C0, g_eventSourceHolder219e5c0, Remove, p117_3cd9e0, LockedSource_F068_3cd9e0: GUESS(low)
 #pragma once
@@ -48,6 +49,9 @@ public:
     GPtr() :
         _ptr(nullptr)
     {}
+    // The held object.
+    T* operator->() const { return _ptr; }
+
     ~GPtr()
     {
         if (_ptr) {
@@ -70,11 +74,38 @@ public:
 };
 static_assert(sizeof(FxDelegateHandler) == 0x10, "FxDelegateHandler size");
 
-// Reduced to the reference-counted base; no virtual slot of these is called here.
+class GFxValue;
+
+// The slots before Invoke are listed by name only, with their parameters left out.
 class GFxMovieView : public GRefCountBase
 {
+public:
+    virtual void GetMovieDef();  // 01
+    virtual void GetCurrentFrame();  // 02
+    virtual void HasLooped();  // 03
+    virtual void GotoFrame();  // 04
+    virtual void GotoLabeledFrame();  // 05
+    virtual void SetPlayState();  // 06
+    virtual void GetPlayState();  // 07
+    virtual void SetVisible();  // 08
+    virtual void GetVisible();  // 09
+    virtual void IsAvailable();  // 0A
+    virtual void CreateString();  // 0B
+    virtual void CreateStringW();  // 0C
+    virtual void CreateObject();  // 0D
+    virtual void CreateArray();  // 0E
+    virtual void CreateFunction();  // 0F
+    virtual void SetVariable();  // 10
+    virtual void GetVariable();  // 11
+    virtual void SetVariableArray();  // 12
+    virtual void SetVariableArraySize();  // 13
+    virtual void GetVariableArraySize();  // 14
+    virtual void GetVariableArray();  // 15
+    virtual void InvokeFormat();  // 16
+    virtual bool Invoke(const char* a_methodName, GFxValue* a_result, const GFxValue* a_args, std::uint32_t a_numArgs);  // 17
 };
 
+// Reduced to the reference-counted base; no virtual slot of it is called here.
 class FxDelegate : public GRefCountBase
 {
 };

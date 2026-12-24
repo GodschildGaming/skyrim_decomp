@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x64fc10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "trim one queued file, sharing the collector header and the matched array move",
+        "release through a local copy of the element pointer",
+        "decrement the count and delete on zero",
+        "release through the shared NiPointer on a view of the file with its own release method",
+        "name the decremented reference count before testing it",
+        "count release moved into a method returning the remaining count",
+        "release through a static helper taking the element pointer",
+        "static release helper decrements and deletes on zero",
+        "take the entry pointer before the release loop",
+        "name the decremented count in the release helper",
+        "loop over entry positions instead of offsets",
+        "walk the entries with a pointer range"
+      ],
+      "still_differs": "same length; another saved register holds the number of moved entries",
+      "suspected_cause": "the array erase helper of the original",
+      "best_similarity": 84.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/64fc10/1"
+      }
+    }
+  ]
+}

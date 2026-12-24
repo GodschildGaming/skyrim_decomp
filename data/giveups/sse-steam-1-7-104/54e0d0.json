@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x54e0d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "added constructor with small array stand-ins and a reserve functor",
+        "record visitor template for two lookups; empty handle test as a method",
+        "iterator copy constructor; compare the result with a new empty handle",
+        "functor has its own empty destructor",
+        "named functor passed by pointer",
+        "functor overrides defined inline and a destructor of its own",
+        "shared array functor template from the array header"
+      ],
+      "still_differs": "same steps; the original leaves one stack slot empty",
+      "suspected_cause": "a condition or temporary in the loop that was optimised away",
+      "best_similarity": 93.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/54e0d0/1"
+      }
+    }
+  ]
+}

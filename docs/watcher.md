@@ -13,8 +13,8 @@ Use `/pr-watch` to check access and triage the queue, or `/pr-stop-watch` to sto
 Give the bot a fixed GitHub token in `GH_TOKEN`. Both `gh` and its HTTPS Git credential helper
 honour it. Set `SR_BOT_LOGIN` to your GitHub login so startup refuses a token for a different
 account. The bot loads the repository's maintain and admin collaborators at startup. Set
-`SR_MAINTAINERS` to the comma-separated maintainer logins to override that list, including when
-the token cannot list collaborators and discovery falls back to the legacy maintainer.
+`SR_MAINTAINERS` to the comma-separated maintainer logins only when the token cannot list
+collaborators; otherwise leave it unset. Its logins are added to GitHub's list and never replace it.
 
 Run one bot process per GitHub login. The bot self-assigns when it starts work on a PR.
 For manual work, self-assign in GitHub before writing to the PR.
@@ -71,7 +71,7 @@ the unassignment on each PR timeline.
 
 The bot appends one JSON line per model call to `.local/pr-bot/usage.jsonl` under its `--root`
 checkout (`usage.jsonl` in the `--work` directory if you set one). A line holds the end time,
-reviewer (`codex`, `claude`, or `agy`), model, effort, PR, head, chunk, wall seconds, `ok`, the token
+reviewer (`codex` or `agy`; `claude` in lines from before 2026-12-24), model, effort, PR, head, chunk, wall seconds, `ok`, the token
 counts, and `cost_usd` where the CLI gives a list-price figure. It holds no prompt or review text.
 `input_tokens` includes cached input, `total_tokens` is input plus output, and reasoning is part
 of output. A call whose usage cannot be read has null counts and a `reason`; the review goes on.

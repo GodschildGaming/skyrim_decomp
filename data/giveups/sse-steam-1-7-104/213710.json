@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x213710",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "default fabs",
+        "C float abs",
+        "fast float recipe",
+        "std abs",
+        "sign-mask intrinsics",
+        "own base in header, shared local mask, member copy",
+        "value loaded before mask in source",
+        "mask loaded at each use",
+        "fast recipe with plain float abs",
+        "fast recipe with intrinsic load and store",
+        "a sign mask the compiler can see"
+      ],
+      "still_differs": "the size and the steps agree; the values sit in other registers",
+      "suspected_cause": "the engine's own absolute value helper",
+      "best_similarity": 52.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/213710/2"
+      }
+    }
+  ]
+}

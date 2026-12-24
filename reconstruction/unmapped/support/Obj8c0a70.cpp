@@ -7,7 +7,7 @@
 // writes, takes and returns, the function is followed (the address may be a derived class's or shared code).
 // 0x8c0a70 Obj8c0a70::Function8c0a70
 // CI hash: 0x8c0a70 ?Function8c0a70@Obj8c0a70@@QEAAX_K@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj8c0a70.h"
 
 void Obj8c0a70::Function8c0a70(std::uint64_t a_arg1)

@@ -7,7 +7,7 @@
 // Function118fc40, Host118fc40, Block118fc40, data, blk534, unk00: GUESS(low) STANDIN
 #include "FreeFunction_118fc40.h"
 
-// Copies a 32-byte block into the host member.
+// Copies a 32-byte block into the host member
 void Function118fc40(Host118fc40* a_host, const Block118fc40* a_src)
 {
     a_host->blk534 = *a_src;

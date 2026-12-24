@@ -2,7 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xdd61a0 ASGCReleasedd61a0::ReleaseChildren
+// 0xdd60e0 ASGCReleasedd61a0::Walk1Children
 // CI hash: 0xdd61a0 ?ReleaseChildren@ASGCReleasedd61a0@@QEAAXPEAUGASRefCountCollector@@@Z
+// CI hash: 0xdd60e0 ?Walk1Children@ASGCReleasedd61a0@@QEAAXPEAUGASRefCountCollector@@@Z
 // Adapted bodies: none.
 #include "ASGCReleasedd61a0.h"
 
@@ -16,8 +18,7 @@ void ASGCReleasedd61a0::ReleaseChildren(GASRefCountCollector* a_collector)
         for (std::size_t i = 0; i < count; ++i) {
             GCNode* child = children->data[i];
             if (child) {
-                --child->refCount;
-                if ((child->refCount & GCNode::kCountMask) == 0) {
+                if ((child->DropReference() & GCNode::kCountMask) == 0) {
                     a_collector->Finalizecf6f90(child);
                     const std::uint32_t refCount = child->refCount | GCNode::kVisited;
                     child->refCount = refCount;
@@ -29,6 +30,23 @@ void ASGCReleasedd61a0::ReleaseChildren(GASRefCountCollector* a_collector)
                 } else {
                     child->Releasecf6c80();
                 }
+            }
+        }
+    }
+}
+
+// Drops this object's references to its children and collects them for the walk.
+void ASGCReleasedd61a0::Walk1Children(GASRefCountCollector* a_collector)
+{
+    GASObject::Walk1Children(a_collector);
+    tableA.Walk1d15850(a_collector);
+    tableB.Walk1d15850(a_collector);
+    if (children) {
+        const std::size_t count = children->count;
+        for (std::size_t i = 0; i < count; ++i) {
+            GCNode* child = children->data[i];
+            if (child) {
+                a_collector->CollectChild(child);
             }
         }
     }

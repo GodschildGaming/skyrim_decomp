@@ -7,7 +7,7 @@
 // Functionb388b0: GUESS(low) STANDIN
 #include "FreeFunction_b388b0.h"
 
-// Inserts a 5-bit value into a 16-bit bitfield at 5 * index.
+// Inserts a 5-bit value into a 16-bit bitfield at 5 * index
 std::uint16_t Functionb388b0(std::uint16_t a_bits, std::uint32_t a_index, std::uint16_t a_value)
 {
     std::uint32_t shift = a_index * 5u;

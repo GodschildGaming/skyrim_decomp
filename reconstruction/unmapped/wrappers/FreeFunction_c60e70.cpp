@@ -7,7 +7,7 @@
 // Functionc60e70, Hostc60e70, Entryc60e70, Outc60e70, entries18, ptr0, unk8, host0, ptr8, unk00: GUESS(low) STANDIN
 #include "FreeFunction_c60e70.h"
 
-// Populates the output pair with the host pointer and indexed entry pointer, then returns the output pointer.
+// Populates the output pair with the host pointer and indexed entry pointer, then returns the output pointer
 Outc60e70* Functionc60e70(Hostc60e70* a_host, Outc60e70* a_out, std::int32_t a_index)
 {
     a_out->host0 = a_host;

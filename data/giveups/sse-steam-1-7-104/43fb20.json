@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x43fb20",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "switch over the tree part with inline minimum and maximum helpers",
+        "external constants written as the left operand of each product",
+        "leaf case computes both limited values into locals before storing them",
+        "inline scale-and-limit helper taking the constants by reference",
+        "same helper under the fast floating-point recipe",
+        "constants declared without const",
+        "leaf case holds both helper results in locals before storing",
+        "helper multiplies a copy of the value in place"
+      ],
+      "still_differs": "the loop is laid out in another order",
+      "suspected_cause": "the container type and its iteration form",
+      "best_similarity": 23.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/43fb20/1"
+      }
+    }
+  ]
+}

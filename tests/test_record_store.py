@@ -30,6 +30,24 @@ class RecordStoreTests(unittest.TestCase):
             path.write_text(text, newline='\n')
         (self.build / 'symbol-map.json').write_text('{}\n', newline='\n')
 
+    def test_a_record_written_with_windows_line_ends_is_stored_with_lf(self):
+        for store in (lambda: rs.pack_build(self.build), lambda: rs.fold(self.root, ['reports/b1/0x1000.json'])):
+            (self.build / '0x1000.json').write_bytes(b'{\r\n"a": 1}\r\n')
+            store()
+            self.assertEqual(rs.read_bytes(self.build / '0x1000.json'), b'{\n"a": 1}\n')
+        self.assertEqual(rs.verify_build(self.build), [])
+
+    def test_windows_line_ends_inside_a_shard_are_reported(self):
+        rs.pack_build(self.build)
+        pack = rs.pack_path(self.build, '0x1000.json')
+        pack.write_bytes(rs.encode({'0x1000.json': '{}\r\n', '0x1004.json': '{}\n'}))
+        rs._cache.clear()
+        self.assertIn('0x1000.json has Windows line ends', ' '.join(rs.verify_build(self.build)))
+        (self.build / '0x1004.json').write_bytes(b'{"new": 1}\n')
+        rs.fold(self.root, ['reports/b1/0x1004.json'])  # writing the pack for another record repairs it
+        self.assertEqual(rs.read_bytes(self.build / '0x1000.json'), b'{}\n')
+        self.assertEqual(rs.verify_build(self.build), [])
+
     def test_symbol_shards_have_their_own_larger_cache(self):
         names = [f'unit-symbols/{prefix}{"0" * 62}.json' for prefix in ('a0', 'a1', 'a2')]
         names += ['0x1000.json', '0x20000.json', '0x30000.json']

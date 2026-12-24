@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x569130",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "default recipe",
+        "fast float recipe",
+        "shared unitized helper",
+        "component copies (runs 4-9 of 10)",
+        "zeroed result then assign"
+      ],
+      "still_differs": "the draft assigns the float registers differently",
+      "suspected_cause": "the original vector helpers and their order",
+      "best_similarity": 26.8,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

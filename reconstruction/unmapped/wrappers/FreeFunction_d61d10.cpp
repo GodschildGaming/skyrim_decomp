@@ -7,7 +7,7 @@
 // Functiond61d10, Hostd61d10, Itemd61d10, Slotd61d10, head, tail, item0, slots38, unk00: GUESS(low) STANDIN
 #include "FreeFunction_d61d10.h"
 
-// Copies an indexed 12-byte item from the 16-byte-strided host array into the output struct and returns it.
+// Copies an indexed 12-byte item from the 16-byte-strided host array into the output struct and returns it
 Itemd61d10* Functiond61d10(const Hostd61d10* a_host, Itemd61d10* a_out, std::int32_t a_index)
 {
     const Slotd61d10& src = a_host->slots38[a_index];

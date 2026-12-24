@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1280b30",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "std::vector with a custom allocator: all 18 passed a local compare (draft not in the repository), but the lint refuses the allocator member name",
+        "a hand-written vector class with an inline move helper",
+        "the same with a guard object and an allocator base"
+      ],
+      "still_differs": "the hand-written form differs in the registers of a copy loop of the reallocation and in most of the insertion",
+      "suspected_cause": "these are the compiler's own std::vector members; the lint must allow the standard allocator member name",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

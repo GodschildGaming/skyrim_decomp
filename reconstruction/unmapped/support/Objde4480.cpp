@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xde4480 Objde4480::Functionde4480
 // CI hash: 0xde4480 ?Functionde4480@Objde4480@@QEAA_NXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objde4480.h"
 bool Objde4480::Functionde4480()
 {

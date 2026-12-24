@@ -83,62 +83,6 @@ def codex_usage(stdout, stderr):
     return counts(), 'codex reported no usage'
 
 
-def claude_result(stdout):
-    """The `result` object of `claude -p --output-format json`, or None when the output is something else."""
-    raw = stdout.decode(errors='replace').strip()
-    # The last line alone covers a notice printed ahead of the JSON; a list is the verbose form.
-    for candidate in (raw, raw.rsplit('\n', 1)[-1]):
-        try:
-            value = json.loads(candidate)
-        except ValueError:
-            continue
-        for item in reversed(value if isinstance(value, list) else [value]):
-            if isinstance(item, dict) and item.get('type') == 'result':
-                return item
-    return None
-
-
-def claude_reply(stdout):
-    """(text, failure): the text `--output-format text` would have printed, or why the CLI reports an error.
-
-    Output that is not a result object is passed through unchanged, so a format change loses the counts and
-    not the review.
-    """
-    event = claude_result(stdout)
-    if event is None:
-        return stdout.decode(errors='replace'), None
-    result = event.get('result')
-    if event.get('is_error') or not isinstance(result, str):
-        why = result if isinstance(result, str) and result.strip() else str(event.get('subtype') or 'error')
-        return None, why.strip().splitlines()[-1][:200]
-    return result + '\n', None
-
-
-def claude_usage(stdout):
-    """(counts, list-price cost in USD, reason). `modelUsage` covers every model the run used, so it comes first."""
-    event = claude_result(stdout)
-    if event is None:
-        return counts(), None, 'claude output is not a JSON result'
-    cost = event.get('total_cost_usd')
-    cost = cost if isinstance(cost, (int, float)) and not isinstance(cost, bool) else None
-    by_model = event.get('modelUsage')
-    rows = [(row.get('inputTokens'), row.get('cacheCreationInputTokens'), row.get('cacheReadInputTokens'),
-             row.get('outputTokens'), row.get('thinkingTokens'))
-            for row in (by_model.values() if isinstance(by_model, dict) else ()) if isinstance(row, dict)]
-    usage = event.get('usage')
-    if not rows and isinstance(usage, dict):
-        details = usage.get('output_tokens_details')
-        rows = [(usage.get('input_tokens'), usage.get('cache_creation_input_tokens'),
-                 usage.get('cache_read_input_tokens'), usage.get('output_tokens'),
-                 details.get('thinking_tokens') if isinstance(details, dict) else None)]
-    if not rows or any(whole(row[0]) is None or whole(row[3]) is None for row in rows):
-        return counts(), cost, 'claude reported no usage'
-    fresh, written, read, made, thought = (sum(whole(row[i]) or 0 for row in rows) for i in range(5))
-    given = fresh + written + read
-    return counts(input_tokens=given, cached_input_tokens=read, cache_write_input_tokens=written,
-                  output_tokens=made, reasoning_output_tokens=thought, total_tokens=given + made), cost, None
-
-
 def agy_usage(stdout):
     """(counts, ok_status, reason): parse `agy --output-format stream-json` result/usage events if present."""
     events = list(json_objects(stdout.decode(errors='replace')))
@@ -240,13 +184,6 @@ def record(meter, log, reviewer, model, effort, out, seconds, result=None, why=N
             try:
                 if reviewer == 'codex':
                     usage, reason = codex_usage(result.stdout, result.stderr)
-                elif reviewer == 'claude':
-                    usage, cost, reason = claude_usage(result.stdout)
-                    failure = claude_reply(result.stdout)[1]
-                    if failure is not None:
-                        ok = False
-                        if not result.returncode:
-                            reason = f'error: {failure}' + (f'; {reason}' if reason else '')
                 elif reviewer == 'agy':
                     usage, ok_status, reason = agy_usage(result.stdout)
                     ok = ok and ok_status

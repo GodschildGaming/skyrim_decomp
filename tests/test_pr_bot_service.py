@@ -2,16 +2,20 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import plistlib
+import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import Mock, patch
 import xml.etree.ElementTree as ET
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
 import pr_bot
 import pr_bot_service as service
 
@@ -57,8 +61,10 @@ class ServiceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, expected):
                 service.load_config(self.path)
 
-    def mock_git(self, user='maintainer'):
+    def mock_git(self, user='maintainer', identity=True):
         def run(argv, **kwargs):
+            if argv[:2] == ['git', 'var']:
+                return subprocess.CompletedProcess(argv, 0 if identity else 128)
             if argv[1:3] == ['auth', 'token']:
                 self.assertNotIn('GH_TOKEN', kwargs['env'])
                 self.assertEqual(argv[-1], 'maintainer')
@@ -95,6 +101,26 @@ class ServiceTests(unittest.TestCase):
         (self.root / '.local/contrib/msvc/Windows Kits/10/Include').mkdir(parents=True)
         self.assertEqual(service.check(config, 'win32', runner, which), [])
         self.assertEqual(runner.call_args.args[0][-1], '/?')
+        self.assertEqual([p[:30] for p in service.check(config, 'win32', self.mock_git(identity=False), which)],
+                         ['Git has no name and email to co'[:30]])
+
+    def test_a_git_identity_of_the_checkout_alone_does_not_count(self):
+        git = shutil.which('git')
+        empty = self.root / 'empty'
+        empty.touch()
+        env = {key: value for key, value in os.environ.items() if not key.startswith('GIT_') and key != 'EMAIL'}
+        env.update(GIT_CONFIG_GLOBAL=str(empty), GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_COUNT='1',
+                   GIT_CONFIG_KEY_0='user.useConfigOnly', GIT_CONFIG_VALUE_0='true')
+        for args in (['init', '-q'], ['config', 'user.name', 'A'], ['config', 'user.email', 'a@example.com']):
+            subprocess.run([git, '-C', str(self.root), *args], env=env, check=True)
+        old = os.getcwd()
+        self.addCleanup(os.chdir, old)
+        os.chdir(self.root)
+        self.assertEqual(subprocess.run([git, 'var', 'GIT_AUTHOR_IDENT'], env=env, capture_output=True).returncode, 0)
+        self.assertFalse(service.has_git_identity(git, env))
+        empty.write_text('[user]\n\tname = A\n\temail = a@example.com\n')
+        self.assertTrue(service.has_git_identity(git, env))
+        os.chdir(old)
 
     def test_linux_and_mac_checks_require_wine(self):
         for platform in ('linux', 'darwin'):
@@ -118,6 +144,20 @@ class ServiceTests(unittest.TestCase):
         self.path.write_text(self.path.read_text().replace('SR_REVIEW_BACKEND = "agy"', 'SR_REVIEW_BACKEND = "bogus"'))
         bad = service.check(service.load_config(self.path), 'linux', self.mock_git(), lambda exe, **kwargs: exe)
         self.assertTrue(any('SR_REVIEW_BACKEND' in item for item in bad))
+        self.path.write_text(self.path.read_text().replace('"bogus"', '"claude"'))
+        refused = service.check(service.load_config(self.path), 'linux', self.mock_git(), lambda exe, **kwargs: exe)
+        self.assertTrue(any('does not review through the Claude CLI' in item for item in refused))
+
+    def test_an_installed_claude_does_not_stand_in_for_a_missing_codex(self):
+        found = service.check(self.config('linux'), 'linux', self.mock_git(),
+                              lambda exe, **kwargs: None if exe == 'codex' else exe)
+        self.assertTrue(any('reviewer CLI (codex)' in item for item in found))
+
+    def test_the_bot_reads_and_writes_utf_8_on_every_system(self):
+        env = self.config().env()
+        done = subprocess.run([sys.executable, '-c', 'import sys; print(sys.flags.utf8_mode)'], env=env,
+                              capture_output=True, text=True, check=True)
+        self.assertEqual(done.stdout.strip(), '1')
 
     def test_service_definitions_preserve_arguments_and_restart(self):
         args = ['python', 'path with a space/service.py', '--config', 'private config.toml', 'run']
@@ -134,6 +174,51 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(xml.findtext('.//{*}LogonTrigger/{*}UserId'), r'DOMAIN\operator')
         self.assertEqual(xml.findtext('.//{*}RestartOnFailure/{*}Interval'), 'PT1M')
         self.assertIn('"private config.toml"', xml.findtext('.//{*}Arguments'))
+
+    def test_the_windows_task_uses_the_python_without_a_window_when_there_is_one(self):
+        python = self.root / 'python.exe'
+        self.assertEqual(service.task_python(str(python), 'win32'), str(python))
+        (self.root / 'pythonw.exe').touch()
+        self.assertEqual(service.task_python(str(python), 'win32'), str(self.root / 'pythonw.exe'))
+        self.assertEqual(service.task_python(str(python), 'linux'), str(python))
+
+    @unittest.skipUnless(sys.platform == 'win32' and Path(sys.executable).with_name('pythonw.exe').is_file(),
+                         'needs Windows and pythonw.exe')
+    def test_the_hidden_service_has_no_window_and_ends_with_all_it_started(self):
+        script, seen = self.root / 'service_stub.py', self.root / 'seen.txt'
+        script.write_text(
+            'import ctypes, pathlib, subprocess, sys, time\n'
+            f'sys.path.insert(0, {str(ROOT / "tools")!r})\n'
+            'import pr_bot_service as service\n'
+            'service.SCRIPT = pathlib.Path(__file__)\n'
+            'if sys.stdout is None:\n'
+            '    assert len(sys.argv) == 1\n'  # the second process must not start a third
+            '    raise SystemExit(service.main(["run"]))\n'
+            'child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"],\n'
+            '                         creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)\n'
+            'window = ctypes.windll.kernel32.GetConsoleWindow()\n'
+            'part = pathlib.Path(__file__).with_name("part.txt")\n'
+            'part.write_text(f"{ctypes.windll.user32.IsWindowVisible(window)} {child.pid}")\n'
+            'part.replace(part.with_name("seen.txt"))\n'
+            'time.sleep(60)\n', encoding='utf-8')
+        outer = subprocess.Popen([str(Path(sys.executable).with_name('pythonw.exe')), str(script)])
+        try:
+            deadline = time.monotonic() + 30
+            while not seen.is_file() and time.monotonic() < deadline:
+                time.sleep(0.1)
+            visible, pid = seen.read_text().split()
+        finally:
+            outer.kill()  # what ending the task does: only the process the task started
+            outer.wait()
+        self.assertEqual(visible, '0')
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            listed = subprocess.run(['tasklist.exe', '/fi', f'PID eq {pid}', '/fo', 'csv', '/nh'],
+                                    capture_output=True, text=True).stdout
+            if f'"{pid}"' not in listed:
+                return
+            time.sleep(0.2)
+        self.fail('a process the service started outlived it')
 
     def test_stop_disables_windows_task_and_ends_it_using_current_config(self):
         config = self.config()

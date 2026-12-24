@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x829da0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "constructor with an array whose count base is built out of line",
+        "array heap base has a destructor, count base constructor cannot throw",
+        "array has a declared destructor",
+        "first member owns its pointer; count base constructor cannot throw",
+        "array heap base has an empty destructor",
+        "owning first member and explicit array constructor"
+      ],
+      "still_differs": "same length; two registers are saved one stack slot lower than in the original",
+      "suspected_cause": "a member with a destructor that leaves its slot empty",
+      "best_similarity": 80.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/829da0/1"
+      }
+    }
+  ]
+}

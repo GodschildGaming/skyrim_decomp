@@ -40,6 +40,8 @@ PR_NUMBER = re.compile(r'\(#(\d+)\)\s*$')
 STATUS_HEAD = re.compile(r'Bot status for head ([0-9a-f]{8})\b')
 ACCEPTED = re.compile(r'Reconstruct \d+ functions? \((0x[0-9a-f]+(?:, 0x[0-9a-f]+)*)\) \(#\d+\)')  # pr_bot.squash_message
 REFUSED = re.compile(r'^- (0x[0-9a-f]+(?:, 0x[0-9a-f]+)*):(.*)', re.M)
+# The form for several functions with one reason (pr_bot.grouped_lines).
+REFUSED_TOGETHER = re.compile(r'^- (.*) \(\d+ functions\): (0x[0-9a-f]+(?:, 0x[0-9a-f]+)*)$', re.M)
 # Lines of the same form that report a fault on the bot's side (pr_bot.REASONS): the function was lost, not refused.
 BOT_FAULTS = ('its record could not be written', 'a host or the review gave no result', '(missing)')
 CUT = '(comment cut at the GitHub size limit'
@@ -168,7 +170,8 @@ def refused(pull):
             continue  # a status for an earlier head says nothing about what was merged
         if CUT in comment['body']:
             return None
-        out |= {int(a, 16) for names, reason in REFUSED.findall(comment['body'])
+        together = [(names, reason) for reason, names in REFUSED_TOGETHER.findall(comment['body'])]
+        out |= {int(a, 16) for names, reason in REFUSED.findall(comment['body']) + together
                 if not any(fault in reason for fault in BOT_FAULTS) for a in ADDRESS.findall(names)}
     return out
 

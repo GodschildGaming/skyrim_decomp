@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7c2b70",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "constructor and destructor of the element inlined into a range loop",
+        "pointer walking loops, two words grouped in a struct, point members copied component by component",
+        "destructor declared able to throw",
+        "pointer cleared by assigning an empty temporary; point members initialised from component lists",
+        "keep the decremented reference count in a named local (cookbook rule 29)",
+        "indexed construction loop with default initialisation"
+      ],
+      "still_differs": "the draft lacks the unwind state and the second loop pointer",
+      "suspected_cause": "the shape of the original element constructor",
+      "best_similarity": 38.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/7c2b70/1"
+      }
+    }
+  ]
+}

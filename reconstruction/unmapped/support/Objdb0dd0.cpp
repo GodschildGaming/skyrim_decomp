@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xdb0dd0 Objdb0dd0::Functiondb0dd0
 // CI hash: 0xdb0dd0 ?Functiondb0dd0@Objdb0dd0@@QEAAHXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objdb0dd0.h"
 std::int32_t Objdb0dd0::Functiondb0dd0()
 {

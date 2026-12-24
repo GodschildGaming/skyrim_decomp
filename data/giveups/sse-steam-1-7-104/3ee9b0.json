@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3ee9b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft: topic sort test with priority byte and editor ID",
+        "read both priorities into locals first",
+        "editor ID test in an inline helper",
+        "helper removed, right editor ID held in a local",
+        "both-pointers block with a single boolean expression for the priority case",
+        "editor ID comparison in an inline helper",
+        "both editor IDs held in locals"
+      ],
+      "still_differs": "same length; the steps around the second editor ID call are in another order",
+      "suspected_cause": "the comparison helper used for the editor IDs",
+      "best_similarity": 86.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/3ee9b0/1"
+      }
+    }
+  ]
+}

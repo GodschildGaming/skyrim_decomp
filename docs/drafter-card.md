@@ -66,10 +66,10 @@ reconstruction/<area>/<Class>.cpp` runs the lint on your files; do not run `tool
 also lints other Drafters' unfinished files; a Reviewer rejects the rest):
 - Plausible C++ for what the function does. Not allowed anywhere in a file, comments included:
   inline asm (`asm`, `__asm`, `__asm__`), `__emit`, `__pragma`/`_Pragma`, `##`, digit separators
-  (`1'000`), byte arrays (except a recorded library table: `PROVENANCE.md`) or `\x` strings, `\u`/`\U` escapes, `#pragma` other than
+  (`1'000`), byte arrays (except a recorded library table: `PROVENANCE.md`) or `\x` strings, `\u`/`\U` escapes, `__identifier`, the token-pasting macros of the standard headers, `#pragma` other than
   `once`/`pack`/`warning`, `__declspec(naked|code_seg|allocate|safebuffers)` or a `#define`
   naming any of these. The word `allocate` is accepted only as an allocator's member
-  (`T* allocate(std::size_t a_count)`) and in whole-line `//` comments such as labels; no `#define`
+  (`T* allocate(std::size_t a_count)`), in whole-line `//` comments such as labels, and in a string with other words on a line without `/`, `\` or a character literal; no `#define`
   may name `size_t`, `size_type`, `std` or `const` or have a `/*` comment after it on its line; no
   control characters besides tabs and line ends. No
   dead code or odd control flow only to force bytes; justify anything unusual in a comment.
@@ -204,7 +204,12 @@ also lints other Drafters' unfinished files; a Reviewer rejects the rest):
   <repo>@<pin> <path>:<line> (<licence>); that file was not opened while drafting and nothing was
   adapted from it.` A sibling resemblance also needs its `// Sibling source: <repo>@<pin>
   <path>:<line> resembles <Class::method> (not opened while drafting; nothing was adapted from it;
-  <licence>)` line. The tool then prints `declares it not opened`. `trivial`
+  <licence>)` line. The tool then prints `declares it not opened`.
+  Library code that a sibling's CC0 licence does not cover (`src/third_party/`, `src/vs2008/` and `src/vs2010/` of
+  `momusdigital/f4_decomp`) never gets that line: adapt the body from the library's own source, give the function the
+  library's `COMMUNITY` label, and name the resemblance in one sentence as `// Resemblance: the origin check reports <function>
+  (<path>:<line>) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence;
+  that file was not opened while drafting and nothing was adapted from it.` `trivial`
   lines (an empty body or one `return` of a constant, a member, `this` or a comparison of those) need nothing per body. It cannot see a body renamed or moved to another class,
   so declare those yourself.
 - Before you draft, read `docs/matching-cookbook.md` once. A flag bit the target tests as a load,

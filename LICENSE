@@ -16,9 +16,13 @@ Exceptions, because they are third-party:
   (licenses/libpng-1.2.18.txt).
 - Units with a DirectXMath, DirectXTex, stb or JsonCpp SPDX line hold code adapted from that library and
   keep its MIT notice (licenses/DirectXMath.txt, licenses/DirectXTex.txt, licenses/stb.txt,
-  licenses/jsoncpp.txt).
+  licenses/jsoncpp.txt; for DirectXTex at 8fe9c87d also licenses/DirectXTex-8fe9c87d.txt).
 - Units with a zlib, LZ4 or LibTomCrypt SPDX line hold code adapted from that library and stay under its
   terms (licenses/zlib-1.2.7.txt, licenses/LZ4.txt, licenses/LibTomCrypt.txt).
+
+- Units with a FaceGenBaseLibrary SPDX line hold code adapted from that library and keep its MIT notice
+  (licenses/FaceGenBaseLibrary.txt). Units with a gameswf SPDX line hold code adapted from its public domain
+  files (licenses/gameswf-r1714.txt).
 
 Not covered: game assets, executables, trademarks and other third-party material. Nothing here
 grants rights in Skyrim or Bethesda's IP.

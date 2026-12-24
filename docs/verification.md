@@ -664,6 +664,10 @@ restrict `--all-approved`, `--label-only` and `--refresh-named` to a subset; a s
 without an `approve` block is refused. Entries outside the selection that were already stale
 before the run may stay stale; the selected ones, and every other entry, must validate.
 
+Compiled object: `contrib.compile_unit`, which contributors and the CI hash job both use, refuses an object that has a section or
+a linker setting that ordinary code does not produce (`tools/object_shape.py`). It backs up the source lint, whose rules read
+the spelling only.
+
 Source lint: `tools/check.py` also runs `tools/lint_reconstruction.py` on every file under
 `reconstruction/` (tracked or new; the index tree with `--staged`). It checks the mechanical part
 of the Reviewer's list: no inline assembly, `__emit`, raw byte arrays (except a recorded library table) or `\x` byte strings,

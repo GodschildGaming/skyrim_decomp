@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x90cef0 Obj90cef0::operator++
 // CI hash: 0x90cef0 ??EObj90cef0@@QEAAAEAV0@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj90cef0.h"
 Obj90cef0& Obj90cef0::operator++()
 {

@@ -1,0 +1,59 @@
+gameswf, by Thatcher Ulrich and contributors
+https://sourceforge.net/p/tu-testbed/code/ , Subversion revision 1714, folder trunk/tu-testbed/gameswf
+
+The notice in the header of each covered file:
+
+  This source code has been donated to the Public Domain.  Do
+  whatever you want with it.
+
+Covered: only these files, whose opening comment names Thatcher Ulrich alone and carries that notice.
+
+  gameswf.h gameswf_action.cpp gameswf_action.h gameswf_as_classes/as_global.cpp
+  gameswf_as_classes/as_global.h gameswf_as_classes/as_key.cpp gameswf_as_classes/as_key.h
+  gameswf_as_classes/as_math.cpp gameswf_as_classes/as_math.h gameswf_as_classes/as_sound.cpp
+  gameswf_as_classes/as_sound.h gameswf_as_sprite.cpp gameswf_as_sprite.h gameswf_button.cpp gameswf_button.h
+  gameswf_character.cpp gameswf_character.h gameswf_disasm.cpp gameswf_disasm.h gameswf_dlist.cpp
+  gameswf_dlist.h gameswf_environment.cpp gameswf_environment.h gameswf_font.cpp gameswf_font.h
+  gameswf_fontlib.cpp gameswf_fontlib.h gameswf_function.cpp gameswf_function.h gameswf_impl.cpp
+  gameswf_impl.h gameswf_log.cpp gameswf_log.h gameswf_movie_def.cpp gameswf_movie_def.h gameswf_object.cpp
+  gameswf_object.h gameswf_processor.cpp gameswf_render.h gameswf_render_handler_xbox.cpp gameswf_root.cpp
+  gameswf_root.h gameswf_shape.cpp gameswf_shape.h gameswf_sound.cpp gameswf_sound_handler_sdl.cpp
+  gameswf_sprite.cpp gameswf_sprite.h gameswf_sprite_def.cpp gameswf_sprite_def.h gameswf_stream.cpp
+  gameswf_stream.h gameswf_styles.cpp gameswf_styles.h gameswf_tesselate.cpp gameswf_tesselate.h
+  gameswf_test_ogl.cpp gameswf_text.cpp gameswf_text.h gameswf_tools.cpp gameswf_types.cpp gameswf_types.h
+  gameswf_value.cpp gameswf_value.h
+
+Left out: every other file of the folder and everything outside it. Of the C and C++ files these name
+another contributor in their opening comment, except gameswf_as_classes/as_xml.h, which has no notice:
+
+  extensions/lib3ds/gameswf_3ds_def.cpp extensions/lib3ds/gameswf_3ds_def.h
+  extensions/lib3ds/gameswf_3ds_inst.cpp extensions/lib3ds/gameswf_3ds_inst.h gameswf_abc.cpp gameswf_abc.h
+  gameswf_as_classes/as_array.cpp gameswf_as_classes/as_array.h gameswf_as_classes/as_boolean.cpp
+  gameswf_as_classes/as_boolean.h gameswf_as_classes/as_broadcaster.cpp gameswf_as_classes/as_broadcaster.h
+  gameswf_as_classes/as_class.cpp gameswf_as_classes/as_class.h gameswf_as_classes/as_color.cpp
+  gameswf_as_classes/as_color.h gameswf_as_classes/as_color_transform.cpp
+  gameswf_as_classes/as_color_transform.h gameswf_as_classes/as_date.cpp gameswf_as_classes/as_date.h
+  gameswf_as_classes/as_event.cpp gameswf_as_classes/as_event.h gameswf_as_classes/as_flash.cpp
+  gameswf_as_classes/as_flash.h gameswf_as_classes/as_geom.cpp gameswf_as_classes/as_geom.h
+  gameswf_as_classes/as_loadvars.cpp gameswf_as_classes/as_loadvars.h gameswf_as_classes/as_matrix.cpp
+  gameswf_as_classes/as_matrix.h gameswf_as_classes/as_mcloader.cpp gameswf_as_classes/as_mcloader.h
+  gameswf_as_classes/as_mouse.cpp gameswf_as_classes/as_mouse.h gameswf_as_classes/as_mouse_event.cpp
+  gameswf_as_classes/as_mouse_event.h gameswf_as_classes/as_netconnection.cpp
+  gameswf_as_classes/as_netconnection.h gameswf_as_classes/as_netstream.cpp gameswf_as_classes/as_netstream.h
+  gameswf_as_classes/as_number.cpp gameswf_as_classes/as_number.h gameswf_as_classes/as_point.cpp
+  gameswf_as_classes/as_point.h gameswf_as_classes/as_selection.cpp gameswf_as_classes/as_selection.h
+  gameswf_as_classes/as_sharedobject.cpp gameswf_as_classes/as_sharedobject.h
+  gameswf_as_classes/as_string.cpp gameswf_as_classes/as_string.h gameswf_as_classes/as_textformat.cpp
+  gameswf_as_classes/as_textformat.h gameswf_as_classes/as_transform.cpp gameswf_as_classes/as_transform.h
+  gameswf_as_classes/as_xml.cpp gameswf_as_classes/as_xml.h gameswf_as_classes/as_xmlsocket.cpp
+  gameswf_as_classes/as_xmlsocket.h gameswf_avm2.cpp gameswf_avm2.h gameswf_avm2_jit.cpp gameswf_canvas.cpp
+  gameswf_canvas.h gameswf_filters.cpp gameswf_filters.h gameswf_freetype.cpp gameswf_freetype.h
+  gameswf_jit.cpp gameswf_jit.h gameswf_jit_opcode.cpp gameswf_jit_opcode.h gameswf_listener.cpp
+  gameswf_listener.h gameswf_morph2.cpp gameswf_morph2.h gameswf_mutex.cpp gameswf_mutex.h gameswf_parser.cpp
+  gameswf_player.cpp gameswf_player.h gameswf_render.cpp gameswf_render_handler_d3d.cpp
+  gameswf_render_handler_ogl.cpp gameswf_render_handler_ogles.cpp gameswf_sound.h
+  gameswf_sound_handler_openal.cpp gameswf_sound_handler_openal.h gameswf_sound_handler_sdl.h
+  gameswf_video_impl.cpp gameswf_video_impl.h platforms/gameswf_jit_x86.h plugins/file/file.cpp
+  plugins/file/file.h plugins/mysql/db.cpp plugins/mysql/db.h plugins/mysql/table.cpp plugins/mysql/table.h
+  plugins/sql_db.h plugins/sql_table.h plugins/sqlite/sqlite_db.cpp plugins/sqlite/sqlite_db.h
+  plugins/sqlite/sqlite_table.cpp plugins/sqlite/sqlite_table.h

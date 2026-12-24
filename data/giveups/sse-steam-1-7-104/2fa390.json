@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2fa390",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft: column helper and packed translation",
+        "vector columns written by lane; translation built by lane rotation",
+        "scalar vector factors passed to the lane packer, unaligned store",
+        "vector columns; translation copied to a local array first",
+        "rotation columns returned as three-float values",
+        "zero vector for the fourth value created at the start",
+        "three-float columns, translation loaded directly",
+        "translation copied to a three-float value first",
+        "world scale written as a literal constant"
+      ],
+      "still_differs": "the draft is three bytes longer and creates a zero value later than the original",
+      "suspected_cause": "the transform helper that builds the translation",
+      "best_similarity": 54.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/2fa390/1"
+      }
+    }
+  ]
+}

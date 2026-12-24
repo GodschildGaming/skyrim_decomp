@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x29bb50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "plain flag masks",
+        "shift test for keyword flag",
+        "bool helper for both flags",
+        "helper for keyword flag only",
+        "helper takes reference",
+        "clear-mark member helper",
+        "clear-keyword member helper"
+      ],
+      "still_differs": "two saved registers are swapped",
+      "suspected_cause": "the order in which the original first uses the thread data",
+      "best_similarity": 57.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/29bb50/2"
+      }
+    }
+  ]
+}

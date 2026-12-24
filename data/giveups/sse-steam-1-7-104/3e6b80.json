@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3e6b80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft",
+        "not-found test written as less-than; search ternary reversed",
+        "search written as a while loop",
+        "search moved into an inline index-of helper",
+        "candidate index stored first, then cleared on mismatch"
+      ],
+      "still_differs": "the draft is 14 bytes longer; its search loop keeps an extra running offset",
+      "suspected_cause": "the engine array's own search helper",
+      "best_similarity": 72.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/3e6b80/1"
+      }
+    }
+  ]
+}

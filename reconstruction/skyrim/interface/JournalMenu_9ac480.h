@@ -3,12 +3,20 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: local stand-in for IMenu (needs GFxMovieView slot 0x26).
 // JournalMenu, JournalMenu::PostDisplay: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// UI3DSceneManager::Render: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxMovieView, IMenu, UI3DSceneManager, g_ui3DSceneManager: GUESS(low)
+// UI3DSceneManager, UI3DSceneManager::Render: CRASHLOGGER_PDB(59818@2026.10.24)
+// MenuEventHandler, BSSystemEvent: EXE_RTTI
+// BSTEventSink::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MenuEventHandler::unk0C, JournalMenu::unk48, JournalMenu::Function9ad230: GUESS(low)
+// GFxMovieView, IMenu, g_ui3DSceneManager: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../../bscore/BSIntrusiveRefCounted.h"
+#include "../../bscore/BSTEventSink.h"
+
+class BSSystemEvent;
 
 class GFxMovieView
 {
@@ -86,11 +94,25 @@ static_assert(offsetof(IMenu, uiMovie) == 0x10, "IMenu::uiMovie offset");
 static_assert(offsetof(IMenu, menuFlags) == 0x1C, "IMenu::menuFlags offset");
 static_assert(sizeof(IMenu) == 0x30, "IMenu size");
 
-class JournalMenu : public IMenu
+// Handles the input events of an open menu. Only the destructor is declared of its virtuals.
+class MenuEventHandler : public BSIntrusiveRefCounted
+{
+public:
+    virtual ~MenuEventHandler();  // 00
+
+    std::uint32_t unk0C;  // 0C
+};
+static_assert(sizeof(MenuEventHandler) == 0x10, "MenuEventHandler size");
+
+// The journal: quests, statistics and the system page.
+class JournalMenu : public IMenu, public MenuEventHandler, public BSTEventSink<BSSystemEvent>
 {
 public:
     virtual void PostDisplay() override;  // compared: 0x9ac480
+    BSEventNotifyControl ProcessEvent(const BSSystemEvent* incoming, BSTEventSource<BSSystemEvent>* sender) override;  // compared: 0x9ad160
 
-    std::uint8_t unknown30[0xB8];  // 30
+    void Function9ad230();  // callee at 0x9ad230, declared only
+
+    std::uint8_t unk48[0xA0];  // 48
 };
 static_assert(sizeof(JournalMenu) == 0xE8, "JournalMenu size");

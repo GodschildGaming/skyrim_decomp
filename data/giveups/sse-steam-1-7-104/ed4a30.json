@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xed4a30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a cast of the wide local",
+        "a union with a low half",
+        "a struct with two halves",
+        "an inline wide getter"
+      ],
+      "still_differs": "one register differs in the final copy of the low half",
+      "suspected_cause": "the wide result passes through a value class",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

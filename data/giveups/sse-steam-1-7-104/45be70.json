@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x45be70",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "added the padding member before the flag",
+        "two inline helpers, one per direction",
+        "early returns in each direction",
+        "two combined conditions",
+        "indexed loops, outer early return"
+      ],
+      "still_differs": "the draft reads the flag once for both directions",
+      "suspected_cause": "an inline accessor used in each direction",
+      "best_similarity": 73.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/45be70/2"
+      }
+    }
+  ]
+}

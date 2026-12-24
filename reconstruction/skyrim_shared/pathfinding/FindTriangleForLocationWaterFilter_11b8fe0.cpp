@@ -11,7 +11,7 @@
 // Test how far the location is above or below the triangle's point.
 bool FindTriangleForLocationWaterFilter::IsValidTri(const NiPoint3& a_location, const NavmeshTriangles& a_navMesh, std::uint16_t a_triangle, const NiPoint3& a_point) const
 {
-    const BSNavmeshTriangle* triangle = &a_navMesh.triangles[a_triangle];
+    const BSNavmeshTriangle* triangle = a_navMesh.GetTriangle(a_triangle);
     if (triangle && triangle->IsWater()) {
         const float height = a_location.z - a_point.z;
         if (!((height >= 0.0f && a_location.z <= waterHeight) || (height < 0.0f && height >= -kMaxBelowWater))) {

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x309a00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "plain first draft from the listing",
+        "erase reads the data pointer into a local; loop as the twin's best",
+        "size accessor used by begin, end and erase"
+      ],
+      "still_differs": "register choice and save slots, as in its twin 0x309920",
+      "suspected_cause": "the engine array's own end and erase helpers",
+      "best_similarity": 33.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/309a00/1"
+      }
+    }
+  ]
+}

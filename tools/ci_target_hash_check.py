@@ -54,7 +54,7 @@ NOTE_FILE = re.compile(r'docs/cookbook-notes/[0-9a-f]{3,8}-[a-z0-9][a-z0-9-]{0,6
 LAYOUT_DIFFERS = 'target-layout-differs'
 CI_INPUTS = ('data/target-hashes/', 'tools/toolchain/', 'tools/ci_', 'tools/verifier/toolsets.py',
              'tools/verifier/vs2015', 'tools/verifier/pinned/',
-             'tools/target_hashes.py', 'tools/contrib.py', 'tools/contributor_standing.py',
+             'tools/target_hashes.py', 'tools/contrib.py', 'tools/object_shape.py', 'tools/contributor_standing.py',
              'tools/build_leaderboard.py', 'tools/build_model_trend.py', '.gitattributes',
              '.github/workflows/ci-target-hash.yml')
 
@@ -516,7 +516,7 @@ def candidate(blob, symbol, target):
     sym, section = found
     if len(section.data) != target['size']:
         return 'mismatch'
-    got = hashes.section_hash(hashes.resolve_self_branches(obj, sym, section))
+    got = hashes.section_hash(hashes.resolve_self_references(obj, sym, section, target.get('rva', 0)))
     if got['layout_sha256'] != target['layout_sha256']:
         return 'no-target'
     return 'hash-match' if got['normalized_sha256'] == target['normalized_sha256'] else 'mismatch'
@@ -665,6 +665,8 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
                 built[key] = None
                 tail = (diagnostic_tail(out_dir / 'compile.log', tree)
                         if isinstance(exc, contrib.Stop) and exc.data.get('log') else [])
+                if isinstance(exc, contrib.Stop) and exc.data.get('object_problem'):
+                    tail = [exc.message]  # one of the fixed texts of tools/object_shape.py
                 failed[key] = '\n'.join(['compile-failed', *tail])
         if built[key] is None:
             row['result'], row['reason'] = 'mismatch', failed[key]

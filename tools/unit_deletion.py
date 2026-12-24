@@ -121,7 +121,7 @@ def release(root, rvas, when=None):
     if (root / 'data/scope.json').is_file():
         for name, render in (('docs/progress.svg', build_progress_svg.render),
                              ('docs/progress-map.svg', build_progress_svg.render_map)):
-            (root / name).write_text(render(root))
+            (root / name).write_text(render(root), encoding='utf-8', newline='\n')
             changed.append(name)
     return sorted(set(changed))
 

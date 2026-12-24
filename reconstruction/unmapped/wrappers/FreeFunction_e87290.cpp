@@ -7,7 +7,7 @@
 // Functione87290, Oute87290, x, y: GUESS(low) STANDIN
 #include "FreeFunction_e87290.h"
 
-// Stores two float arguments into the output pair.
+// Stores two float arguments into the output pair
 void Functione87290(void*, Oute87290* a_out, float a_x, float a_y)
 {
     a_out->x = a_x;

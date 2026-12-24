@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x77a890",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "locked append to one of several handle arrays",
+        "new element bound to a reference before assignment",
+        "element pointer computed before the value is stored",
+        "element stored through an index operator"
+      ],
+      "still_differs": "the new index and the array pointer are loaded in the other order",
+      "suspected_cause": "the engine array's own append helper",
+      "best_similarity": 94.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/77a890/1"
+      }
+    }
+  ]
+}

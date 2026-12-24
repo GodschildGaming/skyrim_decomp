@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6e4b60",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "constructor recording the previous flag and setting it",
+        "thread bit private to the unit; shared flag word declared volatile",
+        "thread bit private to the unit; flag word plain",
+        "compare-exchange wrapped in a helper returning success",
+        "helper form with the flag word volatile"
+      ],
+      "still_differs": "five bytes shorter; the original keeps the thread bit in a register and compares the exchange result",
+      "suspected_cause": "the original atomic helper",
+      "best_similarity": 44.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/6e4b60/1"
+      }
+    }
+  ]
+}

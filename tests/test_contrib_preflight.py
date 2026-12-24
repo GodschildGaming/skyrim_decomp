@@ -66,6 +66,16 @@ class Preflight(fixtures.SubmitTests):
             self.assertEqual(code, contrib.FAILED)
             self.assertTrue(any('private decompiler output/project' in p for p in result['blockers']))
 
+    def test_name_advisories_are_printed_and_block_nothing(self):
+        plain_code, plain = self.preflight()
+        (self.tdir / 'runs/001').mkdir(parents=True)
+        (self.tdir / 'runs/001/candidate.obj').write_bytes(b'not read: the check is replaced')
+        line = 'name advisory (no verdict change): synthetic'
+        with patch.object(contrib, 'helper_name_advisories', return_value=[line]):
+            code, result = self.preflight()
+        self.assertEqual((code, result['blockers']), (plain_code, plain['blockers']))
+        self.assertEqual((plain['name_advisories'], result['name_advisories']), ([], [line]))
+
     def test_missing_origin_is_found_before_submission_like_59(self):
         cpp = self.repo / self.unit[1]
         cpp.write_text('\n'.join(line for line in cpp.read_text().splitlines() if 'Code origin:' not in line) + '\n')

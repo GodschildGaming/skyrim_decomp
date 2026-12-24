@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -226,6 +227,19 @@ class PeerAdoptionAndPollTests(unittest.TestCase):
         newer = self.make_bot('newer', self.new, [dict(id=1, node_id='n1', login=PEER_LOGIN, body=peer_sticky)])
         newer.login = OUR_LOGIN
         self.assertEqual(self.poll_once(newer, self.pr_row(1)), [('warm', 1), ('attempt', 1)])
+
+    def test_a_newer_bot_leaves_a_fresh_answer_of_a_peer_alone(self):
+        for kind in ({'kind': 'settled', 'retry': '1'}, {'kind': 'rejected', 'reason': 'header'}):
+            for age, runs in ((60, []), (pr_bot.RECHECK_ANSWERED + 60, [('warm', 1), ('attempt', 1)])):
+                with self.subTest(kind=kind, age=age):
+                    at = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() - age))
+                    body = pr_bot.sticky_body(HEAD, 'merge main', meta=dict(head=HEAD, code=self.old, **kind))
+                    bot = self.make_bot(f"{kind['kind']}{age}", self.new,
+                                        [dict(id=1, node_id='n1', login=PEER_LOGIN, body=body, updated_at=at)])
+                    bot.login = OUR_LOGIN
+                    self.assertEqual(self.poll_once(bot, self.pr_row(1)), runs)
+                    if not runs:
+                        self.assertEqual(self.poll_once(bot, self.pr_row(1)), [])  # nor on the next look
 
     def test_non_retryable_tooling_and_conflict_stickies_skip_even_newer_bot_until_cleared(self):
         tooling = pr_bot.sticky_body(HEAD, pr_bot.TOOLING_COMMENT,

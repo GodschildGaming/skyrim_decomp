@@ -1,4 +1,6 @@
 """The bot pins a new origin/main itself (MainWatcher) and the service asks for it only when auto-deploying."""
+import contextlib
+import io
 import os
 from pathlib import Path
 import subprocess
@@ -245,6 +247,67 @@ class WatcherTests(unittest.TestCase):
         self.assertTrue(pr_bot_deploy.needs_deploy(self.source, None, self.first))
 
 
+class ScratchTests(unittest.TestCase):
+    """The replay's folder, with a real repository whose `pr_bot.py` only exits."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.source, self.temp, self.pin = self.root / 'source', self.root / 'temp', self.root / 'pin'
+        self.temp.mkdir()
+        self.git('init', '-q', str(self.source), cwd=self.root)
+        (self.source / 'tools').mkdir()
+        (self.source / 'tools/pr_bot.py').write_text('raise SystemExit(0)\n', encoding='utf-8')
+        self.git('add', '.')
+        self.git('-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'x')
+        self.sha = self.git('rev-parse', 'HEAD').strip()
+        self.enterContext(patch.object(tempfile, 'tempdir', str(self.temp)))
+        self.enterContext(contextlib.redirect_stdout(io.StringIO()))
+        self.err = self.enterContext(contextlib.redirect_stderr(io.StringIO()))
+
+    def git(self, *args, cwd=None):
+        return subprocess.run(['git', *args], cwd=cwd or self.source, check=True, capture_output=True, text=True).stdout
+
+    def deploy(self):
+        pr_bot_deploy.deploy(self.sha, self.root, self.source, sys.executable, self.pin, allow_stale=True)
+
+    def test_a_replay_leaves_no_folder_and_no_worktree(self):
+        self.deploy()
+        self.assertEqual(self.pin.read_text(encoding='utf-8').strip(), self.sha)
+        self.assertEqual(list(self.temp.iterdir()), [])
+        self.assertEqual(self.git('worktree', 'list', '--porcelain').count('worktree '), 1)
+
+    def test_an_error_while_deleting_does_not_undo_the_update(self):
+        real = subprocess.Popen
+
+        def popen(argv, *args, **kwargs):
+            if 'remove' in argv:  # what a slow `git worktree remove` did to a tested update
+                raise OSError(145, 'The directory is not empty')
+            return real(argv, *args, **kwargs)
+        with patch.object(subprocess, 'Popen', popen):
+            self.deploy()
+        self.assertEqual(self.pin.read_text(encoding='utf-8').strip(), self.sha)
+
+    def test_files_that_stay_do_not_undo_the_update(self):
+        with patch.object(pr_bot_deploy.tempfile.TemporaryDirectory, '_rmtree'):
+            self.deploy()
+        self.assertEqual(self.pin.read_text(encoding='utf-8').strip(), self.sha)
+        self.assertIn('could not delete all of', self.err.getvalue())
+
+    def test_the_folder_is_gone_before_the_pin_moves(self):
+        left = []
+        real = pr_bot_deploy.write_pin
+
+        def write_pin(pin, sha):
+            left.extend(self.temp.iterdir())
+            real(pin, sha)
+        with patch.object(pr_bot_deploy, 'write_pin', write_pin):
+            self.deploy()
+        self.assertEqual(left, [])
+        self.assertEqual(self.pin.read_text(encoding='utf-8').strip(), self.sha)
+
+
 class WatchHoldTests(unittest.TestCase):
     def test_only_an_explicit_zero_holds_the_pinned_revision(self):
         sys.path.insert(0, str(ROOT / 'tools'))
@@ -273,7 +336,8 @@ class ServiceArgumentsTests(unittest.TestCase):
 
     def config(self, auto_deploy):
         path = self.root / 'service.toml'
-        path.write_text(f'login = "maintainer"\ncheckout = "{self.root}"\nbot_source = "{self.source}"\n'
+        path.write_text(f'login = "maintainer"\ncheckout = "{self.root.as_posix()}"\n'
+                        f'bot_source = "{self.source.as_posix()}"\n'
                         'runners_config = "r.json"\ntarget_image = "t.exe"\nfunction_table = "f.jsonl"\n'
                         f'auto_deploy = {"true" if auto_deploy else "false"}\n')
         return service.load_config(path)

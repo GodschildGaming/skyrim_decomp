@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xdacb60 Objdacb60::Functiondacb60
 // CI hash: 0xdacb60 ?Functiondacb60@Objdacb60@@QEAA_NXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objdacb60.h"
 bool Objdacb60::Functiondacb60()
 {

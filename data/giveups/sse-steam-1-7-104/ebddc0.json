@@ -20,6 +20,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "intrinsic swap helper",
+        "std::atomic",
+        "volatile cursors, bool swap helper",
+        "volatile cursors, by-value reinterpret"
+      ],
+      "still_differs": "the draft does not pass the swap arguments through memory",
+      "suspected_cause": "the engine's own atomic value class",
+      "best_similarity": 4.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/ebddc0/2"
+      }
     }
   ]
 }

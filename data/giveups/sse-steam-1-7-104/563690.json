@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x563690",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft",
+        "first flag test written as greater than zero",
+        "return type, reference, local and nesting variants (four compares)"
+      ],
+      "still_differs": "the draft keeps the virtual table in another register before the last call",
+      "suspected_cause": "the original accessor for the current area",
+      "best_similarity": 91.74,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

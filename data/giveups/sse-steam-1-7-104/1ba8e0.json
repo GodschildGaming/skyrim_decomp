@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1ba8e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first full body: find then remove by moving the last item",
+        "loop tests the bound before the found position",
+        "removal moved into an inline array member",
+        "search moved into an inline array member as well",
+        "array count made a base class instead of a member",
+        "indexed the array table for each helper call instead of holding a reference",
+        "find and remove combined in one inline array member",
+        "search written as a while loop like the sibling index search",
+        "array reference taken only after the search",
+        "search as an inline member shaped like the sibling index search",
+        "search through a read-only array reference, removal by indexing the table again",
+        "removal through the existing shared element-move helper with a plain size field"
+      ],
+      "still_differs": "the draft is five bytes longer in the search and removal of the item",
+      "suspected_cause": "the engine array's own find and erase helpers",
+      "best_similarity": 63.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/1ba8e0/1"
+      }
+    }
+  ]
+}

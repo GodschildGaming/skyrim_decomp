@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x65fcb0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "quicksort loop around an inlined partition",
+        "comparator passed by reference",
+        "exchange helper copies both elements first",
+        "exchange arguments in the other order",
+        "element access as pointer arithmetic, top scan tests the order first",
+        "exchange helper saves its second argument, higher position first",
+        "outer partition loop breaks before the exchange",
+        "partition moves its own parameters",
+        "partition locals declared in another order",
+        "final exchange uses the pivot reference"
+      ],
+      "still_differs": "same length; register names and the order of two stores differ in the exchanges",
+      "suspected_cause": "the swap helper of the original sort",
+      "best_similarity": 87.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/65fcb0/1"
+      }
+    }
+  ]
+}

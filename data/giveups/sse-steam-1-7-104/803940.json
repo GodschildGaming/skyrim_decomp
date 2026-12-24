@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x803940",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft: clone the model into a counted pointer",
+        "plain flag word with a shift test, loaded-state test as a member called after the clone test",
+        "flag bit tested through a small member helper",
+        "clone test and loaded-state test as two separate statements",
+        "clone and refusal written as the two arms of one branch",
+        "state test without a local",
+        "load state as a three-bit field"
+      ],
+      "still_differs": "the draft has another length; the clone and load-state tests differ",
+      "suspected_cause": "the original smart pointer and load-state accessors",
+      "best_similarity": 78.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/803940/1"
+      }
+    }
+  ]
+}

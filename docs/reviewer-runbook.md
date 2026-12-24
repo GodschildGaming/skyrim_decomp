@@ -24,7 +24,7 @@ Under `claude-low`, `gpt-6.1-sol` is admitted for any review; `gpt-6.1-terra` is
 first Reviewer. Strong duties (sampling, non-Opus escalation confirmation, and rule or machinery
 reviews) are done by Sonnet, Sol or Opus, never Terra.
 
-The pr-bot's reviewer is codex; when codex fails for an account or capacity reason (out of credits, quota, rate limit, expired login, missing binary) it reruns the same review with the Claude CLI on Sonnet (read-only tools), skips codex for 30 minutes after an out-of-credits failure, and records `reviewer: codex|claude-sonnet-5-6` in the PR state and log. A reject verdict or malformed output never triggers the fallback. A codex timeout also reruns that one review with Claude without pausing codex, and an account or capacity failure of Claude (or a missing `claude` binary) pauses Claude for 30 minutes.
+The pr-bot's reviewer is codex. It never falls back to the Claude CLI: after an account or capacity failure (out of credits, quota, rate limit, expired login, missing binary) it skips codex for 30 minutes and the PRs wait, and after a timeout that one PR waits. The reviewer is recorded in the PR state and log. Claude reviews run as subagents of a desktop session ([service guide](pr-bot-service.md#one-pr-from-a-desktop-session)).
 
 ## Limits
 
@@ -111,7 +111,12 @@ blocks; list what you find as `naming_findings` and still approve.
      and an opaque stand-in must not be used to fake field access; plausibility still applies to
      everything else (`docs/authorizations.md`, Notes);
    - nothing that cannot be what it claims: an unreachable branch or impossible type use that
-     signals a wrong binding or a wrong class.
+     signals a wrong binding or a wrong class;
+   - no vtable set-up by hand: a constructor, destructor or other function that writes the address of a class's
+     virtual table into the object as a plain store is a reject. The class is modelled as polymorphic, so that the
+     compiler writes it (maintainer decision, 2026-12-24, `docs/authorizations.md`, Notes). Only text
+     the PR adds or changes counts; units already on main are not reopened. A table of callbacks that
+     the program itself fills in, as C libraries do, is not a virtual table. A call through a hand-typed table is a note;
    - exception: a compiler-generated static initialiser or teardown (`??__E`/`??__F...@@YAXXZ`, static in the object) is an
      admitted unit and has no body to read (`docs/verification.md`, tier 1). Check that its `// CI hash:` line names the helper of
      the row's kind (the hash cannot tell an initialiser from a teardown of equal size) and that the static is a

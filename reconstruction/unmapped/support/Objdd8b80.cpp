@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xdd8b80 Objdd8b80::Functiondd8b80
 // CI hash: 0xdd8b80 ?Functiondd8b80@Objdd8b80@@QEAA_NXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objdd8b80.h"
 bool Objdd8b80::Functiondd8b80()
 {

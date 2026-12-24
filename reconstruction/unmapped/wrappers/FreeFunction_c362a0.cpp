@@ -7,7 +7,7 @@
 // Functionc362a0, Hostc362a0, Outc362a0, count38, x, y, unk00: GUESS(low) STANDIN
 #include "FreeFunction_c362a0.h"
 
-// Computes two size metrics from a host 32-bit count and stores them into the output pair.
+// Computes two size metrics from a host 32-bit count and stores them into the output pair
 void Functionc362a0(const Hostc362a0* a_host, void*, Outc362a0* a_out)
 {
     std::uint32_t n = a_host->count38;

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x72a5b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "plain first draft from the listing",
+        "reshaped branches and loops after reading the candidate listing",
+        "pointer locals for the append slot, inline element helpers, other case and branch order",
+        "a round over several functions, logged together: shared append and erase templates, standard algorithms for the walks",
+        "handle-like element types, inline lookup members, range loop, other switch order",
+        "result variables and named locals; placement copy of a handle into the reserved slot",
+        "a round over several functions, logged together: inline helpers, one getter per branch, a pointer loop"
+      ],
+      "still_differs": "other registers in the search and erase steps",
+      "suspected_cause": "the engine array's own find and erase helpers",
+      "best_similarity": 35.8,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/72a5b0/1"
+      }
+    }
+  ]
+}

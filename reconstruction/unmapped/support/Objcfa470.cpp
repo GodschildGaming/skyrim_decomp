@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xcfa470 Objcfa470::operator++
 // CI hash: 0xcfa470 ??EObjcfa470@@QEAAAEAV0@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objcfa470.h"
 Objcfa470& Objcfa470::operator++()
 {

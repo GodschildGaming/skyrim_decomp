@@ -427,6 +427,33 @@ class ClaimsTests(unittest.TestCase):
         gh = self.timeline_gh([raw(1, old=True)], [linked])
         self.assertEqual(claims.sweep(gh, self.matched_public()), ([], []))
 
+    def test_a_claim_is_kept_only_while_an_open_pull_request_of_its_owner_links_it(self):
+        def outcome(**change):
+            old = '2020-01-01T00:00:00Z'
+            pull = {'number': 40, 'pull_request': {}, 'updated_at': old, 'state': 'open',
+                    'user': {'login': 'Creator'}, 'body': 'Some text\r\nClaim: #1\r\n', **change}
+            event = {'event': 'cross-referenced', 'created_at': old, 'updated_at': old, 'source': {'issue': pull}}
+            return claims.sweep(self.timeline_gh([raw(1, old=True)], [event]), self.matched_public())[1]
+        self.assertEqual(outcome(), [])
+        self.assertEqual(outcome(user={'login': 'other'}), [])  # the assignee
+        self.assertEqual(outcome(state='closed'), [1])
+        self.assertEqual(outcome(user={'login': 'someone-else'}), [1])
+        self.assertEqual(outcome(user=None), [1])
+        self.assertEqual(outcome(body='See #1.'), [1])
+        self.assertEqual(outcome(body=None), [1])
+        self.assertEqual(outcome(body='Claim: #2'), [1])
+
+    def test_an_open_pull_request_also_holds_a_claim_with_an_old_scoped_renewal(self):
+        old = (datetime.now(timezone.utc) - timedelta(days=5)).isoformat()
+        payload = json.dumps(dict(previous_activity=old, entries=[['0x1000', '0x1001']]))
+        renewal = {'event': 'commented', 'created_at': old, 'body': f'<!-- {claims.RENEWAL} {payload} -->'}
+        pull = {'number': 40, 'pull_request': {}, 'updated_at': old, 'state': 'open', 'user': {'login': 'creator'},
+                'body': 'Claim: #1'}
+        event = {'event': 'cross-referenced', 'created_at': old, 'source': {'issue': pull}}
+        gh = self.timeline_gh([raw(1, entries=((0x1000, 0x1001), (0x1020, 0x1021)), old=True)], [renewal, event])
+        item, = gh.open_claims(with_activity=True)
+        self.assertEqual(claims.live_entries(item), item['entries'])
+
     def test_sweep_command_prints_both_groups(self):
         fake = FakeGh([raw(1, old=True), raw(2, entries=((0x1020, 0x1021),))])
         out = io.StringIO()

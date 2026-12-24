@@ -7,7 +7,7 @@
 // Functionf920c0, Keyf920c0, time0, val4: GUESS(low) STANDIN
 #include "FreeFunction_f920c0.h"
 
-// Selects between two key byte values using a step threshold of 1.0f.
+// Selects between two key byte values using a step threshold of 1.0f
 void Functionf920c0(float a_t, const Keyf920c0* a_lo, const Keyf920c0* a_hi, std::uint8_t* a_out)
 {
     if (!(a_t >= 1.0f))

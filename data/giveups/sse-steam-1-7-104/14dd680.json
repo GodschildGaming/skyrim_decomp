@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14dd680",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a union initialised as a pointer and then set as a number",
+        "a memset followed by the number",
+        "a value struct with a setter"
+      ],
+      "still_differs": "the target clears the whole value and then its low half again; the candidate merges both stores",
+      "suspected_cause": "the value class clears its storage and a typed setter follows",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

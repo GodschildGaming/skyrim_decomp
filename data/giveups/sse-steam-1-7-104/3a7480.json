@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3a7480",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "plain first draft from the listing",
+        "flag value read once before the choice; action loop over begin and end helpers",
+        "action loop with begin and end read once into locals",
+        "one assignment with a choice of set or clear; range loop over actions",
+        "two compound assignments with the shifted bit written in each",
+        "flag value changed in a local and stored once",
+        "choice expression with the shifted bit in each arm"
+      ],
+      "still_differs": "the bit number and the set flag sit in swapped registers",
+      "suspected_cause": "an inline helper that sets or clears a flag",
+      "best_similarity": 66.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/3a7480/1"
+      }
+    }
+  ]
+}

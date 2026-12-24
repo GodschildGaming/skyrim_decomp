@@ -7,7 +7,7 @@
 // Functiond61130, Hostd61130, Midd61130, Leafd61130, mid20, leaf40, val68, unk00: GUESS(low) STANDIN
 #include "FreeFunction_d61130.h"
 
-// Returns a nested float member.
+// Returns a nested float member
 float Functiond61130(const Hostd61130* a_host)
 {
     return a_host->mid20->leaf40->val68;

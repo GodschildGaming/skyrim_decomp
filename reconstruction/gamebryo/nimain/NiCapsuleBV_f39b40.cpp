@@ -8,7 +8,7 @@
 // CI hash: 0xf39b40 ?Functionf39b40@NiCapsuleBV@@QEAAXXZ
 #include "NiCapsuleBV_f39b40.h"
 
-// Guess: Derive the capsule support segment from its axis and endpoint radii.
+// Guess: Derive the capsule support segment from its axis and endpoint radii
 void NiCapsuleBV::Functionf39b40()
 {
     start = direction;

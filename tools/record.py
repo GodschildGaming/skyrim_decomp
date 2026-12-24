@@ -135,7 +135,7 @@ def build_match_record(root, task_dir, ci_run, out):
     scratch = root / 'reports' / task['build_id'] / f'.pr-{fn["rva"]:x}.json'
     scratch.parent.mkdir(parents=True, exist_ok=True)
     try:
-        scratch.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n')
+        scratch.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
         validate_match(dict(inventory[fn['rva']], report=scratch.relative_to(root).as_posix()), target, root)
         dest.parent.mkdir(parents=True, exist_ok=True)
         scratch.replace(dest)
@@ -185,7 +185,7 @@ def build_carried_record(root, build_id, rva, out, note):
     scratch = root / 'reports' / build_id / f'.pr-{rva:x}.json'
     scratch.parent.mkdir(parents=True, exist_ok=True)
     try:
-        scratch.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n')
+        scratch.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
         validate_match(dict(fn, report=scratch.relative_to(root).as_posix()), _load(root, TARGET), root)
         dest.parent.mkdir(parents=True, exist_ok=True)
         scratch.replace(dest)
@@ -202,7 +202,7 @@ def private_table(root, rvas):
 
 def _write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
 
 
 def _patch_index(root, fns):
@@ -210,14 +210,14 @@ def _patch_index(root, fns):
     path = Path(root) / build_index.INDEX
     if not path.is_file():
         return False
-    lines = path.read_text().splitlines(keepends=True)
+    lines = path.read_text(encoding='utf-8').splitlines(keepends=True)
     for fn in fns:
         key = f'| `{fn["build_id"]}` / `0x{fn["rva"]:x}` / {fn["size"]} |'
         hits = [i for i, line in enumerate(lines) if key in line]
         if len(hits) != 1:
             raise ValueError(f'INDEX.md has {len(hits)} lines for {fn["id"]}')
         lines[hits[0]] = build_index.row(fn, Path(root))
-    path.write_text(''.join(lines))
+    path.write_text(''.join(lines), encoding='utf-8', newline='\n')
     return True
 
 
@@ -336,7 +336,7 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
             for name, render in (('docs/progress.svg', build_progress_svg.render),
                                  ('docs/progress-map.svg', build_progress_svg.render_map)):
                 if (root / 'data/scope.json').is_file():
-                    (root / name).write_text(render(root))
+                    (root / name).write_text(render(root), encoding='utf-8', newline='\n')
                     out['files'].append(name)
     # Records are committed as shards; the loose files written above were only the working copy.
     out['files'] = record_store.fold(root, out['files'])

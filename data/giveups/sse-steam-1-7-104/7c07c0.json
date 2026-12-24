@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7c07c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft: three cases through one inline filler",
+        "point type copies its coordinates one at a time",
+        "filler takes both points by value",
+        "plain point type, still passed by value",
+        "point type with its own copy constructor, filler takes references"
+      ],
+      "still_differs": "the draft has another length and fills the two points in another order of steps",
+      "suspected_cause": "the original point type and how it is passed",
+      "best_similarity": 38.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/7c07c0/1"
+      }
+    }
+  ]
+}

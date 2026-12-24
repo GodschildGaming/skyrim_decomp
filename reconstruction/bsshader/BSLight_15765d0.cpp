@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "BSLight_15765d0.h"
 
-// Attach a geometry shape to this light's geometry list and shader light data.
+// Attach a geometry shape to this light's geometry list and shader light data
 void BSLight::AttachGeometry(BSTriShape* a_geometry)
 {
     AutoMemContext memContext(0x1F);

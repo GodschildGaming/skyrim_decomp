@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa5a430",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "marshalling and the native call in one body, as the merged dispatchers have it",
+        "the native call split into a static helper, the form that closed the other members",
+        "ternary, early return, if/else and pointer forms of the string argument reader; parameter order of the helper"
+      ],
+      "still_differs": "the saved registers of the page index and the first string are exchanged; every instruction and its order agree",
+      "suspected_cause": "allocator tie between two values of equal use count when both arguments are strings",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x159d890",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "both operand orders of the comparison",
+        "the inverted condition",
+        "a local copy of one mode"
+      ],
+      "still_differs": "the comparison loads the other of the two globals first",
+      "suspected_cause": "the operand order follows the address order of the original globals",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

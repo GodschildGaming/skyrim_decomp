@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xcf28b0 Objcf28b0::operator++
 // CI hash: 0xcf28b0 ??EObjcf28b0@@QEAAAEAV0@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objcf28b0.h"
 Objcf28b0& Objcf28b0::operator++()
 {

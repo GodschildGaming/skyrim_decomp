@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x132590",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "name the instantiation symbol on the CI hash line",
+        "instantiate std::allocator construct instead of the traits version"
+      ],
+      "still_differs": "the draft is four bytes shorter; it does not keep its first argument on the stack",
+      "suspected_cause": "the template that instantiates this construct call",
+      "best_similarity": 81.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/132590/1"
+      }
+    }
+  ]
+}

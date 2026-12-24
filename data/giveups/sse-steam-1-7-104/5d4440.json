@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5d4440",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a trial copy of the visitor base with one more slot",
+        "register and loop layout variants, not logged one by one"
+      ],
+      "still_differs": "the draft saves one register fewer",
+      "suspected_cause": "the visitor base in the shared header lacks one slot, and the draft holds one value too few",
+      "best_similarity": 55.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/5d4440/2"
+      }
+    }
+  ]
+}

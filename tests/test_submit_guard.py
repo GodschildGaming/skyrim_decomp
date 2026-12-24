@@ -374,6 +374,30 @@ class SubmitGuardTests(unittest.TestCase):
         with self.assertRaisesRegex(contrib.Stop, 'GitHub allows'):
             contrib.updated_body(self.ctx, contrib.submission_body(small) + 'n' * 60000, contrib.submission_body(body))
 
+    def test_trivial_origin_findings_are_counted_only_when_the_description_is_too_long(self):
+        import claims
+        template = self.repo / '.github/PULL_REQUEST_TEMPLATE/function.md'
+        template.write_text(template.read_text() + '{{origin_findings}}\n')
+        args = contrib.parser().parse_args(['submit', '--drafted-by', 't'])
+        trivial = [f'A{i}::Get ~ some/repo@abc1234 src/a.cpp:{i} similarity 1.00 (trivial, same as community)'
+                   for i in range(900)]
+        fork = ['B::Get ~ other/fork@def5678 b.h:2 similarity 1.00 (trivial, same as community; same body as '
+                'some/repo, which the fork carries)']
+        similar = ['C::Run ~ some/repo@abc1234 src/c.cpp:9 similarity 0.90 (similar; header names it and the upstream '
+                   'file)']
+        row = dict(rva='0x1000', name='Synthetic::Function', result='pass', reason='ok', coverage=1, target_size=1,
+                   candidate_size=1, code_section_sha256='aa' * 32)
+        summaries = [self.summary(None, Path('t'), {'compiled': 'U.cpp', 'functions': [row]})[1]]
+        short = contrib.pr_body(self.ctx, {}, summaries, args, [], trivial[:3] + fork + similar, [7])
+        for line in trivial[:3] + fork + similar:
+            self.assertIn(f'- {line}', short)
+        body = contrib.pr_body(self.ctx, {}, summaries, args, [], trivial + fork + similar * 3, [7])
+        self.assertLess(len(body), claims.BODY_LIMIT)
+        self.assertNotIn('A0::Get', body)
+        self.assertEqual(body.count(similar[0]), 1)  # several units with the same finding
+        self.assertIn('901 trivial bodies', body)
+        self.assertIn('some/repo@abc1234 900, other/fork@def5678 1', body)
+
     def test_existing_functions_must_stay_in_updated_body(self):
         with self.assertRaisesRegex(contrib.Stop, 'repeat --task'):
             self.submit('toy-2')

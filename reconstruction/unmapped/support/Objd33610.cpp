@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xd33610 Objd33610::Functiond33610
 // CI hash: 0xd33610 ?Functiond33610@Objd33610@@QEAA_NXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objd33610.h"
 bool Objd33610::Functiond33610()
 {

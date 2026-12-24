@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x421550",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft",
+        "kept a running amount that grows each step; early return for level one or less",
+        "read the increase into a local before the loop",
+        "sum written as amount plus total; loop counts from the second level upward",
+        "step and add combined in one expression",
+        "running amount declared before the total",
+        "step written as an unsigned count from zero",
+        "total starts at zero and the base is added at the return",
+        "while loop with the step raised first",
+        "next amount computed into a local of the loop body",
+        "early return kept, increase local declared last",
+        "increase read before the base; main path nested under the level test"
+      ],
+      "still_differs": "same length; the draft adds its two partial sums in the other order",
+      "suspected_cause": "how the original accumulates the total",
+      "best_similarity": 96.8,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/421550/2"
+      }
+    }
+  ]
+}

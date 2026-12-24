@@ -1,7 +1,7 @@
 """pr_bot end to end: the real poll, process, review, hash-check and landing code against scripted outside worlds.
 
 Everything the bot reaches over a boundary is a script here: `gh` (a small in-memory GitHub), the CI hash job, the
-Codex and Claude reviewers, the compile host, bind.py and record.py. Git is real, against local bare repositories, so
+Codex reviewer, the compile host, bind.py and record.py. Git is real, against local bare repositories, so
 the squash, the record commit, the merge of main into a branch and the tree cleans behave as they do live. Only the
 stages that inspect source content (lints, leak scan, origin check) are stubbed. Every fixture is invented: unit names,
 hashes and RVAs are synthetic and no game byte appears anywhere.
@@ -32,7 +32,6 @@ REAL_RUN = subprocess.run  # captured before any test patches it, for the script
 IDENTITY = {'GIT_AUTHOR_NAME': 'fixture', 'GIT_AUTHOR_EMAIL': 'fixture@example.invalid',
             'GIT_COMMITTER_NAME': 'fixture', 'GIT_COMMITTER_EMAIL': 'fixture@example.invalid'}
 BUILD = 'sse-test'
-CLAUDE_NAME = Path(pr_bot.CLAUDE_BIN).name
 OLD = '2000-01-01T00:00:00Z'
 FUTURE = '2999-01-01T00:00:00Z'  # a run that started after any probe the bot requests
 
@@ -220,10 +219,10 @@ class FakeGitHub:
 
 
 class Reviewers:
-    """The Codex and Claude CLIs. Each outcome is 'ok', 'credits' (an account failure) or 'crash'."""
+    """The Codex CLI. Its outcome is 'ok', 'credits' (an account failure) or 'crash'."""
 
     def __init__(self):
-        self.codex = self.claude = 'ok'
+        self.codex = 'ok'
         self.calls = []
         self.verdict = 'approve'
 
@@ -235,13 +234,10 @@ class Reviewers:
     def handle(self, argv, input):
         tool = Path(str(argv[0])).name
         self.calls.append(tool)
-        outcome = self.codex if tool == 'codex' else self.claude
-        if outcome == 'ok':
-            body = self.text(input.decode())
-            if tool == 'codex':
-                Path(argv[argv.index('--output-last-message') + 1]).write_text(body)
-            return subprocess.CompletedProcess(argv, 0, b'' if tool == 'codex' else body.encode(), b'')
-        error = b'ERROR: you have run out of credits' if outcome == 'credits' else b'ERROR: the model crashed'
+        if self.codex == 'ok':
+            Path(argv[argv.index('--output-last-message') + 1]).write_text(self.text(input.decode()))
+            return subprocess.CompletedProcess(argv, 0, b'', b'')
+        error = b'ERROR: you have run out of credits' if self.codex == 'credits' else b'ERROR: the model crashed'
         return subprocess.CompletedProcess(argv, 1, b'', error)
 
 
@@ -385,7 +381,7 @@ class World:
         tool = Path(names[0]).name
         if tool == 'gh':
             return self.github.handle(names)
-        if tool in ('codex', CLAUDE_NAME):
+        if tool == 'codex':
             return self.reviewers.handle(names, kw.get('input') or b'')
         if tool.startswith('python') and any(n.endswith('bind.py') for n in names):
             return self.bind(names, kw)
@@ -596,6 +592,37 @@ class Replay(unittest.TestCase):
         return self.w.github.prs[number]['state'] == 'MERGED'
 
 
+class UpdateSelfTest(Replay):
+    """What pr_bot.self_test runs when an update has no open PR to try."""
+
+    def test_a_made_up_pr_goes_from_intake_to_merge(self):
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
+        log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(7), log)
+        self.assertEqual((len(self.w.compiled), len(self.w.recorded)), (1, 1), log)
+        self.assertTrue(self.w.reviewers.calls, log)
+
+
+class SelfTestCommandTests(unittest.TestCase):
+    """The real command, so outside Replay, whose world answers every subprocess."""
+
+    def test_the_self_test_passes_here_and_names_a_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            signing = Path(tmp) / 'gitconfig'  # as on a host whose operator signs commits
+            signing.write_text('[commit]\n\tgpgsign = true\n[gpg]\n\tprogram = no-such-program\n')
+            host = {'SR_BOT_LOGIN': 'somebody-else', 'GIT_CONFIG_GLOBAL': str(signing), 'PYTHONSAFEPATH': '1',
+                    'GH_TOKEN': 'made-up', 'GITHUB_TOKEN': 'made-up'}
+            with mock.patch.dict('os.environ', host), \
+                    mock.patch.object(pr_bot.subprocess, 'run', wraps=subprocess.run) as run:
+                self.assertIsNone(pr_bot.self_test())
+            self.assertFalse({'SR_BOT_LOGIN', 'GH_TOKEN', 'GITHUB_TOKEN'} & set(run.call_args.kwargs['env']))
+        with mock.patch.object(pr_bot, 'SELF_TEST', 'test_pr_bot_replay.NoSuchTest'):
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                self.assertIn('FAILED', pr_bot.self_test())
+            self.assertIn('NoSuchTest', err.getvalue())
+
+
 class ConcurrentPrTests(Replay):
     def test_the_pack_export_gets_a_timeout_that_grows_with_the_rows_and_its_own_process_group(self):
         tree = self.bot.tree
@@ -791,20 +818,19 @@ class ExportGroupTests(unittest.TestCase):
 
 
 class ReviewerTests(Replay):
-    def test_codex_out_of_credits_falls_back_to_sonnet_and_is_skipped_by_every_slot_afterwards(self):
+    def test_codex_out_of_credits_is_skipped_by_every_slot_and_the_prs_wait(self):
         self.w.reviewers.codex = 'credits'
         self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
         log = self.w.poll(self.bot)
-        self.assertTrue(self.merged(7), log)
-        self.assertEqual(self.w.state(self.bot, 7).get('reviewer'), pr_bot.CLAUDE_REVIEW_MODEL)
+        self.assertFalse(self.merged(7), log)
         self.assertIn('codex unavailable', log)
         self.w.make_pr(8, {unit_path(0x2000): unit(0x2000)})
         self.w.reviewers.calls.clear()
         self.w.poll(self.bot)
-        self.assertEqual(self.w.reviewers.calls, [CLAUDE_NAME])  # codex is paused for the whole bot
-        self.assertTrue(self.merged(8))
+        self.assertEqual(self.w.reviewers.calls, [])  # codex is paused for the whole bot
+        self.assertFalse(self.merged(8))
 
-    def test_a_codex_crash_that_is_not_an_account_problem_does_not_fall_back(self):
+    def test_a_codex_crash_that_is_not_an_account_problem_stops(self):
         self.w.reviewers.codex = 'crash'
         self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
         log = self.w.poll(self.bot)
@@ -812,14 +838,6 @@ class ReviewerTests(Replay):
         self.assertIn('codex failed (ERROR: the model crashed)', log)
         self.assertEqual(self.w.reviewers.calls, ['codex'])
         self.assertEqual(self.w.sticky(7), [])  # a bot fault is not shown as a finding
-
-    def test_both_reviewers_failing_is_retried_and_never_merges(self):
-        self.w.reviewers.codex = 'credits'
-        self.w.reviewers.claude = 'crash'
-        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
-        log = self.w.poll(self.bot, times=2)
-        self.assertFalse(self.merged(7))
-        self.assertEqual(log.count('claude failed'), 2)
 
     def test_a_review_cached_by_one_worker_thread_is_used_by_a_fresh_one(self):
         # The plain merge fails once with the head unchanged; the next tick runs on a new pool thread, whose
@@ -842,6 +860,7 @@ class ChunkedReviewTests(Replay):
     RVAS = list(range(0x1000, 0x1000 + 0x10 * 150, 0x10))
 
     def big_pr(self):
+        self.bot.config['review_chunk'] = 40
         self.w.make_pr(7, {unit_path(r): unit(r) for r in self.RVAS})
 
     def listed(self, prompt):
@@ -1141,6 +1160,27 @@ class MainMovesTests(Replay):
         self.assertTrue(self.merged(7), log)
         names = self.w.main_files()
         self.assertTrue({'reconstruction/fx/other.txt', unit_path(0x1000)} <= names)
+
+    def test_a_landing_that_loses_the_race_for_main_shows_each_of_its_parts(self):
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
+        run, lost = self.bot.run, []
+
+        def beaten_once(argv, *args, **kwargs):
+            if argv[:2] == ['git', 'push'] and argv[-1] == 'HEAD:main' and not lost:
+                lost.append(argv)
+                self.w.move_main({'reconstruction/fx/other.txt': 'moved\n'})
+            return run(argv, *args, **kwargs)
+        self.bot.run = beaten_once
+        meter = pr_bot.bot_status.WorkMeter(pr_bot.STEP_NAMES)
+        with mock.patch.object(pr_bot, 'WORK', meter):
+            log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(7), log)
+        steps = [step for _, step, _ in meter.steps]
+        self.assertEqual(steps[steps.index('land-wait'):],
+                         ['land-wait', 'land-merge', 'land-build', 'land-records', 'land-push',
+                          'land-again', 'land-records', 'land-push', 'finish', 'comment'])
+        self.assertIn('building the commit again because main moved 1x', meter.lines()[0])
+        self.assertLessEqual(set(steps), set(pr_bot.STEP_NAMES))
 
     def test_a_header_only_conflict_gets_main_merged_into_the_branch_and_the_new_head_lands(self):
         base_unit = unit(0x1000)
@@ -1549,11 +1589,27 @@ class HashYieldAndReportsTests(Replay):
         donor = self.bot.for_slot(1)
         report = donor.tree / f'.local/tasks/prbot-{tag}-0/attempts/001/0x1000/report.json'
         report.parent.mkdir(parents=True)
-        report.write_text('{}')
+        report.write_text('{"result": "pass"}')
         self.assertFalse(self.bot.reports_present(tag, {'4096': 'pass'}))
         self.assertTrue(self.bot.adopt_reports(tag, {'4096': 'pass'}))
         self.assertTrue(self.bot.reports_present(tag, {'4096': 'pass'}))
         self.assertTrue(report.exists())  # the donor keeps its copy
+
+    def test_passing_static_helper_reports_of_another_slot_replace_the_failed_ones_here(self):
+        # #4500: this slot's compare stopped before the static helpers, another slot's finished.
+        tag, verdict = '7-cccccccc', {'4096': 'pass'}
+        stale, grouped, passing = (tree / f'.local/tasks/{task}/attempts/001/0x1000/{name}.json' for tree, task, name in (
+            (self.bot.tree, f'prbot-{tag}-0', 'report'),
+            (self.bot.for_slot(1).tree, f'prbot-{tag}-0', 'grouped-report'),
+            (self.bot.for_slot(1).tree, f'prbot-{tag}-0-static-1000', 'report')))
+        for path, result in ((stale, 'fail'), (grouped, 'fail'), (passing, 'pass')):
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({'result': result}))
+        self.assertFalse(self.bot.reports_present(tag, verdict))
+        self.assertTrue(self.bot.adopt_reports(tag, verdict))
+        self.assertFalse(stale.exists())
+        report = self.bot.review_evidence(tag, [0x1000], {}, {}, {})[0x1000]['report']
+        self.assertEqual(json.loads(report.read_text()), {'result': 'pass'})
 
     def test_no_slot_holding_the_reports_means_no_adoption(self):
         self.assertFalse(self.bot.adopt_reports('7-dddddddd', {'4096': 'pass'}))
@@ -1956,6 +2012,9 @@ class StaleRejectionTests(Replay):
         self.assertEqual(self.w.compiled, [])
 
         new = self.w.bot(code_sha='b' * 40, max_functions=2)
+        self.w.poll(new)
+        self.assertFalse(self.merged(7))  # answered a moment ago: an update alone does not claim it again
+        self.w.state(new, 7).set('answered_at', time.time() - pr_bot.RECHECK_ANSWERED)
         log = self.w.poll(new)
         self.assertTrue(self.merged(7), log)
         self.assertIsNone(self.w.state(new, 7).get('rejected'))
@@ -2011,6 +2070,13 @@ class StaleBotFailureTests(Replay):
         state.set('summary', dict(blocked=None, verdicts={'0x1000': 'fail:host2'}))
         self.assertTrue(pr_bot.stale_bot_failure(state, 'a' * 40))
         self.assertFalse(pr_bot.settled(state, None, 'a' * 40))
+        for verdict, again in (('fail:host1', False), ('fail:host2', False), ('fail:precheck', False),
+                               ('fail:record', True), ('fail:missing', True)):  # an answer waits, a bot fault does not
+            state.set('summary', dict(blocked=None, verdicts={'0x1000': verdict}))
+            state.set('answered_at', time.time())
+            self.assertEqual(pr_bot.stale_bot_failure(state, 'a' * 40), again, verdict)
+            state.set('answered_at', time.time() - pr_bot.RECHECK_ANSWERED)
+            self.assertTrue(pr_bot.stale_bot_failure(state, 'a' * 40), verdict)
         self.assertTrue(pr_bot.settled(state, None, None))
 
     def test_a_review_rejection_or_a_merged_head_is_never_stale(self):
@@ -2224,7 +2290,7 @@ class DryRunTests(Replay):
         self.assertEqual(failures, 1, out)
         self.assertFalse(bot.replay_ran_nothing)
 
-    def test_a_replay_whose_sample_skipped_every_pr_fails_but_an_empty_one_passes(self):
+    def test_a_replay_whose_sample_skipped_every_pr_fails_and_an_empty_one_runs_the_self_test(self):
         bot = self.w.bot(dry_run=True)
 
         def sample(skips):
@@ -2232,11 +2298,22 @@ class DryRunTests(Replay):
                 skipped.extend(skips)
                 return []
             return run
-        for skips, expected in (([7, 8], 1), ([], 0)):
-            with self.subTest(skips=skips), mock.patch.object(pr_bot, 'dry_run_sample', sample(skips)):
+        for skips, problem, expected, runs in (([7, 8], None, 1, 0), ([], None, 0, 1), ([], 'broken', 1, 1)):
+            with self.subTest(skips=skips, problem=problem), \
+                    mock.patch.object(pr_bot, 'dry_run_sample', sample(skips)), \
+                    mock.patch.object(pr_bot, 'self_test', return_value=problem) as self_test:
                 out, err = io.StringIO(), io.StringIO()
                 with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
                     self.assertEqual(pr_bot.dry_run_open_prs(bot, sample_limit=5), expected, out.getvalue())
+                self.assertEqual(self_test.call_count, runs)
+                self.assertEqual(bot.replay_ran_nothing, bool(skips))  # only a skipped sample is tried again soon
+
+    def test_settled_prs_alone_do_not_approve_an_update(self):
+        settled, spend = dict(done=True), pr_bot.WouldSpend('review')
+        for outcomes, runs in (({1: settled, 2: dict(blocked='conflict')}, 1), ({1: settled, 2: spend}, 0)):
+            with self.subTest(outcomes=outcomes), mock.patch.object(pr_bot, 'self_test', return_value='broken') as self_test:
+                self.assertEqual(self.timed_replay(outcomes, 1)[0], runs)
+                self.assertEqual(self_test.call_count, runs)
 
     def timed_replay(self, outcomes, minutes, sample_limit=10, errors=(), unsampled=(), large=()):
         """(failures, PRs run, output) of a replay whose PRs each take `minutes`, under a one-hour limit."""

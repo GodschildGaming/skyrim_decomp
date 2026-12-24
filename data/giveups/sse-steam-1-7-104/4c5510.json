@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4c5510",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "cursor type with destructor, end() temporary, flag-driven skip",
+        "skip tests the flag first; end compared before the result",
+        "skip loop with the flag test at its end",
+        "skip loop leaving on the range end inside the body",
+        "range test first in the flag loop, with end compared before the result",
+        "flag loop as do-while leaving on the range end",
+        "integer flag in the skip loop"
+      ],
+      "still_differs": "the draft tests for a used entry at the head of the loop that skips empty ones",
+      "suspected_cause": "the engine hash table's own iterator",
+      "best_similarity": 88.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/4c5510/2"
+      }
+    }
+  ]
+}

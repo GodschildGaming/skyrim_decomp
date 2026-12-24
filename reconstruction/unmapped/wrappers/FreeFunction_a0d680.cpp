@@ -7,7 +7,7 @@
 // Functiona0d680, Hosta0d680, flags_c8, unk00: GUESS(low) STANDIN
 #include "FreeFunction_a0d680.h"
 
-// Checks whether bits 18-20 of the host flags field are neither 0 nor 5.
+// Checks whether bits 18-20 of the host flags field are neither 0 nor 5
 bool Functiona0d680(void*, void*, const Hosta0d680* a_host)
 {
     std::uint32_t masked = a_host->flags_c8 & 0x1c0000u;

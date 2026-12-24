@@ -6,7 +6,7 @@
 #include "GameFunctions_35e010.h"
 
 
-// The largest alpha a reference can be given.
+// The largest alpha a reference can be given
 constexpr float kMaxAlpha = 1.0f;
 
 // Added to the alpha when it is to apply at once instead of fading.

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x870fc0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "repeat node update using the shared class, flag chosen by the thread status",
+        "fast float recipe",
+        "zero written first in the delay test",
+        "each status arm ascends and returns on its own",
+        "return early while the delay has not passed"
+      ],
+      "still_differs": "the draft reads the delay once where the original reads it for each test",
+      "suspected_cause": "the inline timer type of the node",
+      "best_similarity": 60.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/870fc0/1"
+      }
+    }
+  ]
+}

@@ -717,7 +717,8 @@ def apply(root, data, new, target, prepared, tolerated, when, *, rebuild_index=T
     try:
         for _, fn, _, review in prepared:
             if review is not None:
-                (root / review_record_path(fn)).write_text(json.dumps(review, indent=2, sort_keys=True) + '\n')
+                (root / review_record_path(fn)).write_text(json.dumps(review, indent=2, sort_keys=True) + '\n',
+                                                              encoding='utf-8', newline='\n')
         try:
             for index, _, record, _ in prepared:
                 validate_review(new['functions'][index], record, root)

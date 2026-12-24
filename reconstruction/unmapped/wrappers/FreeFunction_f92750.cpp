@@ -7,7 +7,7 @@
 // Functionf92750, Vecf92750, Keyf92750, data, time0, val4: GUESS(low) STANDIN
 #include "FreeFunction_f92750.h"
 
-// Selects between two key 16-byte vectors using a step threshold of 1.0f.
+// Selects between two key 16-byte vectors using a step threshold of 1.0f
 void Functionf92750(float a_t, const Keyf92750* a_lo, const Keyf92750* a_hi, Vecf92750* a_out)
 {
     if (!(a_t >= 1.0f))

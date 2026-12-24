@@ -7,7 +7,7 @@
 // writes, takes and returns, the function is followed (the address may be a derived class's or shared code).
 // 0x44dae0 Obj44dae0::Function44dae0
 // CI hash: 0x44dae0 ?Function44dae0@Obj44dae0@@QEAAX_K@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj44dae0.h"
 
 void Obj44dae0::Function44dae0(std::uint64_t a_arg1)

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6f4b40",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "plain first draft from the listing",
+        "reshaped branches and loops after reading the candidate listing",
+        "pointer locals for the append slot, inline element helpers, other case and branch order",
+        "a round over several functions, logged together: shared append and erase templates, standard algorithms for the walks",
+        "handle-like element types, inline lookup members, range loop, other switch order"
+      ],
+      "still_differs": "the draft compiles to a counted loop, the original compares pointers",
+      "suspected_cause": "the original container's iteration form",
+      "best_similarity": 28.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/6f4b40/1"
+      }
+    }
+  ]
+}

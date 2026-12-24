@@ -248,8 +248,7 @@ def drop_duplicate_functions(text, rvas):
         tail = _mask(text[end:]).lstrip()
         if tail.startswith(('{', ',', 'catch')) or re.search(r'^\s*#', _mask(text[start:end]), re.M):
             return None
-        if text[end:end + 1] == '\n':
-            end += 1
+        end += next((len(ending) for ending in ('\r\n', '\n') if text.startswith(ending, end)), 0)
         text = text[:start] + text[end:]
     text = drop_claim_comments(text, rvas)
     if all_claims(text) != remaining:

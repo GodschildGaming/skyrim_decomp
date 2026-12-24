@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x123ca80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "find loop then inlined append",
+        "flag local then assign",
+        "signed index with -1"
+      ],
+      "still_differs": "the draft does not keep the not-found value in a register",
+      "suspected_cause": "the original search helper",
+      "best_similarity": 57.27,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

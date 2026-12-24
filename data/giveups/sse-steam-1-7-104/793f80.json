@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x793f80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft of a quicksort partition step",
+        "moved the two-sided scan into an inline helper that returns where the ends meet",
+        "carried over the closest shape from the 0x20-byte twin: endless scan loops keeping the tested pointer"
+      ],
+      "still_differs": "the draft is 16 bytes longer than the target",
+      "suspected_cause": "the container and swap helpers of the original partition step",
+      "best_similarity": 32.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/793f80/1"
+      }
+    }
+  ]
+}

@@ -56,7 +56,8 @@ for a split unit, or `FreeFunction_<rva>.cpp` for a free function, in an area fr
 private log, `<private store>/contrib/timings/compare.jsonl`; `python3 tools/phase_timer.py <log> compare`
 shows median and p90 per phase.
 
-Claims lapse 24 hours after your last activity; an open PR holds its functions until it is merged or closed. When
+Claims lapse 24 hours after your last activity, but not while an open PR of yours links them; an open PR holds its
+functions until it is merged or closed. When
 the bot's status leaves the PR waiting on you (it ends with a "Fix deadline" line), do what it asks within 24 hours
 (push a fix, or post the self-review or claim link it names) or the bot closes the PR and frees its functions.
 Bot-side failures never count. Details: docs/go.md, "Fix deadline".
@@ -91,7 +92,7 @@ skeleton's short header (below) and fill the `Code origin:` placeholder truthful
 including adaptations and sources. Community headers are
 hypotheses, not binary proof. Never write `asm`, `##`, `#pragma` (except `once`), byte arrays or
 `\x` strings, and never edit verifier inputs, tools, flags or another unit to force a pass. The one exception for
-byte arrays is a recorded lookup table of an MIT library (`PROVENANCE.md`, "Library lookup tables").
+byte arrays is a recorded lookup table of a recorded library (`PROVENANCE.md`, "Library lookup tables").
 Source of an open-source library in the game may be used under its label and notice line; `PROVENANCE.md` lists the
 recorded libraries and says how to add one with a permissive licence.
 
@@ -230,6 +231,11 @@ destructors and their adjustor thunks, and overrides named for their base class.
   line `compare` prints. Both are read by every host; `bind-hints.json` stays on your machine.
 - A thread-local: name the variable `..._tls_0x<offset>` (or a local `tls:` hint).
 
+A stand-in name that ends in `_<rva>` (`Helper_1a2b30`) should give the RVA of the helper itself in the
+pinned build, not of its caller and not an address from another build. `bind` does not read the name, so
+`compare` and `preflight` print a `name advisory` line when the ending is another known function than the
+bound one. It changes no verdict; check which function the source means.
+
 ## Static initialisers and teardowns
 
 `./sr sheet <rva>` says when the table marks a function as a compiler-made static initialiser (`??__E<global>@@YAXXZ`)
@@ -307,8 +313,8 @@ The table below is generated from `tools/verdicts.py`.
 | `held` | The whole PR was held (a leak finding or a regression of an accepted function); this function was not judged. | none | Read the message above the table, fix what it names and push. |
 <!-- verdicts:end -->
 
-The comment's own lines under "Not accepted yet" keep their wording; the table adds the verdict, the strike
-effect and the next step. A PR held before any compile for an R38-R40 finding says the same for `refused_rules`.
+The comment says each reason, finding and verdict once. The lines under "Not accepted yet" give the reasons and
+list the functions each one applies to; the table adds the verdict, the strike effect and the next step. A PR held before any compile for an R38-R40 finding says the same for `refused_rules`.
 
 ## Recommended: CrashLogger PDB names
 

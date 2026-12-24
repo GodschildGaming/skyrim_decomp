@@ -1,0 +1,6 @@
+// Source exposure: mixed (the pinned image listing; through BSFixedString.h, CommonLibSSE-NG declarations, community declarations).
+// Code origin: adapted from the merged unit of the teardown of the same global, 0x178af40 (reconstruction/unmapped/support/Obj178af40.cpp).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Obj178af40, g_unk31e7798: GUESS(low) STANDIN; declared by the merged header below, the owner of the string is unknown
+#pragma once
+#include "Obj178af40.h"

@@ -130,6 +130,20 @@ def updated(row):
     return row.get('updated_at') or row.get('updatedAt') or row.get('submitted_at') or row.get('created_at') or row.get('createdAt')
 
 
+def superseded(check, checks):
+    """Whether a cancelled run was replaced: a newer run of the same check exists for this head.
+
+    Real failures are never dropped, because two workflows may use the same job name."""
+    def started(row):
+        return stamp(row.get('started_at') or row.get('completed_at'))
+
+    def key(row):
+        return (row.get('app') or {}).get('id'), row['name']
+
+    return check['conclusion'] == 'cancelled' and any(
+        key(other) == key(check) and started(other) > started(check) for other in checks)
+
+
 def summarize(pr, me, head, committed, threads, reviews, comments, checks, statuses):
     """Unresolved threads and active change requests stay actionable after a reply or push."""
     replies = [updated(c) for c in comments + reviews + [c for t in threads for c in t['comments']]
@@ -178,7 +192,7 @@ def summarize(pr, me, head, committed, threads, reviews, comments, checks, statu
         issue_comments.append(dict(item, intake_bot=bot, needs_action=action))
     failures = []
     for check in checks:
-        if check.get('conclusion') in FAILED_CHECKS:
+        if check.get('conclusion') in FAILED_CHECKS and not superseded(check, checks):
             when = check.get('completed_at') or check.get('started_at')
             failures.append(dict(name=check['name'], state=check['conclusion'], url=check.get('html_url'),
                                  needs_action=True, **flags(when)))

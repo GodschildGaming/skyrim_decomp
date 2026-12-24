@@ -7,7 +7,7 @@
 
 // In third person, switches to first person when the third-person model is hidden, and otherwise shows or hides the
 // first-person model. Outside third person, switches to third person. Each case prints its message in console mode.
-// Always succeeds.
+// Always succeeds
 bool ConsoleFunctions::Show1stPerson(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR*, TESObjectREFR*, Script*,
                                      ScriptLocals*, double&, std::uint32_t&)
 {

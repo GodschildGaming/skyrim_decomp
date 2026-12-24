@@ -4,7 +4,8 @@
 // PackageCreator: EXE_RTTI; derives from IFormFactory
 // PackageCreator::CreateImpl: CRASHLOGGER_PDB(59818@2026.10.24); slot 1 of IFormFactory, which has the same name in the community header
 // TESPackage, TESForm, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
-// unk08, unk1B, unk20, a_size: GUESS(low)
+// IFormFactory::GetFormName, IFormFactory::GetFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk08, unk1B, unk20, a_size, kPackageFormType, UnregisterFormFactory: GUESS(low)
 #pragma once
 
 #include "../../bscore/MemoryManager.h"
@@ -44,5 +45,12 @@ static_assert(sizeof(TESPackage) == 0xe0, "the allocation size the factory reque
 class PackageCreator : public IFormFactory
 {
 public:
-    TESForm* CreateImpl() override;  // 01
+    static constexpr unsigned char kPackageFormType = 79;
+
+    // Takes this factory out of the table of form factories.
+    ~PackageCreator() override { UnregisterFormFactory(kPackageFormType); }  // 00
+    TESForm* CreateImpl() override;                                          // 01
+    // The next two are declared for the function table only.
+    const char* GetFormName() const override;    // 02
+    unsigned char GetFormType() const override;  // 03
 };

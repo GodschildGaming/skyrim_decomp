@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x29b780",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first full body: memory context, write lock, clear every used slot",
+        "lock moved into the table clear member; countdown decrements before testing the slot",
+        "memory context moved into the table clear member as well"
+      ],
+      "still_differs": "same length; the draft places three saved values in other stack slots",
+      "suspected_cause": "the scope of the lock guard and the memory context",
+      "best_similarity": 90.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/29b780/1"
+      }
+    }
+  ]
+}

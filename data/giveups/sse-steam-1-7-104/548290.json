@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x548290",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "max written as less-or-equal test",
+        "skip with continue instead of conditional assign",
+        "max written as greater-or-equal test",
+        "standard max",
+        "time chosen by a conditional expression",
+        "max through a helper taking references"
+      ],
+      "still_differs": "the draft computes a maximum without a branch and unrolls its loop differently",
+      "suspected_cause": "the draft's search loop and its comparison",
+      "best_similarity": 56.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/548290/2"
+      }
+    }
+  ]
+}

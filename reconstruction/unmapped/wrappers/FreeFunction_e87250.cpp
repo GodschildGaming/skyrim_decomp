@@ -7,7 +7,7 @@
 // Functione87250, Oute87250, x, y, z: GUESS(low) STANDIN
 #include "FreeFunction_e87250.h"
 
-// Truncates two floats to 16-bit signed integers and stores them with a 32-bit value into the output struct.
+// Truncates two floats to 16-bit signed integers and stores them with a 32-bit value into the output struct
 void Functione87250(void*, Oute87250* a_out, float a_x, float a_y, std::uint32_t a_z)
 {
     a_out->x = static_cast<std::int16_t>(a_x);

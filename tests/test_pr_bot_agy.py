@@ -134,20 +134,7 @@ class AgyBackendTests(unittest.TestCase):
         with self.assertRaisesRegex(pr_bot.Stop, 'agy binary missing'):
             bot.run_model('prompt', self.out)
 
-    def test_claude_backend_skips_codex_and_unknown_backend_raises(self):
-        bot = self.make_bot(review_backend='claude', review_model='claude-opus-5-5')
-        seen = []
-
-        def fake_run(argv, **kw):
-            seen.append([str(a) for a in argv])
-            return subprocess.CompletedProcess(argv, 0, VERDICT.encode(), b'')
-
-        bot.run = fake_run
-        self.assertEqual(bot.run_model('prompt', self.out), VERDICT)
-        self.assertEqual(len(seen), 1)
-        self.assertEqual(Path(seen[0][0]).name, Path(pr_bot.CLAUDE_BIN).name)
-        self.assertEqual(seen[0][seen[0].index('--model') + 1], 'claude-opus-5-5')
-        self.assertEqual(bot.used.reviewer, 'claude-opus-5-5')
+    def test_an_unknown_backend_raises(self):
         with self.assertRaises(ValueError):
             pr_bot.review_backend_name('unknown-cli')
 

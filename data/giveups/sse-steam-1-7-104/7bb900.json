@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7bb900",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "loop that placement-constructs elements clearing six dwords",
+        "two value-initialised 8-byte members between two dword members",
+        "middle members declared as four floats cleared to zero",
+        "middle members declared as a value-initialised array of four dwords",
+        "middle members as two small structs with their own clearing constructors",
+        "middle members as two zero-listed pairs of dwords"
+      ],
+      "still_differs": "the original clears the fields in other sizes than the draft",
+      "suspected_cause": "the member types of the constructed element",
+      "best_similarity": 44.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/7bb900/1"
+      }
+    }
+  ]
+}

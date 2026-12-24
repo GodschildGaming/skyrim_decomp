@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8193a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "scoped read lock around a find helper over each array",
+        "find helpers keep the hit in a local initialised to null",
+        "handle copied to a local before the search",
+        "arrays declared with the shared array header",
+        "element reference taken from the array data inside the loop",
+        "find helpers return from inside the loop, handle held in a local",
+        "loop condition also stops once a hit is found"
+      ],
+      "still_differs": "the draft keeps the count in a register, the original rereads it on every pass",
+      "suspected_cause": "an array accessor that was not found",
+      "best_similarity": 70.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/8193a0/1"
+      }
+    }
+  ]
+}

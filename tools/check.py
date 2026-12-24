@@ -578,12 +578,12 @@ def legacy_review_allowed(name, review):
     return (name, legacy_review_digest(review)) in _legacy_review_records()
 
 
-def naming_finding_problem(item):
+def naming_finding_problem(item, longest=MAX_NAMING_FINDING_LEN):
     """Why one naming finding may not be published, or None (docs/verification.md, Reviewer record)."""
     if not isinstance(item, str) or not item.strip():
         return 'a naming finding must be a non-empty string'
-    if len(item) > MAX_NAMING_FINDING_LEN:
-        return f'a naming finding is longer than {MAX_NAMING_FINDING_LEN} characters'
+    if len(item) > longest:
+        return f'a naming finding is longer than {longest} characters'
     if not all(' ' <= c <= '~' for c in item):
         return 'a naming finding must be one line of printable ASCII'
     for pattern, what in NAMING_FINDING_BANNED:

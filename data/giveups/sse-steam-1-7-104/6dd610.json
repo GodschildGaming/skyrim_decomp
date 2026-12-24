@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6dd610",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "switch on the form type with a shared hand-choice tail; component overrides declared",
+        "a spell slot that is not a hand slot is cleared before the common test",
+        "cases ordered default, armour, spell, scroll, weapon, with the spell falling into the hand choice",
+        "hand choice moved into a small helper used by the spell and scroll cases",
+        "armour case rejects first, then returns the left hand"
+      ],
+      "still_differs": "the case and return blocks come in another order",
+      "suspected_cause": "the original switch layout and its fall-through",
+      "best_similarity": 70.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/6dd610/1"
+      }
+    }
+  ]
+}

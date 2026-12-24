@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x173bd40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "declared a namespace-scope static std::vector of eight-byte pointers and compared its generated exit function with the default recipe"
+      ],
+      "still_differs": "Our draft has the right length but first differs 15 bytes in, and the comparison counts no matching bytes after that point.",
+      "suspected_cause": "Unproven: a standard library or toolset version other than the default recipe's. No other recipe was tried.",
+      "best_similarity": 10.78,
+      "similarity_basis": "matching code bytes before the first difference, 11 of 102",
+      "model": "claude-opus-5-6",
+      "harness": "Claude Code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/173bd40/1"
+      }
+    }
+  ]
+}

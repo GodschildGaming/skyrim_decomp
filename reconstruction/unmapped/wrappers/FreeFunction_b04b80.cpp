@@ -7,7 +7,7 @@
 // Functionb04b80, Hostb04b80, idxc0, g_descb04b80, unk00, Calleeaa6a60: GUESS(low) STANDIN
 #include "FreeFunction_b04b80.h"
 
-// Forwards a non-negative host index with a global descriptor and count 1 to the callee.
+// Forwards a non-negative host index with a global descriptor and count 1 to the callee
 void Functionb04b80(const Hostb04b80* a_host, void* a_target)
 {
     std::int32_t index = a_host->idxc0;

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x95f580",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "register and loop layout variants, not logged one by one"
+      ],
+      "still_differs": "register choice in the search and when the count is loaded",
+      "suspected_cause": "the engine array's own find and erase helpers",
+      "best_similarity": 64.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/95f580/2"
+      }
+    }
+  ]
+}

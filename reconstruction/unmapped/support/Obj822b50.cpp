@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x822b50 Obj822b50::operator++
 // CI hash: 0x822b50 ??EObj822b50@@QEAAAEAV0@XZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obj822b50.h"
 Obj822b50& Obj822b50::operator++()
 {

@@ -196,6 +196,59 @@ void Thing::Different() { Compute(); }
         self.assertTrue(co.declared('// Same\n// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/a.cpp:3',
                                     'momusdigital/f4_decomp', 'src/f4global/a.cpp', 'Same'))
 
+    # A unit adapted from the library's own source, which a sibling holds a copy of outside its CC0 licence.
+    LIBRARY_LABEL = '// Same: COMMUNITY(pnggroup/libpng@413ed282, Libpng)\n'
+    LIBRARY_HEADER = ('// Adapted bodies: Thing::Same, from pnggroup/libpng@413ed282 png.c (Libpng)\n'
+                      '// Resemblance: the origin check reports Same (src/vs2010/a.c:2) as similar to '
+                      'momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; that file was '
+                      'not opened while drafting and nothing was adapted from it.\n')
+
+    def test_a_library_copy_outside_cc0_is_declared_as_a_resemblance(self):
+        f4, path = 'momusdigital/f4_decomp', 'src/vs2010/a.c'
+        full = self.LIBRARY_HEADER + self.LIBRARY_LABEL
+        self.assertTrue(co.declared(full, f4, path, 'Same'))
+        self.assertTrue(co.declared_not_opened(full, path, 'Same'))
+        for what, old, new in (
+                ('no line number', 'a.c:2', 'a.c'), ('another file', 'a.c:2', 'b.c:2'), ('no revision', '@ac7151ed', ''),
+                ('another revision', '@ac7151ed', '@deadbeef'), ('another function', 'reports Same', 'reports Other'),
+                ('the file was read', 'not opened while drafting and nothing was adapted from it', 'read'),
+                ('says only not adapted', 'not opened while drafting and nothing was adapted from it', 'not adapted'),
+                ('no library label', self.LIBRARY_LABEL, ''), ('label on another name', '// Same: COMMUNITY', '// Other: COMMUNITY'),
+                ('label of a source of names', 'COMMUNITY(pnggroup/libpng@413ed282, Libpng)',
+                 'COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)'),
+                ('label of a library without a record', 'pnggroup/libpng@413ed282, Libpng)\n', 'someone/otherlib@413ed282, MIT)\n')):
+            with self.subTest(what=what):
+                self.assertIn(old, full)
+                self.assertFalse(co.declared(full.replace(old, new), f4, path, 'Same'))
+        adapted = '// Adapted bodies: Same, from momusdigital/f4_decomp@ac7151ed src/vs2010/a.c:2.\n'
+        line = '// Sibling source: {} resembles Same (not opened while drafting; nothing was adapted from it; CC0-1.0).\n'
+        for what, header in (
+                ('only another source was not opened', adapted + line.format('momusdigital/fnv_decomp@2b07cb3e src/b.cpp:3')),
+                ('another paragraph denies', adapted + '//\n// The FNV copy was not opened.\n'),
+                ('another list item denies', adapted.replace('.\n', '\n') + '// - Other was not opened.\n'),
+                ('the line the lint refuses', line.format('momusdigital/f4_decomp@ac7151ed src/vs2010/a.c'))):
+            with self.subTest(what=what):
+                self.assertFalse(co.declared(header + self.LIBRARY_LABEL, f4, path, 'Same'))
+        # A path that a `Sibling source:` line may cite still needs that line, in the same words or others.
+        for repo, other in ((f4, 'src/f4global/a.c'), ('momusdigital/f3_decomp', path)):
+            with self.subTest(repo=repo, path=other):
+                self.assertFalse(co.declared(full.replace(path, other).replace(f4, repo), repo, other, 'Same'))
+
+    def test_a_declared_library_copy_stays_in_the_report(self):
+        (self.root / 'f4/src/vs2010').mkdir(parents=True)
+        (self.root / 'f4/src/vs2010/a.c').write_text((self.root / 'ng/src/Thing.cpp').read_text())
+        clones = [co.Clone('momusdigital/f4_decomp', self.root / 'f4', 'CC0-1.0', ('src',), None)]
+        self.write(self.LIBRARY_HEADER)
+        header = self.unit.with_suffix('.h')
+        for label, declared in (('', False), (self.LIBRARY_LABEL, True)):  # a label may stand on the declaration
+            with self.subTest(label=label):
+                header.write_text(f'struct Thing\n{{\n    {label}    bool Same(Thing* other);\n}};\n')
+                hits = co.check_unit([header, self.unit], clones, root=self.root)
+                same = next(h for h in hits if h['function'] == 'Thing::Same')
+                self.assertEqual((same['declared'], same['not_opened']), (declared, declared))
+                self.assertIn('declares it not opened' if declared else 'does NOT name it', co.describe(same))
+                self.assertIn('library code outside the CC0 licence', co.describe(same))
+
     def test_every_tool_knows_the_same_public_siblings_at_the_same_pins(self):
         import check_labels
         import contrib

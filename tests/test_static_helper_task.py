@@ -359,6 +359,10 @@ class BotHelperCompareTests(replay.Replay):
     """The bot compares a hinted helper as its own one-function internal task and keeps the unit's other functions."""
 
     def compare(self, retry_passes):
+        # Never this machine's runners config; its lookup runs git through the faked subprocess.run.
+        patched = mock.patch('runners.for_attempt', return_value=None)
+        patched.start()
+        self.addCleanup(patched.stop)
         cpp, tag = replay.unit_path(0x1000), '7-abcdef14'
         tree = self.bot.tree
         (tree / cpp).parent.mkdir(parents=True, exist_ok=True)

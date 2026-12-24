@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x65fc10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "partition as two guarded inner loops around a swap, pivot held by reference",
+        "comparator changed to a boolean less-than test on the keys",
+        "single loop choosing between lowering the top, raising the bottom and swapping",
+        "inner scans test and step inside the loop condition, swap guarded by a bounds test",
+        "boolean less-than comparator with the loop-condition scans",
+        "comparator is less-or-equal; final exchange indexes the first position again",
+        "one loop that lowers the top, raises the bottom or exchanges",
+        "two inner scans that leave the outer loop when the ends meet; top scan tests the bottom position against the lowered top",
+        "guarded inner scans with the corrected comparator; exchange helper takes the array and two positions",
+        "standard library exchange; final position kept in its own local; separate scan positions, parameters unchanged",
+        "exchange helper saves the second element, higher position passed first",
+        "final exchange through a helper taking two positions; comparator by reference with separate scan positions"
+      ],
+      "still_differs": "same length; registers differ in the two exchanges",
+      "suspected_cause": "the swap helper of the original sort",
+      "best_similarity": 78.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/65fc10/1"
+      }
+    }
+  ]
+}

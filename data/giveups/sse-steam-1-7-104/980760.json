@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x980760",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "register and loop layout variants, not logged one by one"
+      ],
+      "still_differs": "the draft's loop is laid out with its test at the end",
+      "suspected_cause": "an inline iteration helper",
+      "best_similarity": 86.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/980760/2"
+      }
+    }
+  ]
+}

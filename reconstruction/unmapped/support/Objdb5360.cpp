@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xdb5360 Objdb5360::Functiondb5360
 // CI hash: 0xdb5360 ?Functiondb5360@Objdb5360@@QEAA_NXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objdb5360.h"
 bool Objdb5360::Functiondb5360()
 {

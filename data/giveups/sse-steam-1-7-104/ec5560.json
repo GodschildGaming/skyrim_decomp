@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xec5560",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "flag set false then true",
+        "assign in both branches",
+        "reset helper",
+        "byte-typed flags",
+        "branches plus byte flags",
+        "a scoped lock with early returns",
+        "a scoped lock that tests its pointer on exit",
+        "the result assigned in both branches without a lock class"
+      ],
+      "still_differs": "the draft clears the result before it takes the lock",
+      "suspected_cause": "the original lock class and how it is inlined",
+      "best_similarity": 64.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/ec5560/2"
+      }
+    }
+  ]
+}

@@ -98,6 +98,11 @@ class PrecheckTests(WorkDir):
         found = self.run_precheck(self.evidence(), findings=[('reconstruction/a/B.h', 'reconstruction/a/B.h: missing origin statement')])
         self.assertEqual(found, {0x10: ['reconstruction/a/B.h: missing origin statement']})
 
+    def test_a_hand_written_virtual_table_refuses_its_functions(self):
+        self.bot.vtable_image = lambda: 'image'
+        self.bot.hand_vtables = lambda image, closure, reports, sides: [f'B.cpp: {image} {len(reports)} {sorted(sides()[0])}']
+        self.assertEqual(self.run_precheck(self.evidence()), {0x10: ["B.cpp: image 1 ['reconstruction/a/B.cpp']"]})
+
     def test_an_undeclared_adapted_body_refuses_its_functions(self):
         hit = {'function': 'B::f', 'file': 'reconstruction/a/B.cpp', 'repo': 'x/ng', 'path': 'src/B.cpp',
                'trivial': False, 'declared': False, 'fork_of': None}
@@ -219,6 +224,17 @@ class PrecheckTests(WorkDir):
         self.assertIn('fix:', published)
         self.assertNotIn('fo4-private', published)
         self.assertNotIn('src/Secret', published)
+
+    def test_a_long_origin_finding_is_shown_in_full(self):
+        name = 'BGSGamebryoSequenceGenerator'
+        hit = {'function': f'{name}::{name}', 'file': f'reconstruction/gamebryo/nianimation/{name}_baf300.cpp',
+               'repo': 'momusdigital/f4_decomp', 'path': 'src/f4staging/f4blk_141710000_8_o2.cpp', 'trivial': False,
+               'declared': None, 'fork_of': None}
+        [(_, text)] = prereview.origin_problems([hit], {})
+        line = f'{hit["file"]}: {text}'
+        self.assertGreater(len(line), 300)
+        self.assertEqual(pr_bot.publishable_finding(line), line)
+        self.assertNotIn('0x90', pr_bot.publishable_finding(line + ' ' + ' '.join(['0x90'] * 8)))
 
     def test_withheld_origin_finding_points_to_operator_log_not_prereview(self):
         hit = {'function': 'B::f' + 'é', 'file': 'reconstruction/a/B.cpp', 'repo': 'fo4-private@1b765c70',
@@ -636,6 +652,21 @@ class AttemptTests(WorkDir):
                 bot.attempt(PR, now=5.0)
         self.assertIsNone(bot.attempt(PR, now=5.0))
         self.assertEqual((bot.runs, bot.comments), (3, []))
+
+    def test_a_paused_reviewer_holds_the_head_until_its_return_and_no_longer(self):
+        bot = self.bot_failing_with(pr_bot.ReviewerPaused('codex reviewer paused', 4000.0))
+        for now in (5.0, 4001.0, 4002.0, 4003.0):  # no doubling delay however often it repeats
+            with self.assertRaises(pr_bot.ReviewerPaused):
+                bot.attempt(PR, now=now)
+            self.assertEqual(pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'], 4000.0)
+        self.assertIsNone(bot.attempt(PR, now=3999.0))
+        self.assertEqual((bot.runs, bot.comments), (4, []))
+
+    def test_a_long_pause_holds_the_saved_head_no_longer_than_the_usual_cap(self):
+        bot = self.bot_failing_with(pr_bot.ReviewerPaused('codex reviewer paused', 20_000.0))
+        with self.assertRaises(pr_bot.ReviewerPaused):
+            bot.attempt(PR, now=5.0)
+        self.assertEqual(pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'], 5.0 + pr_bot.FAILURE_BACKOFF_CAP)
 
     def test_a_new_head_has_its_own_ledger_and_success_clears_it(self):
         bot = self.bot_failing_with(pr_bot.HostFailure('x'))
@@ -1359,6 +1390,26 @@ class PoolTests(WorkDir):
         self.assertFalse(pr_bot.slot_free(3, 3, load=0, cores=8))
         self.assertFalse(pr_bot.slot_free(2, 2, load=0, cores=8))
 
+    def test_without_a_load_average_the_third_slot_goes_by_the_cores_in_use(self):
+        with mock.patch.object(os, 'getloadavg', side_effect=OSError, create=True):
+            for share, free in ((0.0, True), (0.9, True), (0.95, False), (None, False)):
+                with self.subTest(share=share):
+                    self.assertEqual(pr_bot.slot_free(2, 3, cpu_share=lambda: share), free)
+            self.assertFalse(pr_bot.slot_free(2, 3, cpu_share=mock.Mock(side_effect=OSError)))
+
+    def test_the_cpu_share_covers_the_time_between_two_looks(self):
+        looks = iter([(100, 1000), (140, 1100), (141, 1200), (900, 9000), (950, 9100)])  # idle, total
+        now = iter([0, 2, 60, 62, 120, 1000, 1060])
+        share = pr_bot.CpuShare(read=lambda: next(looks), clock=lambda: next(now))
+        seen = [share() for _ in range(7)]
+        self.assertEqual([None if value is None else round(value, 2) for value in seen],
+                         [None, None, 0.6, 0.6, 0.99, None, 0.5])
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Windows only')
+    def test_windows_reports_its_processor_times(self):
+        idle, total = pr_bot.windows_cpu_times()
+        self.assertTrue(0 < idle < total)
+
     @mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'})
     def test_an_owner_pr_with_a_matched_merge_decision_lands_without_a_compile_slot(self):
         release, calls = threading.Event(), []
@@ -1489,6 +1540,35 @@ class PoolTests(WorkDir):
         self.assertEqual(held, [True])
         self.assertEqual(say_held, [False])
         self.assertFalse(bot.land_lock.locked())
+
+    def test_the_wait_for_a_turn_at_main_and_what_held_it_are_timed_apart(self):
+        bot, head = FakeBot(self.work), 'a' * 40
+        meter = pr_bot.bot_status.WorkMeter(pr_bot.STEP_NAMES)
+        progress = pr_bot.Progress(self.work, 7, head, say=lambda _line: None, meter=meter)
+        bot.progress_by_tag = {f'7-{head[:8]}': progress}
+        bot.step(7, head, 'land-wait')
+        self.assertIsNone(progress.entry)  # a PR that showed no step so far gets none
+        progress.begin('finish', 1)
+        stages = []
+
+        def land():
+            with bot.landing(7, head):
+                stages.append(progress.entry['stage'])
+        with mock.patch.object(pr_bot, 'WORK', meter):
+            with bot.holding('hold-rows'):
+                thread = threading.Thread(target=land)
+                thread.start()
+                deadline = time.monotonic() + 10
+                while progress.entry['stage'] != 'land-wait' and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                self.assertEqual((progress.entry['stage'], stages), ('land-wait', []))
+            thread.join(timeout=5)
+        self.assertEqual((stages, progress.entry['stage']), (['land-merge'], 'finish'))
+        self.assertEqual({step for _, step, _ in meter.steps}, {'finish', 'hold-rows', 'land-wait', 'land-merge'})
+        with self.assertRaises(ValueError), mock.patch.object(pr_bot, 'WORK', meter), bot.holding('hold-retry'):
+            raise ValueError
+        self.assertFalse(bot.land_lock.locked())
+        self.assertEqual(meter.steps[-1][1], 'hold-retry')
 
     def test_posting_a_non_merge_outcome_does_not_wait_on_land_lock(self):
         bot = FakeBot(self.work)

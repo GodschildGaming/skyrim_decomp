@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x65d160",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft: wait out the frame time, then advance the tick",
+        "test for at-least-a-frame and return early; scale before the difference",
+        "read the tick scale into a local before the timer call inside the wait loop",
+        "declare the scale and elapsed locals before the wait loop",
+        "one elapsed variable for the first test and the loop",
+        "pass the tick scale into the elapsed-time helper",
+        "helper returns elapsed ticks; scale applied by the caller",
+        "first test reads the scale after the timer, the loop passes it in"
+      ],
+      "still_differs": "the draft is five bytes longer; it reads the tick scale before the first timer call",
+      "suspected_cause": "the timer helper of the original",
+      "best_similarity": 70.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/65d160/1"
+      }
+    }
+  ]
+}

@@ -207,6 +207,28 @@ class BatchBuild(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError,'layout mismatch'):
                         batch.compile_batch(request,root,bindir,root/'layout')
 
+    def test_a_switch_is_confirmed_by_its_tables_too(self):
+        from pecoff import PeImage,Reloc,Section
+        import target_hashes
+        good,swapped=fx.switch_unit(),fx.switch_unit()
+        rels=swapped.sections[0][2];a,b=((fx.SWITCH_TABLE+at,label,fx.ADDR32NB) for at,label in ((0,'$LN2'),(4,'$LN3')))
+        rels[rels.index(a)],rels[rels.index(b)]=(a[0],b[1],a[2]),(b[0],a[1],b[2])
+        linked=Section(1,'.text',0,0,0,0,0,0,0);linked.relocs=[Reloc(0x08,0,fx.REL32)]
+        linked.data=PeImage(good.link({})).read(0x1200,len(fx.SWITCH_CODE),'synthetic function')[1]
+        target=dict(rva=0x1200,size=len(linked.data),extraction='linked-reference-inference',**target_hashes.section_hash(linked))
+        def confirm(blob):
+            unit=dict(task_id='test',unit='reconstruction/test/Test.cpp',recipe='reconstruction/recipes/test.json',
+                source_sha256='a'*64,recipe_sha256='b'*64,mac_content_sha256=c.content_digest(blob),mac_object_sha256='c'*64,
+                functions=[dict(rva=0x1200,size=len(linked.data),symbol=fx.SWITCH_FUNCTION)])
+            def compile_(ctx,tree,compiled,recipe,out,tool):
+                out.mkdir(parents=True);p=out/'candidate.obj';p.write_bytes(blob);return dict(object=p)
+            with tempfile.TemporaryDirectory() as tmp,patch.object(batch.target_hashes,'load_manifest',return_value={'functions':[target]}),\
+                    patch.object(batch.contrib,'compile_unit',side_effect=compile_):
+                return batch.compile_batch(dict(units=[unit]),Path(tmp),Path(tmp)/'a/b/c/d/e/f/g',Path(tmp)/'objects')
+        self.assertEqual(confirm(good.coff())[0]['result'],'hash-match')
+        with self.assertRaisesRegex(ValueError,'target hash/layout mismatch'):
+            confirm(swapped.coff())
+
     def test_private_identity_is_rejected_before_any_git_or_push(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);name='reconstruction/test/Test.cpp'

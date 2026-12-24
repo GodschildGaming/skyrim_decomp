@@ -4,7 +4,7 @@
 The bot's internal verdict codes (`matched`, `debt`, `fail:host1`, `fail:host2`, `fail:review`, `fail:precheck`,
 `fail:missing`, `fail:record`, `blocked`) say which stage stopped a function. This module names the
 outcome for the contributor and keeps one table of what it means: the sticky comment shows a row per
-function that was not accepted, and docs/contributor-card.md ("Verdicts") shows the same table
+verdict of the functions that were not accepted, and docs/contributor-card.md ("Verdicts") shows the same table
 (tests/test_verdicts.py keeps the two equal).
 
 A strike is recorded only by a maintainer, from a trusted CI hash report, for an explicit claim the
@@ -62,7 +62,6 @@ RULE_REFUSAL = re.compile(r'\b(R3[89]|R40)\b')
 RULE_ROW = re.compile(r'^\|\s*(R\d+)\s*\|', re.M)
 # Categories (pr_bot.host_category and the Mac host's own) that mean no byte comparison happened.
 NOTHING_COMPARED = frozenset({'unbound', 'include', 'compile'})
-SHOWN = 20
 MARKERS = ('<!-- verdicts:start -->', '<!-- verdicts:end -->')
 
 
@@ -131,27 +130,25 @@ def strike_text(kind, decision, rva):
     return 'none: ' + ', '.join(rules) + ' is newer than the PR\'s base, or its base could not be read'
 
 
-def table_lines(decision, shown=SHOWN):
-    """The verdict table for the functions that were not accepted; [] when every function was.
+def table_lines(decision):
+    """The verdict table for the functions that were not accepted, one row per verdict; [] when every function was.
 
     A matched function has nothing to say and a debt function is never named in the comment."""
-    rows = []
+    rows = {}
     for rva in sorted(decision.get('verdicts') or {}):
         kind = classify(decision, rva)
         if kind not in ('matched', 'debt'):
-            rows.append((rva, kind))
+            rows.setdefault((kind, strike_text(kind, decision, rva)), []).append(rva)
     if not rows:
         return []
     lines = ['Verdicts (what each one means and costs: docs/contributor-card.md, "Verdicts"):',
-             '', '| Function | Verdict | Strike | Next step |', '| --- | --- | --- | --- |']
-    for rva, kind in rows[:shown]:
-        lines.append(f'| 0x{rva:x} | `{kind}` | {strike_text(kind, decision, rva)} | {KINDS[kind][2]} |')
-    if len(rows) > shown:
-        counts = {}
-        for _rva, kind in rows[shown:]:
-            counts[kind] = counts.get(kind, 0) + 1
-        lines.append('| and ' + str(len(rows) - shown) + ' more | ' + ', '.join(f'`{k}` {n}' for k, n in sorted(counts.items()))
-                     + ' | see the kinds above | |')
+             '', '| Verdict | Functions | Strike | Next step |', '| --- | --- | --- | --- |']
+    for (kind, strike), rvas in rows.items():
+        # With one verdict for all of them the lines above the table already list the functions, except in a record
+        # hold, which names only the accepted ones.
+        listed = len(rows) == 1 and len(rvas) > 1 and decision.get('blocked') != 'record'
+        which = f'all {len(rvas)}' if listed else ', '.join(f'0x{r:x}' for r in rvas)
+        lines.append(f'| `{kind}` | {which} | {strike} | {KINDS[kind][2]} |')
     return lines
 
 

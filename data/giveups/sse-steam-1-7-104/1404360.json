@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1404360",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a ternary data accessor plus size minus one",
+        "indexing the accessor result",
+        "an early return per storage kind",
+        "a biased base in the ternary"
+      ],
+      "still_differs": "the subtraction of one entry is folded into a different part of the address computation",
+      "suspected_cause": "the original steps back from an end iterator of the small array class",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

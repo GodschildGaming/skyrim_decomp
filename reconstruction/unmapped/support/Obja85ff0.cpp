@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xa85ff0 Obja85ff0::Functiona85ff0
 // CI hash: 0xa85ff0 ?Functiona85ff0@Obja85ff0@@QEBAPEAXXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Obja85ff0.h"
 void* Obja85ff0::Functiona85ff0() const
 {

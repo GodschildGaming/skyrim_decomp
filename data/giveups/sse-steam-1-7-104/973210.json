@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x973210",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "register and loop layout variants, not logged one by one"
+      ],
+      "still_differs": "one register, which holds the returned index",
+      "suspected_cause": "how the append helper returns its index",
+      "best_similarity": 91.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/973210/2"
+      }
+    }
+  ]
+}

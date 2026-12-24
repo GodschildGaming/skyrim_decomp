@@ -48,7 +48,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fo4_verbatim  # noqa: E402
-from lint_reconstruction import LABEL_LINE, label_grammar_applies, SIBLING_HEADER, SIBLING_SOURCES, SIBLING_LEGACY_PINS, SIBLING_ID  # noqa: E402
+from lint_reconstruction import LABEL_LINE, label_grammar_applies, SIBLING_HEADER, SIBLING_SOURCES, SIBLING_LEGACY_PINS, SIBLING_ID, REVISION  # noqa: E402
 from build_fnv_index import split_symbol  # noqa: E402
 import pdb_types  # noqa: E402
 
@@ -69,7 +69,7 @@ SIBLING_DIRS = ('include',)
 NAME_LISTS = ('skyrimae.rename',)
 UNITS_LIST = 'build/units.json'
 UNITS_DIR = 'build/units'  # f4_decomp splits the same list over numbered files here
-COMMUNITY = re.compile(r'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{7,40}), [^)]*\)')
+COMMUNITY = re.compile(rf'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@({REVISION}), [^)]*\)')
 SIBLING = re.compile(rf'SIBLING\(({SIBLING_ID})@([0-9a-f]{{7,40}}), [^)]*\)')
 NAME = re.compile(r'~?[A-Za-z_]\w*(?:::~?[A-Za-z_]\w*)*')
 IDENT = re.compile(r'[A-Za-z_]\w*')

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xebb760",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "count check as ternary helper",
+        "if form in helper",
+        "pointer arithmetic, const pointer",
+        "compare operands swapped",
+        "helper with bool and out pointer",
+        "64-bit helper index",
+        "early return null in helper"
+      ],
+      "still_differs": "two registers are swapped and nothing else",
+      "suspected_cause": "the original loop form or entry type",
+      "best_similarity": 69.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/ebb760/2"
+      }
+    }
+  ]
+}

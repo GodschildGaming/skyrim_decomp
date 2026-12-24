@@ -175,3 +175,21 @@ jobs:
         env:
           SHARD_COUNT: ${{ strategy.job-total }}
           SHARD_WORKERS: ${{ github.event_name == 'push' && '2' || '3' }}
+  # The PR bot also runs on Windows, where text encodings, line ends, time limits and the length of a command line
+  # differ. Its first evening there broke main; these are its own tests on that system.
+  # Pull requests only: the bots stop merging while this workflow is red on main.
+  windows-bot:
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.code == 'true'
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.13'
+      - run: >-
+          python tools/test_suite.py --jobs 4
+          --only test_pr_bot --only test_bot_ --only test_bounded_run --only test_record

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x213d70",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "table driven percentage with a form type switch for the interior test",
+        "list each reference form type as its own case",
+        "move the interior test into an inline method and index with a signed value",
+        "land case assigns false and breaks"
+      ],
+      "still_differs": "the draft merges the form type tests that the original keeps as separate cases",
+      "suspected_cause": "code in the land case that was folded away",
+      "best_similarity": 5.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/213d70/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x203fd0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "plain first draft from the listing",
+        "words swapped with a standard transform",
+        "swap loop in an inline source-to-destination helper",
+        "counted do-while with source and destination pointers",
+        "pointer-range swap loop"
+      ],
+      "still_differs": "the draft unrolls the byte swap of the words, the original keeps a loop",
+      "suspected_cause": "the original swap helper and its loop bound",
+      "best_similarity": 23.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/203fd0/1"
+      }
+    }
+  ]
+}

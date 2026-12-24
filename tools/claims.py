@@ -264,8 +264,20 @@ def git_json(root, ref='HEAD'):
     return progress_io.loads(p.stdout)
 
 
+def holds_claim(pull, raw):
+    """Whether `pull` is an open pull request of the claimant whose `Claim:` line links the claim issue `raw`."""
+    owners = [raw.get('user') or {}, *(raw.get('assignees') or [])]
+    login = ((pull.get('user') or {}).get('login') or '').casefold()
+    return ('pull_request' in pull and pull.get('state') == 'open' and bool(login)
+            and login in {(owner.get('login') or '').casefold() for owner in owners}
+            and raw.get('number') in linked_claims(pull.get('body')))
+
+
 def activity(api, repo, raw):
-    """Comments and linked PR activity also renew the containing claim."""
+    """Comments and linked PR activity also renew the containing claim.
+
+    A claim whose own open PR links it counts as active now: the PR may wait longer than CLAIM_LAPSE for its review,
+    and nothing else holds the functions of a PR without a claim block."""
     updated = raw.get('updated_at')
     renewals, ordinary = [], []
     if not (raw.get('comments') or raw.get('body')):
@@ -298,6 +310,8 @@ def activity(api, repo, raw):
             dates = [event.get('updated_at'), event.get('created_at')]
             if 'pull_request' in linked:
                 dates.append(linked.get('updated_at'))
+                if holds_claim(linked, raw):
+                    dates.append(datetime.now(timezone.utc).isoformat())
             ordinary.extend(filter(None, dates))
             for value in filter(None, dates):
                 if not updated or stamp(value) > stamp(updated):

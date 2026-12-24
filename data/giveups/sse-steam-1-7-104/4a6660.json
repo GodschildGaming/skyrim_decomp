@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4a6660",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "use the root include recipe for the shared headers",
+        "set the story event with a conditional expression",
+        "switch on the form type as a plain byte",
+        "cases listed in form type order",
+        "read the form type through a small accessor",
+        "leave early when there is no owning form"
+      ],
+      "still_differs": "the length agrees; only the register that holds the form type differs",
+      "suspected_cause": "the original order of the form type tests",
+      "best_similarity": 87.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/4a6660/1"
+      }
+    }
+  ]
+}

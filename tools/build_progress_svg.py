@@ -469,14 +469,14 @@ def main(argv=None):
     with memo_scope():
         pictures = ((OUTPUT, render()), (MAP_OUTPUT, render_map()))
     if args.check:
-        stale = [path.relative_to(ROOT) for path, svg in pictures if not path.exists() or path.read_text() != svg]
+        stale = [path.relative_to(ROOT) for path, svg in pictures if not path.exists() or path.read_text(encoding='utf-8') != svg]
         if stale:
             print(f'FAIL: {", ".join(map(str, stale))} out of date; run python3 tools/build_progress_svg.py', file=sys.stderr)
             return 1
         print('PASS: progress pictures are current')
         return 0
     for path, svg in pictures:
-        path.write_text(svg)
+        path.write_text(svg, encoding='utf-8', newline='\n')
         print(f'Wrote {path} ({len(svg.encode()):,} bytes)')
     return 0
 

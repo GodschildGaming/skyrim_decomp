@@ -39,19 +39,6 @@ def codex_failed(message):
                  {'type': 'turn.failed', 'error': {'message': message}})
 
 
-def claude_json(result=VERDICT, **extra):
-    event = {'type': 'result', 'subtype': 'success', 'is_error': False, 'result': result, 'total_cost_usd': 0.5,
-             'usage': {'input_tokens': 4, 'cache_creation_input_tokens': 100, 'cache_read_input_tokens': 900,
-                       'output_tokens': 50, 'output_tokens_details': {'thinking_tokens': 7}},
-             'modelUsage': {
-                 'synthetic-main': {'inputTokens': 4, 'cacheCreationInputTokens': 100, 'cacheReadInputTokens': 900,
-                                    'outputTokens': 50, 'thinkingTokens': 7},
-                 'synthetic-side': {'inputTokens': 20, 'cacheCreationInputTokens': 0, 'cacheReadInputTokens': 0,
-                                    'outputTokens': 6, 'thinkingTokens': 0}}}
-    event.update(extra)
-    return (json.dumps(event) + '\n').encode()
-
-
 class CodexParsing(unittest.TestCase):
     def test_json_events_give_every_count(self):
         usage, reason = pr_bot_usage.codex_usage(CODEX_JSON, b'')
@@ -76,39 +63,6 @@ class CodexParsing(unittest.TestCase):
         self.assertEqual(got, ['ERROR: older', 'ERROR: usage limit reached', 'ERROR: usage limit reached'])
 
 
-class ClaudeParsing(unittest.TestCase):
-    def test_the_reply_is_what_text_output_prints(self):
-        self.assertEqual(pr_bot_usage.claude_reply(claude_json()), (VERDICT + '\n', None))
-
-    def test_counts_sum_every_model_and_input_includes_the_cache(self):
-        usage, cost, reason = pr_bot_usage.claude_usage(claude_json())
-        self.assertEqual(usage, {'input_tokens': 1024, 'cached_input_tokens': 900, 'cache_write_input_tokens': 100,
-                                 'output_tokens': 56, 'reasoning_output_tokens': 7, 'total_tokens': 1080})
-        self.assertEqual((cost, reason), (0.5, None))
-
-    def test_usage_is_read_when_there_is_no_per_model_table(self):
-        usage, _, _ = pr_bot_usage.claude_usage(claude_json(modelUsage={}))
-        self.assertEqual((usage['input_tokens'], usage['total_tokens']), (1004, 1054))
-
-    def test_a_verbose_list_and_a_leading_notice_are_understood(self):
-        as_list = json.dumps([{'type': 'system'}, json.loads(claude_json())]).encode()
-        for stdout in (as_list, b'Notice: synthetic\n' + claude_json()):
-            self.assertEqual(pr_bot_usage.claude_reply(stdout), (VERDICT + '\n', None))
-
-    def test_output_that_is_not_a_result_object_passes_through(self):
-        review = b'{"functions": {"0x10": {"verdict": "approve"}}}\n'
-        for stdout in (b'plain text\n', review, b'{broken', b''):
-            self.assertEqual(pr_bot_usage.claude_reply(stdout), (stdout.decode(), None))
-            usage, _, reason = pr_bot_usage.claude_usage(stdout)
-            self.assertEqual((usage['total_tokens'], reason), (None, 'claude output is not a JSON result'))
-
-    def test_a_reported_error_is_a_failure(self):
-        self.assertEqual(pr_bot_usage.claude_reply(claude_json('Not logged in', is_error=True)),
-                         (None, 'Not logged in'))
-        self.assertEqual(pr_bot_usage.claude_reply(claude_json(None, subtype='error_max_turns')),
-                         (None, 'error_max_turns'))
-
-
 class BotCalls(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -118,7 +72,6 @@ class BotCalls(unittest.TestCase):
         self.bot.tree = self.dir
         self.out = self.dir / f'pr7-{HEAD}-c2.txt'
         self.codex = (0, CODEX_JSON, b'')
-        self.claude = (0, claude_json(), b'')
         self.agy = (0, lines({'event': 'result', 'result': {'status': 'SUCCESS', 'response': VERDICT}}), b'')
         self.argv = []
         self.kwargs = []
@@ -131,19 +84,12 @@ class BotCalls(unittest.TestCase):
         self.argv.append([str(a) for a in argv])
         self.kwargs.append(kw)
         name = Path(str(argv[0])).name
-        if name == 'codex':
-            if isinstance(self.codex, Exception):
-                raise self.codex
-            if self.codex[0] == 0:
-                self.out.write_text(VERDICT)
-            return subprocess.CompletedProcess(argv, *self.codex)
-        if name == Path(pr_bot.AGY_BIN).name:
-            if isinstance(self.agy, Exception):
-                raise self.agy
-            return subprocess.CompletedProcess(argv, *self.agy)
-        if isinstance(self.claude, Exception):
-            raise self.claude
-        return subprocess.CompletedProcess(argv, *self.claude)
+        answer = self.agy if name == Path(pr_bot.AGY_BIN).name else self.codex
+        if isinstance(answer, Exception):
+            raise answer
+        if name == 'codex' and answer[0] == 0:
+            self.out.write_text(VERDICT)
+        return subprocess.CompletedProcess(argv, *answer)
 
     def review(self):
         said = io.StringIO()
@@ -167,42 +113,19 @@ class BotCalls(unittest.TestCase):
         self.assertGreaterEqual(entry['wall_seconds'], 0)
         self.assertIn(f'usage: codex {pr_bot.REVIEW_MODEL} pr 7 chunk 2: 2070 tokens', said)
 
-    def test_an_account_error_reported_in_json_falls_back_and_both_calls_are_logged(self):
+    def test_an_account_error_reported_in_json_pauses_codex_and_is_logged(self):
         self.codex = (1, codex_failed('You have hit your usage limit.'), b'')
-        text, said = self.review()
-        self.assertEqual(text, VERDICT + '\n')
-        self.assertEqual(self.out.read_text(), VERDICT + '\n')
-        self.assertIn('codex unavailable (ERROR: You have hit your usage limit.)', said)
-        self.assertEqual(self.argv[1][self.argv[1].index('--output-format') + 1], 'json')
-        first, second = self.logged()
-        self.assertEqual((first['reviewer'], first['ok'], first['total_tokens']), ('codex', False, None))
-        self.assertEqual(first['reason'], 'exit 1; codex reported no usage')
-        self.assertEqual((second['reviewer'], second['ok'], second['total_tokens'], second['effort']),
-                         ('claude', True, 1080, None))
+        with self.assertRaisesRegex(pr_bot.ReviewerPaused, 'You have hit your usage limit'):
+            self.review()
+        (entry,) = self.logged()
+        self.assertEqual((entry['reviewer'], entry['ok'], entry['total_tokens']), ('codex', False, None))
+        self.assertEqual(entry['reason'], 'exit 1; codex reported no usage')
 
     def test_another_error_reported_in_json_stops(self):
         self.codex = (1, codex_failed('the model crashed'), b'')
         with self.assertRaisesRegex(pr_bot.Stop, r'codex failed \(ERROR: the model crashed\)'):
             self.review()
         self.assertEqual(len(self.argv), 1)
-
-    def test_a_claude_error_names_the_message_not_the_stderr_notice(self):
-        self.codex = FileNotFoundError('codex')
-        self.claude = (1, claude_json('invalid schema', is_error=True), b'Warning: synthetic notice\n')
-        with self.assertRaisesRegex(pr_bot.Stop, r'claude failed \(invalid schema\)'):
-            self.review()
-        (entry,) = self.logged()  # the missing codex binary never ran, so it is not a call
-        self.assertEqual((entry['reviewer'], entry['ok']), ('claude', False))
-        self.assertTrue(self.kwargs[0]['own_group'])
-
-    def test_a_claude_json_account_error_pauses_claude_and_records_reason_on_exit_zero(self):
-        self.codex = FileNotFoundError('codex')
-        self.claude = (0, claude_json('Not logged in', is_error=True), b'')
-        with self.assertRaisesRegex(pr_bot.Waiting, 'claude reviewer paused'):
-            self.review()
-        (entry,) = self.logged()
-        self.assertEqual((entry['reviewer'], entry['ok']), ('claude', False))
-        self.assertIn('Not logged in', entry['reason'])
 
     def test_an_agy_review_is_logged_with_or_without_usage(self):
         self.bot.config['review_backend'] = 'agy'
@@ -244,15 +167,14 @@ class BotCalls(unittest.TestCase):
         self.assertEqual(text, VERDICT)
         self.assertIn('call not recorded', said)
 
-    def test_a_timeout_is_logged_and_falls_back(self):
+    def test_a_timeout_is_logged(self):
         self.codex = subprocess.TimeoutExpired('codex', 1)
-        text, _ = self.review()
-        self.assertEqual(text, VERDICT + '\n')
-        first, second = self.logged()
-        self.assertEqual((first['reviewer'], first['ok'], first['total_tokens'], first['reason']),
+        with self.assertRaisesRegex(pr_bot.Waiting, 'timed out'):
+            self.review()
+        (entry,) = self.logged()
+        self.assertEqual((entry['reviewer'], entry['ok'], entry['total_tokens'], entry['reason']),
                          ('codex', False, None, 'timeout'))
-        self.assertEqual((second['reviewer'], second['ok'], second['total_tokens']), ('claude', True, 1080))
-        self.assertTrue(all(kw['own_group'] for kw in self.kwargs))
+        self.assertTrue(self.kwargs[0]['own_group'])
 
 
 class Meter(unittest.TestCase):

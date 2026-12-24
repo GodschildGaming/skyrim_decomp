@@ -64,6 +64,8 @@ Finding families:
 - `next --class REGEX --count 200` lists a class's open functions; template classes match by prefix.
 - `./sr facts 0x<rva>` and `start` print CrashLogger names, prototypes and layouts. Same-named
   functions across classes (`X::Create`, `X::~X`, `X::GetType`) are often one shape.
+- `./sr callers 0x<rva>` lists the functions that call or jump to a function directly, read from your own image.
+  Calls through a vtable or another pointer are not found.
 - Group your candidates by the callee they call and by outline. A family whose callees differ by
   member is still one family if your template varies the callee.
 - Before claiming, check which classes have a plain own header (`reconstruction/**/X.h`). A family

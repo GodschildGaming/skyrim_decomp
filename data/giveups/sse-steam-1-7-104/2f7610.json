@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2f7610",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "plain first draft from the listing",
+        "separate early returns",
+        "early returns with a while loop",
+        "match test written in the body with the result checked afterwards",
+        "named-match helper with the child index operator",
+        "result local to the non-null branch",
+        "match helper called through a local lambda"
+      ],
+      "still_differs": "the draft folds away a check of the visitor result that the original keeps, and shares its exits differently",
+      "suspected_cause": "the original visitor was written another way",
+      "best_similarity": 80.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/2f7610/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x39eab0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "plain first draft from the listing",
+        "construct each element by indexing instead of a moving pointer",
+        "construct through a pointer advanced in the placement new",
+        "placement construction in a loop that advances the pointer in its step",
+        "count parameter counted down in the loop",
+        "construct at element plus loop counter"
+      ],
+      "still_differs": "the length agrees; the element pointer and the loop counter sit in swapped registers",
+      "suspected_cause": "another loop or constructor spelling",
+      "best_similarity": 20.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/39eab0/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+// Source exposure: binary-analysis (the pinned image listing; merged unit unmapped/support/FreeFunction_1318050).
+// Code origin: adapted from the merged unit unmapped/support/FreeFunction_1318050 (0x1318050), with this function's own texts.
+// SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: the compared body, from its twin 0x1318050 (unmapped/support/FreeFunction_1318050.cpp)
+// 0x1589a80 Function1589a80
+// CI hash: 0x1589a80 ?Function1589a80@@YAPEBDH@Z
+#include "FreeFunction_1589a80.h"
+
+// Returns the name of a shader technique (0 or 1), or a reminder text for an unknown index.
+const char* Function1589a80(std::int32_t a_index)
+{
+    switch (a_index) {
+    case 0:
+        return g_text_1b4fa48;
+    case 1:
+        return g_text_1b41270;
+    default:
+        return g_text_1b4fa58;
+    }
+}

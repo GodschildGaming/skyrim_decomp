@@ -7,7 +7,7 @@
 
 #include <cstring>
 
-// The number of words the command reads.
+// The number of words the command reads
 constexpr std::uint32_t kArgumentCount = 3;
 
 // The size of each text buffer.

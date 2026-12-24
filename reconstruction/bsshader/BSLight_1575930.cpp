@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "BSLight_1575930.h"
 
-// Initialize a BSLight instance, its geometry fence list, frustum planes, and portal arrays.
+// Initialize a BSLight instance, its geometry fence list, frustum planes, and portal arrays
 BSLight::BSLight()
     : NiRefObject()
     , luminance(0.0f)

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6e3f40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "partition and quicksort over a scratch byte array",
+        "keys reached through the array each time",
+        "high scan compares the key against the pivot from the left side",
+        "keys compared through the ordering object",
+        "single scan loop with three branches",
+        "upper key bound to a reference before the swap",
+        "upper key bound to a reference before the swap, ordering object form"
+      ],
+      "still_differs": "two bytes shorter; one pointer calculation in the swap is missing",
+      "suspected_cause": "how the original indexes or swaps elements",
+      "best_similarity": 52.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/6e3f40/1"
+      }
+    }
+  ]
+}

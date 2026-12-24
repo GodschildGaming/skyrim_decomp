@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x387ed0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft: count leading known words, then append translations",
+        "hold the buffer size in a size_t local before the word loop",
+        "declare the result flag before the appended flag",
+        "appends go through a small helper taking a size_t",
+        "known-word count moved into an inline method returning the last index"
+      ],
+      "still_differs": "the draft is three bytes shorter; the original keeps a separate wide copy of the buffer size",
+      "suspected_cause": "the string helper the original appends with",
+      "best_similarity": 64.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/387ed0/1"
+      }
+    }
+  ]
+}

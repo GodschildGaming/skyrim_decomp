@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x825400",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "corrected the padding before the equipped-item array",
+        "kept the element block in a local inside the loop",
+        "early return for an empty list, then a bottom-tested loop",
+        "indexed the element block directly in a for loop",
+        "added an early return for an empty list before the for loop",
+        "nested the body under the item test instead of continue",
+        "indexed body with an early return and a bottom-tested loop"
+      ],
+      "still_differs": "the draft has another length; the loop over the equipped items differs",
+      "suspected_cause": "the original array iteration form",
+      "best_similarity": 38.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/825400/1"
+      }
+    }
+  ]
+}

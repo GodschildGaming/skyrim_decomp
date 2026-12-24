@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3b7f50",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "plain first draft from the listing",
+        "null check wraps the whole search",
+        "child search in its own inline member",
+        "search in the else branch of the equality test"
+      ],
+      "still_differs": "the original saves two registers only after the early exits",
+      "suspected_cause": "the source shape of the early exits",
+      "best_similarity": 51.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/3b7f50/1"
+      }
+    }
+  ]
+}

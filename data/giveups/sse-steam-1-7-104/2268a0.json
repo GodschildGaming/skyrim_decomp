@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2268a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "plain first draft from the listing",
+        "separate early returns",
+        "stop test returns from inside the loop",
+        "while loop over the children",
+        "early returns with a while loop",
+        "stop test breaks from inside the loop",
+        "return directly after the child loop",
+        "child loop in an inline helper that updates the result"
+      ],
+      "still_differs": "the original repeats the return block on each exit path, the draft merges them",
+      "suspected_cause": "how the original visitor loop leaves",
+      "best_similarity": 75.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/2268a0/1"
+      }
+    }
+  ]
+}

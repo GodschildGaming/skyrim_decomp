@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2b71c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "plain first draft from the listing",
+        "assign the raw pointer to the output",
+        "own counted pointer whose assignment compares before reading the old pointer",
+        "shared engine pointer header, assigned from the pointer",
+        "shared engine pointer header, assigned from the raw pointer",
+        "shared engine pointer header, pointer set to null explicitly",
+        "shared engine pointer header, early return shape with the texture set in a local",
+        "texture set reached through its interface pointer"
+      ],
+      "still_differs": "one load and one constant are set up in the other order, nothing else",
+      "suspected_cause": "how the original counted pointer assignment is written",
+      "best_similarity": 96.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/2b71c0/1"
+      }
+    }
+  ]
+}

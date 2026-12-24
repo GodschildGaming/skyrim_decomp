@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x79b210",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "erase helper over a reference holder array, clear when the count equals the size",
+        "release is a method of the counted object that deletes itself",
+        "holder releases through a local pointer",
+        "erase reads the element pointer once before the branch",
+        "name the index behind the removed range",
+        "sibling-shaped element destruction through the buffer accessor",
+        "erase steps written in the compared method itself",
+        "range end written as count plus index",
+        "element loop indexes from the first destroyed item",
+        "early return after clearing instead of an else"
+      ],
+      "still_differs": "same length; the index is in another saved register",
+      "suspected_cause": "a value that holds a register in the original",
+      "best_similarity": 91.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/79b210/1"
+      }
+    }
+  ]
+}

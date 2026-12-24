@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x196ee0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first full body: queued count under the read lock, then the task and manager counts",
+        "nested check with the task set held in a local",
+        "task count read through an inline size accessor"
+      ],
+      "still_differs": "the draft is two bytes shorter around the count checks",
+      "suspected_cause": "the original count accessors",
+      "best_similarity": 87.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/196ee0/1"
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// papyrus::Keyword::SendStoryEventAndWait, BGSStoryEventManager::GetSingleton, BGSStoryEventManager::AddEvent_Impl: CRASHLOGGER_PDB(59818@2026.10.24)
+// papyrus, papyrus::Keyword, papyrus::Keyword::SendStoryEvent, papyrus::Keyword::SendStoryEventAndWait, BGSStoryEventManager::GetSingleton, BGSStoryEventManager::AddEvent_Impl: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSStoryEventManager::AddEvent, BGSKeyword, BGSLocation, TESObjectREFR, Severity, Severity::kError, TypeInfo, TypeInfo::RawType, TypeInfo::RawType::kBool, a_type, Variable, Variable::varType, Variable::value, Variable::Cleanup: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; Variable::Cleanup is bound by position to 0x1491a00
 // VM: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use
 // VM::TraceStack, VM::ReturnFromLatent: GUESS(low); the CommonLibSSE-NG names of slots 02 and 2B of its IVirtualMachine
@@ -181,6 +181,7 @@ namespace papyrus
     class Keyword
     {
     public:
+        static void SendStoryEvent(VM* a_vm, std::uint32_t a_stackId, BGSKeyword* a_self, BGSLocation* a_location, TESObjectREFR* a_ref1, TESObjectREFR* a_ref2, std::int32_t a_value1, std::int32_t a_value2);
         static bool SendStoryEventAndWait(VM* a_vm, std::uint32_t a_stackId, BGSKeyword* a_self, BGSLocation* a_location, TESObjectREFR* a_ref1, TESObjectREFR* a_ref2, std::int32_t a_value1, std::int32_t a_value2);
     };
 }

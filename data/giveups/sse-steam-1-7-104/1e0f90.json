@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1e0f90",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft: merge loop with the shared array append",
+        "read the entry inside the inner loop instead of caching it first",
+        "inner test written as continue on mismatch",
+        "add a found flag that guards the append",
+        "cache the result buffer pointer before the inner loop"
+      ],
+      "still_differs": "same steps, but the draft keeps the size of the output array in a register where the original reads it again",
+      "suspected_cause": "the append form of the engine array used for the output",
+      "best_similarity": 59.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/1e0f90/1"
+      }
+    }
+  ]
+}

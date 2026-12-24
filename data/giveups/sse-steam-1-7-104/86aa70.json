@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x86aa70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "default recipe",
+        "fast float recipe",
+        "offset point"
+      ],
+      "still_differs": "the draft orders the float registers differently",
+      "suspected_cause": "the original velocity helper",
+      "best_similarity": 42.08,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

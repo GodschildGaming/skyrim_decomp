@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x44cb90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "name-map lookup with shared inline find helper",
+        "entries read through an element accessor inside the loop",
+        "leave the entry loop with a test at its top instead of in its condition",
+        "walk the entries with a pointer and stop in the loop condition",
+        "take both ends from the element accessor"
+      ],
+      "still_differs": "the entry pointer sits in another register; the draft is one byte longer",
+      "suspected_cause": "how the original walks the array",
+      "best_similarity": 20.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/44cb90/1"
+      }
+    }
+  ]
+}

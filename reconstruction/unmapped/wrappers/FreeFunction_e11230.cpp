@@ -7,7 +7,7 @@
 // Functione11230, Blocke11230, b0, b1, b2, b3: GUESS(low) STANDIN
 #include "FreeFunction_e11230.h"
 
-// Copies four consecutive bytes from source to destination.
+// Copies four consecutive bytes from source to destination
 void Functione11230(Blocke11230* a_dst, const Blocke11230* a_src)
 {
     a_dst->b0 = a_src->b0;

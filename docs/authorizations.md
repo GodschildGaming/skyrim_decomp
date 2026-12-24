@@ -94,6 +94,8 @@ Sonnet Reviewer decision (maintainer decision by awarebayes, 2026-11-22, recorde
 
 Claude 5.6 Reviewer decision (maintainer decision by Staff-Member, 2026-12-23, recorded by an Engineer; verbatim): "add the 5.6 family" and "5.5 should not be default. 5.6 is cheaper and better in every metric...". Scope: exactly `claude-sonnet-5-6`, with the scope `claude-sonnet-5-5` has above, and exactly `claude-opus-5-6`, with the scope of the Opus class. The 5.6 models are the defaults from now on, including `claude-sonnet-5-6` as the pr-bot's default and fallback Claude reviewer in place of `claude-sonnet-5-5`. The 5.5 models stay admitted; an operator chooses another model with `SR_REVIEW_MODEL`. Admitted WITHOUT a calibration, as Sonnet 5.5 was; no calibration pass or parity claim is made. The limits of the Sonnet decision above apply unchanged.
 
+Hand-written vtable set-up (maintainer decision by Staff-Member, 2026-12-24, recorded by an Engineer; verbatim): "Yes, reject it", in answer to "Make hand-written vtable setup a stated rejection in the reviewer checklist?". The contributor playbook already listed it under "What review rejects", but neither the Reviewer checklist nor the self-review brief named it, and reviews of the same functions disagreed. Scope: a plain store of a class's virtual table address into the object, in text a PR adds or changes. Units already on main are not reopened. The definition of a match is unchanged.
+
 Terra and Sol Engineer work on local analysis output (maintainer authorization by awarebayes, 2026-11-13, recorded by an Engineer). Verbatim: "ok lets build the generator i think its easy to do? Lets do it with gpt terra subagent? I am running out of my claude sub so lets use gpt terra instead of opus here more?" and "in this session"; the Sol substitution was also authorized by "you can use sol instead of opus fyi". Scope: Terra and Sol, through the maintainer's Codex subscription, may perform Engineer work in this session, including reading local analysis output and reconstructed source for tooling, generator work and integration. This is an exposure and Engineer-role authorization, not a Reviewer calibration or evidence of a match. Limits: nothing game-derived goes into tracked files under this authorization; private analysis stays under `.local/`, no game bytes or raw listings are published, and there is no change to what counts as a match. No Reviewer may review work it drafted, engineered or triaged. This does not grant paid compute or cloud game-data placement.
 
 Engineer role allocation (maintainer statements by awarebayes, 2026-11-13, supplied to the planning orchestrator and recorded by an Engineer): "you can use sol instead of opus fyi" and "lets also use sonnet 5 more for example for merging etc does not need opus". Scope: Opus remains the default Engineer, Sol is the Engineer under `claude-low`, and Sonnet may perform routine merging and integration. This records role allocation only; it grants no additional data exposure, compute or match acceptance.
@@ -437,8 +439,9 @@ Third-party skills import (PR #572, recorded by an Engineer). lemiur, author of 
 - It is another game built with Visual C++ 2012, so it is never evidence about the Skyrim binary: no layout, vtable slot, offset or address transfers without proof on the Skyrim target. The comparison, review and acceptance rules are unchanged.
 - Compiling it locally with the project's compiler to find leads is allowed; objects, indexes and lead lists stay under `.local/`.
 
-**Lookup tables of MIT libraries (maintainer decision by Staff-Member, 2026-12-23, given in chat and recorded here by an agent; it answers issue #4224).**
-- A unit may define a constant lookup table that an accepted MIT library has in its published source, under the four conditions in `PROVENANCE.md`, "Library lookup tables": accepted library with label and notice; values from the published source, never from the image; the library's form and name, used by compared code; defined once and shared.
+**Lookup tables of recorded libraries (maintainer decision by Staff-Member, 2026-12-23, given in chat and recorded here by an agent; it answers issue #4224).**
+- The decision was given for MIT libraries. Since the later decision of the same day that permissive libraries need no decision of their own (#4243), the agent that recorded it reads it as covering every library recorded in `PROVENANCE.md`; Staff-Member has not decided that separately, and a maintainer may change it.
+- A unit may define a constant lookup table that an accepted library has in its published source, under the four conditions in `PROVENANCE.md`, "Library lookup tables": accepted library with label and notice; values from the published source, never from the image; the library's form and name, used by compared code; defined once and shared.
 - The lint accepts such a list of bytes only when the whole table matches a recorded digest. Extracted game data stays forbidden (`LEGAL.md`). The comparison and acceptance rules are otherwise unchanged.
 
 **Values from shipped data files in findings (maintainer decision by awarebayes, 2026-11-24, recorded here by the orchestrator).**
@@ -455,3 +458,16 @@ Third-party skills import (PR #572, recorded by an Engineer). lemiur, author of 
 - **Gemini 4 Neon** (`gemini-4-neon-xhigh`, `gemini-4-neon-high`, `gemini-4-neon-medium`): admitted for any review (ordinary, delta and full) and for the strong duties (confirmation of non-Opus escalations, and reviews of comparator, validator, verifier and acceptance-rule changes).
 - **Gemini 4 Hydrogen** (`gemini-4-hydrogen-xhigh`, `gemini-4-hydrogen-high`, `gemini-4-hydrogen-medium`): admitted for ordinary, delta and full reviews (strong duties remain with Gemini 4 Neon, Sonnet, Sol or Opus).
 Admitted by maintainer decision WITHOUT a calibration, as Sol and Sonnet were; no calibration pass or parity claim is made. Limits: Reviewer independence is per run; nothing game-derived is published; and the deterministic two-host comparator evidence, validator, lint and definition of a match are unchanged.
+
+### gameswf and FaceGenBaseLibrary as sources (#4386, 2026-12-24)
+
+Decided 2026-12-24 by maintainer Staff-Member in
+[#4386](https://github.com/Mudcrab-Team/skyrim_decomp/issues/4386). The source of gameswf (public domain, Subversion
+r1714) and of FaceGenBaseLibrary (MIT, `b114073e`, `source/LibFgBase` only) may be read and adapted from. Both are an
+**exception to "in the target"** (the section on permissive libraries): neither library is shown to be in the image.
+
+- gameswf is related on its author's word only (his page calls Scaleform GFx a commercial fork), FaceGenBaseLibrary
+  only as a probable later rewrite. Neither is evidence about the target; only a byte match is acceptance.
+- For gameswf only files covered by the author's public domain dedication; a file with another notice or from someone
+  else is left out.
+- Scaleform's own SDK source stays forbidden, as does any other proprietary or leaked code.

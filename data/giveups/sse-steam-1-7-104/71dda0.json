@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x71dda0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "destroy a run of entries holding counted references",
+        "remaining count held as a size",
+        "element run destroyed by a small range helper",
+        "counted index loop over the entries"
+      ],
+      "still_differs": "the remaining count is set up one instruction too late",
+      "suspected_cause": "the form of the counted loop",
+      "best_similarity": 96.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/71dda0/1"
+      }
+    }
+  ]
+}

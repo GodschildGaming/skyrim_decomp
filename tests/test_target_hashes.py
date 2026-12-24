@@ -13,7 +13,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import compare
-from pecoff import CoffObject, Reject
+from pecoff import CoffObject, PeImage, Reject
 import ci_target_hash_check as ci
 import target_hashes as h
 import synthetic_pecoff as fx
@@ -126,6 +126,40 @@ class TargetHashTest(unittest.TestCase):
         self.assertEqual(fields(other + load + b'\xc3'), [(3, fx.REL32)])
         # A register that never held the image base is not read as one.
         self.assertEqual(fields(bytes.fromhex('8b8488') + struct.pack('<i', 0x2010) + b'\xc3'), [])
+
+    def test_the_image_base_is_kept_across_an_unconditional_jump(self):
+        # #3514: `lea rax, [rip+<image base>]; jmp; mov eax, [rax+rcx*4+<table rva>]; ret`.
+        try:
+            import iced_x86  # noqa: F401
+        except ImportError:
+            self.skipTest('local generator dependency iced-x86==1.21.0 not installed')
+        lea = bytes.fromhex('488d05') + struct.pack('<i', -0x1007)
+        load = bytes.fromhex('8b8488') + struct.pack('<i', 0x2010) + b'\xc3'
+        fields = lambda code: [(a, k) for a, _, k in h.layout(h.target_section(code, 0x1000))]
+        self.assertEqual(fields(lea + bytes.fromhex('eb00') + load), [(3, fx.REL32), (12, fx.ADDR32NB)])
+        # The jump may go back, and the register may be copied: `jmp +8; <load>; lea; mov rax, rdx; jmp <load>`.
+        back = bytes.fromhex('eb08') + load + bytes.fromhex('488d15') + struct.pack('<i', -0x1011)
+        self.assertEqual(fields(back + bytes.fromhex('4889d0' 'ebec')), [(5, fx.ADDR32NB), (13, fx.REL32)])
+        # It goes where the jump goes, not to the code behind the jump.
+        self.assertEqual(fields(lea + bytes.fromhex('eb08') + load + b'\xc3'), [(3, fx.REL32)])
+
+    def test_the_image_base_has_to_be_there_on_every_path(self):
+        # `[rdx+2000h]` reads a member when rdx holds an object on one of the two paths that meet there.
+        try:
+            import iced_x86  # noqa: F401
+        except ImportError:
+            self.skipTest('local generator dependency iced-x86==1.21.0 not installed')
+        fields = lambda code: [(a, k) for a, _, k in h.layout(h.target_section(code, 0x1000))]
+        lea = lambda at: bytes.fromhex('488d15') + struct.pack('<i', -(0x1000 + at + 7))
+        load, read = bytes.fromhex('488b11'), bytes.fromhex('8b8200200000' 'c3')
+        jz, jmp = (lambda over: bytes((0x74, over))), (lambda over: bytes((0xeb, over)))
+        self.assertEqual(fields(jz(9) + lea(2) + jmp(3) + load + read), [(5, fx.REL32)])
+        self.assertEqual(fields(jz(5) + load + jmp(7) + lea(7) + read), [(10, fx.REL32)])
+        self.assertEqual(fields(load + jz(7) + lea(5) + read), [(8, fx.REL32)])
+        self.assertEqual(fields(jz(9) + lea(2) + jmp(7) + lea(11) + read),
+                         [(5, fx.REL32), (14, fx.REL32), (20, fx.ADDR32NB)])
+        # Padding behind a jump is no path.
+        self.assertEqual(fields(lea(0) + jmp(3) + bytes.fromhex('0f1f00') + read), [(3, fx.REL32), (14, fx.ADDR32NB)])
 
     def test_thread_local_epoch_offset_is_inferred_only_in_the_guard_shape(self):
         try:
@@ -332,6 +366,146 @@ class TargetHashTest(unittest.TestCase):
                 self.assertNotIn(tmp, out.read_text())
                 self.assertEqual(report['acceptance'], 'not-evaluated')
                 self.assertIn('error', report)
+
+
+class SwitchTableTest(unittest.TestCase):
+    """A function whose range holds its switch tables (#3514), on invented code: two switches, the first with a
+    byte index table, and a table of another section that is read in a case."""
+
+    FUNCTION, ROWS, RVA = 'SyntheticPick', 'gSyntheticRows', 0x1200
+    CODE = bytes.fromhex(
+        '488d1500000000'    # +0x00 lea   rdx, [rip+__ImageBase]         (REL32 at +0x03)
+        '0fb6840a00000000'  # +0x07 movzx eax, byte [rdx+rcx+index]      (ADDR32NB at +0x0b)
+        '8b8c8200000000'    # +0x0f mov   ecx, [rdx+rax*4+first]         (ADDR32NB at +0x12)
+        '4803ca'            # +0x16 add   rcx, rdx
+        'ffe1'              # +0x19 jmp   rcx
+        '8b8c8200000000'    # +0x1b case 0: mov ecx, [rdx+rax*4+second]  (ADDR32NB at +0x1e)
+        '4803ca'            # +0x22 add   rcx, rdx
+        'ffe1'              # +0x25 jmp   rcx
+        '8b848200000000'    # +0x27 case 1: mov eax, [rdx+rax*4+rows]    (ADDR32NB at +0x2a)
+        'c3'                # +0x2e ret
+        '33c0c3'            # +0x2f case 2: xor eax, eax; ret
+        '6690')             # +0x32 alignment
+    # The two cases of the first switch, its index table, the two cases of the second switch.
+    TABLES = bytes(8) + b'\x00\x01\x01\x00' + bytes(8)
+    LABELS = {'$case0': 0x1b, '$case1': 0x27, '$case2': 0x2f, '$first': 0x34, '$index': 0x3c, '$second': 0x40}
+    NAMES = {0x0b: '$index', 0x12: '$first', 0x1e: '$second', 0x2a: ROWS,
+             0x34: '$case0', 0x38: '$case1', 0x40: '$case1', 0x44: '$case2'}
+    # What the linker filled in from outside the function; the rest has to be equal.
+    FIELDS = [(0x03, 0x07, fx.REL32), (0x2a, 0x2e, fx.ADDR32NB)]
+
+    def unit(self, names=(), patch=(), function=FUNCTION, storage=fx.STORAGE_EXTERNAL):
+        """The object under construction; `names` lets the field at an offset name another symbol."""
+        code = bytearray(self.CODE + self.TABLES)
+        for at, blob in dict(patch).items():
+            code[at:at + len(blob)] = blob
+        unit = fx.Unit()
+        f = unit.section('.text$mn', code, fx.SCN_TEXT)
+        unit.define(function, f, storage=storage, function=True)
+        for label, at in self.LABELS.items():
+            unit.define(label, f, at, fx.STORAGE_LABEL)
+        unit.define(self.ROWS, unit.section('.rdata', bytes(16), fx.SCN_RDATA8))
+        unit.external('__ImageBase')
+        unit.external(fx.CALLEE)
+        unit.reloc(f, 0x03, '__ImageBase', fx.REL32)
+        for at, name in {**self.NAMES, **dict(names)}.items():
+            unit.reloc(f, at, name, fx.ADDR32NB)
+        return unit
+
+    def linked(self, rva=RVA):
+        """The function's bytes at `rva`, linked by the fixture's own linker."""
+        unit = self.unit()
+        image = PeImage(unit.link({}, unit.default_placement(first_code=rva)))
+        return image.read(rva, len(self.CODE + self.TABLES), 'synthetic function')[1]
+
+    def row(self, rva=RVA):
+        target = h.Section(1, '.text', 0, 0, 0, 0, 0, 0, 0)
+        target.data, target.relocs = self.linked(rva), [h.Reloc(at, 0, kind) for at, _end, kind in self.FIELDS]
+        return dict(rva=rva, size=len(target.data), extraction='linked-reference-inference', **h.section_hash(target))
+
+    def verdict(self, names=(), patch=(), rva=RVA):
+        return h.candidate(self.unit(names, patch).coff(), self.FUNCTION, self.row(rva))
+
+    def test_the_tables_are_no_fields_and_the_object_is_confirmed(self):
+        try:
+            from iced_x86 import Decoder
+        except ImportError:
+            self.skipTest('local generator dependency iced-x86==1.21.0 not installed')
+        # The bytes of the tables are no instructions at the first place; at the second they happen to be, one a call.
+        for rva, decodes in ((self.RVA, False), (0x1520, True)):
+            with self.subTest(rva=hex(rva)):
+                data = self.linked(rva)
+                self.assertEqual(all(not ins.is_invalid for ins in Decoder(64, data, ip=rva)), decodes)
+                self.assertEqual(h.layout(h.target_section(data, rva)), self.FIELDS)
+                self.assertEqual(self.verdict(rva=rva), 'hash-match')
+
+    def test_a_table_ends_where_the_next_one_starts(self):
+        # The first switch does not go to the case at +0x27, where r8 has to hold the image base.
+        try:
+            import iced_x86  # noqa: F401
+        except ImportError:
+            self.skipTest('local generator dependency iced-x86==1.21.0 not installed')
+        code = (bytes.fromhex('488d15') + struct.pack('<i', -0x1007)                  # +0x00 lea rdx, [rip+base]
+                + bytes.fromhex('8b848a') + fx.dwords(0x1030)                         # +0x07 first table
+                + bytes.fromhex('4803c2' 'ffe0' '4c8d05') + struct.pack('<i', -0x101a)  # +0x13 lea r8, [rip+base]
+                + bytes.fromhex('418b8488') + fx.dwords(0x1038)                       # +0x1a second table
+                + bytes.fromhex('4903c0' 'ffe0' '418b8488') + fx.dwords(0x2010)       # +0x27 table of another section
+                + b'\xc3' + fx.dwords(0x1013, 0x102f) + fx.dwords(0x1027, 0x102f))
+        self.assertEqual([(a, k) for a, _, k in h.layout(h.target_section(code, 0x1000))],
+                         [(0x03, fx.REL32), (0x16, fx.REL32), (0x2b, fx.ADDR32NB)])
+
+    def test_every_path_of_the_hash_job_confirms_it(self):
+        self.assertEqual(self.verdict(), 'hash-match')
+        self.assertEqual(ci.matching_symbols(self.unit().coff(), self.row()), [self.FUNCTION])
+        helper = '??__F?gSynthetic@@3HA@@YAXXZ'
+        blob = self.unit(function=helper, storage=fx.STORAGE_STATIC).coff()
+        self.assertEqual(ci.candidate(blob, helper, self.row()), 'hash-match')
+        # A label may be written as another one and the distance to it, also a negative one.
+        self.assertEqual(self.verdict({0x34: '$case1'}, {0x34: struct.pack('<i', 0x1b - 0x27)}), 'hash-match')
+
+    def test_other_cases_or_other_tables_are_a_mismatch(self):
+        for name, names, patch in (
+                ('two cases swapped', {0x34: '$case1', 0x38: '$case0'}, {}),
+                ('two cases of the second switch swapped', {0x40: '$case2', 0x44: '$case1'}, {}),
+                ('a case that goes where another one goes', {0x34: '$case1'}, {}),
+                ('a case that starts later', {}, {0x34: b'\x03'}),
+                ('a case behind the function', {}, {0x34: b'\x40'}),
+                ('two numbers of the index table swapped', {}, {0x3c: b'\x01\x00'}),
+                ('each switch reads the table of the other', {0x12: '$second', 0x1e: '$first'}, {}),
+                ('both switches read one table', {0x1e: '$first'}, {}),
+                ('the first table is read from its second entry on', {}, {0x12: b'\x04'}),
+                ('the index is read from another table', {0x0b: '$first'}, {})):
+            with self.subTest(name):
+                self.assertEqual(self.verdict(names, patch), 'mismatch')
+
+    def test_a_reference_out_of_the_function_stays_a_relocation(self):
+        for name, names, patch in (
+                ('a case in another function', {0x34: fx.CALLEE}, {}),
+                ('a switch that reads a table of another section', {0x12: self.ROWS}, {}),
+                ('an own table in place of one of another section', {0x2a: '$second'}, {}),
+                ('a place behind the function in place of that', {0x2a: '$second'}, {0x2a: struct.pack('<i', 0x10000)}),
+                ('a place in front of it in place of that', {0x2a: '$first'}, {0x2a: struct.pack('<i', -0x100)})):
+            with self.subTest(name):
+                self.assertEqual(self.verdict(names, patch), 'no-target')
+        # Two relocations of one field are refused, not reduced to the one that stays.
+        twice = self.unit()
+        twice.reloc(1, 0x2a, '$second', fx.ADDR32NB)
+        with self.assertRaises(Reject):
+            h.candidate(twice.coff(), self.FUNCTION, self.row())
+
+    def test_a_range_that_is_not_read_exactly_up_to_its_tables_is_refused(self):
+        try:
+            import iced_x86  # noqa: F401
+        except ImportError:
+            self.skipTest('local generator dependency iced-x86==1.21.0 not installed')
+        rva = 0x1520  # the bytes of the tables are instructions here
+        data = self.linked(rva)
+        for reason, at, blob in (
+                ('target instruction', 0x32, bytes.fromhex('48b8')),  # its last one runs into the first table
+                ('data in the code', 0x0b, fx.dwords(rva + 0x2f)),  # an index table that was taken for code
+                ('switch table reference', 0x03, fx.dwords(0x34 - 0x07))):  # through rip: a field would hide which
+            with self.subTest(reason), self.assertRaisesRegex(ValueError, reason):
+                h.target_section(data[:at] + blob + data[at + len(blob):], rva)
 
 
 if __name__ == '__main__':

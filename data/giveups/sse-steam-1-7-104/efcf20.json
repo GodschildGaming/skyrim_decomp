@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xefcf20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "direct member writes",
+        "matrix operators",
+        "point copy",
+        "float locals x y z",
+        "locals y z x",
+        "unscaled row locals",
+        "scaled row locals",
+        "rows in another order"
+      ],
+      "still_differs": "register choice and the order in which the three centre values are stored",
+      "suspected_cause": "how the original matrix and vector operators are layered",
+      "best_similarity": 59.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/efcf20/2"
+      }
+    }
+  ]
+}

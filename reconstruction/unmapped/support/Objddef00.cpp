@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xddef00 Objddef00::Functionddef00
 // CI hash: 0xddef00 ?Functionddef00@Objddef00@@QEAAHXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objddef00.h"
 std::int32_t Objddef00::Functionddef00()
 {

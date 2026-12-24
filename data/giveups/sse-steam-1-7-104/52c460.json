@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x52c460",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft",
+        "unflagged branch works on a reference to the shape flags",
+        "unflagged branch uses a bit helper taking a reference",
+        "direct ternary in the flagged branch and if-else order reversed in the other",
+        "toggle test goes through the shape's own query",
+        "unflagged branch moved into an inline helper taking the flag word by reference",
+        "element held by reference",
+        "element read through an inline accessor in each use",
+        "element held by value from the inline accessor"
+      ],
+      "still_differs": "the draft is one byte shorter and reads the list element separately in each branch",
+      "suspected_cause": "an accessor for the list element",
+      "best_similarity": 70.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/52c460/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6f3cc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "plain first draft from the listing",
+        "reshaped branches and loops after reading the candidate listing",
+        "pointer locals for the append slot, inline element helpers, other case and branch order",
+        "a round over several functions, logged together: inline helpers, one getter per branch, a pointer loop"
+      ],
+      "still_differs": "one byte longer; the package pointer moves to its call register later in the original",
+      "suspected_cause": "an inline wrapper on the package or process class",
+      "best_similarity": 84.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/6f3cc0/1"
+      }
+    }
+  ]
+}

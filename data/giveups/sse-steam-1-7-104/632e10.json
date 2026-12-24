@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x632e10",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "plain first draft from the listing",
+        "table entry read into a local",
+        "loop counter given its own byte-sized enum type",
+        "loop written as do-while"
+      ],
+      "still_differs": "the draft walks the table with a pointer, the original indexes it with the byte counter",
+      "suspected_cause": "unknown",
+      "best_similarity": 73.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/632e10/1"
+      }
+    }
+  ]
+}

@@ -119,11 +119,12 @@ def compile_batch(request, tree, bindirs, work):
                 if fn.get('internal_selector'):
                     ident = compare_internal.make_identity(blob, fn['symbol'], fn['internal_selector'],
                                                           unit['source_sha256'], unit['unit'])
-                    _, section = compare_internal.find_internal_function(obj, dict(symbol=fn['symbol'], internal_identity=ident))
+                    sym, section = compare_internal.find_internal_function(obj, dict(symbol=fn['symbol'], internal_identity=ident))
                 else:
-                    _, section = compare.find_function(obj, fn['symbol'])
+                    sym, section = compare.find_function(obj, fn['symbol'])
                 evidence.require(len(section.data) == fn['size'], 'candidate size differs')
-                measurements.append(target_hashes.section_hash(section))
+                measurements.append(target_hashes.section_hash(
+                    target_hashes.resolve_self_references(obj, sym, section, fn['rva'])))
             evidence.require(measurements[0] == measurements[1] ==
                              {k: target[k] for k in ('normalized_sha256', 'layout_sha256')},
                              'target hash/layout mismatch or nondeterminism')

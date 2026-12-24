@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x825220",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "early null return",
+        "nested null test",
+        "index assigned then cleared",
+        "while loop search",
+        "post-increment index",
+        "search loop keeps current index; parent test as template",
+        "parent loop written inline",
+        "break form",
+        "parent loop in helper"
+      ],
+      "still_differs": "only the placement of the last return block",
+      "suspected_cause": "the original boolean search helper",
+      "best_similarity": 92.99,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

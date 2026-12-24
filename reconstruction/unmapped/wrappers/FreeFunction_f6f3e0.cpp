@@ -7,7 +7,7 @@
 // Functionf6f3e0, Vecf6f3e0, g_defaultf6f3e0, data: GUESS(low) STANDIN
 #include "FreeFunction_f6f3e0.h"
 
-// Copies a 16-byte global vector into the fourth output pointer.
+// Copies a 16-byte global vector into the fourth output pointer
 void Functionf6f3e0(void*, void*, void*, Vecf6f3e0* a_out)
 {
     *a_out = g_defaultf6f3e0;

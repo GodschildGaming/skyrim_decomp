@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5640b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft",
+        "items pointer for the pivot; both scans as guarded while loops",
+        "pivot held as a reference with guarded while loops",
+        "upward scan written as a for loop with break",
+        "separate down index, same shape as the other sort",
+        "low itself advances; the first index is kept aside for the pivot",
+        "outer do-while with a separate scan index"
+      ],
+      "still_differs": "the draft is two bytes shorter and saves one register fewer in its prologue",
+      "suspected_cause": "a separate variable for the upward scan",
+      "best_similarity": 69.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/5640b0/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2e5320",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "plain first draft from the listing",
+        "switch on the one-byte form type; tree and flora return early",
+        "type read from the base object each time, tree and flora break",
+        "if chain in place of the switch",
+        "switch with tree and flora returning the result"
+      ],
+      "still_differs": "the result and the reference sit in swapped registers, and one exit differs",
+      "suspected_cause": "the original order of the form type tests",
+      "best_similarity": 59.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/2e5320/1"
+      }
+    }
+  ]
+}

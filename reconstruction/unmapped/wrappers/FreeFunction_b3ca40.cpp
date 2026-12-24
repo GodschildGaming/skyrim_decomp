@@ -7,7 +7,7 @@
 // Functionb3ca40, Holderb3ca40, Interfaceb3ca40, iface0: GUESS(low) STANDIN
 #include "FreeFunction_b3ca40.h"
 
-// Forwards two floats and a pointer argument to a virtual slot on the dereferenced interface.
+// Forwards two floats and a pointer argument to a virtual slot on the dereferenced interface
 void Functionb3ca40(void*, const Holderb3ca40* a_holder, float a_a0, float a_a1, void* a_a2)
 {
     a_holder->iface0->Slot00A(a_a0, a_a1, a_a2);

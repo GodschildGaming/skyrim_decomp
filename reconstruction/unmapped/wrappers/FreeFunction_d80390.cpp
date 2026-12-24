@@ -7,7 +7,7 @@
 // Functiond80390, Hostd80390, NodeAd80390, NodeBd80390, Leafd80390, nodeA38, nodeB18, leaf40, val68, unk00: GUESS(low) STANDIN
 #include "FreeFunction_d80390.h"
 
-// Returns a deeply nested float member.
+// Returns a deeply nested float member
 float Functiond80390(const Hostd80390* a_host)
 {
     return a_host->nodeA38->nodeB18->leaf40->val68;

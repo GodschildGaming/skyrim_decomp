@@ -7,7 +7,7 @@
 // Functionaf36e0, Hostaf36e0, idx7c, g_descaf36e0, unk00, Calleeaa6a60: GUESS(low) STANDIN
 #include "FreeFunction_af36e0.h"
 
-// Forwards a non-negative host index with a global descriptor and count 1 to the callee.
+// Forwards a non-negative host index with a global descriptor and count 1 to the callee
 void Functionaf36e0(const Hostaf36e0* a_host, void* a_target)
 {
     std::int32_t index = a_host->idx7c;

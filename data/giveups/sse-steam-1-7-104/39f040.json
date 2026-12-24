@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x39f040",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "shared string header with a destructor, id set in the base body",
+        "fill data and conditions assigned in the body"
+      ],
+      "still_differs": "the draft does not keep the address of the name member in memory",
+      "suspected_cause": "how the string member is constructed",
+      "best_similarity": 61.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/39f040/2"
+      }
+    }
+  ]
+}

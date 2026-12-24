@@ -64,8 +64,11 @@ at most. A function that is a compiler-generated static initialiser or teardown 
 body by design: do not count its missing definition. Check that the line names the helper, of the kind its row has, and that the
 global is real (its type, constructor and destructor are what the code uses), not a stand-in made to produce the helper;
 a static inside a function must sit in its real function.
-A lookup table copied from an MIT library is accepted only under the four conditions of `PROVENANCE.md`, "Library lookup tables";
+A lookup table copied from a library recorded in `PROVENANCE.md` is accepted only under the four conditions of `PROVENANCE.md`, "Library lookup tables";
 the lint checks its values, you check the other conditions.
+A function that writes the address of a class's virtual table into the object as a plain store is blocking: the class must be
+modelled as polymorphic. Only text the PR adds or changes counts. A table of callbacks that the program itself fills in, as C libraries do, is not a virtual table, and a
+call through a hand-typed table is advisory.
 Keep the
 unit and RVA lists as given and only replace the placeholders.
 

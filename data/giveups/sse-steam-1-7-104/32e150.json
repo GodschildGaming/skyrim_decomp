@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x32e150",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "current char held in a local",
+        "cursor copied from the parameter before the tests",
+        "digit test through an inline helper",
+        "current declared before the flags",
+        "current declared before the flags, no helper",
+        "one combined rejection condition",
+        "the parameter advanced, both orders of the two branches"
+      ],
+      "still_differs": "register choice for the flag, the cursor and the digit test",
+      "suspected_cause": "an inline character test",
+      "best_similarity": 53.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/32e150/2"
+      }
+    }
+  ]
+}

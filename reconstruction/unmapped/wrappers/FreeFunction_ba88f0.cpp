@@ -7,7 +7,7 @@
 // Functionba88f0, Hostba88f0, flags18, val28, unk08, unk19: GUESS(low) STANDIN
 #include "FreeFunction_ba88f0.h"
 
-// Adds the delta to a host float member and dispatches a virtual slot when flag bit 0 is clear.
+// Adds the delta to a host float member and dispatches a virtual slot when flag bit 0 is clear
 void Functionba88f0(Hostba88f0* a_host, float a_delta)
 {
     if ((a_host->flags18 & 1u) == 0)

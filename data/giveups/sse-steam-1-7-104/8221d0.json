@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8221d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft of a quicksort partition step",
+        "moved the two-sided scan into an inline helper that returns where the ends meet",
+        "one function with a single scratch buffer, scans leaving through a shared exit label, comparisons flipped",
+        "each scan written as an endless loop that keeps the pointer it tested and passes it to the swap",
+        "scans written as bottom-tested loops",
+        "no local element pointer; reads through the container each time",
+        "element ordering expressed as a comparator object passed as the second argument",
+        "separate running index, scans as for loops with the bounds test in the body"
+      ],
+      "still_differs": "the draft has another length; the two scans and the swap differ",
+      "suspected_cause": "the container and swap helpers of the original partition step",
+      "best_similarity": 32.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/8221d0/1"
+      }
+    }
+  ]
+}

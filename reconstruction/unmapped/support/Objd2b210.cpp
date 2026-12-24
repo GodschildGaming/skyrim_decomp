@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xd2b210 Objd2b210::Functiond2b210
 // CI hash: 0xd2b210 ?Functiond2b210@Objd2b210@@QEAA_NXZ
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "Objd2b210.h"
 bool Objd2b210::Functiond2b210()
 {
