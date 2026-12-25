@@ -50,7 +50,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_code_rules import PLACEHOLDERS  # noqa: E402
+from placeholder_names import PLACEHOLDERS  # noqa: E402
 from rva_headers import leading_lines  # noqa: E402
 from symbol_corroboration import MAP_PUBLIC, grouped_digest  # noqa: E402
 import progress_io  # noqa: E402

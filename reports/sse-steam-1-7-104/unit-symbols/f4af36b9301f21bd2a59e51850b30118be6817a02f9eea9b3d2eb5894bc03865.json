@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@40400000": {
+      "rva": 28687968,
+      "size": null
+    },
+    "__real@40c00000": {
+      "rva": 28687988,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?ComputeMaxCurvature@NiBezPosKey@@SAMPEBV1@I@Z": {
+      "rva": 16313632,
+      "size": 533
+    },
+    "?ComputeMaxCurvature@NiTCBPosKey@@SAMPEBV1@I@Z": {
+      "rva": 16339360,
+      "size": 533
+    },
+    "?g_curvatureSamples20cf304@@3HA": {
+      "rva": 34403076,
+      "size": null
+    },
+    "?g_curvatureStep331ed20@@3MA": {
+      "rva": 53603616,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@40400000",
+        "rva": "0x1b5be60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40c00000",
+        "rva": "0x1b5be74",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeMaxCurvature@NiBezPosKey@@SAMPEBV1@I@Z",
+        "rva": "0xf8ed20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeMaxCurvature@NiTCBPosKey@@SAMPEBV1@I@Z",
+        "rva": "0xf951a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_curvatureSamples20cf304@@3HA",
+        "rva": "0x20cf304",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_curvatureStep331ed20@@3MA",
+        "rva": "0x331ed20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15e18d0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "two lists cleared by member functions, the pictures through shared pointers of the standard library"
+      ],
+      "still_differs": "the release of the shared pointer is a call in the original and written out in the draft",
+      "suspected_cause": "guess: a newer or older library version",
+      "model": "claude-opus-5-6",
+      "harness": "private compare",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

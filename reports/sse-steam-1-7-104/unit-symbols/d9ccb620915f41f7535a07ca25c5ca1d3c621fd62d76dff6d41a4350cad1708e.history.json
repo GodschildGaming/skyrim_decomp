@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d9ccb620915f41f7535a07ca25c5ca1d3c621fd62d76dff6d41a4350cad1708e.json",
+  "versions": [
+    {
+      "sha256": "d9ccb620915f41f7535a07ca25c5ca1d3c621fd62d76dff6d41a4350cad1708e",
+      "base": null,
+      "added": [
+        "?Transform@?$Matrix2x4@M@Render@Scaleform@@QEBAXPEAV?$Point@M@23@AEBV423@@Z"
+      ]
+    }
+  ]
+}

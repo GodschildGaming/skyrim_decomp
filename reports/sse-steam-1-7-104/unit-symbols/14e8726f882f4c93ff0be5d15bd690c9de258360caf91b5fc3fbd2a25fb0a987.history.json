@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/14e8726f882f4c93ff0be5d15bd690c9de258360caf91b5fc3fbd2a25fb0a987.json",
+  "versions": [
+    {
+      "sha256": "14e8726f882f4c93ff0be5d15bd690c9de258360caf91b5fc3fbd2a25fb0a987",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?AddFrozenStack@VirtualMachine@Internal@BSScript@@QEAAXPEAVStack@3@@Z",
+        "?ResumeStack@VirtualMachine@Internal@BSScript@@QEAA_NPEAVStack@3@@Z",
+        "?RetryStack@VirtualMachine@Internal@BSScript@@QEAA_NPEAVStack@3@@Z",
+        "?PopResumedStack@VirtualMachine@Internal@BSScript@@QEAA_NPEAUSuspendedStack@23@@Z",
+        "?AreAllStacksFrozen@VirtualMachine@Internal@BSScript@@QEBA_NXZ",
+        "?PopFunctionMessage@VirtualMachine@Internal@BSScript@@QEAA_NPEAUFunctionMessage@23@@Z",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "??1Stack@BSScript@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0CodeTasklet@Internal@BSScript@@QEAA@PEAVStack@2@PEAVVirtualMachine@12@PEAVErrorLogger@2@@Z",
+        "?QueueTasklet@VirtualMachine@Internal@BSScript@@QEAAXPEAVCodeTasklet@23@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VCodeTasklet@Internal@BSScript@@@@QEAA@XZ",
+        "?GetObject@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VObject@BSScript@@@@XZ",
+        "?TryLockForRunning@Object@BSScript@@QEAA_NPEBVStack@2@@Z",
+        "?noTaskletMessage@@3QBDB",
+        "?WriteTrace@Stack@BSScript@@QEAAXPEBDW4Severity@ErrorLogger@2@PEADI@Z",
+        "?PostError@ErrorLogger@BSScript@@QEAAXPEBDW4Severity@12@@Z",
+        "??1?$BSTSmartPointer@VObject@BSScript@@@@QEAA@XZ",
+        "??4SuspendedStack@Internal@BSScript@@QEAAAEAU012@AEBU012@@Z",
+        "?RemoveItems@?$BSTArray@USuspendedStack@Internal@BSScript@@VBSTArrayHeapAllocator@@@@QEAAXII@Z",
+        "??1SuspendedStack@Internal@BSScript@@QEAA@XZ",
+        "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??4FunctionMessage@Internal@BSScript@@QEAAAEAU012@AEBU012@@Z",
+        "??1FunctionMessage@Internal@BSScript@@QEAA@XZ"
+      ]
+    }
+  ]
+}

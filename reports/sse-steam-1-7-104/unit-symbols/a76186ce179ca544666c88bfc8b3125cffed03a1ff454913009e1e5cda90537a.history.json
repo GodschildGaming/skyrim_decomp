@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a76186ce179ca544666c88bfc8b3125cffed03a1ff454913009e1e5cda90537a.json",
+  "versions": [
+    {
+      "sha256": "a76186ce179ca544666c88bfc8b3125cffed03a1ff454913009e1e5cda90537a",
+      "base": null,
+      "added": [
+        "?CanBeOpenedBy@TESObjectCONT@@QEAA_NPEAVTESObjectREFR@@PEAVTESForm@@_N@Z",
+        "?GetLock@TESObjectREFR@@QEBAPEAUREFR_LOCK@@XZ",
+        "?gActor31df300@@3PEAVActor@@EA",
+        "?IsAnOwner@TESObjectREFR@@QEBA_NPEBVActor@@_N1@Z",
+        "?HasItem281b00@@YA_NPEAVActor@@PEAXHHHPEAI@Z",
+        "?g_lockpick31df2b0@@3PEAVTESKey@@EA"
+      ]
+    }
+  ]
+}

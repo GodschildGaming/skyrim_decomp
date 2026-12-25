@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/24163d5e6378486dced7654996aceba6a48d23de0acb927316f9b593e0ef467f.json",
+  "versions": [
+    {
+      "sha256": "24163d5e6378486dced7654996aceba6a48d23de0acb927316f9b593e0ef467f",
+      "base": null,
+      "added": [
+        "?Functione69920@@YA_NPEBUDataBlocke69920@@0@Z",
+        "memcmp"
+      ]
+    }
+  ]
+}

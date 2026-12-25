@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x55bca0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "partition and recursive sort written plainly in one unit",
+        "second scan written as pivot not greater than the entry",
+        "second scan written as not (pivot greater than entry)",
+        "element access through a small inline lookup instead of a local array pointer",
+        "final swap takes the pivot reference",
+        "swaps written as an index-based helper with a temporary",
+        "partition moves its own bounds and keeps the first index as a local",
+        "final exchange written out with a temporary",
+        "final exchange reads the array buffer for each element",
+        "one array pointer for the whole partition, re-read in each pass"
+      ],
+      "still_differs": "same steps and length; the final swap of two entries, from the partition step inside it, is not reproduced exactly",
+      "suspected_cause": "the swap helper of the original",
+      "best_similarity": 82.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/55bca0/2"
+      }
+    }
+  ]
+}

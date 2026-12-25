@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15f1800",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about twenty orders and forms of the label and icon placement"
+      ],
+      "still_differs": "the float sums that place the label and the icon are formed in another order",
+      "suspected_cause": "guess: a helper centres an element",
+      "model": "claude-opus-5-6",
+      "harness": "private compare",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

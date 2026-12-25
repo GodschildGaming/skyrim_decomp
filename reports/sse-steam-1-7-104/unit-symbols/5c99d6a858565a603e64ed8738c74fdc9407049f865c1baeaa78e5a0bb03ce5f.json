@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function8f9450@PlayerCamera@@QEAAXXZ": {
+      "rva": 9409616,
+      "size": 103
+    },
+    "?gTargetHandle3230774@@3IA": {
+      "rva": 52627316,
+      "size": null
+    },
+    "?Replace8fc200@ReturnStateArray@@QEAAXPEAVTESCameraState@@@Z": {
+      "rva": 9421312,
+      "size": null
+    },
+    "?Push8fc730@ReturnStateArray@@QEAAXPEAPEAVTESCameraState@@@Z": {
+      "rva": 9422640,
+      "size": null
+    },
+    "?SetState@TESCamera@@QEAAXPEAVTESCameraState@@@Z": {
+      "rva": 5607312,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function8f9450@PlayerCamera@@QEAAXXZ",
+        "rva": "0x8f9450",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gTargetHandle3230774@@3IA",
+        "rva": "0x3230774",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Replace8fc200@ReturnStateArray@@QEAAXPEAVTESCameraState@@@Z",
+        "rva": "0x8fc200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Push8fc730@ReturnStateArray@@QEAAXPEAPEAVTESCameraState@@@Z",
+        "rva": "0x8fc730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetState@TESCamera@@QEAAXPEAVTESCameraState@@@Z",
+        "rva": "0x558f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

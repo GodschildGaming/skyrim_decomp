@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a6c10b504ff67e3a19c7562ca22579f37775a4cb274afe95a23c0c548b32066b.json",
+  "versions": [
+    {
+      "sha256": "a6c10b504ff67e3a19c7562ca22579f37775a4cb274afe95a23c0c548b32066b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?SetStaticPath@ActorMover@@QEAA_NAEBV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@AEAV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "?QMovementControllerNPC@Actor790310@@QEBAAEBV?$BSTSmartPointer@VMovementControllerNPC@@UBSTSmartPointerIntrusiveRefCount@@@@XZ",
+        "?g_pathFollowingKey3350980@@3UMovementInterfaceKey@@B",
+        "?g_pathing31ec8d8@@3PEAVBSPathing790310@@EA",
+        "?MakeSimpleRequestFromPath@BSPathing790310@@QEBA_NAEBV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@AEAV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "?SetActorAvoidanceParametersNoActor@BSPathingRequest@@QEAAXXZ",
+        "??1?$BSTSmartPointer@VMovementControllerNPC@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

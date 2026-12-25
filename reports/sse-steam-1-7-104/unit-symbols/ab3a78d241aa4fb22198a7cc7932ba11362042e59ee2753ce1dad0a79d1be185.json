@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??$_Emplace_reallocate@AEBE@?$vector@EV?$AcquiringAllocator1302e30@E@@@std@@QEAAPEAEPEAEAEBE@Z": {
+      "rva": 19851216,
+      "size": 371
+    },
+    "??$_Range_construct_or_tidy@PEBE@?$vector@EV?$AcquiringAllocator1302e30@E@@@std@@AEAAXPEBE0Uforward_iterator_tag@1@@Z": {
+      "rva": 20408224,
+      "size": 180
+    },
+    "?g_allocator3356368@@3UAllocator3356368@@A": {
+      "rva": 53830504,
+      "size": null
+    },
+    "?_Change_array@?$vector@EV?$AcquiringAllocator1302e30@E@@@std@@AEAAXQEAE_K1@Z": {
+      "rva": 19860736,
+      "size": null
+    },
+    "?_Xlength@?$vector@EV?$AcquiringAllocator1302e30@E@@@std@@CAXXZ": {
+      "rva": 19861056,
+      "size": null
+    },
+    "?deallocate@?$AcquiringAllocator1302e30@E@@QEAAXPEAE_K@Z": {
+      "rva": 19861088,
+      "size": null
+    },
+    "_CxxThrowException": {
+      "rva": 22714396,
+      "size": null
+    },
+    "?_Tidy@?$vector@EV?$AcquiringAllocator1302e30@E@@@std@@AEAAXXZ": {
+      "rva": 20423136,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Emplace_reallocate@AEBE@?$vector@EV?$AcquiringAllocator1302e30@E@@@std@@QEAAPEAEPEAEAEBE@Z",
+        "rva": "0x12ee7d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Range_construct_or_tidy@PEBE@?$vector@EV?$AcquiringAllocator1302e30@E@@@std@@AEAAXPEBE0Uforward_iterator_tag@1@@Z",
+        "rva": "0x13767a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator3356368@@3UAllocator3356368@@A",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Change_array@?$vector@EV?$AcquiringAllocator1302e30@E@@@std@@AEAAXQEAE_K1@Z",
+        "rva": "0x12f0d00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Xlength@?$vector@EV?$AcquiringAllocator1302e30@E@@@std@@CAXXZ",
+        "rva": "0x12f0e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?deallocate@?$AcquiringAllocator1302e30@E@@QEAAXPEAE_K@Z",
+        "rva": "0x12f0e60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_CxxThrowException",
+        "rva": "0x15a981c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Tidy@?$vector@EV?$AcquiringAllocator1302e30@E@@@std@@AEAAXXZ",
+        "rva": "0x137a1e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

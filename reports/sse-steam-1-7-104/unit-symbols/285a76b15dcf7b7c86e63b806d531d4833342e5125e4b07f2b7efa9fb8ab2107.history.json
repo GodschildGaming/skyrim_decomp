@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/285a76b15dcf7b7c86e63b806d531d4833342e5125e4b07f2b7efa9fb8ab2107.json",
+  "versions": [
+    {
+      "sha256": "285a76b15dcf7b7c86e63b806d531d4833342e5125e4b07f2b7efa9fb8ab2107",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??_GBGSDebris@@UEAAPEAXI@Z",
+        "??_7BGSDebris@@6BTESForm@@@",
+        "??_7BGSDebris@@6BBGSPreloadable@@@",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSSimpleList@PEAUBGSDebrisData@@@@QEAA@XZ",
+        "??_7BaseFormComponent@@6B@",
+        "??1TESForm@@UEAA@XZ"
+      ]
+    }
+  ]
+}

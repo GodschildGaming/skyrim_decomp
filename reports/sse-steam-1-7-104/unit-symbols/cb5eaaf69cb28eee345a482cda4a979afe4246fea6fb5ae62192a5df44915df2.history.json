@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cb5eaaf69cb28eee345a482cda4a979afe4246fea6fb5ae62192a5df44915df2.json",
+  "versions": [
+    {
+      "sha256": "cb5eaaf69cb28eee345a482cda4a979afe4246fea6fb5ae62192a5df44915df2",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?push_back@?$BSTSmallSharedArray@VAttachedScript@Internal@BSScript@@@@QEAAXAEBVAttachedScript@Internal@BSScript@@@Z",
+        "?erase@?$BSTSmallSharedArray@VAttachedScript@Internal@BSScript@@@@QEAAXI@Z",
+        "?IncRef@Object@BSScript@@QEAAXXZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?Function10c240@@YAXPEAX_KPEBX1@Z",
+        "?FreeBlock@@YAXPEAX@Z",
+        "??1?$BSTSmartPointer@VObject@BSScript@@@@QEAA@XZ",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z"
+      ]
+    }
+  ]
+}

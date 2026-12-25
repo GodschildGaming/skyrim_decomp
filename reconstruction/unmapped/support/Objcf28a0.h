@@ -7,6 +7,6 @@
 class Objcf28a0
 {
 public:
-    Objcf28a0& operator++();
-    std::uint8_t* unk00;  // 00
+    Objcf28a0& operator--();
+    std::uint8_t* unk00;  // 00, the current position
 };

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x636120",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 14 spellings in 6 rounds, starting from the known quicksort body"
+      ],
+      "still_differs": "the second scan loop stays in line; the original moves it behind the return and shares the element address with the swap",
+      "suspected_cause": "a different form of the element access in the scrap array version",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

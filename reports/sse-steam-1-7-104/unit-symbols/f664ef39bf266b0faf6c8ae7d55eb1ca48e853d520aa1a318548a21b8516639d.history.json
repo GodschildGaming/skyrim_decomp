@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f664ef39bf266b0faf6c8ae7d55eb1ca48e853d520aa1a318548a21b8516639d.json",
+  "versions": [
+    {
+      "sha256": "f664ef39bf266b0faf6c8ae7d55eb1ca48e853d520aa1a318548a21b8516639d",
+      "base": null,
+      "added": [
+        "?PrintQuestState@@YA?AW4ForEachResult@@PEAVTESForm@@@Z",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?GetCurrentStageID@TESQuest@@QEBAIXZ",
+        "?g_text17f40fc@@3QBDB",
+        "?g_text17f4100@@3QBDB",
+        "?g_format1840558@@3QBDB",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ"
+      ]
+    }
+  ]
+}

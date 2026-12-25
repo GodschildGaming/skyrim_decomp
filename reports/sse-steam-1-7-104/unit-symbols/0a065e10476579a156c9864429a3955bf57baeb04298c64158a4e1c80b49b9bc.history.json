@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0a065e10476579a156c9864429a3955bf57baeb04298c64158a4e1c80b49b9bc.json",
+  "versions": [
+    {
+      "sha256": "0a065e10476579a156c9864429a3955bf57baeb04298c64158a4e1c80b49b9bc",
+      "base": null,
+      "added": [
+        "?SetLocalYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z",
+        "?SetLocalShortYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z",
+        "?GetGmtShortYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z",
+        "?SetGmtYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z",
+        "?SetGmtShortYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z",
+        "?CheckThisPtr_d0c840@ScriptCalld86bf0@@QEBA_NI@Z",
+        "?g_className_1a2d528@@3QBDB",
+        "?ThisPtrError_d0dd80@ScriptCalld86bf0@@QEBAXPEBD0H@Z",
+        "?Arg_d0c7f0@ScriptCalld86bf0@@QEBAPEAVGASValue@@I@Z",
+        "?ToNumber_d0e090@GASValue@@QEBANPEAVGASEnvironment@@@Z",
+        "?IsLeapYear_dbd660@@YA_NH@Z",
+        "?UpdateGMT_dbdbe0@GASDate@@QEAAXXZ",
+        "?DropRefs@GASValue@@QEAAXXZ",
+        "?UpdateLocal_dbdd00@GASDate@@QEAAXXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f91e62cb51c449d733ed8ea2aac6b3320b5ba482c76be34fd67c009376e1d480.json",
+  "versions": [
+    {
+      "sha256": "f91e62cb51c449d733ed8ea2aac6b3320b5ba482c76be34fd67c009376e1d480",
+      "base": null,
+      "added": [
+        "__imp_malloc",
+        "?AllocateBlock15b88d0@@YAPEAXXZ",
+        "?AllocateBlock15b8dd0@@YAPEAXXZ"
+      ]
+    }
+  ]
+}

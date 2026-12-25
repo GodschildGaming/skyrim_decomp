@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/67c446ccc9d679df31af218bf75f4888a8e049a0047329e06c40beb741690372.json",
+  "versions": [
+    {
+      "sha256": "67c446ccc9d679df31af218bf75f4888a8e049a0047329e06c40beb741690372",
+      "base": null,
+      "added": [
+        "?SetCrossProduct@hkMatrix3f_aaab20@@QEAAXAEBT__m128@@@Z",
+        "__xmm@80000000800000008000000080000000"
+      ]
+    }
+  ]
+}

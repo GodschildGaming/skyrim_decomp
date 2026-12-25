@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/136036b76c1fd1c9e8d5d9d9dbe45198e16221e1a6911c43745a8b268a11b790.json",
+  "versions": [
+    {
+      "sha256": "136036b76c1fd1c9e8d5d9d9dbe45198e16221e1a6911c43745a8b268a11b790",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetSkyModeForCell@TES@@QEAAXPEBVTESObjectCELL1a3f40@@@Z",
+        "?AddTemporaryParticleObjectToCache@TES@@QEAAXPEAVNiAVObject1a8e70@@@Z",
+        "?HidesSky@TESWorldSpace1a3f40@@QEBA_NXZ",
+        "?SetMode@Sky@@QEAAXW4Mode@1@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??1?$NiPointer@VNiAVObject1a8e70@@@@QEAA@XZ",
+        "??0?$NiPointer@VNiAVObject1a8e70@@@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?Clone@NiAVObject1a8e70@@QEAAPEAV1@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??_V@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

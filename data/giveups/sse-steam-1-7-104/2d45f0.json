@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2d45f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "declare the release member the pointer header needs",
+        "read the entry into a local in the scan",
+        "return the raw entry and null, converted to the counted pointer",
+        "entries held in an array member with an index operator",
+        "count read through a size accessor; count and entry held in locals",
+        "index operator returns a reference to the slot; result held in a counted pointer local",
+        "scan tests the size and indexes the array each time"
+      ],
+      "still_differs": "same size and steps; the draft keeps the array pointer in another register",
+      "suspected_cause": "the declaration of the entry array",
+      "best_similarity": 93.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/2d45f0/1"
+      }
+    }
+  ]
+}

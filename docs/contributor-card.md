@@ -118,27 +118,8 @@ before giving up.
 
 ## Big batches: use subagents
 
-Don't try to do it all in one go; spawn subagents (Claude Code's Agent tool, Codex subagents or any
-equivalent). Cheaper models are fine for drafting.
-
-1. The lead agent picks one family or class and runs `start` for 50 to 150 functions.
-2. It splits them into batches of 10 to 15 and gives each subagent one batch.
-3. Each subagent works in its own worktree and its own new unit files, one unit per function. It
-   never edits a shared header or an already matched unit, since parallel edits there conflict; it
-   reports the declarations it needs, and the lead adds them (see "Extending a shared header").
-   Name each new unit `<Class>_<rva>.h` and `<Class>_<rva>.cpp` (RVA in lowercase hex, no `0x`).
-4. Each subagent loops `compare` on its tasks until PASS and gives up on a function after a few tries.
-5. The lead merges the passing branches into one, runs `submit --dry-run`, and opens one PR with
-   `submit --all-dirty`.
-6. Every subagent brief asks it to report bottlenecks and suspicious behaviour, one line each with a
-   time cost (AGENTS.md, "Report bottlenecks"). The lead lists them under "Bottlenecks" in the PR
-   description, or opens a `tooling.yml` issue for a step that costs more than about 5 minutes per function.
-
-**Subagent batches are a drafting split, not a PR split.** Never open one PR per subagent, worktree or
-batch of 10 to 15. Subagents never open PRs or run `submit`; only the lead does, once, for the whole
-run. Split only above the 256 cap, and never open extra PRs just to trigger checks.
-
-Worktree and storage setup for this is in [contributor-parallel.md](contributor-parallel.md).
+Split drafting into batches of 10 to 15 functions per subagent and ship one PR for the whole run. The steps are in
+[the guide](contributing-agent.md#big-batches-use-subagents).
 
 Read `docs/contributor-lessons.md` before your first PR: common Reviewer rejections.
 
@@ -158,7 +139,7 @@ not the default) and any "a byte match shows..." disclaimer: the records and git
 `Sibling source:`, `0x<rva> <Name>` and `CI hash: 0x<rva> <symbol>` lines do not count; keep the rest to 6 lines or fewer. The
 PR check fails a new or changed header that is longer or holds licence text. The failure names the file, how many lines it is over and the lines that count. To fix a `header` rejection run `python3 tools/compact_headers.py --apply <files>` (per file; it changes comments only and leaves a file alone if its digest or lint would change). It keeps every `Source exposure`, `Code origin` and `Adapted bodies` line, because the digest hashes them, so it reports a file "unchanged" when the overrun is repeated copies of those lines (a second skeleton block, or a header pasted from another unit, after you added functions to a unit): keep one of each, merge their text, and delete the rest by hand.
 
-Intake also refuses, in the files you change: codegen steering (`#pragma optimize`/`intrinsic`/`function`, `_ReadWriteBarrier`, `noinline` without a `// noinline: <evidence>` comment; R38), decompiler leftovers (`undefined`, `CONCAT44`, `SUB41`, `ZEXT48`, `SEXT48`, `CARRY4`, `SBORROW4`; R39) and comments that name a model or tool, a checkpoint id, a host path or an e-mail address (R40; a comment the file already had on `main` is left alone). The message gives the rule, line, text and fix; `docs/code-rules.md` has the full rows.
+Intake also refuses, in the files you change: codegen steering (`#pragma optimize`/`intrinsic`/`function`, `_ReadWriteBarrier`, `noinline` without a `// noinline: <evidence>` comment; R38), decompiler leftovers (`undefined`, `CONCAT44`, `SUB41`, `ZEXT48`, `SEXT48`, `CARRY4`, `SBORROW4`; R39) and comments that name a model or tool, a checkpoint id, a host path or an e-mail address (R40; a comment the file already had on `main` is left alone) and loops that null-test their own iterator (R41). The message gives the rule, line, text and fix; `docs/code-rules.md` has the full rows.
 
 A function is claimed only by its `// 0x<rva> <Name>` line (older units also use `RVA 0x<rva>, <n> bytes`
 or `compared at RVA 0x<rva>`). An address in prose, such as a callee or a global in a provenance line, is not
@@ -178,7 +159,7 @@ Source rules:
   path in the `.cpp`), and with the task's recipe when the unit names none. CI uses that same declared recipe
   for `// CI hash:` requests and falls back to the default v141 recipe for a unit that names none. A recipe
   also names the compiler (by the `cl.exe` hash it records): Havok code uses the `msvc-19.00.23918-*` recipes
-  (VS 2015 Update 2); see `docs/contributing-agent.md`, "Havok and other code built with another compiler".
+  (VS 2015 Update 2), and `msvc-19.00.23506-*` (Update 1) is for units of recorded libraries only; see `docs/contributing-agent.md`, "Havok and other code built with another compiler".
 - PDB layouts: when `start` prints `PDB layout`, read that class header for field names, offsets and bases. A unit that
   already declares the class takes just the members it needs into its own header (a second definition of the class
   in one include closure fails); a unit that does not may include it as `"generated/crashlogger_pdb/types/X.h"` with
@@ -203,18 +184,8 @@ pseudo-C; see [the guide](contributing-agent.md).
 
 ## Extending a shared header
 
-A PR may add members or declarations to a shared header, or fold duplicate declarations into one,
-when its new units need them, instead of keeping private copies of those types (R1). The rule is the
-gate itself: every already matched function whose include closure the edit touches must still byte-match
-on both hosts against your version. The bot finds them, compares them with your functions, re-reviews
-only those whose own definition changed, writes their new records into the merge commit and blocks the
-merge if any one fails. `./sr preflight` lists them as `project re-confirmation needed (no action for
-you)`, and `./sr compare --dependents` (or `preflight --base <ref>`) rechecks them locally first.
-`tools/check.py` on your branch reports them as `Stale acceptance (unit changed)`; that is expected
-until the bot merges, and is not a contributor check. Keep the edit additive: a change that moves an
-existing member or alters a matched function's code fails the compare and blocks the PR. The header
-ships in the same PR as the units that use it. A unit header whose class is defined in that shared
-header names it by including the header; it does not repeat the class, even in a comment.
+What a PR may change in a shared header, and what the bot then re-checks, is in
+[the guide](contributing-agent.md#extending-a-shared-header).
 
 ## When a function needs a hint
 
@@ -307,14 +278,14 @@ The table below is generated from `tools/verdicts.py`.
 | `compile_error` | Nothing was compared: the unit did not compile, an include did not resolve, or no symbol bound to the RVA. | contributor's fault, no ledger entry today (the strike ledger excludes compile and setup errors) | Compile it locally with the unit's recipe (`./sr compare`), fix the error, include or binding and push. |
 | `unfit` | Both hosts byte-matched the function on its own, but not as part of its unit file or the others in the PR: a mechanical check on the unit (lint, undeclared adapted body, or a binding that does not equal the unit as pushed) refused it before any review. An accepted function whose definition the PR leaves unchanged is not refused for the unit's other functions. | none | Keep the function in a unit of its own or fix the finding the comment names; merge main if the branch is behind. Left alone, it goes back to the pool unclaimed. |
 | `needs_review` | A failure on our side: toolchain, verifier host, CI hash infrastructure, or a record that could not be written. The function was not judged. | none | Nothing to do: the bot re-verifies the head automatically, and a maintainer looks if it repeats. |
-| `refused_rules` | The unit breaks a mechanical source rule (R38 codegen steering, R39 decompiler leftovers, R40 comment contents) and was refused before any compare. | counts only if the rule was in docs/code-rules.md at the PR's base; none for a newer rule | Fix the line the finding names and push. |
+| `refused_rules` | The unit breaks a mechanical source rule (R38 codegen steering, R39 decompiler leftovers, R40 comment contents, R41 a loop that null-tests its own iterator) and was refused before any compare. | counts only if the rule was in docs/code-rules.md at the PR's base; none for a newer rule | Fix the line the finding names and push. |
 | `review_rejected` | Both hosts byte-matched, but the review did not approve the source. | none | Read the notes under the function, fix the ground they name and push. |
 | `debt` | The function already failed to match before this PR; it never blocks, is not recorded and is not named in the comment. | none | Nothing is asked of this PR. |
 | `held` | The whole PR was held (a leak finding or a regression of an accepted function); this function was not judged. | none | Read the message above the table, fix what it names and push. |
 <!-- verdicts:end -->
 
 The comment says each reason, finding and verdict once. The lines under "Not accepted yet" give the reasons and
-list the functions each one applies to; the table adds the verdict, the strike effect and the next step. A PR held before any compile for an R38-R40 finding says the same for `refused_rules`.
+list the functions each one applies to; the table adds the verdict, the strike effect and the next step. A PR held before any compile for an R38-R41 finding says the same for `refused_rules`.
 
 ## Recommended: CrashLogger PDB names
 

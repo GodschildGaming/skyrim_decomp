@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0a2032a4b655514937bfc1bdfc2f5e4bd013d0572ffe0e959a20cda22e6c4411.json",
+  "versions": [
+    {
+      "sha256": "0a2032a4b655514937bfc1bdfc2f5e4bd013d0572ffe0e959a20cda22e6c4411",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function12ef440@@YAPEAUResult_12ef440@@PEAUService_12ef440@@PEAU1@PEAURequest_12ef440@@@Z",
+        "?Check_12fce70@@YA_NPEAUService_12ef440@@@Z",
+        "?MakeError_12da290@@YAXPEAUResult_12ef440@@_KAEBUScopedValA_12ef440@@@Z",
+        "?Build_12eee00@Service_12ef440@@QEAA?AUScopedValB_12ef440@@PEAURequest_12ef440@@@Z",
+        "?GetManager_12fc5f0@@YAPEAUManager_12ef440@@XZ",
+        "?Dispatch_12ee6b0@@YAXPEAXPEAUResult_12ef440@@AEBUScopedValB_12ef440@@@Z",
+        "??1ScopedValA_12ef440@@QEAA@XZ",
+        "??1ScopedValB_12ef440@@QEAA@XZ"
+      ]
+    }
+  ]
+}

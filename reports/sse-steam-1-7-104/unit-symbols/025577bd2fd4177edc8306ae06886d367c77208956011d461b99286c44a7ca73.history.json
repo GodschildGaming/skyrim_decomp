@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/025577bd2fd4177edc8306ae06886d367c77208956011d461b99286c44a7ca73.json",
+  "versions": [
+    {
+      "sha256": "025577bd2fd4177edc8306ae06886d367c77208956011d461b99286c44a7ca73",
+      "base": null,
+      "added": [
+        "?HasPortalTo@BSNavmesh_11e0a80@@QEBA_NPEBUBSNavmeshInfo_11e0a80@@@Z"
+      ]
+    }
+  ]
+}

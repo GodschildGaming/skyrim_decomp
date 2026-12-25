@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$make_shared@Vmake_EventHandlerEnabler@MarketplaceEvent@@$$V@std@@YA?AV?$shared_ptr@Vmake_EventHandlerEnabler@MarketplaceEvent@@@0@XZ": {
+      "rva": 1223904,
+      "size": 187
+    },
+    "?MakeHandlerEnabler@@YA?AV?$shared_ptr@Vmake_EventHandlerEnabler@MarketplaceEvent@@@std@@XZ": {
+      "rva": 22954288,
+      "size": 187
+    },
+    "?g_memoryManagerState369ac98@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager369a810@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?EnsureInit@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@MemoryManager@@QEAAPEAXII_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??_7?$_Ref_count_obj@Vmake_EventHandlerEnabler@MarketplaceEvent@@@std@@6B@": {
+      "rva": 28677992,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$make_shared@Vmake_EventHandlerEnabler@MarketplaceEvent@@$$V@std@@YA?AV?$shared_ptr@Vmake_EventHandlerEnabler@MarketplaceEvent@@@0@XZ",
+        "rva": "0x12ace0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MakeHandlerEnabler@@YA?AV?$shared_ptr@Vmake_EventHandlerEnabler@MarketplaceEvent@@@std@@XZ",
+        "rva": "0x15e4130",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState369ac98@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager369a810@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EnsureInit@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@MemoryManager@@QEAAPEAXII_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$_Ref_count_obj@Vmake_EventHandlerEnabler@MarketplaceEvent@@@std@@6B@",
+        "rva": "0x1b59768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

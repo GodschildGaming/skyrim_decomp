@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x805070",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "copy the vector transform to a local, write it out transposed and scaled",
+        "element getter takes the vector by value",
+        "elements stored straight into the destination, scale applied afterwards",
+        "columns and position converted to points first, then written out",
+        "element read through a stored float, position computed before it is written"
+      ],
+      "still_differs": "the draft is ten bytes shorter; it lacks the extra copies made when elements are taken from the four vectors",
+      "suspected_cause": "the element accessor of the vector type",
+      "best_similarity": 30.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/805070/1"
+      }
+    }
+  ]
+}

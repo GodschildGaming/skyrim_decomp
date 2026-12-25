@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d9a5583dfd3521bad0a9d9d6e849bbf1c2cfc1d6b8cb04e019964cace51e72f9.json",
+  "versions": [
+    {
+      "sha256": "d9a5583dfd3521bad0a9d9d6e849bbf1c2cfc1d6b8cb04e019964cace51e72f9",
+      "base": null,
+      "added": [
+        "??ZPoint12c100@@QEAAAEAV0@AEBV0@@Z",
+        "??4Point12c100@@QEAAAEAV0@AEBV0@@Z",
+        "??YPoint12c100@@QEAAAEAV0@AEBV0@@Z"
+      ]
+    }
+  ]
+}

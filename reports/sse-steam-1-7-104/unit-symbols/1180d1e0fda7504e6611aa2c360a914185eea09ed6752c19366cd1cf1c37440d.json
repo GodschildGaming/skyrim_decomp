@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GiveCopyd0ac40@TextCopyCalls@@SAXAEBVScriptCalld86bf0@@@Z": {
+      "rva": 14362512,
+      "size": 144
+    },
+    "?GiveCopyd0ac90@TextCopyCalls@@SAXAEBVScriptCalld86bf0@@@Z": {
+      "rva": 14362784,
+      "size": 144
+    },
+    "?CheckThisPtr_d0c840@ScriptCalld86bf0@@QEBA_NI@Z": {
+      "rva": 13682752,
+      "size": null
+    },
+    "?g_className_183dd78@@3QBDB": {
+      "rva": 25419128,
+      "size": null
+    },
+    "?ThisPtrError_d0dd80@ScriptCalld86bf0@@QEBAXPEBD0H@Z": {
+      "rva": 13688192,
+      "size": null
+    },
+    "?Copyd0ac40@ScriptTextdb2790@@QEBA?AV1@XZ": {
+      "rva": 13675584,
+      "size": null
+    },
+    "?DropRefs@GASValue@@QEAAXXZ": {
+      "rva": 13684080,
+      "size": null
+    },
+    "?ReleaseNode@GASStringNode@@QEAAXXZ": {
+      "rva": 13674464,
+      "size": null
+    },
+    "?Copyd0ac90@ScriptTextdb2790@@QEBA?AV1@XZ": {
+      "rva": 13675664,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GiveCopyd0ac40@TextCopyCalls@@SAXAEBVScriptCalld86bf0@@@Z",
+        "rva": "0xdb2790",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GiveCopyd0ac90@TextCopyCalls@@SAXAEBVScriptCalld86bf0@@@Z",
+        "rva": "0xdb28a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckThisPtr_d0c840@ScriptCalld86bf0@@QEBA_NI@Z",
+        "rva": "0xd0c840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_className_183dd78@@3QBDB",
+        "rva": "0x183dd78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ThisPtrError_d0dd80@ScriptCalld86bf0@@QEBAXPEBD0H@Z",
+        "rva": "0xd0dd80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Copyd0ac40@ScriptTextdb2790@@QEBA?AV1@XZ",
+        "rva": "0xd0ac40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DropRefs@GASValue@@QEAAXXZ",
+        "rva": "0xd0cd70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "rva": "0xd0a7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Copyd0ac90@ScriptTextdb2790@@QEBA?AV1@XZ",
+        "rva": "0xd0ac90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

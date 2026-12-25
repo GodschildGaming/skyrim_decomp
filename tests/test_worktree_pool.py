@@ -11,6 +11,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import worktree_pool as wp
+from repo_fixture import CAN_SYMLINK
 
 
 def git(cwd, *args):
@@ -22,6 +23,8 @@ def git(cwd, *args):
 
 class WorktreePool(unittest.TestCase):
     def setUp(self):
+        if not CAN_SYMLINK:
+            self.skipTest('needs the symlink privilege')
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         base = Path(tmp.name).resolve()
@@ -76,8 +79,8 @@ class WorktreePool(unittest.TestCase):
         return code, stdout.getvalue(), stderr.getvalue()
 
     def test_fill_makes_sparse_kit_linked_idle_trees(self):
-        code, text, _ = self.cli('fill', '--size', '2')
-        self.assertEqual(code, 0)
+        code, text, err = self.cli('fill', '--size', '2')
+        self.assertEqual(code, 0, err)
         self.assertEqual(json.loads(text)['idle'], 2)
         rows = self.pool.status()
         self.assertEqual([r['state'] for r in rows], ['idle', 'idle'])

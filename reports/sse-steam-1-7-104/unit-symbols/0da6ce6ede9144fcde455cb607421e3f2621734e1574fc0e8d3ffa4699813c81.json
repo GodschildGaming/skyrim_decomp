@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ApplyScale@hkBoxShapeCinfo@@QEAAXM@Z": {
+      "rva": 17338816,
+      "size": 19
+    },
+    "?ApplyScale@hkCylinderShapeCinfo@@QEAAXM@Z": {
+      "rva": 17495904,
+      "size": 40
+    },
+    "?ApplyScale@hkPlaneShapeCinfo@@QEAAXM@Z": {
+      "rva": 17502560,
+      "size": 30
+    },
+    "?ApplyScale@hkTriangleShapeCinfo@@QEAAXM@Z": {
+      "rva": 17505280,
+      "size": 44
+    },
+    "?ApplyScale@hkTransformShapeCinfo@@QEAAXM@Z": {
+      "rva": 17511872,
+      "size": 19
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ApplyScale@hkBoxShapeCinfo@@QEAAXM@Z",
+        "rva": "0x10891c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyScale@hkCylinderShapeCinfo@@QEAAXM@Z",
+        "rva": "0x10af760",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyScale@hkPlaneShapeCinfo@@QEAAXM@Z",
+        "rva": "0x10b1160",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyScale@hkTriangleShapeCinfo@@QEAAXM@Z",
+        "rva": "0x10b1c00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyScale@hkTransformShapeCinfo@@QEAAXM@Z",
+        "rva": "0x10b35c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

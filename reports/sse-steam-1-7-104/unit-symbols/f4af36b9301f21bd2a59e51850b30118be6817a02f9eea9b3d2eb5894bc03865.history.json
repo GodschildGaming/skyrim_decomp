@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f4af36b9301f21bd2a59e51850b30118be6817a02f9eea9b3d2eb5894bc03865.json",
+  "versions": [
+    {
+      "sha256": "f4af36b9301f21bd2a59e51850b30118be6817a02f9eea9b3d2eb5894bc03865",
+      "base": null,
+      "added": [
+        "__real@40400000",
+        "__real@40c00000",
+        "__real@3f800000",
+        "?ComputeMaxCurvature@NiBezPosKey@@SAMPEBV1@I@Z",
+        "?ComputeMaxCurvature@NiTCBPosKey@@SAMPEBV1@I@Z",
+        "?g_curvatureSamples20cf304@@3HA",
+        "?g_curvatureStep331ed20@@3MA"
+      ]
+    }
+  ]
+}

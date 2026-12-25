@@ -44,6 +44,10 @@ import compare as legacy_comparator
 ROOT = Path(__file__).resolve().parents[1]
 BLOCKED = set('.exe .dll .pdb .obj .o .lib .a .so .dylib .dmp .mdmp .bin .bsa .ba2 .esm .esp .esl .nif .dds .pex .hkx .ess .skse .gdt .gpr .idb .i64 .zip .7z .iso .vhdx .qcow2 .png .jpg .jpeg .pdf'.split())
 
+# Settings and hooks run on every contributor's machine, and local instruction files hold one person's preferences.
+PERSONAL_AGENT_CONFIG = re.compile(r'(?:.*/)?(?:\.claude/(?:settings[^/]*\.json|(?:hooks|rules|projects)/.*|CLAUDE\.md)'
+                                   r'|CLAUDE\.local\.md|AGENTS\.override\.md|MEMORY\.md|\.codex/.*|\.agents/.*)', re.I)
+
 
 def require(condition, message):
     if not condition:
@@ -127,8 +131,9 @@ MODEL_ID = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]*')
 TOOLCHAIN_PIN = 'tools/verifier/pinned.sha256'
 # Pin files of the compilers a match record may name besides the default one: the compiler is the
 # one the unit's recipe pins by cl.exe hash (tools/verifier/toolsets.py), and these are the only
-# other builds the gate accepts. VS2015 Update 2 is the build of the target's Havok objects.
-SECOND_TOOLCHAIN_PINS = ('tools/verifier/pinned/19.00.23918.sha256',)
+# other builds the gate accepts. VS2015 Update 2 is the build of the target's Havok objects; Update 1 is
+# admitted for units of recorded libraries (docs/authorizations.md).
+SECOND_TOOLCHAIN_PINS = ('tools/verifier/pinned/19.00.23918.sha256', 'tools/verifier/pinned/19.00.23506.sha256')
 MIN_HOSTS = 2
 
 
@@ -1026,9 +1031,9 @@ def validate(data, target, root=None, stale_ok=False, *, staged=False):
     return data
 
 
-def lint(root, names=None, skeleton_ok=()):
+def lint(root, names=None, skeleton_ok=(), jobs=1):
     """The mechanical source rules of tools/lint_reconstruction.py, as a validation failure."""
-    problems = lint_tree(root, names, skeleton_ok)
+    problems = lint_tree(root, names, skeleton_ok, jobs=jobs)
     require(not problems, 'Reconstruction lint: ' + '; '.join(problems[:5])
             + (f' (and {len(problems) - 5} more)' if len(problems) > 5 else ''))
 
@@ -1184,7 +1189,12 @@ def _load_uncached(staged=False):
         # does not track the file, so --staged, a CI checkout and acceptance still refuse it.
         untracked = subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard', '-z',
                                              '--', 'reconstruction'], cwd=ROOT).decode('utf-8').split('\0')
-        lint_args = (ROOT, sorted({n for n in names if n and (ROOT / n).is_file()}), set(untracked) - {''})
+        # Without fork the lint of the whole tree outlasts the validation pool, so a third of the processors go to
+        # it; a small or capped machine keeps it in one process.
+        lint_jobs = 1
+        if _start_method() == 'spawn' and local_load.limit() is None and len(names) >= _SPAWN_MIN:
+            lint_jobs = max(1, min(8, int(os.environ.get('SR_CHECK_JOBS') or os.cpu_count() or 1) // 3))
+        lint_args = (ROOT, sorted({n for n in names if n and (ROOT / n).is_file()}), set(untracked) - {''}, lint_jobs)
         # Lint and the picture check read only the tree, not the inventory result.
         with background([(lint, lint_args), (check_progress_svg, (ROOT,))], spawn=len(names) >= _SPAWN_MIN):
             data = validate(inventory_document(read_text(ROOT / 'data/progress.json')),
@@ -1265,6 +1275,8 @@ def inspect_payload(name, payload, mode='100644'):
     require(path.suffix.lower() not in BLOCKED, f'{name}: prohibited extension')
     require(path.name.lower() not in {'.env', '.ds_store'} and not path.name.lower().startswith('.env.'),
             f'{name}: private config')
+    require(not PERSONAL_AGENT_CONFIG.fullmatch(name),
+            f"{name}: one person's agent config; keep it in ~/.claude, ~/.codex or an untracked file")
     large = name in LARGE_INVENTORIES or LARGE_REPORT_INVENTORY.fullmatch(name) is not None
     limit_mib = LARGE_INVENTORY_MIB if large else 1
     require(len(payload) <= limit_mib * 1024 * 1024, f'{name}: exceeds {limit_mib} MiB limit')

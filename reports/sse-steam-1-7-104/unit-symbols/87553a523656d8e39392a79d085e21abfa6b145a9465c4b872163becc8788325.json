@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__xmm@00000010000000000000000000000000": {
+      "rva": 27224192,
+      "size": null
+    },
+    "__real@4b800000": {
+      "rva": 26503488,
+      "size": null
+    },
+    "__real@40000000": {
+      "rva": 28687940,
+      "size": null
+    },
+    "?Functionb8e250@@YAXPEBUMoppCode_b8e250@@AEBUhkVector4f_b8e250@@PEAX2@Z": {
+      "rva": 12116560,
+      "size": 162
+    },
+    "?Functionb8e300@@YAXPEBUMoppCode_b8e250@@AEBUhkVector4f_b8e250@@PEAX2@Z": {
+      "rva": 12116736,
+      "size": 162
+    },
+    "?Functionb8fb70@MoppSphereMachine_b8fb70@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z": {
+      "rva": 12122992,
+      "size": null
+    },
+    "?Functionb905e0@MoppSphereMachine_b8fb70@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z": {
+      "rva": 12125664,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@00000010000000000000000000000000",
+        "rva": "0x19f6880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@4b800000",
+        "rva": "0x1946940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40000000",
+        "rva": "0x1b5be44",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb8e250@@YAXPEBUMoppCode_b8e250@@AEBUhkVector4f_b8e250@@PEAX2@Z",
+        "rva": "0xb8e250",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb8e300@@YAXPEBUMoppCode_b8e250@@AEBUhkVector4f_b8e250@@PEAX2@Z",
+        "rva": "0xb8e300",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb8fb70@MoppSphereMachine_b8fb70@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z",
+        "rva": "0xb8fb70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb905e0@MoppSphereMachine_b8fb70@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z",
+        "rva": "0xb905e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

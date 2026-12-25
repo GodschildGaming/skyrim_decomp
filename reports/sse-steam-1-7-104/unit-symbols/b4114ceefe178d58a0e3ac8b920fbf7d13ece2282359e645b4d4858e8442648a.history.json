@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b4114ceefe178d58a0e3ac8b920fbf7d13ece2282359e645b4d4858e8442648a.json",
+  "versions": [
+    {
+      "sha256": "b4114ceefe178d58a0e3ac8b920fbf7d13ece2282359e645b4d4858e8442648a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0PropertyTypeInfo@BSScript@@QEAA@AEBU01@@Z",
+        "??0PropertyTypeInfo@BSScript@@QEAA@XZ",
+        "?GetGetFunction@PropertyTypeInfo@BSScript@@QEBAXAEAV?$BSTSmartPointer@VIFunction@BSScript@@@@@Z",
+        "?GetSetFunction@PropertyTypeInfo@BSScript@@QEBAXAEAV?$BSTSmartPointer@VIFunction@BSScript@@@@@Z",
+        "?ConstructEntry@?$BSTScatterTable@VNonNullString@@UPropertyTypeInfo@BSScript@@@@SAXPEAUEntry@1@0AEBVNonNullString@@AEBUPropertyTypeInfo@BSScript@@@Z",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "??1NonNullString@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VIFunction@BSScript@@@@QEAA@XZ",
+        "?QClassType@ClassTypeLeaf17eed0@@SAAEBVBSFixedString@@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7AutoPropGetFunction@Internal@BSScript@@6B@",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1IFunction@BSScript@@UEAA@XZ",
+        "??_7AutoPropSetFunction@Internal@BSScript@@6B@"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/390c09a0783e05c6c01e1eae4e0e128d2eea23986ba898aa882366e9b17d27f9.json",
+  "versions": [
+    {
+      "sha256": "390c09a0783e05c6c01e1eae4e0e128d2eea23986ba898aa882366e9b17d27f9",
+      "base": null,
+      "added": [
+        "?Deactivate@hkbFootIkModifier@@UEAAXAEBVhkbContext@@@Z"
+      ]
+    }
+  ]
+}

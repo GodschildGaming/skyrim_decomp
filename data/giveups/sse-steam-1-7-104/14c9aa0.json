@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14c9aa0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a constructor from a class pointer and one from a counted pointer",
+        "the class copied into a local first"
+      ],
+      "still_differs": "where the class pointer and the finished type are kept between the steps",
+      "suspected_cause": "guess: another constructor of the type class",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

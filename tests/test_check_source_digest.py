@@ -84,8 +84,9 @@ class CachedClosureTests(unittest.TestCase):
             listed = [call.args[0] for call in listing.call_args_list]
             self.assertEqual(len(listed), len(set(listed)))
 
-    def test_the_bot_and_the_verifier_use_the_fast_lookup(self):
-        for name in ('pr_bot.py', 'record.py', 'verifier/pipeline.py'):
+    def test_the_bot_the_verifier_and_the_contributor_commands_use_the_fast_lookup(self):
+        for name in ('pr_bot.py', 'record.py', 'verifier/pipeline.py',
+                     'contrib.py', 'contrib_validation.py', 'contrib_screen.py'):
             text = (TOOLS / name).read_text(encoding='utf-8')
             self.assertIn('from check_source_digest import fresh_closure as include_closure', text)
             self.assertNotRegex(text, r'from source_digest import [^\n]*include_closure|source_digest\.include_closure')

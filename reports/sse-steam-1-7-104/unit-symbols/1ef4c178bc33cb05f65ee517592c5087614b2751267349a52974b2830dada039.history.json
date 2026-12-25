@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1ef4c178bc33cb05f65ee517592c5087614b2751267349a52974b2830dada039.json",
+  "versions": [
+    {
+      "sha256": "1ef4c178bc33cb05f65ee517592c5087614b2751267349a52974b2830dada039",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1hkNiTriStripsShape@@UEAA@XZ",
+        "??_7hkNiTriStripsShape@@6BhkpShape@@@",
+        "??_7hkNiTriStripsShape@@6BhkpShapeContainer@@@",
+        "??_7?$NiTLargeArray@VhkNiTriStripsData@@V?$NiTNewInterface@VhkNiTriStripsData@@@@@@6B@",
+        "??1hkNiTriStripsData@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??_V@YAXPEAX_K@Z",
+        "??_7hkpShapeContainer@@6B@",
+        "??_7hkBaseObject@@6B@"
+      ]
+    }
+  ]
+}

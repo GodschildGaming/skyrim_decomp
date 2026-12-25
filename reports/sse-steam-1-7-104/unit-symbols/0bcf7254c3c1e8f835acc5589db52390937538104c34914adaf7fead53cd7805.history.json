@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0bcf7254c3c1e8f835acc5589db52390937538104c34914adaf7fead53cd7805.json",
+  "versions": [
+    {
+      "sha256": "0bcf7254c3c1e8f835acc5589db52390937538104c34914adaf7fead53cd7805",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??_GBGSLocAlias@@UEAAPEAXI@Z",
+        "??_7BGSLocAlias@@6B@",
+        "??1TESCondition@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?HashKeyce25f0@@YAXPEAIPEBX@Z",
+        "?gPtrTable3dffb0@@3U?$PointerTable4b4c10@PEBVBGSBaseAlias@@I@@A",
+        "??_7BGSBaseAlias@@6B@",
+        "?AliasMemberCleanupStub@@YAXPEAX@Z"
+      ]
+    }
+  ]
+}

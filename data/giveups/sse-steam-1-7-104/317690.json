@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x317690",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft as a free function: recursive search over the child list with a checked downcast",
+        "whole search inside the null test, one trailing false return",
+        "child loop moved to an inline helper after the two early returns",
+        "child count and child lookup as small inline helpers",
+        "found flag ends the loop; equal-path case returned last",
+        "tried recipe o2-os with unchanged source; tried recipe msvc-19.00.23918-o2 with unchanged source",
+        "early-return form under the 19.00 compiler; final files with CI hash"
+      ],
+      "still_differs": "the draft is fourteen bytes shorter; it saves its registers at other points",
+      "suspected_cause": "the search over the child list",
+      "best_similarity": 56.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/317690/1"
+      }
+    }
+  ]
+}

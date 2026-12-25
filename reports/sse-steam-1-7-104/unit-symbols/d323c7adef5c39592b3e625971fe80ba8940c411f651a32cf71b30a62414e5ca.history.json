@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d323c7adef5c39592b3e625971fe80ba8940c411f651a32cf71b30a62414e5ca.json",
+  "versions": [
+    {
+      "sha256": "d323c7adef5c39592b3e625971fe80ba8940c411f651a32cf71b30a62414e5ca",
+      "base": null,
+      "added": [
+        "?HandlePowerAttacks@AttackBlockHandler@@QEAAXM@Z",
+        "?g_playerControls31a5698@@3PEAVPlayerControls@@EA",
+        "?DoAction@PlayerControls@@QEAA_NW4DEFAULT_OBJECT@@W4ACTIONPRIORITY@ActionInput@@@Z"
+      ]
+    }
+  ]
+}

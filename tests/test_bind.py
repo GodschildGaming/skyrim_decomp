@@ -128,7 +128,9 @@ class BindTests(unittest.TestCase):
         return report, json.loads((self.task_dir / 'symbols.json').read_text())['symbols']
 
     def test_function_by_member_name_and_references_by_position(self):
-        report, symbols = self.run_bind()
+        with mock.patch.object(bind, 'function_starts') as starts:
+            report, symbols = self.run_bind()
+        starts.assert_not_called()
         self.assertEqual(report['functions'][0]['how'], 'member name')
         self.assertEqual(symbols[fx.FUNCTION], {'rva': fx.LAYOUT[fx.FUNCTION], 'size': len(fx.CODE)})
         self.assertEqual(symbols[fx.CALLEE]['rva'], fx.LAYOUT[fx.CALLEE])
@@ -982,14 +984,17 @@ class FuncletTests(unittest.TestCase):
         pack['object_lifetimes']['states'] = []
         path.write_text(json.dumps(pack))
         with mock.patch.object(bind, 'unwind_actions', return_value=[]), \
-                mock.patch.object(bind, 'function_starts', return_value={DTOR_RVA}):
+                mock.patch.object(bind, 'function_starts', return_value={DTOR_RVA}) as starts:
             report, symbols = self.run_bind()
+        starts.assert_not_called()
         self.assertIn(DTOR, report['unbound_references'])
         self.assertNotIn(DTOR, symbols)
 
     def test_lifetime_callee_bound_by_funclet_position(self):
         self.setup_task([hex(DTOR_RVA)], hints={fx.BASE: hex(self.externals[fx.BASE])})
-        report, symbols = self.run_bind()
+        with mock.patch.object(bind, 'function_starts') as starts:
+            report, symbols = self.run_bind()
+        starts.assert_not_called()
         self.assertEqual(report['unbound_references'], [])
         got = {r['symbol']: r for r in report['references']}
         self.assertEqual((got[DTOR]['how'], got[DTOR]['from']), ('object lifetime position', 'funclet'))
@@ -1209,8 +1214,9 @@ class FuncletTests(unittest.TestCase):
     def test_unlisted_destructor_stays_unbound_without_a_table(self):
         self.setup_task([], hints={fx.BASE: hex(self.externals[fx.BASE])})
         with mock.patch.dict(os.environ, {'SR_FUNCTION_TABLE': str(self.root / 'absent.jsonl')}), \
-                mock.patch.object(bind, 'function_starts', return_value=None):
+                mock.patch.object(bind, 'function_starts', return_value=None) as starts:
             report, symbols = self.run_bind()
+        starts.assert_called_once_with(self.root)
         self.assertEqual(report['unbound_references'], [DTOR])
 
     def test_function_table_does_not_bind_a_reference_of_the_function_itself(self):

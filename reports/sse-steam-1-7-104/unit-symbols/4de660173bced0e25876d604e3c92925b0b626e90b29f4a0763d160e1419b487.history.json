@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4de660173bced0e25876d604e3c92925b0b626e90b29f4a0763d160e1419b487.json",
+  "versions": [
+    {
+      "sha256": "4de660173bced0e25876d604e3c92925b0b626e90b29f4a0763d160e1419b487",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?ConvertVertexIdsToVertices@hkpTriangleShape@@UEBAXPEBGHPEAUhkVector4@@@Z",
+        "?g_triangleVertexCorner@@3PAHA",
+        "?g_triangleVertexExtrusion@@3PAMA"
+      ]
+    }
+  ]
+}

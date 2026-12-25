@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c6ed29e03f9860127d375a68ad21a7024fd7cc05955c30e99cefe36852659a95.json",
+  "versions": [
+    {
+      "sha256": "c6ed29e03f9860127d375a68ad21a7024fd7cc05955c30e99cefe36852659a95",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "__real@34000000",
+        "?Function5481b0@@YA_NPEAUList_5481b0@@PEAXPEAM@Z",
+        "?Eval_5481b0@@YA_NPEAUItem_5481b0@@PEAXPEAM@Z"
+      ]
+    }
+  ]
+}

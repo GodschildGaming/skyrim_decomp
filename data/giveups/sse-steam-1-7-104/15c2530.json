@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c2530",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the number as a local value object, the text assigned first"
+      ],
+      "still_differs": "the original keeps the number over the whole function and the draft stores it early",
+      "suspected_cause": "guess: another conversion to the value type",
+      "model": "claude-opus-5-6",
+      "harness": "private compare",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

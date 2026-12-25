@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c7b20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "branches by the kind of the hit with the matched previous and next helpers",
+        "one or two tests of the arrow direction"
+      ],
+      "still_differs": "only the order in which the focus values are kept",
+      "suspected_cause": "guess: another helper opens the picture",
+      "model": "claude-opus-5-6",
+      "harness": "private compare",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

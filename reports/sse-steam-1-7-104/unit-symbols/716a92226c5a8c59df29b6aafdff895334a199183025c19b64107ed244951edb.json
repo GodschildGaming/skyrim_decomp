@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function1516ec0@Obj1516ec0@@SA?AW4BSVisitControl@@PEAVNiAVObject@@@Z": {
+      "rva": 22113984,
+      "size": 12
+    },
+    "?SetModelSpaceProjectionFlag@@YA?AW4BSVisitControl@@PEAVBSGeometry@@@Z": {
+      "rva": 22115712,
+      "size": null
+    },
+    "?TraverseScenegraphGeometries@@YA?AW4BSVisitControl@@PEAVNiAVObject@@P6A?AW41@PEAVBSGeometry@@@Z@Z": {
+      "rva": 22117392,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function1516ec0@Obj1516ec0@@SA?AW4BSVisitControl@@PEAVNiAVObject@@@Z",
+        "rva": "0x1516ec0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetModelSpaceProjectionFlag@@YA?AW4BSVisitControl@@PEAVBSGeometry@@@Z",
+        "rva": "0x1517580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TraverseScenegraphGeometries@@YA?AW4BSVisitControl@@PEAVNiAVObject@@P6A?AW41@PEAVBSGeometry@@@Z@Z",
+        "rva": "0x1517c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

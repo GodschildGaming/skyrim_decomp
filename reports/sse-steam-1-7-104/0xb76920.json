@@ -1,0 +1,204 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "local-native": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "8c425f1ba1bdfefe70f6c2eeb4b4a26f82920435ac5dd26b3b28d02f536b3cd8",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/hkArray.h",
+          "reconstruction/bshavok/hkArrayUtil.h",
+          "reconstruction/bshavok/hkContainerHeapAllocator.h",
+          "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+          "reconstruction/bshavok/hkpBallSocketChainData_b76920.cpp",
+          "reconstruction/bshavok/hkpBallSocketChainData_b76920.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "19412b441e19008e0ed4a97e23f712a92bf4c984",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "local-native",
+      "loader": "native",
+      "machine": "operator-workstation",
+      "os": "windows"
+    },
+    "head_sha": "b86c29e8dfd53be048db29a51d37de3c11e6176c",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "b1bb9c1d25c6ff9b830bacec1562164ee935944f70829afcf665466e1dae9b11",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "9398f6573da84fe23cd4783038d4364b0daa1165cc13fb2d949089a432e18bf3",
+    "os": "windows",
+    "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51809645901,
+    "rva": "0xb76920",
+    "schema": 2,
+    "source_sha256": "bc4691d61af00bdf69cc4541ab4b531222b02327e96eec598d76104481cf2e8e",
+    "status": "pass",
+    "symbols": [
+      "?AddLink@hkpBallSocketChainData_b76920@@QEAAXAEBT__m128@@0@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "b1bb9c1d25c6ff9b830bacec1562164ee935944f70829afcf665466e1dae9b11",
+      "normalized_sha256": "9398f6573da84fe23cd4783038d4364b0daa1165cc13fb2d949089a432e18bf3",
+      "rva": 12020000,
+      "size": 107
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/hkpBallSocketChainData_b76920.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0xb76920",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json",
+    "sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "local-native",
+      "compiled_on": "local-native",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "b0f1efade71c4df332444d1577ab8143c5186326c154939e4e47e799023d6946",
+          "code_sections": 1,
+          "object_sha256": "8c425f1ba1bdfefe70f6c2eeb4b4a26f82920435ac5dd26b3b28d02f536b3cd8"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 8,
+          "code_bytes_exact": 99,
+          "code_bytes_total": 107,
+          "eh": {
+            "bytes": 16,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 2
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 16,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 12020000,
+          "size": 107,
+          "symbol": "?AddLink@hkpBallSocketChainData_b76920@@QEAAXAEBT__m128@@0@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "6eb5a82907d122084c992c75c3f5700da764aebee8fa5371fb816a9bff770902",
+          "compiler_version": "19.00.23918 for x64 (toolset dir 14.00.23918, VS 2015 Update 2 packages of Microsoft's vs2015.2.com_enu image)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/hkpBallSocketChainData_b76920.cpp",
+          "source_revision": "bc4691d61af00bdf69cc4541ab4b531222b02327e96eec598d76104481cf2e8e"
+        },
+        "symbol_map_sha256": "77b44f1eebfc4bd33e3c230e8e50a6a9ae3ce5a4f7ddc74e82b3d845470b0e91",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xb76920"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/hkpBallSocketChainData_b76920.cpp",
+    "digest": "bc4691d61af00bdf69cc4541ab4b531222b02327e96eec598d76104481cf2e8e",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/hkArray.h",
+      "reconstruction/bshavok/hkArrayUtil.h",
+      "reconstruction/bshavok/hkContainerHeapAllocator.h",
+      "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+      "reconstruction/bshavok/hkpBallSocketChainData_b76920.cpp",
+      "reconstruction/bshavok/hkpBallSocketChainData_b76920.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/77b44f1eebfc4bd33e3c230e8e50a6a9ae3ce5a4f7ddc74e82b3d845470b0e91.json",
+    "sha256": "77b44f1eebfc4bd33e3c230e8e50a6a9ae3ce5a4f7ddc74e82b3d845470b0e91"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned/19.00.23918.sha256",
+    "sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84"
+  }
+}

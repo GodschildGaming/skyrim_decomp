@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@38d1b717": {
+      "rva": 25089688,
+      "size": null
+    },
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@358637bd": {
+      "rva": 28687792,
+      "size": null
+    },
+    "?CalculateIntersection@CombatMathUtilities@@YA_NAEBV?$SweptShape@VSphere@CombatMathUtilities@@@1@0AEAM@Z": {
+      "rva": 5662720,
+      "size": 347
+    },
+    "??$CalculateSupport@VCapsule@CombatMathUtilities@@V?$SweptShape@VSphere@CombatMathUtilities@@@2@@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCapsule@0@AEBV?$SweptShape@VSphere@CombatMathUtilities@@@0@AEBV1@@Z": {
+      "rva": 5679200,
+      "size": 362
+    },
+    "??$CalculateSupport@VCapsule@CombatMathUtilities@@VSphere@2@@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCapsule@0@AEBVSphere@0@AEBV1@@Z": {
+      "rva": 5679744,
+      "size": 243
+    },
+    "??$CalculateSupport@VCone@CombatMathUtilities@@VSphere@2@@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCone@0@AEBVSphere@0@AEBV1@@Z": {
+      "rva": 5681104,
+      "size": 243
+    },
+    "?CalculateSupport@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCapsule@1@AEBV2@@Z": {
+      "rva": 5673424,
+      "size": null
+    },
+    "?CalculateSupport@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCone@1@AEBV2@@Z": {
+      "rva": 5673728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@38d1b717",
+        "rva": "0x17ed698",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@358637bd",
+        "rva": "0x1b5bdb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalculateIntersection@CombatMathUtilities@@YA_NAEBV?$SweptShape@VSphere@CombatMathUtilities@@@1@0AEAM@Z",
+        "rva": "0x566800",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$CalculateSupport@VCapsule@CombatMathUtilities@@V?$SweptShape@VSphere@CombatMathUtilities@@@2@@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCapsule@0@AEBV?$SweptShape@VSphere@CombatMathUtilities@@@0@AEBV1@@Z",
+        "rva": "0x56a860",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$CalculateSupport@VCapsule@CombatMathUtilities@@VSphere@2@@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCapsule@0@AEBVSphere@0@AEBV1@@Z",
+        "rva": "0x56aa80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$CalculateSupport@VCone@CombatMathUtilities@@VSphere@2@@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCone@0@AEBVSphere@0@AEBV1@@Z",
+        "rva": "0x56afd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalculateSupport@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCapsule@1@AEBV2@@Z",
+        "rva": "0x5691d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalculateSupport@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCone@1@AEBV2@@Z",
+        "rva": "0x569300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

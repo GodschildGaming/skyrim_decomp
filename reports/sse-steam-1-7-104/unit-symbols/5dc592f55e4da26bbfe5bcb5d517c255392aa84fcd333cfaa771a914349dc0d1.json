@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionea4060@@YAHI@Z": {
+      "rva": 15351904,
+      "size": 74
+    },
+    "?g_voiceSlots3276910@@3PAUVoiceSlot_ea4060@@A": {
+      "rva": 52914448,
+      "size": null
+    },
+    "?Functionea4730@@YAXPEAUVoiceSlot_ea4060@@@Z": {
+      "rva": 15353648,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionea4060@@YAHI@Z",
+        "rva": "0xea4060",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_voiceSlots3276910@@3PAUVoiceSlot_ea4060@@A",
+        "rva": "0x3276910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionea4730@@YAXPEAUVoiceSlot_ea4060@@@Z",
+        "rva": "0xea4730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

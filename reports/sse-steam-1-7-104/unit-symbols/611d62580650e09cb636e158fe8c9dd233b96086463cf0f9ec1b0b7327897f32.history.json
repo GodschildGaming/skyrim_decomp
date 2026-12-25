@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/611d62580650e09cb636e158fe8c9dd233b96086463cf0f9ec1b0b7327897f32.json",
+  "versions": [
+    {
+      "sha256": "611d62580650e09cb636e158fe8c9dd233b96086463cf0f9ec1b0b7327897f32",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0TextRecord139e940@@QEAA@$$QEAV0@@Z",
+        "??0TextPair13c1f20@@QEAA@$$QEAV0@@Z",
+        "??0FlaggedText13e5840@@QEAA@$$QEAV0@@Z",
+        "??0Response141d250@@QEAA@$$QEAV0@@Z",
+        "??0TextRecord1449d30@@QEAA@$$QEAV0@@Z",
+        "?append@?$FixedString@$0FA@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@QEAAXPEBD_K@Z",
+        "??0?$RecordText@$0CI@$00@@QEAA@$$QEAV0@@Z",
+        "?append@?$FixedString@$0EA@$00$0A@V?$StdAllocator@D@impl@bnet@@@impl@bnet@@QEAAXPEBD_K@Z",
+        "?append@?$FixedString@$0PKA@$00$0A@V?$StdAllocator@D@impl@bnet@@@impl@bnet@@QEAAXPEBD_K@Z",
+        "?append@?$FixedString@$0HNA@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@QEAAXPEBD_K@Z",
+        "??0?$RecordText@$0MI@$00@@QEAA@$$QEAV0@@Z",
+        "?append@?$FixedString@$0IAA@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@QEAAXPEBD_K@Z"
+      ]
+    }
+  ]
+}

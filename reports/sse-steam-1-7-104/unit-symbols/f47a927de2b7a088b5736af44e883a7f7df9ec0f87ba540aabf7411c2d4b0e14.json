@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?UpdatePackageReference6e84a0@ActorProcess@@QEAAPEAVTESObjectREFR@@PEAV2@_N@Z": {
+      "rva": 7242912,
+      "size": 216
+    },
+    "?GetLightLevelTimeStamp@ActorProcess@@QEBA?AVAITimeStamp@@XZ": {
+      "rva": 7303632,
+      "size": 66
+    },
+    "?FindPackageReference@ActorProcess@@AEAAPEAVTESObjectREFR@@PEAV2@PEAVTESPackage@@_N@Z": {
+      "rva": 7255392,
+      "size": null
+    },
+    "?g_nullHandle219e55c@@3IB": {
+      "rva": 35251548,
+      "size": null
+    },
+    "?CreateHandle@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA?AV?$BSPointerHandle@VTESObjectREFR@@@@PEAVTESObjectREFR@@@Z": {
+      "rva": 1566272,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?UpdatePackageReference6e84a0@ActorProcess@@QEAAPEAVTESObjectREFR@@PEAV2@_N@Z",
+        "rva": "0x6e84a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLightLevelTimeStamp@ActorProcess@@QEBA?AVAITimeStamp@@XZ",
+        "rva": "0x6f71d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindPackageReference@ActorProcess@@AEAAPEAVTESObjectREFR@@PEAV2@PEAVTESPackage@@_N@Z",
+        "rva": "0x6eb560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_nullHandle219e55c@@3IB",
+        "rva": "0x219e55c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateHandle@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA?AV?$BSPointerHandle@VTESObjectREFR@@@@PEAVTESObjectREFR@@@Z",
+        "rva": "0x17e640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

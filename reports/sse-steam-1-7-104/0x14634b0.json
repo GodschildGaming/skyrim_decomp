@@ -1,0 +1,210 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "adaad8d34f3c704bcd47dcd21f4dca1973a6817c30c5e9d51805b3c7839095f4",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/unmapped/support/FreeFunction_14634b0.cpp",
+          "reconstruction/unmapped/support/FreeFunction_14634b0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "407f51d11a3716c47f5ec57235a88ea58f2981a7",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "f5a554b3bb264187454d52f87dfc68d4b358f574",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "782e651e5afbf60b006332f0c8696878bcd6b9d826ba0a20a0327b03a3ffba4f",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "bee9e8b293184a479b4494c414354cf96667fc88a69423f600a3f5f4a575ea42",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51418925305,
+    "rva": "0x14634b0",
+    "schema": 2,
+    "source_sha256": "6a033562fac5774ce59ce250de1eab4ee91476fd379b1d79a28a91ff67e3ace9",
+    "status": "pass",
+    "symbols": [
+      "??_GSelf_14634b0@@QEAAPEAXI@Z",
+      "?Function14634b0@@YAPEAUSelf_14634b0@@PEAU1@I@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "782e651e5afbf60b006332f0c8696878bcd6b9d826ba0a20a0327b03a3ffba4f",
+      "normalized_sha256": "bee9e8b293184a479b4494c414354cf96667fc88a69423f600a3f5f4a575ea42",
+      "rva": 21378224,
+      "size": 196
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/FreeFunction_14634b0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0x14634b0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "64ad4af8cd6117c3874bbd9fd8f999e136d4073994e1aa7716c246335f14a50d",
+          "code_sections": 1,
+          "object_sha256": "adaad8d34f3c704bcd47dcd21f4dca1973a6817c30c5e9d51805b3c7839095f4"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 12,
+          "code_bytes_exact": 184,
+          "code_bytes_total": 196,
+          "eh": {
+            "bytes": 92,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 9,
+            "ref_fields": 9,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 2,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 3
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 21378224,
+          "size": 196,
+          "symbol": "?Function14634b0@@YAPEAUSelf_14634b0@@PEAU1@I@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/FreeFunction_14634b0.cpp",
+          "source_revision": "6a033562fac5774ce59ce250de1eab4ee91476fd379b1d79a28a91ff67e3ace9"
+        },
+        "symbol_map_sha256": "73c25e618e4fa82705344b94e91a77fe9db8857aefe0056ac1419d0b1ecec2b0",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x14634b0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/FreeFunction_14634b0.cpp",
+    "digest": "6a033562fac5774ce59ce250de1eab4ee91476fd379b1d79a28a91ff67e3ace9",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/unmapped/support/FreeFunction_14634b0.cpp",
+      "reconstruction/unmapped/support/FreeFunction_14634b0.h"
+    ]
+  },
+  "submitter": "whocares66-dev",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/73c25e618e4fa82705344b94e91a77fe9db8857aefe0056ac1419d0b1ecec2b0.json",
+    "sha256": "73c25e618e4fa82705344b94e91a77fe9db8857aefe0056ac1419d0b1ecec2b0"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

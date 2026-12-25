@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_WaitForSingleObjectEx": {
+      "rva": 24936760,
+      "size": null
+    },
+    "?RunJobLists@ServingThread@JobListManager@@QEAAXXZ": {
+      "rva": 6352048,
+      "size": 272
+    },
+    "?g_jobLists3220a78@@3V?$BSTArrayRange@PEAVJobList@BSJobs@@@@A": {
+      "rva": 52562552,
+      "size": null
+    },
+    "?Submit@JobList@BSJobs@@QEAAXPEAV12@_N@Z": {
+      "rva": 15446448,
+      "size": null
+    },
+    "?IsSubmitted@JobList@BSJobs@@QEBA_NXZ": {
+      "rva": 15446656,
+      "size": null
+    },
+    "?Reset@JobList@BSJobs@@QEAAXXZ": {
+      "rva": 15446480,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_WaitForSingleObjectEx",
+        "rva": "0x17c8138",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RunJobLists@ServingThread@JobListManager@@QEAAXXZ",
+        "rva": "0x60ecb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_jobLists3220a78@@3V?$BSTArrayRange@PEAVJobList@BSJobs@@@@A",
+        "rva": "0x3220a78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Submit@JobList@BSJobs@@QEAAXPEAV12@_N@Z",
+        "rva": "0xebb1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsSubmitted@JobList@BSJobs@@QEBA_NXZ",
+        "rva": "0xebb280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reset@JobList@BSJobs@@QEAAXXZ",
+        "rva": "0xebb1d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

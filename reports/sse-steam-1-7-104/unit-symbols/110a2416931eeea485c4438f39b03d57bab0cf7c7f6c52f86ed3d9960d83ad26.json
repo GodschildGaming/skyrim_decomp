@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ToggleMusic@UI_SettingRow1604c00@@QEAAXXZ": {
+      "rva": 23088128,
+      "size": 98
+    },
+    "?g_musicOn@@3_NA": {
+      "rva": 34448753,
+      "size": null
+    },
+    "?SendSetting@@YAXHTSettingValue@@@Z": {
+      "rva": 22813888,
+      "size": null
+    },
+    "?g_musicOnKey@@3QBDB": {
+      "rva": 28682576,
+      "size": null
+    },
+    "?g_musicOffKey@@3QBDB": {
+      "rva": 28682552,
+      "size": null
+    },
+    "?Localise@@YAPEBDPEBD@Z": {
+      "rva": 22810512,
+      "size": null
+    },
+    "?SetText@UI_Label@@QEAAXPEBD@Z": {
+      "rva": 23011856,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ToggleMusic@UI_SettingRow1604c00@@QEAAXXZ",
+        "rva": "0x1604c00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_musicOn@@3_NA",
+        "rva": "0x20da571",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SendSetting@@YAXHTSettingValue@@@Z",
+        "rva": "0x15c1cc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_musicOnKey@@3QBDB",
+        "rva": "0x1b5a950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_musicOffKey@@3QBDB",
+        "rva": "0x1b5a938",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Localise@@YAPEBDPEBD@Z",
+        "rva": "0x15c0f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetText@UI_Label@@QEAAXPEBD@Z",
+        "rva": "0x15f2210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

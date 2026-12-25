@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b5b1f610aa6051b636e998ded1c246da888da0d9319d41fc2c4170a9cac3e4d5.json",
+  "versions": [
+    {
+      "sha256": "b5b1f610aa6051b636e998ded1c246da888da0d9319d41fc2c4170a9cac3e4d5",
+      "base": null,
+      "added": [
+        "??$ForEachExtraPart@VPartLoader972500@@@@YAXPEAUHeadPart972500@@AEBVPartLoader972500@@@Z",
+        "?LoadPart96a860@@YAXPEAUHeadPart972500@@@Z"
+      ]
+    }
+  ]
+}

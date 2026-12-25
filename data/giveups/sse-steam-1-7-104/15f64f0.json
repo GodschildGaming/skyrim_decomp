@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15f64f0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "three branches by the kind of the hit, each setting the focus itself"
+      ],
+      "still_differs": "two branches share their last steps in the original and are separate in the draft",
+      "suspected_cause": "guess: the branches are nested in another way, as in the offline page at 0x15dee80",
+      "model": "claude-opus-5-6",
+      "harness": "private compare",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

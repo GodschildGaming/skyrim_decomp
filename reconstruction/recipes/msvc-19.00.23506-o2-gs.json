@@ -1,0 +1,19 @@
+{
+  "compiler": {
+    "binary_sha256": "af95dbbf1bb783b0d31924456aa2f257837ea07ccd9f8b9d3cf86defa0b08255",
+    "version": "19.00.23506 for x64 (toolset dir 14.00.23506, VS 2015 Update 1 packages of Microsoft's vs2015.1.com_enu image)"
+  },
+  "flags": [
+    "/nologo",
+    "/c",
+    "/O2",
+    "/MD",
+    "/GS",
+    "/EHsc",
+    "/GR",
+    "/fp:precise",
+    "/Gy"
+  ],
+  "sdk": "10.0.19041.0",
+  "host": "wine-9.0 (Ubuntu 9.0~repack-4build3), Ubuntu 24.04 x86-64"
+}

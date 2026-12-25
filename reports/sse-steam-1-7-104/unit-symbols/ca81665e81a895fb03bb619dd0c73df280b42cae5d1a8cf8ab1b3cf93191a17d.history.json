@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ca81665e81a895fb03bb619dd0c73df280b42cae5d1a8cf8ab1b3cf93191a17d.json",
+  "versions": [
+    {
+      "sha256": "ca81665e81a895fb03bb619dd0c73df280b42cae5d1a8cf8ab1b3cf93191a17d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function971fd0@@YAXPEAXPEBD@Z",
+        "?g_queueState_971fd0@@3PEAUQueueState_971fd0@@EA",
+        "?AllocNode_62e6a0@@YAPEAUQueueNode_971fd0@@PEA_K@Z",
+        "?g_defaultFixedStr_971fd0@@3UFixedStr_971fd0@@A",
+        "?CopyFixedStr_eb11e0@@YAXPEAUFixedStr_971fd0@@PEBU1@@Z",
+        "?g_memMgrState_971fd0@@3IA",
+        "?g_memMgr_971fd0@@3UMemManager_971fd0@@A",
+        "?InitMemMgr_cde810@@YAXPEAUMemManager_971fd0@@PEAI@Z",
+        "?Allocate_cde250@@YAPEAXPEAUMemManager_971fd0@@_KI_N@Z",
+        "?SetString_10d710@@YAXPEAUStr_971fd0@@PEBDI@Z",
+        "?g_queueManager_971fd0@@3PEAUQueueManager_971fd0@@EA",
+        "?PostNode_1b47f0@@YAXPEAUQueueManager_971fd0@@PEA_KIPEAUQueueNode_971fd0@@@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

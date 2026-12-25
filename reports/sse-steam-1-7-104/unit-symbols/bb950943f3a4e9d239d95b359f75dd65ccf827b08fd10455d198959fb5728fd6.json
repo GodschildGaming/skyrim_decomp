@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AddOverlappingCollidable@hkpAabbPhantom@@UEAAXPEAVhkpCollidable@@@Z": {
+      "rva": 11856800,
+      "size": 108
+    },
+    "?Functionb4f280@hkpPhantom@@QEAAHPEAVhkpCollidable@@@Z": {
+      "rva": 11858560,
+      "size": null
+    },
+    "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?ReserveOneMore@@YAXAEAVhkMemoryAllocator@@PEAXH@Z": {
+      "rva": 11155328,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AddOverlappingCollidable@hkpAabbPhantom@@UEAAXPEAVhkpCollidable@@@Z",
+        "rva": "0xb4eba0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb4f280@hkpPhantom@@QEAAHPEAVhkpCollidable@@@Z",
+        "rva": "0xb4f280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReserveOneMore@@YAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

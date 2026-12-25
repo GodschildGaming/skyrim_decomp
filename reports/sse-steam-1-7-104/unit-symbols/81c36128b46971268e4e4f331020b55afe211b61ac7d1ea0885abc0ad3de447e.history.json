@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/81c36128b46971268e4e4f331020b55afe211b61ac7d1ea0885abc0ad3de447e.json",
+  "versions": [
+    {
+      "sha256": "81c36128b46971268e4e4f331020b55afe211b61ac7d1ea0885abc0ad3de447e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Visit@CollectStringsFunctor@UnlinkedTypes@BSScript@@UEAAIAEBUArgument@23@@Z",
+        "?GetEmptyVarName@@YAAEBVBSFixedString@@XZ",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "?Function14a2140@Argument@UnlinkedTypes@BSScript@@QEBAXAEAVBSFixedString@@@Z",
+        "?Function14ab2b0@StringCollector@UnlinkedTypes@BSScript@@QEAAXAEBVBSFixedString@@@Z",
+        "?Function14a2180@Argument@UnlinkedTypes@BSScript@@QEBAXAEAVBSFixedString@@@Z",
+        "?Function14ab270@StringCollector@UnlinkedTypes@BSScript@@QEAAXAEBVBSFixedString@@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1CollectedText@UnlinkedTypes@BSScript@@QEAA@XZ"
+      ]
+    }
+  ]
+}

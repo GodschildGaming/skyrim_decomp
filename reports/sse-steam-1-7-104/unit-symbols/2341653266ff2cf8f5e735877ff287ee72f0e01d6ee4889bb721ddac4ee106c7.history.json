@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2341653266ff2cf8f5e735877ff287ee72f0e01d6ee4889bb721ddac4ee106c7.json",
+  "versions": [
+    {
+      "sha256": "2341653266ff2cf8f5e735877ff287ee72f0e01d6ee4889bb721ddac4ee106c7",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?Function12efc20@@YA?AVAsyncOperationProxy@bnet@@USettings12eeb90@@AEBVCallback1377ee0@@@Z",
+        "?Function12efce0@@YA?AVAsyncOperationProxy@bnet@@USettings12eeb90@@AEBVDocument1378160@@AEBVSink1378160@@AEBVCallback1378160@@@Z",
+        "?Function12efe70@@YA?AVAsyncOperationProxy@bnet@@USettings12eeb90@@PEBE_KAEBVCallback1378620@@@Z",
+        "?Function12eff40@@YA?AVAsyncOperationProxy@bnet@@USettings12eeb90@@PEBE_KAEBVSink1378160@@AEBVCallback1378160@@@Z",
+        "__security_cookie",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "??0Request1377ee0@@QEAA@AEBUSettings12eeb90@@AEBVCallback1377ee0@@@Z",
+        "?DeleteRequest_12ede90@@YAXPEAX@Z",
+        "?GetContext_12fc5f0@@YAPEAUServiceContext@@XZ",
+        "?Submit_13485b0@RequestClient@@QEAA?AVAsyncOperationProxy@bnet@@$$QEAV?$UniquePtr@VServiceRequestBase@@@3@@Z",
+        "??1Settings12eeb90@@QEAA@XZ",
+        "__security_check_cookie",
+        "??1?$UniquePtr@VServiceRequestBase@@@bnet@@QEAA@XZ",
+        "??0Request1378160@@QEAA@AEBUSettings12eeb90@@AEBVDocument1378160@@AEBVSink1378160@@AEBVCallback1378160@@@Z",
+        "??0Request1378620@@QEAA@AEBUSettings12eeb90@@PEBE_KAEBVCallback1378620@@_N@Z",
+        "??0Request1378420@@QEAA@AEBUSettings12eeb90@@PEBE_KAEBVSink1378160@@AEBVCallback1378160@@_N@Z"
+      ]
+    }
+  ]
+}

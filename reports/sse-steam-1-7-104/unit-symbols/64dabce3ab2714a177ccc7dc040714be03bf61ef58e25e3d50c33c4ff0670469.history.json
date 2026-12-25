@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/64dabce3ab2714a177ccc7dc040714be03bf61ef58e25e3d50c33c4ff0670469.json",
+  "versions": [
+    {
+      "sha256": "64dabce3ab2714a177ccc7dc040714be03bf61ef58e25e3d50c33c4ff0670469",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?SetConstants@ImagespaceShader158aa70@@QEAAXPEBX@Z",
+        "?SetConstants@ImagespaceShader158aea0@@QEAAXPEBX@Z",
+        "?Function1579120@ImagespaceShaderBase@@QEAAXHHH@Z",
+        "?g_constantPool@@3VConstantPool@@A",
+        "?Function10104f0@ConstantPool@@QEAAPEAPEAXHPEAPEAXH@Z",
+        "memset",
+        "?g_renderer@@3PEAVRenderer@@EA"
+      ]
+    }
+  ]
+}

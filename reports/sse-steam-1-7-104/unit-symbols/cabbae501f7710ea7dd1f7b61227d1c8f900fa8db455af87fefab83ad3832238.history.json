@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cabbae501f7710ea7dd1f7b61227d1c8f900fa8db455af87fefab83ad3832238.json",
+  "versions": [
+    {
+      "sha256": "cabbae501f7710ea7dd1f7b61227d1c8f900fa8db455af87fefab83ad3832238",
+      "base": null,
+      "added": [
+        "?Function1475c60@@YAPEBDPEBDPEAH@Z"
+      ]
+    }
+  ]
+}

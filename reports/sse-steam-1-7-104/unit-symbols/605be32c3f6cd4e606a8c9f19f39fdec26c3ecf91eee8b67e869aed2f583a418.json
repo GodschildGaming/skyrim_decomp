@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_EnterCriticalSection": {
+      "rva": 24937048,
+      "size": null
+    },
+    "__imp_LeaveCriticalSection": {
+      "rva": 24937040,
+      "size": null
+    },
+    "??0Pool_ce9710@@QEAA@PEAUAllocator_ce9710@@II@Z": {
+      "rva": 13539088,
+      "size": 203
+    },
+    "??_7Pool_ce9710@@6B@": {
+      "rva": 27404544,
+      "size": null
+    },
+    "?AllocPage_ce9710@@YAPEAXPEAUAllocator_ce9710@@PEA_K_N@Z": {
+      "rva": 13544640,
+      "size": null
+    },
+    "?AddPage_ce9710@@YAXPEAUSub_ce9710@@PEAX_K@Z": {
+      "rva": 13538832,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_EnterCriticalSection",
+        "rva": "0x17c8258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_LeaveCriticalSection",
+        "rva": "0x17c8250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Pool_ce9710@@QEAA@PEAUAllocator_ce9710@@II@Z",
+        "rva": "0xce9710",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Pool_ce9710@@6B@",
+        "rva": "0x1a22900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocPage_ce9710@@YAPEAXPEAUAllocator_ce9710@@PEA_K_N@Z",
+        "rva": "0xceacc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddPage_ce9710@@YAXPEAUSub_ce9710@@PEAX_K@Z",
+        "rva": "0xce9610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

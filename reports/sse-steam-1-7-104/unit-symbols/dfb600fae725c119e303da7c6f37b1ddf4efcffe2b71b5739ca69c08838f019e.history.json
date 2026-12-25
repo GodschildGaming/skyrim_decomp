@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dfb600fae725c119e303da7c6f37b1ddf4efcffe2b71b5739ca69c08838f019e.json",
+  "versions": [
+    {
+      "sha256": "dfb600fae725c119e303da7c6f37b1ddf4efcffe2b71b5739ca69c08838f019e",
+      "base": null,
+      "added": [
+        "?GetLengthFromStart@hkpLinearParametricCurve@@UEBAMM@Z",
+        "?FloorToInt@@YAHM@Z"
+      ]
+    }
+  ]
+}

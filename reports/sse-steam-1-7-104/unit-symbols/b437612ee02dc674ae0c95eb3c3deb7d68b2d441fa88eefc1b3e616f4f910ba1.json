@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$TraverseScenegraphGeometries@VDoClearMorphingData@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAVDoClearMorphingData@@@Z": {
+      "rva": 4434624,
+      "size": 216
+    },
+    "?g_morphDataName31e76a8@@3VBSFixedString@@A": {
+      "rva": 52328104,
+      "size": null
+    },
+    "?RemoveExtraData@NiAVObject@@QEAA_NAEBVBSFixedString@@@Z": {
+      "rva": 15642496,
+      "size": null
+    },
+    "?g_morphDataName31e7650@@3VBSFixedString@@A": {
+      "rva": 52328016,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$TraverseScenegraphGeometries@VDoClearMorphingData@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAVDoClearMorphingData@@@Z",
+        "rva": "0x43aac0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_morphDataName31e76a8@@3VBSFixedString@@A",
+        "rva": "0x31e76a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveExtraData@NiAVObject@@QEAA_NAEBVBSFixedString@@@Z",
+        "rva": "0xeeaf80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_morphDataName31e7650@@3VBSFixedString@@A",
+        "rva": "0x31e7650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

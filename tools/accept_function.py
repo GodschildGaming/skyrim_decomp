@@ -755,7 +755,10 @@ ADMITTING_PHRASES = {'gpt-6.1-terra': 'Terra class as the Reviewer'}
 SOL_MODEL = 'gpt-6.1-sol'
 SONNET_MODELS = frozenset(('claude-sonnet-5-5', 'claude-sonnet-5-6'))
 GEMINI_STRONG_MODELS = frozenset(('gemini-4-neon-xhigh', 'gemini-4-neon-high', 'gemini-4-neon-medium'))
-GEMINI_REVIEW_MODELS = frozenset(('gemini-4-hydrogen-xhigh', 'gemini-4-hydrogen-high', 'gemini-4-hydrogen-medium'))
+GEMINI_REVIEW_MODELS = {  # model: the words docs/verification.md must still say
+    **dict.fromkeys(('gemini-helium-xhigh', 'gemini-helium-high', 'gemini-helium-medium'), 'Gemini Helium class'),
+    **dict.fromkeys(('gemini-4-hydrogen-xhigh', 'gemini-4-hydrogen-high', 'gemini-4-hydrogen-medium'),
+                    'Gemini 4 Hydrogen class')}
 
 
 def reviewer_admitted(root, model, profile):
@@ -765,7 +768,7 @@ def reviewer_admitted(root, model, profile):
         return strong_reviewer_admitted(root, model, profile)
     if model in GEMINI_REVIEW_MODELS:
         path = Path(root) / 'docs/verification.md'
-        return bool(path.is_file() and 'Gemini 4 Hydrogen class' in path.read_text())
+        return bool(path.is_file() and GEMINI_REVIEW_MODELS[model] in path.read_text())
     phrase = ADMITTING_PHRASES.get(model)
     path = Path(root) / 'docs/verification.md'
     return bool(model == 'gpt-6.1-terra' and profile == 'claude-low' and phrase

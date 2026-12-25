@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/95b4a2df226fdc57f332e72897307a8c1d3715e1a5d71c980624eaece6113111.json",
+  "versions": [
+    {
+      "sha256": "95b4a2df226fdc57f332e72897307a8c1d3715e1a5d71c980624eaece6113111",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?CreateInternalState@hkbSequence@@UEAAPEAVhkReferencedObject@@XZ",
+        "?g_memoryRouterTlsSlot@@3IA",
+        "??_7hkbSequenceInternalState@@6B@"
+      ]
+    }
+  ]
+}

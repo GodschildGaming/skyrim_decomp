@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/02e831d90e5dc1ab81de9b7a551c58985dbe794a80c1078180c2bd926203dba0.json",
+  "versions": [
+    {
+      "sha256": "02e831d90e5dc1ab81de9b7a551c58985dbe794a80c1078180c2bd926203dba0",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "?Functionecd500@NotifyQueueOwnerecd500@@QEAAXPEAUNotifyecd500@@I@Z",
+        "?g_wake2079500@@3P6AXXZEA"
+      ]
+    }
+  ]
+}

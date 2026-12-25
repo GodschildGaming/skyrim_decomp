@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9347ba79979cedb4aaadd272994efc11fd967d05f57a7718bab50edaf5811b4d.json",
+  "versions": [
+    {
+      "sha256": "9347ba79979cedb4aaadd272994efc11fd967d05f57a7718bab50edaf5811b4d",
+      "base": null,
+      "added": [
+        "??1BSBloodSplatterShader@@UEAA@XZ",
+        "??_7BSBloodSplatterShader@@6BNiRefObject@@@",
+        "??_7BSBloodSplatterShader@@6BNiBoneMatrixSetterI@@@",
+        "??_7BSBloodSplatterShader@@6BBSReloadShaderI@@@",
+        "?g_bloodSplatterShader@@3PEAVBSBloodSplatterShader@@EA",
+        "??1BSShader@@UEAA@XZ"
+      ]
+    }
+  ]
+}

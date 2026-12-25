@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3702c870bac472d3f8973424b7a5ad8fddaffe5f50b515eba7823be3767f6673.json",
+  "versions": [
+    {
+      "sha256": "3702c870bac472d3f8973424b7a5ad8fddaffe5f50b515eba7823be3767f6673",
+      "base": null,
+      "added": [
+        "__imp_tolower",
+        "?EqualNoCase_11d790@@YA_NV?$_String_const_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@std@@000@Z"
+      ]
+    }
+  ]
+}

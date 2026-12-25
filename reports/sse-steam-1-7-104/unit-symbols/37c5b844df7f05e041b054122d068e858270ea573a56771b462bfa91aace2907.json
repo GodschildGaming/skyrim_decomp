@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??1FavoriteSpellHandler@@UEAA@XZ": {
+      "rva": 10111488,
+      "size": 109
+    },
+    "??_7FavoriteSpellHandler@@6B@": {
+      "rva": 26771712,
+      "size": null
+    },
+    "?Function7ad400@FavoriteSpellHandler@@QEAAXXZ": {
+      "rva": 8049664,
+      "size": null
+    },
+    "?Free@BSTArrayHeapAllocator@@QEAAXXZ": {
+      "rva": 13504208,
+      "size": null
+    },
+    "??1BSTArrayBase@@QEAA@XZ": {
+      "rva": 13503648,
+      "size": null
+    },
+    "??1BSTArrayHeapAllocator@@QEAA@XZ": {
+      "rva": 13504304,
+      "size": null
+    },
+    "??_7?$BSTEventSink@UEvent@SpellAttack@@@@6B@": {
+      "rva": 26771664,
+      "size": null
+    },
+    "?ProcessEvent@FavoriteSpellHandler@@UEAA?AW4BSEventNotifyControl@@PEBUEvent@SpellAttack@@PEAV?$BSTEventSource@UEvent@SpellAttack@@@@@Z": {
+      "rva": 10106576,
+      "size": 147
+    },
+    "?Functionce0980@Unlockce0980@@SAXPEAX0IIII@Z": {
+      "rva": 13502848,
+      "size": null
+    },
+    "?Function9a4b10@?$ItemArray@PEAVMagicItem@@@@QEAAIAEBQEAVMagicItem@@@Z": {
+      "rva": 10111760,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1FavoriteSpellHandler@@UEAA@XZ",
+        "rva": "0x9a4a00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7FavoriteSpellHandler@@6B@",
+        "rva": "0x1988100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function7ad400@FavoriteSpellHandler@@QEAAXXZ",
+        "rva": "0x7ad400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "rva": "0xce0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "rva": "0xce0f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTEventSink@UEvent@SpellAttack@@@@6B@",
+        "rva": "0x19880d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessEvent@FavoriteSpellHandler@@UEAA?AW4BSEventNotifyControl@@PEBUEvent@SpellAttack@@PEAV?$BSTEventSource@UEvent@SpellAttack@@@@@Z",
+        "rva": "0x9a36d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionce0980@Unlockce0980@@SAXPEAX0IIII@Z",
+        "rva": "0xce0980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function9a4b10@?$ItemArray@PEAVMagicItem@@@@QEAAIAEBQEAVMagicItem@@@Z",
+        "rva": "0x9a4b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

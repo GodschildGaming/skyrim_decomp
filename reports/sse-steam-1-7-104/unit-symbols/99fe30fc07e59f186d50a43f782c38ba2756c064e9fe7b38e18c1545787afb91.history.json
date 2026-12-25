@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/99fe30fc07e59f186d50a43f782c38ba2756c064e9fe7b38e18c1545787afb91.json",
+  "versions": [
+    {
+      "sha256": "99fe30fc07e59f186d50a43f782c38ba2756c064e9fe7b38e18c1545787afb91",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function1e2580@@YAPEAXPEAUSelf_1e2580@@@Z",
+        "?AllocBuf_1e2580@@YAXPEAUTempBufBase_1e2580@@_KI@Z",
+        "?CheckElem_1e2580@@YA_NPEAUElem_1e2580@@@Z",
+        "?PickElem_1e2580@@YAPEAXPEAPEAUElem_1e2580@@I@Z",
+        "??1TempBufBase_1e2580@@QEAA@XZ",
+        "??1TempBuf_1e2580@@QEAA@XZ"
+      ]
+    }
+  ]
+}

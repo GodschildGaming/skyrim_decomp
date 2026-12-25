@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/18e5bb86e4fb5a92d755c948a1dfa6c8195f0d94dfe65b568e0d0d8dc728079c.json",
+  "versions": [
+    {
+      "sha256": "18e5bb86e4fb5a92d755c948a1dfa6c8195f0d94dfe65b568e0d0d8dc728079c",
+      "base": null,
+      "added": [
+        "adler32_combine",
+        "adler32_combine_"
+      ]
+    }
+  ]
+}

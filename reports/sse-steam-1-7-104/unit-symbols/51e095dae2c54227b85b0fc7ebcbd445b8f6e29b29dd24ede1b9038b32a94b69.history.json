@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/51e095dae2c54227b85b0fc7ebcbd445b8f6e29b29dd24ede1b9038b32a94b69.json",
+  "versions": [
+    {
+      "sha256": "51e095dae2c54227b85b0fc7ebcbd445b8f6e29b29dd24ede1b9038b32a94b69",
+      "base": null,
+      "added": [
+        "?Function121e820@MovementAgentActorAvoider@@UEAAXPEAVAvoiderWriteStream@@@Z",
+        "?Function121ffa0@Obj121ffa0@@QEAAXPEAVAvoiderWriteStream@@@Z"
+      ]
+    }
+  ]
+}

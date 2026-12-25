@@ -16,6 +16,34 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft from the listing",
+        "made column, row and width unsigned",
+        "wrote the row step as a shift",
+        "moved the bit test into a numbered-bit helper",
+        "put the word first in the bit test",
+        "kept the eight bit shift inside the numbered-bit helper",
+        "wrote the bit test with two returns, after SeenData::IsBitSet of momusdigital/fnv_decomp@2b07cb3e (CC0-1.0)",
+        "worked out the bit place first and indexed with the shifted number directly",
+        "index as parameter arithmetic",
+        "shift then add on the parameter",
+        "unsigned arguments; remainder operator",
+        "recipe o2-os, first source; recipe VS2015 o2"
+      ],
+      "still_differs": "the draft does not reproduce how the original forms the index of the bit; every variant gives the same function",
+      "suspected_cause": "how the original forms the bit index",
+      "best_similarity": 55.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/666370/1"
+      }
     }
   ]
 }

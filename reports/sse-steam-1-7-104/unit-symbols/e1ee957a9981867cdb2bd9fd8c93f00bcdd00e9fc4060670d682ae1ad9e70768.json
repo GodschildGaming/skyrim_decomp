@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CastRay@hkpMultiSphereShape@@UEBA?AUhkBool@@AEBURayCastInput@@AEAURayCastOutput@@@Z": {
+      "rva": 11820304,
+      "size": 146
+    },
+    "?FindNearestSphere@@YAHAEBURayCastInput@@PEBUhkVector4@@HAEAUSphereDistances@@2@Z": {
+      "rva": 11820848,
+      "size": null
+    },
+    "?FillRayOutput@@YAHPEBUhkVector4@@HAEBUSphereDistances@@1HAEBURayCastInput@@AEAURayCastOutput@@@Z": {
+      "rva": 11821392,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CastRay@hkpMultiSphereShape@@UEBA?AUhkBool@@AEBURayCastInput@@AEAURayCastOutput@@@Z",
+        "rva": "0xb45d10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindNearestSphere@@YAHAEBURayCastInput@@PEBUhkVector4@@HAEAUSphereDistances@@2@Z",
+        "rva": "0xb45f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FillRayOutput@@YAHPEBUhkVector4@@HAEBUSphereDistances@@1HAEBURayCastInput@@AEAURayCastOutput@@@Z",
+        "rva": "0xb46150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

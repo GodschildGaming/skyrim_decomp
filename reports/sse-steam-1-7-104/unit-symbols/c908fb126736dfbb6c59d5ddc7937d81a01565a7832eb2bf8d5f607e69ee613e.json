@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?FindMinBeginKeyTimeRecursive@NiParticleSystem@@KAXPEAVNiAVObject@@AEAM@Z": {
+      "rva": 16358704,
+      "size": 234
+    },
+    "?g_niParticleSystemRTTI@@3VNiRTTI@@B": {
+      "rva": 53604640,
+      "size": null
+    },
+    "?g_psysCtlrRTTI@@3VNiRTTI@@B": {
+      "rva": 53604784,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?FindMinBeginKeyTimeRecursive@NiParticleSystem@@KAXPEAVNiAVObject@@AEAM@Z",
+        "rva": "0xf99d30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_niParticleSystemRTTI@@3VNiRTTI@@B",
+        "rva": "0x331f120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_psysCtlrRTTI@@3VNiRTTI@@B",
+        "rva": "0x331f1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8e2eb0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the members of reconstruction/bscore/BSTArray_ce0a20.h, which match 80 other functions",
+        "ten forms of the element with a key of its own"
+      ],
+      "still_differs": "the element of 0x28 bytes is copied in another order",
+      "suspected_cause": "the element has nested parts that the draft does not have",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

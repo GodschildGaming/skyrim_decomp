@@ -1,22 +1,31 @@
 """tools/twins on synthetic sources and operands (no game data)."""
+import contextlib
+from datetime import datetime, timedelta, timezone
+import io
 import json
 from pathlib import Path
 import sys
 import tempfile
+import types
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools' / 'twins'))
 sys.path.insert(0, str(ROOT / 'tools'))
+import claims  # noqa: E402
+import contrib  # noqa: E402
 import twin_layout as layout  # noqa: E402
 import twin_callees as callees  # noqa: E402
 import twin_names as names  # noqa: E402
 import twin_runner as runner  # noqa: E402
+import twin_select  # noqa: E402
 import twin_shapes as shapes  # noqa: E402
 import twin_source as S  # noqa: E402
 import twin_subst as subst  # noqa: E402
 import twin_template as template  # noqa: E402
 import twin_unit as U  # noqa: E402
+import twins  # noqa: E402
 
 STAMPED_H = """// Source exposure: binary-analysis (synthetic).
 // Code origin: original stand-in.
@@ -488,6 +497,54 @@ class InstantiationTests(unittest.TestCase):
         ex = U.load_exemplar(tmp.name, 0x111111, 'std/Elem111111')
         defined = S.segments('void std::vector<int>::_Xlength() {}\ntemplate class std::vector<int>;')
         self.assertFalse(template.applies(ex, defined))
+
+
+class HeldFunctionTests(unittest.TestCase):
+    """One matched function with three open twins: one free, one in a stranger's claim, one in our own."""
+    MATCHED, FREE, THEIRS, OURS = 0x1000, 0x2000, 0x3000, 0x4000
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.state = Path(temp.name)
+        now = datetime.now(timezone.utc)
+        self.items = claims.ClaimIndex([self.claim(1, 'someone', self.THEIRS, now), self.claim(2, 'me', self.OURS, now),
+                                        self.claim(3, 'someone', self.FREE, now - timedelta(days=3))])
+        self.github = types.SimpleNamespace(open_items=lambda: self.items, user=lambda: 'me')
+        index = {rva: {'rva': rva, 'masked': 'm', 'pattern': 'p', 'shape': 's', 'size': 16}
+                 for rva in (self.MATCHED, self.FREE, self.THEIRS, self.OURS)}
+        table = {rva: {'kind': 'ordinary', 'names': [], 'v2': None, 'owner': None} for rva in index}
+        unit = types.SimpleNamespace(rva=self.MATCHED, stem='Unit', functions=[], header='')
+        for target, name, value in ((twins, 'load_index', lambda: index), (twins, 'state_dir', lambda: self.state),
+                                    (twins, 'private', Path), (twin_select, 'load_table', lambda path: table),
+                                    (twin_select, 'load_progress', lambda root: {self.MATCHED: {'status': 'matched'}}),
+                                    (twin_select, 'load_units', lambda root: {self.MATCHED: 'Unit'}),
+                                    (U, 'load_exemplar', lambda *a: unit), (U, 'is_stamped', lambda ex: True),
+                                    (contrib.Ctx, 'github', lambda ctx: self.github)):
+            patch = mock.patch.object(target, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    @staticmethod
+    def claim(number, author, rva, when):
+        return {'number': number, 'author': author, 'entries': [(rva, rva + 1)], 'pull_request': False,
+                'updated_at': when.isoformat()}
+
+    def plan(self):
+        with mock.patch.object(sys, 'argv', ['twins.py', 'plan', '--no-probe']), contextlib.redirect_stdout(io.StringIO()):
+            twins.main()
+        return {row['rva'] for row in json.loads((self.state / 'plan-strict.json').read_text())}
+
+    def test_a_plan_leaves_out_what_others_hold(self):
+        self.assertEqual(self.plan(), {self.FREE, self.OURS})
+
+    def test_no_plan_without_the_claims(self):
+        def offline():
+            raise contrib.Offline('gh is not signed in')
+        self.github.open_items = offline
+        with self.assertRaisesRegex(SystemExit, 'claims not checked: gh is not signed in.*gh auth login'):
+            self.plan()
+        self.assertFalse((self.state / 'plan-strict.json').exists())
 
 
 if __name__ == '__main__':

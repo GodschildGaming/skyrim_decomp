@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x855790",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "2 scored forms and small experiments"
+      ],
+      "still_differs": "the pointer is read again from the smart pointer after the call; ours keeps it in a register",
+      "suspected_cause": "the compiler saw the body of the callee, which takes the smart pointer by reference",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

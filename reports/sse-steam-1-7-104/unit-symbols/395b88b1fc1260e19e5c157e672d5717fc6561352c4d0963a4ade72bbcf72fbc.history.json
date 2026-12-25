@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/395b88b1fc1260e19e5c157e672d5717fc6561352c4d0963a4ade72bbcf72fbc.json",
+  "versions": [
+    {
+      "sha256": "395b88b1fc1260e19e5c157e672d5717fc6561352c4d0963a4ade72bbcf72fbc",
+      "base": null,
+      "added": [
+        "?ConstraintRepairedCallback@hkpConstraintCollisionFilter@@UEAAXAEBUhkpConstraintBrokenEvent@@@Z",
+        "?QueueOperation@hkpWorld@@QEAAXAEBUFilterUpdate@@@Z",
+        "?Functionb71d00@hkpConstraintCollisionFilter@@QEAAXPEAVhkpConstraintInstance@@UhkBool@@@Z"
+      ]
+    }
+  ]
+}

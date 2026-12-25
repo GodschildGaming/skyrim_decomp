@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function6ebe40@@YA_NPEAUState_6ebe40@@PEAUActor_6ebe40@@@Z": {
+      "rva": 7257664,
+      "size": 206
+    },
+    "?GetTarget_6ebe40@@YAPEAUTarget_6ebe40@@PEAUActor_6ebe40@@@Z": {
+      "rva": 6752384,
+      "size": null
+    },
+    "?EvalTarget_6ebe40@@YAPEAXPEAUTarget_6ebe40@@PEAUActor_6ebe40@@@Z": {
+      "rva": 4824112,
+      "size": null
+    },
+    "?UpdateSlot_6ebe40@@YAXPEA_KPEAUTarget_6ebe40@@PEAXPEAUActor_6ebe40@@@Z": {
+      "rva": 7210016,
+      "size": null
+    },
+    "?TouchActor_6ebe40@@YAXPEAX@Z": {
+      "rva": 1501520,
+      "size": null
+    },
+    "?ResetState_6ebe40@@YAXPEAUState_6ebe40@@I@Z": {
+      "rva": 7283248,
+      "size": null
+    },
+    "?RefreshState_6ebe40@@YAXPEAUState_6ebe40@@@Z": {
+      "rva": 7290608,
+      "size": null
+    },
+    "?IsReady_6ebe40@@YA_NPEAUActor_6ebe40@@@Z": {
+      "rva": 7116912,
+      "size": null
+    },
+    "?NotifyA_6ebe40@@YAXPEAUActor_6ebe40@@@Z": {
+      "rva": 6974608,
+      "size": null
+    },
+    "?NotifyB_6ebe40@@YAXPEAUActor_6ebe40@@@Z": {
+      "rva": 6955520,
+      "size": null
+    },
+    "?ApplySub_6ebe40@@YAXPEAUSubObj_6ebe40@@PEAUTarget_6ebe40@@@Z": {
+      "rva": 5643024,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function6ebe40@@YA_NPEAUState_6ebe40@@PEAUActor_6ebe40@@@Z",
+        "rva": "0x6ebe40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTarget_6ebe40@@YAPEAUTarget_6ebe40@@PEAUActor_6ebe40@@@Z",
+        "rva": "0x670880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EvalTarget_6ebe40@@YAPEAXPEAUTarget_6ebe40@@PEAUActor_6ebe40@@@Z",
+        "rva": "0x499c30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateSlot_6ebe40@@YAXPEA_KPEAUTarget_6ebe40@@PEAXPEAUActor_6ebe40@@@Z",
+        "rva": "0x6e0420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TouchActor_6ebe40@@YAXPEAX@Z",
+        "rva": "0x16e950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResetState_6ebe40@@YAXPEAUState_6ebe40@@I@Z",
+        "rva": "0x6f2230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RefreshState_6ebe40@@YAXPEAUState_6ebe40@@@Z",
+        "rva": "0x6f3ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsReady_6ebe40@@YA_NPEAUActor_6ebe40@@@Z",
+        "rva": "0x6c9870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NotifyA_6ebe40@@YAXPEAUActor_6ebe40@@@Z",
+        "rva": "0x6a6c90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NotifyB_6ebe40@@YAXPEAUActor_6ebe40@@@Z",
+        "rva": "0x6a2200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplySub_6ebe40@@YAXPEAUSubObj_6ebe40@@PEAUTarget_6ebe40@@@Z",
+        "rva": "0x561b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

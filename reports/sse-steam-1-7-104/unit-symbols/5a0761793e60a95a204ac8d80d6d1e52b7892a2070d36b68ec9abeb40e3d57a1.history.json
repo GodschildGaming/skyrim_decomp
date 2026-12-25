@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5a0761793e60a95a204ac8d80d6d1e52b7892a2070d36b68ec9abeb40e3d57a1.json",
+  "versions": [
+    {
+      "sha256": "5a0761793e60a95a204ac8d80d6d1e52b7892a2070d36b68ec9abeb40e3d57a1",
+      "base": null,
+      "added": [
+        "__xmm@80000000800000008000000080000000",
+        "?ComputeContactInformation@NiBoxCapsuleIntersector@@UEAAXAEBVNiPoint3@@0@Z",
+        "?GetNormal@NiBoxBV@@QEBA?AVNiPoint3@@HHHV2@@Z"
+      ]
+    }
+  ]
+}

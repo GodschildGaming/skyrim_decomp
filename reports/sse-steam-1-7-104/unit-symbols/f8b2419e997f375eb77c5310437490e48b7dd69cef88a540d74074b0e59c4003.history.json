@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f8b2419e997f375eb77c5310437490e48b7dd69cef88a540d74074b0e59c4003.json",
+  "versions": [
+    {
+      "sha256": "f8b2419e997f375eb77c5310437490e48b7dd69cef88a540d74074b0e59c4003",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@39888889",
+        "?ProcessMessage@MarketplaceMenu_57f390@@UEAA?AW4UI_MESSAGE_RESULTS@@AEAVUIMessage@@@Z",
+        "?ProcessMessage@IMenu@@UEAA?AW4UI_MESSAGE_RESULTS@@AEAVUIMessage@@@Z",
+        "?g_screenWidth@@3IA",
+        "?g_screenHeight@@3IA",
+        "?Function15bb830@Obj15bb830@@QEAAXXZ"
+      ]
+    }
+  ]
+}

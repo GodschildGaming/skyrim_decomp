@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ca1d5dd64edbcfeca8f3bc9202b5151f9c3a065f1f5c59aafff6eded92fb74fd.json",
+  "versions": [
+    {
+      "sha256": "ca1d5dd64edbcfeca8f3bc9202b5151f9c3a065f1f5c59aafff6eded92fb74fd",
+      "base": null,
+      "added": [
+        "?Function11f0fc0@@YA_NPEBUObject11f0fc0@@@Z"
+      ]
+    }
+  ]
+}

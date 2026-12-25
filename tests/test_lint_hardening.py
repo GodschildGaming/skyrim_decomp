@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import check_labels  # noqa: E402
 import lint_reconstruction  # noqa: E402
 from lint_reconstruction import lint_file  # noqa: E402
+from repo_fixture import CAN_SYMLINK  # noqa: E402
 
 HEAD = '// Thing, build b. Source exposure: black-box. Names: GUESS.\n'
 PIN = '2b07cb3e'
@@ -198,7 +199,8 @@ class LabelCheckPathTests(unittest.TestCase):
         (fnv / 'build').mkdir()
         (fnv / 'build/units.json').write_text(json.dumps({'units': []}))
         (base / 'outside.txt').write_text('private\n' * 50)
-        (fnv / 'src/link.txt').symlink_to(base / 'outside.txt')
+        if CAN_SYMLINK:
+            (fnv / 'src/link.txt').symlink_to(base / 'outside.txt')
         git(fnv, 'init', '-q')
         git(fnv, 'add', '.')
         git(fnv, 'commit', '-qm', 'fixture')
@@ -214,7 +216,7 @@ class LabelCheckPathTests(unittest.TestCase):
         self.assertEqual(self.run_on('src/w.cpp:1'), [])
 
     def test_path_leading_outside_the_clone_is_not_read(self):
-        for path in ('src/../../outside.txt:3', 'src/link.txt:3'):
+        for path in ('src/../../outside.txt:3', *(['src/link.txt:3'] if CAN_SYMLINK else [])):
             with self.subTest(path=path):
                 findings = self.run_on(path)
                 self.assertTrue(any('leads outside' in f for f in findings), findings)

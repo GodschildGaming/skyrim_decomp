@@ -137,7 +137,7 @@ class ClaimFirstMatchedExemptionTests(unittest.TestCase):
         bot = object.__new__(pr_bot.Bot)
         bot.root_lock, bot.run = threading.Lock(), run
         names = ('reconstruction/a.h', 'reconstruction/a.cpp', 'reconstruction/n.cpp', 'docs/x.md')
-        bot.changed_files = lambda _number: [{'filename': name} for name in names]
+        bot.changed_files = lambda _number, _head=None: [{'filename': name} for name in names]
         return bot.changed_unit_texts({'number': 7, 'headRefOid': 'h'}), calls
 
     def test_unit_texts_are_read_in_one_git_call(self):

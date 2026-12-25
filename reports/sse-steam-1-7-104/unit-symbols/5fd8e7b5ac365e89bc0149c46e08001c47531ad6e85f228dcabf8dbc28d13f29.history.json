@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5fd8e7b5ac365e89bc0149c46e08001c47531ad6e85f228dcabf8dbc28d13f29.json",
+  "versions": [
+    {
+      "sha256": "5fd8e7b5ac365e89bc0149c46e08001c47531ad6e85f228dcabf8dbc28d13f29",
+      "base": null,
+      "added": [
+        "?LinearCast@hkpTransformAgent@@UEAAXAEBVhkpCdBody@@0AEBUhkpLinearCastCollisionInput@@AEAVhkpCdPointCollector@@PEAV4@@Z",
+        "?SetMul@@YAXAEAUhkTransform@@PEBXAEBU1@@Z"
+      ]
+    }
+  ]
+}

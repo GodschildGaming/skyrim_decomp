@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8c398ce1adc9c8efff991fd462be82b91ebd9aac4ead1d237583327bf98c3a69.json",
+  "versions": [
+    {
+      "sha256": "8c398ce1adc9c8efff991fd462be82b91ebd9aac4ead1d237583327bf98c3a69",
+      "base": null,
+      "added": [
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "??1?$_Uninitialized_backout_al@PEAUStdElement12890a0@@V?$allocator@UStdElement12890a0@@@std@@@std@@QEAA@XZ",
+        "??1?$vector@UStdElement1289160@@V?$allocator@UStdElement1289160@@@std@@@std@@QEAA@XZ",
+        "?_Change_array@?$vector@UStdElement1289160@@V?$allocator@UStdElement1289160@@@std@@@std@@AEAAXQEAUStdElement1289160@@_K1@Z",
+        "??1?$vector@UStdElement1289fb0@@V?$allocator@UStdElement1289fb0@@@std@@@std@@QEAA@XZ",
+        "?_Change_array@?$vector@UStdElement1289fb0@@V?$allocator@UStdElement1289fb0@@@std@@@std@@AEAAXQEAUStdElement1289fb0@@_K1@Z",
+        "??1Part10d6a0@@QEAA@XZ",
+        "??1Function_128a070@@QEAA@XZ",
+        "??1VectorElement1288fc0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

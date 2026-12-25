@@ -233,6 +233,18 @@ class CompareOnHostTest(replay.Replay):
         self.assertEqual(results, {LEAF: 'pass'})
         self.assertEqual(seen, {'size': len(fx.CODE), 'references': LEAF_REFERENCES})
 
+    def test_missing_leaf_and_funclet_pass_share_the_same_image_tables(self):
+        import export_pack
+        with mock.patch.object(export_pack, 'ImageFacts', wraps=export_pack.ImageFacts) as facts:
+            _results, seen = self.compare()
+        self.assertEqual(facts.call_count, 1)
+        self.assertEqual(seen['references'], LEAF_REFERENCES)
+
+    def test_a_failure_reading_the_image_tables_still_allows_the_body_decode(self):
+        with mock.patch('export_pack.ImageFacts', side_effect=ValueError('unreadable image tables')):
+            _results, seen = self.compare()
+        self.assertEqual(seen['references'], LEAF_REFERENCES)
+
     def test_a_host_whose_runners_config_alone_names_the_image_lists_the_references(self):
         results, seen = self.compare(with_image=False, runner_image=True)
         self.assertEqual(results, {LEAF: 'pass'})
@@ -240,7 +252,7 @@ class CompareOnHostTest(replay.Replay):
 
     def test_the_attempt_sees_the_funclet_targets(self):
         def funclets(_blob, _rva, refs, _names, img=None):
-            if img is not None:  # not build_pack's call, only the funclet step's
+            if img is not None and not refs:  # only the separate funclet pass starts with no body references
                 refs[0x1ff0] = {'target_rva': 0x1ff0, 'in_funclet': True}
 
         with mock.patch('contrib.add_funclet_references', funclets):

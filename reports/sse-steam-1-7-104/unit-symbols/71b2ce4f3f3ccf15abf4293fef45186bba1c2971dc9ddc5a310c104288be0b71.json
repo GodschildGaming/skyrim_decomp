@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function15f1ae0@UI_Button3@@QEAAXI@Z": {
+      "rva": 23010016,
+      "size": 26
+    },
+    "?Function1609290@UI_button2@@QEAAXI@Z": {
+      "rva": 23106192,
+      "size": 26
+    },
+    "?Function15f1470@UI_Button3@@QEAAXI@Z": {
+      "rva": 23008368,
+      "size": null
+    },
+    "?Function16091b0@UI_button2@@QEAAXI@Z": {
+      "rva": 23105968,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function15f1ae0@UI_Button3@@QEAAXI@Z",
+        "rva": "0x15f1ae0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1609290@UI_button2@@QEAAXI@Z",
+        "rva": "0x1609290",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function15f1470@UI_Button3@@QEAAXI@Z",
+        "rva": "0x15f1470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function16091b0@UI_button2@@QEAAXI@Z",
+        "rva": "0x16091b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

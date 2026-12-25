@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3fadb0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft: clear entries, scoped memory context, release all",
+        "slots emptied by assigning a default-constructed pointer; loop index declared inside the world test",
+        "world read through a nested test instead of a conditional expression",
+        "loop index back before the world test, as in the earlier unit",
+        "owner world read through a small inline helper; early return when there is no world",
+        "index declared as the first statement inside the world test",
+        "helper that fetches the owner and returns its world; recipe trial: o2-fpfast; recipe trial: o2-os"
+      ],
+      "still_differs": "same size; the draft clears the loop counter earlier",
+      "suspected_cause": "where the counter of the clearing loop is declared",
+      "best_similarity": 96.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/3fadb0/1"
+      }
+    }
+  ]
+}

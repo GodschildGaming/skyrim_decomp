@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6b3154719842e3f5860c9dfa32d1d103372394e0943527c57cb18e941a0ed442.json",
+  "versions": [
+    {
+      "sha256": "6b3154719842e3f5860c9dfa32d1d103372394e0943527c57cb18e941a0ed442",
+      "base": null,
+      "added": [
+        "?Function786930@ProcessLists@@QEAAXPEAVBGSSaveGameBuffer@@@Z",
+        "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z",
+        "?BeginBlock@BGSSaveGameBuffer@@QEAAIXZ",
+        "?Function7b7830@Crime@@QEAAXPEAVBGSSaveGameBuffer@@@Z",
+        "?PatchVariable@BGSSaveGameBuffer@@QEAAXII@Z"
+      ]
+    }
+  ]
+}

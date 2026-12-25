@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/70d6aeb11a5cda8a5bdb2d2c717efff508207ae99bcb199eb47145bf05226cee.json",
+  "versions": [
+    {
+      "sha256": "70d6aeb11a5cda8a5bdb2d2c717efff508207ae99bcb199eb47145bf05226cee",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function13cab0@@YAXPEAXPEBVElem_13cab0@@1PEAV1@@Z",
+        "??_7Elem_13cab0@@6B@",
+        "??0Base_13cab0@@QEAA@AEBV0@@Z",
+        "??0Sub_13cab0@@QEAA@XZ",
+        "?CopyFrom@Elem_13cab0@@QEAAXPEBV1@@Z",
+        "??1Backout_13cab0@@QEAA@XZ",
+        "??1Base_13cab0@@UEAA@XZ",
+        "??1Str_13cab0@@QEAA@XZ",
+        "??1Sub_13cab0@@QEAA@XZ",
+        "??1Tail_13cab0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

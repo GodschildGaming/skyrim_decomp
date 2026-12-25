@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4224b7a7e110962b880ad8f97318dcd83da042ec04358a89d0cdd7fb3ee54fe5.json",
+  "versions": [
+    {
+      "sha256": "4224b7a7e110962b880ad8f97318dcd83da042ec04358a89d0cdd7fb3ee54fe5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?OnProceduralGeomEvent@BeamProjectile@@QEAAXPEAVNiAVObject@@@Z",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??OnProceduralGeomEvent@BeamProjectile@@QEAAXPEAVNiAVObject@@@Z@4HA",
+        "?s_boneName@?1??OnProceduralGeomEvent@BeamProjectile@@QEAAXPEAVNiAVObject@@@Z@4VBSFixedString@@A",
+        "?GetBoneFromName@NiAVObject@@SAPEAV1@PEAV1@AEBVBSFixedString@@_N@Z",
+        "?Function7e08a0@BeamProjectile@@SAIPEAVNiAVObject@@AEBM@Z",
+        "_Init_thread_header",
+        "?g_boneName193dd28@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??__Fs_boneName@?1??OnProceduralGeomEvent@BeamProjectile@@QEAAXPEAVNiAVObject@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

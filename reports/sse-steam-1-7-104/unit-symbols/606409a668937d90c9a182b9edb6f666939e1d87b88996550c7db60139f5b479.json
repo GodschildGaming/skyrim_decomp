@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetNumThreads@hkCpuJobThreadPool@@UEAAXH@Z": {
+      "rva": 17715392,
+      "size": 91
+    },
+    "?AddThread@hkCpuJobThreadPool@@QEAAXXZ": {
+      "rva": 17715504,
+      "size": null
+    },
+    "?RemoveThread@hkCpuJobThreadPool@@QEAAXXZ": {
+      "rva": 17715664,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetNumThreads@hkCpuJobThreadPool@@UEAAXH@Z",
+        "rva": "0x10e50c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddThread@hkCpuJobThreadPool@@QEAAXXZ",
+        "rva": "0x10e5130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveThread@hkCpuJobThreadPool@@QEAAXXZ",
+        "rva": "0x10e51d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

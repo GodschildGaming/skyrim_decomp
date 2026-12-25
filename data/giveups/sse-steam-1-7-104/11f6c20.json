@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11f6c20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the members of reconstruction/bscore/BSTArray_ce0a20.h, which match 80 other functions",
+        "a plain pointer in the first loop, which does not match this function and breaks 15 of the 21 matched copies"
+      ],
+      "still_differs": "the two arrays are kept in swapped saved registers",
+      "suspected_cause": "the first loop of the copy is written differently",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

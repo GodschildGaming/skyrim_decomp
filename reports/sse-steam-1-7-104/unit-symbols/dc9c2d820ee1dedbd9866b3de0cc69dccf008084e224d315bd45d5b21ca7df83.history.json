@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dc9c2d820ee1dedbd9866b3de0cc69dccf008084e224d315bd45d5b21ca7df83.json",
+  "versions": [
+    {
+      "sha256": "dc9c2d820ee1dedbd9866b3de0cc69dccf008084e224d315bd45d5b21ca7df83",
+      "base": null,
+      "added": [
+        "??0hkMoppBvTreeShapeBase_b41130@@QEAA@IPEBVhkpMoppCode_b41130@@@Z",
+        "??_7hkMoppBvTreeShapeBase_b41130@@6B@",
+        "?addReference@hkReferencedObject@@QEBAXXZ"
+      ]
+    }
+  ]
+}

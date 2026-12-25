@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetTreeIndex@DataItem@ExtraAttachedArrows3D@@QEBA_NPEAVBSFadeNode@@AEAG@Z": {
+      "rva": 1617952,
+      "size": 95
+    },
+    "?GetCollisionObject@NiAVObject18b020@@QEAAPEAVbhkCollisionObject@@XZ": {
+      "rva": 4217424,
+      "size": null
+    },
+    "?FindFilteredRigidBodyIndex@BSFadeNode@@QEAAHPEAVbhkCollisionObject@@_N11@Z": {
+      "rva": 2243856,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetTreeIndex@DataItem@ExtraAttachedArrows3D@@QEBA_NPEAVBSFadeNode@@AEAG@Z",
+        "rva": "0x18b020",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCollisionObject@NiAVObject18b020@@QEAAPEAVbhkCollisionObject@@XZ",
+        "rva": "0x405a50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindFilteredRigidBodyIndex@BSFadeNode@@QEAAHPEAVbhkCollisionObject@@_N11@Z",
+        "rva": "0x223d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

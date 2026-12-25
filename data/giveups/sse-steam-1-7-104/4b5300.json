@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4b5300",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft from the listing",
+        "looked the node up through a bounded accessor and copied the position field by field",
+        "held the geometry in a local and copied the position with the vector's assignment",
+        "read the geometry into a local before the parent test and again after attaching",
+        "held the geometry through a smart pointer",
+        "looked the node up in a small helper",
+        "compared the geometry's parent first",
+        "made the attach step a method of the geometry"
+      ],
+      "still_differs": "the draft reads the 3D node of the player again before it copies the position",
+      "suspected_cause": "the accessor of the node",
+      "best_similarity": 65.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/4b5300/1"
+      }
+    }
+  ]
+}

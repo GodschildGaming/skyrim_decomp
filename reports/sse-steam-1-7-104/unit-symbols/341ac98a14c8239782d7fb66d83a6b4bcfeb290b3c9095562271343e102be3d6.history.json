@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/341ac98a14c8239782d7fb66d83a6b4bcfeb290b3c9095562271343e102be3d6.json",
+  "versions": [
+    {
+      "sha256": "341ac98a14c8239782d7fb66d83a6b4bcfeb290b3c9095562271343e102be3d6",
+      "base": null,
+      "added": [
+        "?HideDamageNodeParent@Actor_698fd0@@QEAA_NH@Z",
+        "?Function2ef720@Actor_698fd0@@AEAAXI_N@Z",
+        "?GetDamageNode@AIProcess_698fd0@@QEBAPEAVNiAVObject_698fd0@@H@Z",
+        "?MarkCollisionObjectsSyncOnUpdateRecursive@NiAVObject_698fd0@@SA_NPEAV1@_N1@Z",
+        "?g_processLists219e570@@3PEAVProcessLists_698fd0@@EA",
+        "?Function784cc0@ProcessLists_698fd0@@QEAAXPEAVNiAVObject_698fd0@@@Z"
+      ]
+    }
+  ]
+}

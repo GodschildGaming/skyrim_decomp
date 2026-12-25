@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/aa35bb173d25c678ffa445d9266ffbed3d43a0570116a2b9f974a88c25bc3ff5.json",
+  "versions": [
+    {
+      "sha256": "aa35bb173d25c678ffa445d9266ffbed3d43a0570116a2b9f974a88c25bc3ff5",
+      "base": null,
+      "added": [
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "?Functiona7c090@@YAXPEAV?$deque@_KV?$allocator@_K@std@@@std@@@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

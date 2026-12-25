@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c7120",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the matched form of the scroll up twin at 0x15c7240, turned round",
+        "other spellings of the next number"
+      ],
+      "still_differs": "one more copy of the next number in the draft",
+      "suspected_cause": "guess: the last number is found in another way",
+      "model": "claude-opus-5-6",
+      "harness": "private compare",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

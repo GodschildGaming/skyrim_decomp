@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function852bc0@@YA_NPEAX0PEAUSource_852bc0@@PEBUVec3_852bc0@@M@Z": {
+      "rva": 8727488,
+      "size": 203
+    },
+    "?PrepareSource_261290@@YAMPEAUSource_852bc0@@@Z": {
+      "rva": 2495120,
+      "size": null
+    },
+    "?g_thresholdA_20a45c8@@3MA": {
+      "rva": 34227656,
+      "size": null
+    },
+    "?GetScale_4201d0@@YAMMMM@Z": {
+      "rva": 4325840,
+      "size": null
+    },
+    "?g_thresholdB_20a45e0@@3MA": {
+      "rva": 34227680,
+      "size": null
+    },
+    "?Dispatch_8535d0@@YAXPEAXUVec3_852bc0@@MM0PEAM200@Z": {
+      "rva": 8730064,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function852bc0@@YA_NPEAX0PEAUSource_852bc0@@PEBUVec3_852bc0@@M@Z",
+        "rva": "0x852bc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PrepareSource_261290@@YAMPEAUSource_852bc0@@@Z",
+        "rva": "0x261290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_thresholdA_20a45c8@@3MA",
+        "rva": "0x20a45c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetScale_4201d0@@YAMMMM@Z",
+        "rva": "0x4201d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_thresholdB_20a45e0@@3MA",
+        "rva": "0x20a45e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Dispatch_8535d0@@YAXPEAXUVec3_852bc0@@MM0PEAM200@Z",
+        "rva": "0x8535d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

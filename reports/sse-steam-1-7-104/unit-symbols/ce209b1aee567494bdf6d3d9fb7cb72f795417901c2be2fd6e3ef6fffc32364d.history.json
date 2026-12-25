@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ce209b1aee567494bdf6d3d9fb7cb72f795417901c2be2fd6e3ef6fffc32364d.json",
+  "versions": [
+    {
+      "sha256": "ce209b1aee567494bdf6d3d9fb7cb72f795417901c2be2fd6e3ef6fffc32364d",
+      "base": null,
+      "added": [
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1Function135960@@QEAA@XZ",
+        "?FreeArray_135960@@YAXPEAUArrayAllocator_135960@@@Z",
+        "??1ArrayBase_135960@@QEAA@XZ",
+        "??1ArrayAllocator_135960@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1Base_135960@@QEAA@XZ"
+      ]
+    }
+  ]
+}

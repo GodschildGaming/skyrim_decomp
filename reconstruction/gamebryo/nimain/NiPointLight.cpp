@@ -7,7 +7,9 @@
 // Adapted bodies: none
 // 0xefe1f0 NiPointLight::LoadBinary
 // 0xefe2e0 NiPointLight::SaveBinary
+// CI hash: 0xefe2e0 ?SaveBinary@NiPointLight@@UEAAXAEAVNiStream@@@Z
 // 0xefe3b0 NiPointLight::IsEqual
+// CI hash: 0xefe3b0 ?IsEqual@NiPointLight@@UEAA_NPEAVNiObject@@@Z
 // 0xefe4e0 NiPointLight::Ctor
 // 0xefe5f0 NiPointLight::~NiPointLight
 #include "NiPointLight.h"

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/119777cba2950dd0f07202d4a7ca84c846c8e27905ffefbb35d96d6f837decfc.json",
+  "versions": [
+    {
+      "sha256": "119777cba2950dd0f07202d4a7ca84c846c8e27905ffefbb35d96d6f837decfc",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "?GetLocationRadius@TESPackage@@QEAAIPEAVActor@@@Z",
+        "?GetRunningPackageLocReference@PackageLocation@@QEAAPEAVTESObjectREFR@@PEAVActor@@@Z",
+        "?GetRadius@PackageLocation@@QEAAIXZ",
+        "?GetBoundMaximum@TESBoundObject@@QEBA?AVNiPoint3@@XZ",
+        "?GetBoundMinimum@TESBoundObject@@QEBA?AVNiPoint3@@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetWindVector@@YAXMMAEAVNiPoint3@@@Z": {
+      "rva": 2754480,
+      "size": 118
+    },
+    "?g_zeroPoint331c458@@3VNiPoint3@@B": {
+      "rva": 53593176,
+      "size": null
+    },
+    "__libm_sse2_sincosf_": {
+      "rva": 22708304,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetWindVector@@YAXMMAEAVNiPoint3@@@Z",
+        "rva": "0x2a07b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__libm_sse2_sincosf_",
+        "rva": "0x15a8050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

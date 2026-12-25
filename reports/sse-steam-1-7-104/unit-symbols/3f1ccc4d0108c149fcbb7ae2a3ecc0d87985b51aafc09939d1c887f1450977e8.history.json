@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3f1ccc4d0108c149fcbb7ae2a3ecc0d87985b51aafc09939d1c887f1450977e8.json",
+  "versions": [
+    {
+      "sha256": "3f1ccc4d0108c149fcbb7ae2a3ecc0d87985b51aafc09939d1c887f1450977e8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0TESQuestStageItem@@QEAA@XZ",
+        "??0TESCondition3e1aa0@@QEAA@XZ",
+        "??0BGSLocalizedStringDL@@QEAA@XZ",
+        "??1TESCondition3e1aa0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

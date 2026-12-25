@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/004a58bea7d44b654218bbe0cbff36cdd5877618ed1ef86139dae91d444e0278.json",
+  "versions": [
+    {
+      "sha256": "004a58bea7d44b654218bbe0cbff36cdd5877618ed1ef86139dae91d444e0278",
+      "base": null,
+      "added": [
+        "?SetFromSpell7ecf20@HazardStrength@@QEAAXPEAVMagicItem@@PEAVEffectSetting@@_NM@Z",
+        "?Function261fb0@BGSHazard@@QEBAPEAUBGSHazardData@@XZ",
+        "?Function151b40@MagicItem@@QEAAHXZ",
+        "?Function151bd0@MagicItem@@QEAAHXZ"
+      ]
+    }
+  ]
+}

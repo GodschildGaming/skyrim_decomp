@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bb671ab7f1ace5139ccc4a5a8870f8bebc2481ebffec10849ab51b5c2995ead9.json",
+  "versions": [
+    {
+      "sha256": "bb671ab7f1ace5139ccc4a5a8870f8bebc2481ebffec10849ab51b5c2995ead9",
+      "base": null,
+      "added": [
+        "?InitItem@CreatureSounds@@QEAAXPEAVTESForm3aefc0@@@Z",
+        "?GetFile@TESForm3aefc0@@QEBAPEAVTESFile@@H@Z",
+        "?AddCompileIndex@TESForm3aefc0@@SAXAEAIPEAVTESFile@@@Z",
+        "?Function559a10@BGSSoundDescriptorForm@@SAPEAV1@I@Z"
+      ]
+    }
+  ]
+}

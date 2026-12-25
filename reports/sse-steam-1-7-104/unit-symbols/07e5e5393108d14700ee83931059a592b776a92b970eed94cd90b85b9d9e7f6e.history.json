@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/07e5e5393108d14700ee83931059a592b776a92b970eed94cd90b85b9d9e7f6e.json",
+  "versions": [
+    {
+      "sha256": "07e5e5393108d14700ee83931059a592b776a92b970eed94cd90b85b9d9e7f6e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@VSlotsReply1485110@@VReplyText1485110@@@bnet@@@Z@detail@bnet_std@@UReplyHandler1485110@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@VSlotsReply1485110@@VReplyText1485110@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@VSlotsReply1485110@@VReplyText1485110@@@bnet@@@Z",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText1485110@@@bnet@@@Z@detail@bnet_std@@UReplyHandler1485610@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText1485110@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText1485110@@@bnet@@@Z",
+        "??0SlotsReply1485110@@QEAA@$$QEAV0@@Z",
+        "??0ReplyText1485110@@QEAA@$$QEAV0@@Z",
+        "?Function1486230@Operation1485110@@QEAAXAEBU?$CallbackParams@VSlotsReply1485110@@VReplyText1485110@@@bnet@@@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "??1?$CallbackParams@VSlotsReply1485110@@VReplyText1485110@@@bnet@@QEAA@XZ",
+        "?Function14868d0@Operation1485610@@QEAAX_KPEBD@Z",
+        "??1?$CallbackParams@Uvoid_t@bnet_std@@VReplyText1485110@@@bnet@@QEAA@XZ"
+      ]
+    }
+  ]
+}

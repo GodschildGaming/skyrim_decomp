@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9c92e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "measured on this function",
+        "about 200 ordinary spellings of the byte-swap helper, and the helper of bscore/BSStorageWord.h"
+      ],
+      "still_differs": "the value is stored and read back before its bytes are swapped; ordinary source drops that read",
+      "suspected_cause": "the swap helper takes a volatile reference; both functions agree with such a helper, but nothing else supports the qualifier",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

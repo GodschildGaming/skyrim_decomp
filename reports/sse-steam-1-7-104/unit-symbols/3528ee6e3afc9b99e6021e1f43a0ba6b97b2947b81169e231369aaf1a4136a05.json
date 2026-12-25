@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RemoveEntry@OwnedObjectArray@@QEAAX_K@Z": {
+      "rva": 14044736,
+      "size": 110
+    },
+    "?Resize@?$ObjectArray@VGObjectd657b0@@UAutoHeapAllocator146@@@@QEAAXPEBX_K@Z": {
+      "rva": 14047152,
+      "size": null
+    },
+    "?Release@CountedNTS@@QEAAXXZ": {
+      "rva": 13578864,
+      "size": null
+    },
+    "memmove": {
+      "rva": 22714354,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RemoveEntry@OwnedObjectArray@@QEAAX_K@Z",
+        "rva": "0xd64e40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Resize@?$ObjectArray@VGObjectd657b0@@UAutoHeapAllocator146@@@@QEAAXPEBX_K@Z",
+        "rva": "0xd657b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@CountedNTS@@QEAAXXZ",
+        "rva": "0xcf3270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memmove",
+        "rva": "0x15a97f2",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

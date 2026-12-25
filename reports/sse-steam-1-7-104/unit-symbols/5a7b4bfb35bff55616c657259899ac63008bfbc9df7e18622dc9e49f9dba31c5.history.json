@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5a7b4bfb35bff55616c657259899ac63008bfbc9df7e18622dc9e49f9dba31c5.json",
+  "versions": [
+    {
+      "sha256": "5a7b4bfb35bff55616c657259899ac63008bfbc9df7e18622dc9e49f9dba31c5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??$_Insert_nohint@AEAU?$pair@$$CB_KPEAX@std@@PEAU?$_Tree_node@U?$pair@$$CB_KPEAX@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@_KPEAXU?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPEAX@std@@@2@$0A@@std@@@std@@IEAA?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KPEAX@std@@@std@@@std@@@std@@_N@1@_NAEAU?$pair@$$CB_KPEAX@1@PEAU?$_Tree_node@U?$pair@$$CB_KPEAX@std@@PEAX@1@@Z",
+        "??$_Insert_at@AEAU?$pair@$$CB_KPEAX@std@@PEAU?$_Tree_node@U?$pair@$$CB_KPEAX@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@_KPEAXU?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPEAX@std@@@2@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KPEAX@std@@@std@@@std@@@1@_NPEAU?$_Tree_node@U?$pair@$$CB_KPEAX@std@@PEAX@1@AEAU?$pair@$$CB_KPEAX@1@1@Z",
+        "??3@YAXPEAX_K@Z",
+        "?_Destroy_if_node@?$_Tree@V?$_Tmap_traits@_KPEAXU?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPEAX@std@@@2@$0A@@std@@@std@@IEAAXPEAU?$_Tree_node@U?$pair@$$CB_KPEAX@std@@PEAX@2@@Z",
+        "_CxxThrowException"
+      ]
+    }
+  ]
+}

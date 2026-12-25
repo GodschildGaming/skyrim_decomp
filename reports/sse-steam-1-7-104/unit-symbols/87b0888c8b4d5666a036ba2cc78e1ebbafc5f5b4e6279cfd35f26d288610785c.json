@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?FreeFunction_99a280@@YAXXZ": {
+      "rva": 10068608,
+      "size": 287
+    },
+    "?g_handle3258c08@@3IA": {
+      "rva": 52792328,
+      "size": null
+    },
+    "?g_handleLock@@3VBSReadWriteLock@@A": {
+      "rva": 35275384,
+      "size": null
+    },
+    "?LockForWrite@BSReadWriteLock@@QEAAXXZ": {
+      "rva": 13513424,
+      "size": null
+    },
+    "?g_handleTable@@3PAUHandleTableEntry@@A": {
+      "rva": 35275392,
+      "size": null
+    },
+    "?g_freeListTail@@3IC": {
+      "rva": 35275376,
+      "size": null
+    },
+    "?g_freeListHead@@3IA": {
+      "rva": 35275372,
+      "size": null
+    },
+    "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ": {
+      "rva": 13514016,
+      "size": null
+    },
+    "??1BSWriteLockGuard@@QEAA@XZ": {
+      "rva": 1553840,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FreeFunction_99a280@@YAXXZ",
+        "rva": "0x99a280",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_handle3258c08@@3IA",
+        "rva": "0x3258c08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_handleLock@@3VBSReadWriteLock@@A",
+        "rva": "0x21a4278",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "rva": "0xce32d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_handleTable@@3PAUHandleTableEntry@@A",
+        "rva": "0x21a4280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_freeListTail@@3IC",
+        "rva": "0x21a4270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_freeListHead@@3IA",
+        "rva": "0x21a426c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "rva": "0xce3520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSWriteLockGuard@@QEAA@XZ",
+        "rva": "0x17b5b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

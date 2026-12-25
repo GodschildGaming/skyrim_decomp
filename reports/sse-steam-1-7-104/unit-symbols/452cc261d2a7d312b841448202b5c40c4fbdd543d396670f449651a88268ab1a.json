@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?MaxPositionExceededCallback@hkpBroadPhaseBorder@@UEAAXPEAVhkpEntity@@@Z": {
+      "rva": 12044864,
+      "size": 84
+    },
+    "?RemoveEntity@hkpWorld@@QEAAHAEAHPEAVhkpEntity@@@Z": {
+      "rva": 11881744,
+      "size": null
+    },
+    "?SetMotionType@hkpEntity@@QEAAXHHH@Z": {
+      "rva": 11850736,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?MaxPositionExceededCallback@hkpBroadPhaseBorder@@UEAAXPEAVhkpEntity@@@Z",
+        "rva": "0xb7ca40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveEntity@hkpWorld@@QEAAHAEAHPEAVhkpEntity@@@Z",
+        "rva": "0xb54d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMotionType@hkpEntity@@QEAAXHHH@Z",
+        "rva": "0xb4d3f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

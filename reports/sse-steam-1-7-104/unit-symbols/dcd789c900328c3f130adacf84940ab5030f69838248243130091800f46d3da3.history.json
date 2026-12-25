@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dcd789c900328c3f130adacf84940ab5030f69838248243130091800f46d3da3.json",
+  "versions": [
+    {
+      "sha256": "dcd789c900328c3f130adacf84940ab5030f69838248243130091800f46d3da3",
+      "base": null,
+      "added": [
+        "?Function1612dc0@@YAXPEAUGrid1613ba0@@PEAX@Z",
+        "?Select1613ba0@@YAXPEAUGrid1613ba0@@PEAXH@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/db3d1d713476d180b0c41af92b12c363b5a6f34f0e6a712f4c2e18410bee5c4f.json",
+  "versions": [
+    {
+      "sha256": "db3d1d713476d180b0c41af92b12c363b5a6f34f0e6a712f4c2e18410bee5c4f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?SwapProperties1495340@@YAXAEAUNamedProperty1495340@@0@Z",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "??0PropertyTypeInfo1495340@@QEAA@AEBV0@@Z",
+        "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+        "??4PropertyTypeInfo1495340@@QEAAAEAV0@AEBV0@@Z",
+        "??1PropertyTypeInfo1495340@@QEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1NamedProperty1495340@@QEAA@XZ",
+        "??1PropertyName1495340@@QEAA@XZ"
+      ]
+    }
+  ]
+}

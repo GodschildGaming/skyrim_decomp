@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-bwamxg24-lxtr4qgm-vktou67v-kr6ngiou-h4o7xmej-g5bsbh4i-awua": {
+      "rva": 24901680,
+      "size": 78
+    },
+    "local-nnk5vz2q-hivurwsd-fnnhg4kf-oufcgevp-mgfan6sx-lcq42vq7-nbca": {
+      "rva": 53847240,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-bwamxg24-lxtr4qgm-vktou67v-kr6ngiou-h4o7xmej-g5bsbh4i-awua",
+        "rva": "0x17bf830",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-nnk5vz2q-hivurwsd-fnnhg4kf-oufcgevp-mgfan6sx-lcq42vq7-nbca",
+        "rva": "0x335a4c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

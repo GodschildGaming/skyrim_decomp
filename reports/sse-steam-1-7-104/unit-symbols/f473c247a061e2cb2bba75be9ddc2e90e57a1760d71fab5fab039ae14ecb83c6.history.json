@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f473c247a061e2cb2bba75be9ddc2e90e57a1760d71fab5fab039ae14ecb83c6.json",
+  "versions": [
+    {
+      "sha256": "f473c247a061e2cb2bba75be9ddc2e90e57a1760d71fab5fab039ae14ecb83c6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1MovementPathManagerAgentStaticAvoider@@UEAA@XZ",
+        "??_GMovementPathManagerAgentStaticAvoider@@UEAAPEAXI@Z",
+        "??_7MovementPathManagerAgentStaticAvoider@@6BMovementAgent@@@",
+        "??_7MovementPathManagerAgentStaticAvoider@@6BIMovementPathManagerAgent@@@",
+        "??_7MovementPathManagerAgentStaticAvoider@@6BIMovementQueryStaticAvoider@@@",
+        "??_7MovementPathManagerAgentStaticAvoider@@6BIMovementSetStaticAvoider@@@",
+        "?g_interfaceName3350b18@@3UInterfaceName@@B",
+        "?g_interfaceName3350b10@@3UInterfaceName@@B",
+        "?Free@?$BSTSmallArrayHeapAllocator@$0CI@@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1AvoiderArray@@QEAA@XZ",
+        "??_7IMovementSetStaticAvoider@@6B@",
+        "??1IMovementInterface@@UEAA@XZ",
+        "??_7IMovementQueryStaticAvoider@@6B@",
+        "??1MovementPathManagerAgent@@UEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

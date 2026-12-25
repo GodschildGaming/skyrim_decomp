@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?CreateMenu@CursorMenu@@SAPEAVIMenu@@XZ": {
+      "rva": 9609984,
+      "size": 327
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "??0IMenu@@QEAA@XZ": {
+      "rva": 18279744,
+      "size": null
+    },
+    "??_7CursorMenu@@6BIMenu@@@": {
+      "rva": 26690952,
+      "size": null
+    },
+    "??_7CursorMenu@@6BMenuEventHandler@@@": {
+      "rva": 26691032,
+      "size": null
+    },
+    "?g_movieName1974618@@3QBDB": {
+      "rva": 26691096,
+      "size": null
+    },
+    "?g_scaleformManager369b060@@3PEAVBSScaleformManager@@EA": {
+      "rva": 57258080,
+      "size": null
+    },
+    "?LoadMovie@BSScaleformManager@@QEAA_NPEAVIMenu@@AEAV?$GPtr@VGFxMovieView@@@@PEBDW4ScaleModeType@@M@Z": {
+      "rva": 18283936,
+      "size": null
+    },
+    "?g_controlMap31a5690@@3PEAVControlMap@@EA": {
+      "rva": 52057744,
+      "size": null
+    },
+    "?PopInputContext@ControlMap@@QEAA_NI@Z": {
+      "rva": 13564288,
+      "size": null
+    },
+    "?g_userEvents32048d0@@3PEAVUserEvents@@EA": {
+      "rva": 52447440,
+      "size": null
+    },
+    "?Functioncefbe0@ControlMap@@QEAA_NAEBVBSFixedString@@@Z": {
+      "rva": 13564896,
+      "size": null
+    },
+    "?PushInputContext@ControlMap@@QEAA_NI@Z": {
+      "rva": 13564064,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??3CursorMenu@@SAXPEAX@Z": {
+      "rva": 1185456,
+      "size": null
+    },
+    "??1IMenu@@UEAA@XZ": {
+      "rva": 18279808,
+      "size": null
+    },
+    "??1MenuEventHandler@@UEAA@XZ": {
+      "rva": 5776112,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateMenu@CursorMenu@@SAPEAVIMenu@@XZ",
+        "rva": "0x92a300",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0IMenu@@QEAA@XZ",
+        "rva": "0x116ed40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7CursorMenu@@6BIMenu@@@",
+        "rva": "0x1974588",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7CursorMenu@@6BMenuEventHandler@@@",
+        "rva": "0x19745d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_movieName1974618@@3QBDB",
+        "rva": "0x1974618",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_scaleformManager369b060@@3PEAVBSScaleformManager@@EA",
+        "rva": "0x369b060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadMovie@BSScaleformManager@@QEAA_NPEAVIMenu@@AEAV?$GPtr@VGFxMovieView@@@@PEBDW4ScaleModeType@@M@Z",
+        "rva": "0x116fda0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_controlMap31a5690@@3PEAVControlMap@@EA",
+        "rva": "0x31a5690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PopInputContext@ControlMap@@QEAA_NI@Z",
+        "rva": "0xcef980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_userEvents32048d0@@3PEAVUserEvents@@EA",
+        "rva": "0x32048d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functioncefbe0@ControlMap@@QEAA_NAEBVBSFixedString@@@Z",
+        "rva": "0xcefbe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PushInputContext@ControlMap@@QEAA_NI@Z",
+        "rva": "0xcef8a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3CursorMenu@@SAXPEAX@Z",
+        "rva": "0x1216b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1IMenu@@UEAA@XZ",
+        "rva": "0x116ed80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1MenuEventHandler@@UEAA@XZ",
+        "rva": "0x5822f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8d6ab0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a lookup that returns the value by value and one that returns a reference",
+        "the default as a default argument and as a conditional expression",
+        "a lookup that returns a pointer or a found flag with an output"
+      ],
+      "still_differs": "The original clears the result first and gives it the default only when the key is missing; the sources tried set the default up front or in both branches",
+      "suspected_cause": "The original lookup function's signature and the type of its default are not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

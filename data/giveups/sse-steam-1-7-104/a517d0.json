@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa517d0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a smart pointer built from the returned object, against assigning the object to an empty one",
+        "taking the reference count through the parameter instead of the member, and releasing through a local copy",
+        "testing and calling through the raw object while the smart pointer only holds it, or through an accessor of the smart pointer"
+      ],
+      "still_differs": "The original has one more temporary smart pointer around the 3D object of the reference than any draft.",
+      "suspected_cause": "An inline function between the call operator and the 3D object that returns or takes the smart pointer by value.",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

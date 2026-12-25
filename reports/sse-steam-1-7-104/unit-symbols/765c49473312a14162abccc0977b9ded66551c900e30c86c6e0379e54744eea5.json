@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetFramesFromBodies@hkRagdollConstraintCinfo_10b96b0@@QEAAXAEBVhkpEntity_10b96b0@@0AEBUhkVector4_109fe20@@11@Z": {
+      "rva": 17536688,
+      "size": 29
+    },
+    "?SetPivotB@hkRagdollConstraintCinfo_10b96b0@@QEAAXAEBUhkVector4_109fe20@@@Z": {
+      "rva": 17536960,
+      "size": 20
+    },
+    "?Functionb65070@hkpRagdollConstraintData_10b96b0@@QEAAXAEBUhkTransform@@0AEBUhkVector4_109fe20@@11@Z": {
+      "rva": 11948144,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetFramesFromBodies@hkRagdollConstraintCinfo_10b96b0@@QEAAXAEBVhkpEntity_10b96b0@@0AEBUhkVector4_109fe20@@11@Z",
+        "rva": "0x10b96b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetPivotB@hkRagdollConstraintCinfo_10b96b0@@QEAAXAEBUhkVector4_109fe20@@@Z",
+        "rva": "0x10b97c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb65070@hkpRagdollConstraintData_10b96b0@@QEAAXAEBUhkTransform@@0AEBUhkVector4_109fe20@@11@Z",
+        "rva": "0xb65070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

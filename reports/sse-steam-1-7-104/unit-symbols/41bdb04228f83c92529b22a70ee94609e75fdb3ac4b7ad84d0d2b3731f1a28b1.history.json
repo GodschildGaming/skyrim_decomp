@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/41bdb04228f83c92529b22a70ee94609e75fdb3ac4b7ad84d0d2b3731f1a28b1.json",
+  "versions": [
+    {
+      "sha256": "41bdb04228f83c92529b22a70ee94609e75fdb3ac4b7ad84d0d2b3731f1a28b1",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?CalculateValue@@YAMPEAVActorValueOwner@@PEAVTESObjectWEAP@@PEBX@Z",
+        "?gUnk31df2c0@@3PEAVTESObjectWEAP@@EA",
+        "?Function41e9b0@@YAMPEAVActorValueOwner@@PEAVTESObjectWEAP@@PEBXMM_N@Z",
+        "?fCombatDPSMeleeSpeedMult@@3MA",
+        "?fCombatDPSBowSpeedMult@@3MA"
+      ]
+    }
+  ]
+}

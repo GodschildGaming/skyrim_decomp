@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/98f549825854ef5e60d3020dad90c9bd1f21af0d0de19d3a7d5afe1bf171c4c6.json",
+  "versions": [
+    {
+      "sha256": "98f549825854ef5e60d3020dad90c9bd1f21af0d0de19d3a7d5afe1bf171c4c6",
+      "base": null,
+      "added": [
+        "?Slot06@Composite1470920@@UEAA_NXZ",
+        "?Slot06@CompositeBase130a390@@UEAA_NXZ"
+      ]
+    }
+  ]
+}

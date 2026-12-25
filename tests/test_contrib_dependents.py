@@ -236,7 +236,48 @@ class DependentChecks(unittest.TestCase):
         for old, new in cases_false:
             self.assertFalse(dependents._is_keyword_only_variant(old, new), f'{old} -> {new}')
 
-    def test_keyword_only_match_edge_cases(self):
+    def test_return_type_only_variant_detection(self):
+        # Issue #4487: an accepted void function that in fact returns bool.
+        void = '?Function11e0100@BSNavmesh@@SAXPEBUNavmeshCursor@@PEAUNavmeshEdgeOut@@@Z'
+        flag = void.replace('@@SAX', '@@SA_N')
+        for old, new in [(void, flag), (flag, void), ('?f@@YAHXZ', '?f@@YA_KXZ'), ('?f@C@@QEBAXH@Z', '?f@C@@QEBAMH@Z')]:
+            self.assertTrue(dependents._is_return_type_only_variant(old, new), f'{old} -> {new}')
+            self.assertTrue(dependents._is_allowed_symbol_change(old, new), f'{old} -> {new}')
+        for old, new in [
+                (void, void),
+                (void, flag.replace('Function11e0100', 'Function11e0101')),
+                (void, flag.replace('SA_N', 'QEAA_N')),
+                ('?f@@YAXH@Z', '?f@@YAXM@Z'),
+                ('?f@@YAXXZ', '?f@@YAPEAXXZ'),
+                ('?f@@YAXXZ', '?f@@YA?AUS@@XZ'),
+                ('??0NiNode@@QEAA@XZ', '??0NiNode@@QEAA@H@Z'),
+                ('not_mangled_X', 'not_mangled_H'),
+                ('??BX@@QEBA_NXZ', '??BX@@QEBAHXZ'),  # operator bool to operator int is a rename
+        ]:
+            self.assertFalse(dependents._is_return_type_only_variant(old, new), f'{old} -> {new}')
+
+    def test_added_parameters_variant_detection(self):
+        # Issue #4699: a constructor whose accepted declaration lacks two trailing, unread parameters.
+        four = '??0?$StoryEventArguments@VEmpty@?A0xd7d22f7b@SkyrimScript@@@SkyrimScript@@QEAA@PEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@PEBD222@Z'
+        six = four.replace('222@Z', '22222@Z')
+        for old, new in [(four, six), ('?f@@YAXXZ', '?f@@YAXH@Z'), ('?f@@YAXH@Z', '?f@@YAXHPEBD_N@Z')]:
+            self.assertTrue(dependents._is_added_parameters_variant(old, new), f'{old} -> {new}')
+            self.assertTrue(dependents._is_allowed_symbol_change(old, new), f'{old} -> {new}')
+        for old, new in [
+                (six, four),
+                (four, four),
+                (four, six.replace('PEBD', 'PEAD')),  # an existing parameter changed
+                ('?f@@YAXH@Z', '?f@@YAXMH@Z'),
+                ('?f@@YAXH@Z', '?g@@YAXHH@Z'),
+                ('?f@@YAXH@Z', '?f@@YAHHH@Z'),
+                ('?f@@YAXH@Z', '?f@@YAXHUS@@@Z'),  # class by value
+                ('?f@@YAXUS@@@Z', '?f@@YAXUS@@0@Z'),  # the same by back-reference
+                ('?f@@YAXH@Z', '?f@@YAXHZZ'),  # variadic
+                ('?f@@YAXP6AXUS@@@Z@Z', '?f@@YAXP6AXUS@@@Z0@Z'),  # class by value, numbered inside a function pointer
+        ]:
+            self.assertFalse(dependents._is_added_parameters_variant(old, new), f'{old} -> {new}')
+
+    def test_moved_symbol_match_edge_cases(self):
         from types import SimpleNamespace
         from pecoff import Reject
         old = '?Update@NiNode@@QEAAXPEAVNiUpdateData@@@Z'
@@ -255,15 +296,15 @@ class DependentChecks(unittest.TestCase):
         obj = make_obj([SimpleNamespace(name=new, section=1, storage=2)])
         with patch('pecoff.CoffObject', return_value=obj), \
                 patch.object(hashes, 'candidate', return_value='hash-match') as cand:
-            self.assertEqual(dependents._keyword_only_match(b'obj', old, {}, hashes), new)
+            self.assertEqual(dependents._moved_symbol_match(b'obj', old, {}, hashes), new)
             cand.assert_called_once_with(b'obj', new, {})
         # Hash mismatch or Reject from candidate -> None.
         with patch('pecoff.CoffObject', return_value=obj), \
                 patch.object(hashes, 'candidate', return_value='mismatch'):
-            self.assertIsNone(dependents._keyword_only_match(b'obj', old, {}, hashes))
+            self.assertIsNone(dependents._moved_symbol_match(b'obj', old, {}, hashes))
         with patch('pecoff.CoffObject', return_value=obj), \
                 patch.object(hashes, 'candidate', side_effect=Reject('hash-error', 'bad')):
-            self.assertIsNone(dependents._keyword_only_match(b'obj', old, {}, hashes))
+            self.assertIsNone(dependents._moved_symbol_match(b'obj', old, {}, hashes))
         # Non-code section, non-external storage, out-of-range section -> None.
         for bad_syms in (
             [SimpleNamespace(name=new, section=2, storage=2)],
@@ -271,14 +312,25 @@ class DependentChecks(unittest.TestCase):
             [SimpleNamespace(name=new, section=99, storage=2)],
         ):
             with patch('pecoff.CoffObject', return_value=make_obj(bad_syms, (code_sec, data_sec))):
-                self.assertIsNone(dependents._keyword_only_match(b'obj', old, {}, hashes))
+                self.assertIsNone(dependents._moved_symbol_match(b'obj', old, {}, hashes))
         # Ambiguous candidates -> None.
         ambig = make_obj([
             SimpleNamespace(name=new, section=1, storage=2),
             SimpleNamespace(name=new, section=1, storage=2),
         ])
-        with patch('pecoff.CoffObject', return_value=ambig):
-            self.assertIsNone(dependents._keyword_only_match(b'obj', old, {}, hashes))
+        with patch('pecoff.CoffObject', return_value=ambig), \
+                patch.object(hashes, 'candidate', return_value='hash-match'):
+            self.assertIsNone(dependents._moved_symbol_match(b'obj', old, {}, hashes))
+        # A symbol another accepted function of the unit records is not a candidate.
+        with patch('pecoff.CoffObject', return_value=obj), \
+                patch.object(hashes, 'candidate', return_value='hash-match'):
+            self.assertIsNone(dependents._moved_symbol_match(b'obj', old, {}, hashes, {new}))
+        # A corrected return type beside a longer overload: the one that hash-matches is taken.
+        pair = make_obj([SimpleNamespace(name=name, section=1, storage=2) for name in ('?f@@YAXHH@Z', '?f@@YA_NH@Z')])
+        with patch('pecoff.CoffObject', return_value=pair), \
+                patch.object(hashes, 'candidate', side_effect=lambda _blob, name, _target:
+                             'hash-match' if name == '?f@@YA_NH@Z' else 'mismatch'):
+            self.assertEqual(dependents._moved_symbol_match(b'obj', '?f@@YAXH@Z', {}, hashes), '?f@@YA_NH@Z')
         # Out-of-range section raising Reject inside section() is caught cleanly.
         bad_sec_obj = SimpleNamespace(
             symbols={0: SimpleNamespace(name=new, section=1, storage=2)},
@@ -286,7 +338,7 @@ class DependentChecks(unittest.TestCase):
             section=lambda _idx: (_ for _ in ()).throw(Reject('malformed-object', 'bad section')),
         )
         with patch('pecoff.CoffObject', return_value=bad_sec_obj):
-            self.assertIsNone(dependents._keyword_only_match(b'obj', old, {}, hashes))
+            self.assertIsNone(dependents._moved_symbol_match(b'obj', old, {}, hashes))
 
     def test_compare_units_gates_keyword_only_fallback_and_check_dependents_warns(self):
         from pecoff import Reject
@@ -305,9 +357,10 @@ class DependentChecks(unittest.TestCase):
                 patch('contrib_dependents.prefetch_objects', return_value={}), \
                 patch('contrib.compile_unit', return_value={'object': obj_path}), \
                 patch.object(hashes, 'candidate', side_effect=Reject('function-symbol-missing', 'gone')), \
-                patch.object(dependents, '_keyword_only_match', return_value=new) as kw:
+                patch.object(dependents, '_moved_symbol_match', return_value=new) as kw:
             rows = dependents.compare_units(self.ctx, self.repo, self.repo, units, manifest)
         kw.assert_called_once()
+        self.assertEqual(kw.call_args.args[4], {old})  # the unit's recorded symbols are passed on
         self.assertEqual(rows[0]['result'], 'hash-match')
         self.assertTrue(rows[0]['re_recorded'])
         self.assertEqual(rows[0]['old_symbol'], old)
@@ -317,10 +370,22 @@ class DependentChecks(unittest.TestCase):
                 patch('contrib_dependents.prefetch_objects', return_value={}), \
                 patch('contrib.compile_unit', return_value={'object': obj_path}), \
                 patch.object(hashes, 'candidate', side_effect=Reject('candidate-boundary-unsupported', 'bad')), \
-                patch.object(dependents, '_keyword_only_match') as kw:
+                patch.object(dependents, '_moved_symbol_match') as kw:
             rows_no_fb = dependents.compare_units(self.ctx, self.repo, self.repo, units, manifest)
         kw.assert_not_called()
         self.assertEqual(rows_no_fb[0]['result'], 'mismatch')
+        # A compiler that is not installed here is named, still holds the edit back, and is no mismatch.
+        missing = contrib.Stop(contrib.MISSING, 'toolset 19.00.23506 not installed: ...', toolset='19.00.23506')
+        with patch('contrib.check_toolchain', return_value={}), \
+                patch('contrib_dependents.prefetch_objects', return_value={}), \
+                patch('contrib.compile_unit', side_effect=missing):
+            lacking = dependents.compare_units(self.ctx, self.repo, self.repo, units, manifest)
+        self.assertEqual((lacking[0]['result'], lacking[0]['reason']), ('not-checked', 'toolset 19.00.23506 not installed'))
+        problems, warnings = [], []
+        with patch.object(dependents, 'recheck', return_value=dict(units=1, seconds=0.0, functions=lacking)):
+            contrib.check_dependents(self.ctx, [('M', self.header)], 'HEAD', problems, warnings)
+        self.assertEqual((len(problems), warnings), (1, []))
+        self.assertIn('toolset 19.00.23506 not installed after editing', problems[0])
         # contrib.check_dependents surfaces re_recorded rows as warnings naming old -> new.
         problems, warnings = [], []
         with patch.object(dependents, 'recheck', return_value=dict(units=1, seconds=0.0, functions=rows)):

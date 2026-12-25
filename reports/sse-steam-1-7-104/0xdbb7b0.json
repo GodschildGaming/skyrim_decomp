@@ -1,0 +1,206 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "local-native": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "d28c1f1dd99935848a6662524f65e0d235c5422e165dbb49559608dd9bd6e4a6",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/thirdparty/scaleform/ASConstString_d36040.h",
+          "reconstruction/thirdparty/scaleform/DateYearCalls_dba740.cpp",
+          "reconstruction/thirdparty/scaleform/DateYearCalls_dba740.h",
+          "reconstruction/thirdparty/scaleform/GASObject.h",
+          "reconstruction/thirdparty/scaleform/LoadSizeCalls_d86bf0.h",
+          "reconstruction/unmapped/support/GASDateProto_dbaa00.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "859bf5cecfc112b7d89c6458a3cb1ba2d55fb29e",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "local-native",
+      "loader": "native",
+      "machine": "operator-workstation",
+      "os": "windows"
+    },
+    "head_sha": "938d080a0d28e3d7104fc5a3150eece248a335fd",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "ce0542455b1fa3348482ab8a936919d79d4f6eb06b7987c37f7502623543909f",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "a1437ee269a797d2ffa7cadf65ea7f006147e70fc9db257d3717a0cb35c06fed",
+    "os": "windows",
+    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51809937719,
+    "rva": "0xdbb7b0",
+    "schema": 2,
+    "source_sha256": "d1c8b0d524588eb6a0a0b24ee62dd5cbc014111eae0611574dae9e6f07780b19",
+    "status": "pass",
+    "symbols": [
+      "?SetGmtYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "ce0542455b1fa3348482ab8a936919d79d4f6eb06b7987c37f7502623543909f",
+      "normalized_sha256": "a1437ee269a797d2ffa7cadf65ea7f006147e70fc9db257d3717a0cb35c06fed",
+      "rva": 14399408,
+      "size": 288
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/thirdparty/scaleform/DateYearCalls_dba740.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0xdbb7b0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
+    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "local-native",
+      "compiled_on": "local-native",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "02415f391a8ac32f51afb4d41e1421e9bec8ce1a2947f42ab11446145f1952ce",
+          "code_sections": 1,
+          "object_sha256": "d28c1f1dd99935848a6662524f65e0d235c5422e165dbb49559608dd9bd6e4a6"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 32,
+          "code_bytes_exact": 256,
+          "code_bytes_total": 288,
+          "eh": {
+            "bytes": 12,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 8
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 12,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 14399408,
+          "size": 288,
+          "symbol": "?SetGmtYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/thirdparty/scaleform/DateYearCalls_dba740.cpp",
+          "source_revision": "d1c8b0d524588eb6a0a0b24ee62dd5cbc014111eae0611574dae9e6f07780b19"
+        },
+        "symbol_map_sha256": "0a065e10476579a156c9864429a3955bf57baeb04298c64158a4e1c80b49b9bc",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xdbb7b0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/thirdparty/scaleform/DateYearCalls_dba740.cpp",
+    "digest": "d1c8b0d524588eb6a0a0b24ee62dd5cbc014111eae0611574dae9e6f07780b19",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/thirdparty/scaleform/ASConstString_d36040.h",
+      "reconstruction/thirdparty/scaleform/DateYearCalls_dba740.cpp",
+      "reconstruction/thirdparty/scaleform/DateYearCalls_dba740.h",
+      "reconstruction/thirdparty/scaleform/GASObject.h",
+      "reconstruction/thirdparty/scaleform/LoadSizeCalls_d86bf0.h",
+      "reconstruction/unmapped/support/GASDateProto_dbaa00.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/0a065e10476579a156c9864429a3955bf57baeb04298c64158a4e1c80b49b9bc.json",
+    "sha256": "0a065e10476579a156c9864429a3955bf57baeb04298c64158a4e1c80b49b9bc"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

@@ -34,6 +34,8 @@ import target_hashes
 import repo_slug
 
 REPOSITORY = repo_slug.current_slug()
+# The compilers .github/workflows/ci-confirm.yml installs. A unit that names another is refused before the dispatch.
+WORKFLOW_TOOLSETS = (toolsets.DEFAULT, toolsets.HAVOK, toolsets.VS2015_U1)
 
 
 def command(argv, root, data=None, env=None):
@@ -175,6 +177,10 @@ def run(root, task_dirs, replace=False, out=None, log=print):
     base.REPO = root
     tasks = [pipeline.load_task(d, repo=root) for d in task_dirs]
     evidence.require(len({t['task_id'] for t in tasks}) == len(tasks) and tasks, 'duplicate/empty task list')
+    for task in tasks:
+        toolset = task.get('toolset', toolsets.DEFAULT)
+        evidence.require(toolset in WORKFLOW_TOOLSETS,
+                         f'{task["task_id"]}: {toolsets.ToolsetMissing(toolset)} by the ci-confirm workflow')
     trusted = command(['git', 'rev-parse', 'origin/main'], TOOLS_ROOT)
     evidence.require(command(['git', 'diff', trusted, '--', *evidence.TOOLS], TOOLS_ROOT) == '',
                      'publish trusted tooling before CI confirmation')

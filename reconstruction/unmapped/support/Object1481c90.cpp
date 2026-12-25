@@ -1,0 +1,12 @@
+// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names; the pinned image listing).
+// Code origin: adapted from the merged twin 0x130a390 (unmapped/support/Object130a390); tables, slots, members and size are from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// 0x1481c90 Object1481c90::~Object1481c90
+// Adapted bodies: Object1481c90::~Object1481c90 from reconstruction/unmapped/support/Object130a390.cpp
+#include "Object1481c90.h"
+
+// Detaches from the peer first, so that it cannot reach the callback while that is destroyed.
+Object1481c90::~Object1481c90()
+{
+    Detach();
+}

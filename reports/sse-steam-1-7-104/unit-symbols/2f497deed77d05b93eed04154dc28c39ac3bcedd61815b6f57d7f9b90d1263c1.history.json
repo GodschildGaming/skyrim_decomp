@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2f497deed77d05b93eed04154dc28c39ac3bcedd61815b6f57d7f9b90d1263c1.json",
+  "versions": [
+    {
+      "sha256": "2f497deed77d05b93eed04154dc28c39ac3bcedd61815b6f57d7f9b90d1263c1",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateMenu@CursorMenu@@SAPEAVIMenu@@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA",
+        "??0IMenu@@QEAA@XZ",
+        "??_7CursorMenu@@6BIMenu@@@",
+        "??_7CursorMenu@@6BMenuEventHandler@@@",
+        "?g_movieName1974618@@3QBDB",
+        "?g_scaleformManager369b060@@3PEAVBSScaleformManager@@EA",
+        "?LoadMovie@BSScaleformManager@@QEAA_NPEAVIMenu@@AEAV?$GPtr@VGFxMovieView@@@@PEBDW4ScaleModeType@@M@Z",
+        "?g_controlMap31a5690@@3PEAVControlMap@@EA",
+        "?PopInputContext@ControlMap@@QEAA_NI@Z",
+        "?g_userEvents32048d0@@3PEAVUserEvents@@EA",
+        "?Functioncefbe0@ControlMap@@QEAA_NAEBVBSFixedString@@@Z",
+        "?PushInputContext@ControlMap@@QEAA_NI@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3CursorMenu@@SAXPEAX@Z",
+        "??1IMenu@@UEAA@XZ",
+        "??1MenuEventHandler@@UEAA@XZ"
+      ]
+    }
+  ]
+}

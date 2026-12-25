@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4021cd5a446c2d85ea752489cbffee68ee21537f885b60e741247a8a97e0084b.json",
+  "versions": [
+    {
+      "sha256": "4021cd5a446c2d85ea752489cbffee68ee21537f885b60e741247a8a97e0084b",
+      "base": null,
+      "added": [
+        "?HandleEvent@hkbSequence@@UEAAXAEBVhkbContext@@AEBUhkbEvent@@@Z",
+        "?GetWithDefault@hkPointerMapStorage@@QEBA_K_K0@Z"
+      ]
+    }
+  ]
+}

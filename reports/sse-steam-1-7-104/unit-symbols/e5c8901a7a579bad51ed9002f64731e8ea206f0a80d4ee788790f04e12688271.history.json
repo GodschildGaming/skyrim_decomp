@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e5c8901a7a579bad51ed9002f64731e8ea206f0a80d4ee788790f04e12688271.json",
+  "versions": [
+    {
+      "sha256": "e5c8901a7a579bad51ed9002f64731e8ea206f0a80d4ee788790f04e12688271",
+      "base": null,
+      "added": [
+        "?GetNextKey@hkpTriSampledHeightFieldCollection@@UEBAII@Z"
+      ]
+    }
+  ]
+}

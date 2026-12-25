@@ -86,8 +86,8 @@ class Strikes(unittest.TestCase):
         text = '| R1 | match | a |\n| R38 | match | b |\nR40 in prose is not a row\n| R39 | match | c |\n'
         self.assertEqual(verdicts.rules_in_force(text), ['R1', 'R38', 'R39'])
         self.assertEqual(verdicts.rules_in_force(None), [])
-        self.assertEqual(verdicts.rules_in(['x.cpp:1: R38 pragma: y', 'x.cpp:2: R40 comment: z', 'R3 is not one']),
-                         ['R38', 'R40'])
+        self.assertEqual(verdicts.rules_in(['x.cpp:1: R38 pragma: y', 'x.cpp:2: R40 comment: z', 'x.cpp:3: R41 loop: w', 'R3 is not one']),
+                         ['R38', 'R40', 'R41'])
 
 
 class Comment(unittest.TestCase):
@@ -169,6 +169,20 @@ class BotMethods(unittest.TestCase):
             bot = types.SimpleNamespace(tree=tree)
             found = pr_bot.Bot.lint_problems(bot, [dict(filename='reconstruction/area/W.cpp', status='added')])
         self.assertTrue(any('R38' in line and 'W.cpp' in line for line in found), found)
+
+    def test_the_hold_refuses_a_wrong_vtable_slot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = Path(tmp)
+            (tree / 'builds').mkdir()
+            (tree / 'builds/target.json').write_text(json.dumps(dict(build_id='sse-steam-1-7-104')))
+            types_dir = tree / 'reconstruction/generated/crashlogger_pdb/types'
+            types_dir.mkdir(parents=True)
+            (types_dir / 'Foo_vtbl.h').write_text('struct Foo_vtbl {\n  void (*A)(void);\n  void (*B)(void);\n};\n')
+            (tree / 'reconstruction/area').mkdir(parents=True)
+            (tree / 'reconstruction/area/W.h').write_text('#pragma once\nclass Foo\n{\n virtual void B();\n};\n')
+            bot = types.SimpleNamespace(tree=tree)
+            found = pr_bot.Bot.lint_problems(bot, [dict(filename='reconstruction/area/W.h', status='added')])
+        self.assertTrue(any('vtable-slot' in line for line in found), found)
 
     def test_the_hold_leaves_out_a_comment_the_base_already_has(self):
         with tempfile.TemporaryDirectory() as tmp:

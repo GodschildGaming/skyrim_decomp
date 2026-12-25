@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/77e60629ff7de421acda5e4fa872a99e172c9a42d04523e4b3d8b1ce6b29e70b.json",
+  "versions": [
+    {
+      "sha256": "77e60629ff7de421acda5e4fa872a99e172c9a42d04523e4b3d8b1ce6b29e70b",
+      "base": null,
+      "added": [
+        "?Functiondc1d10@@YAXPEAUSelf_dc1d10@@PEBQEAUWrap_dc1d10@@PEAX@Z",
+        "?ToObj_dc1d10@@YAPEAUObj_dc1d10@@PEAUVal_dc1d10@@PEAX@Z",
+        "?Release_dc1d10@@YAXPEAUObj_dc1d10@@@Z",
+        "?DestroyVal_dc1d10@@YAXPEAUVal_dc1d10@@@Z"
+      ]
+    }
+  ]
+}

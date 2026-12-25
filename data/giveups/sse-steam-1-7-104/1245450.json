@@ -21,6 +21,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "a draft that follows the public Fallout 4 body, with several spellings of the element access"
+      ],
+      "still_differs": "the original computes the element address in another step and keeps one common tail; ours folds the address and copies the tail",
+      "suspected_cause": "an array accessor or iterator helper that is not identified",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

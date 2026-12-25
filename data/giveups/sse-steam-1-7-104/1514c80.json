@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1514c80",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "both values computed before the choice",
+        "an unused parameter",
+        "a getter for the flags"
+      ],
+      "still_differs": "only the slot of the two flags, one place off",
+      "suspected_cause": "a second temporary that is gone in the target",
+      "best_similarity": 72.5,
+      "similarity_basis": "best matching code bytes over the task compares",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

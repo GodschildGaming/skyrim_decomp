@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b7092a3a2b6033d5c6af22254da22ade0a62c44c682f61f026fd1233d0cf065e.json",
+  "versions": [
+    {
+      "sha256": "b7092a3a2b6033d5c6af22254da22ade0a62c44c682f61f026fd1233d0cf065e",
+      "base": null,
+      "added": [
+        "?CastRayWithCollector@hkpBoxShape@@UEBAXAEBURayCastInput@@AEBVhkpCdBody@@AEAVhkpRayHitCollector@@@Z"
+      ]
+    }
+  ]
+}

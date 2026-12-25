@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f87994e2b9e43efb8d33bdf86e67647c258cff8f7e1e5e5b226484c9c923ab6f.json",
+  "versions": [
+    {
+      "sha256": "f87994e2b9e43efb8d33bdf86e67647c258cff8f7e1e5e5b226484c9c923ab6f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?GetParam@ScriptFunction@Internal@BSScript@@UEBAXIAEAVBSFixedString@@AEAVTypeInfo@3@@Z",
+        "?GetInvalidEntry@VDescTable@@SAAEBUVDescEntry@@XZ",
+        "?Copy@BSFixedString@@QEAAAEAV1@AEBV1@@Z",
+        "__std_terminate",
+        "?InsertLocals@ScriptFunction@Internal@BSScript@@UEAAXPEAVStackFrame@3@@Z",
+        "?GetPageForFrame@Stack@BSScript@@QEBAIPEBVStackFrame@2@@Z",
+        "?GetStackFrameVariable@Stack@BSScript@@QEAAAEAVVariable@2@PEBVStackFrame@2@II@Z",
+        "??4Variable@BSScript@@QEAAAEAV01@AEBV01@@Z",
+        "?Cleanup@Variable@BSScript@@QEAAXXZ",
+        "??1Variable@BSScript@@QEAA@XZ"
+      ]
+    }
+  ]
+}

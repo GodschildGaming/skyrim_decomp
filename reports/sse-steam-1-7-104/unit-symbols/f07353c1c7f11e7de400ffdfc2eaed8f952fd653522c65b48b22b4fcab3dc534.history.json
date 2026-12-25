@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f07353c1c7f11e7de400ffdfc2eaed8f952fd653522c65b48b22b4fcab3dc534.json",
+  "versions": [
+    {
+      "sha256": "f07353c1c7f11e7de400ffdfc2eaed8f952fd653522c65b48b22b4fcab3dc534",
+      "base": null,
+      "added": [
+        "?Function127c50@@YAXPEAUContainer_127c50@@@Z",
+        "?g_limit_127c50@@3_KA",
+        "?Release_15d4d00@@YAXPEAUSubData_127c50@@@Z"
+      ]
+    }
+  ]
+}

@@ -227,7 +227,7 @@ class ContributorTests(Tree):
         self.assertEqual(self.blockers(), [])
         moved = self.root / 'reconstruction/a/C.cpp'
         moved.write_text(SOURCE)
-        with mock.patch('source_digest.include_closure', return_value=['reconstruction/a/C.cpp']):
+        with mock.patch('check_source_digest.fresh_closure', return_value=['reconstruction/a/C.cpp']):
             self.assertEqual(self.blockers(files=[('A', 'reconstruction/a/C.cpp'), ('D', UNIT[1])]), [])
             self.assertEqual(len(self.blockers(files=[('A', 'reconstruction/a/C.cpp')])), 1)
 

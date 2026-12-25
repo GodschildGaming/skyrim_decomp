@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d63bfed432c9e21b778929374b96e05c9ef20d527718237658b0a2f3d634cf7c.json",
+  "versions": [
+    {
+      "sha256": "d63bfed432c9e21b778929374b96e05c9ef20d527718237658b0a2f3d634cf7c",
+      "base": null,
+      "added": [
+        "?Function1c5400@@YAXAEAV?$BSTArray@PEAVItem1c5400@@VBSTArrayHeapAllocator@@@@P6AHPEAVItem1c5400@@1@ZII@Z"
+      ]
+    }
+  ]
+}

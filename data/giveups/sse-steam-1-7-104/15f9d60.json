@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15f9d60",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the border taken off by a helper, the smallest size asked for when nothing is left"
+      ],
+      "still_differs": "the tests of the border flags are laid out differently",
+      "suspected_cause": "guess: the flags are tested by a shared helper",
+      "model": "claude-opus-5-6",
+      "harness": "private compare",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

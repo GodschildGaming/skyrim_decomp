@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b730d09445e171facc2d95570859e085e36b68c4daaefd459756e11adf87dc24.json",
+  "versions": [
+    {
+      "sha256": "b730d09445e171facc2d95570859e085e36b68c4daaefd459756e11adf87dc24",
+      "base": null,
+      "added": [
+        "?Function673cc0@ActorGraphFlags@P2062@@QEAAX_N@Z",
+        "?Function6aec10@ActorGraphFlags@P2062@@QEAAX_N@Z",
+        "?GetKeyTable@P2062@@YAPEAUKeyTable@1@XZ",
+        "?SetBool@GraphHolder@P2062@@QEAAXAEBUGraphKey@2@_N@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CalcContentStatistics@hkbAttachmentModifier@@UEBAXPEAVhkStatisticsCollector@@PEBVhkClass@@@Z": {
+      "rva": 11556480,
+      "size": 130
+    },
+    "?g_class325d4f0@@3VhkClass@@B": {
+      "rva": 52810992,
+      "size": null
+    },
+    "?CalcStatisticsFromClass@@YAXPEBXAEBVhkClass@@PEAVhkStatisticsCollector@@@Z": {
+      "rva": 11176432,
+      "size": null
+    },
+    "?g_attachmentInstanceName@@3QBDB": {
+      "rva": 27149384,
+      "size": null
+    },
+    "?AddClassObject@hkStatisticsCollector@@QEAAXPEBDPEBXHH@Z": {
+      "rva": 11208128,
+      "size": null
+    },
+    "?g_constraintInstanceName@@3QBDB": {
+      "rva": 27149408,
+      "size": null
+    },
+    "?g_class325f770@@3VhkClass@@B": {
+      "rva": 52819824,
+      "size": null
+    },
+    "?CalcContentStatistics@hkReferencedObject@@QEBAXPEAVhkStatisticsCollector@@PEBVhkClass@@@Z": {
+      "rva": 11152448,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CalcContentStatistics@hkbAttachmentModifier@@UEBAXPEAVhkStatisticsCollector@@PEBVhkClass@@@Z",
+        "rva": "0xb05680",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_class325d4f0@@3VhkClass@@B",
+        "rva": "0x325d4f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalcStatisticsFromClass@@YAXPEBXAEBVhkClass@@PEAVhkStatisticsCollector@@@Z",
+        "rva": "0xaa89f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_attachmentInstanceName@@3QBDB",
+        "rva": "0x19e4448",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddClassObject@hkStatisticsCollector@@QEAAXPEBDPEBXHH@Z",
+        "rva": "0xab05c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_constraintInstanceName@@3QBDB",
+        "rva": "0x19e4460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_class325f770@@3VhkClass@@B",
+        "rva": "0x325f770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalcContentStatistics@hkReferencedObject@@QEBAXPEAVhkStatisticsCollector@@PEBVhkClass@@@Z",
+        "rva": "0xaa2c40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

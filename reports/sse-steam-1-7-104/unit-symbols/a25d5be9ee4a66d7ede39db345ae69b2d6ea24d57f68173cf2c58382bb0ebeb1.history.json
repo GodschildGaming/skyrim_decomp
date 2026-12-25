@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a25d5be9ee4a66d7ede39db345ae69b2d6ea24d57f68173cf2c58382bb0ebeb1.json",
+  "versions": [
+    {
+      "sha256": "a25d5be9ee4a66d7ede39db345ae69b2d6ea24d57f68173cf2c58382bb0ebeb1",
+      "base": null,
+      "added": [
+        "?Slot06@Job14220a0@@UEAA_NXZ",
+        "?Slot06@Job1465fd0@@UEAA_NXZ"
+      ]
+    }
+  ]
+}

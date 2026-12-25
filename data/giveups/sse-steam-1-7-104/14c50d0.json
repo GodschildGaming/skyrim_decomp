@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14c50d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "1 scored form, 11 variants, and the merged helper of bscore/BSStorageWord.h"
+      ],
+      "still_differs": "the stored value is kept in a register; the original reads it back before the swap",
+      "suspected_cause": "the swap helper works on memory, as in the other storage readers",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

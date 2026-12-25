@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?png_get_cHRM@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAN2222222@Z": {
+      "rva": 18488128,
+      "size": 229
+    },
+    "?png_get_pCAL@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAPEADPEAJ3PEAH42PEAPEAPEAD@Z": {
+      "rva": 18489152,
+      "size": 230
+    },
+    "?png_get_pHYs@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAK2PEAH@Z": {
+      "rva": 18489392,
+      "size": 80
+    },
+    "?png_get_pixel_aspect_ratio@@YAMPEAUpng_struct_def@@PEAUpng_info_struct@@@Z": {
+      "rva": 18489472,
+      "size": 57
+    },
+    "?png_get_sPLT@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAPEAUpng_sPLT_struct@@@Z": {
+      "rva": 18489776,
+      "size": 32
+    },
+    "?png_get_tRNS@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAPEAEPEAHPEAPEAUpng_color_16_struct@@@Z": {
+      "rva": 18489936,
+      "size": 117
+    },
+    "?png_get_unknown_chunks@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAPEAUpng_unknown_chunk_t@@@Z": {
+      "rva": 18490128,
+      "size": 32
+    },
+    "?png_get_x_pixels_per_meter@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@@Z": {
+      "rva": 18490304,
+      "size": 35
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?png_get_cHRM@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAN2222222@Z",
+        "rva": "0x11a1b40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_get_pCAL@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAPEADPEAJ3PEAH42PEAPEAPEAD@Z",
+        "rva": "0x11a1f40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_get_pHYs@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAK2PEAH@Z",
+        "rva": "0x11a2030",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_get_pixel_aspect_ratio@@YAMPEAUpng_struct_def@@PEAUpng_info_struct@@@Z",
+        "rva": "0x11a2080",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_get_sPLT@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAPEAUpng_sPLT_struct@@@Z",
+        "rva": "0x11a21b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_get_tRNS@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAPEAEPEAHPEAPEAUpng_color_16_struct@@@Z",
+        "rva": "0x11a2250",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_get_unknown_chunks@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAPEAUpng_unknown_chunk_t@@@Z",
+        "rva": "0x11a2310",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_get_x_pixels_per_meter@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@@Z",
+        "rva": "0x11a23c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

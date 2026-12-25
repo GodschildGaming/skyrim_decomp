@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4da22077c6d23d9bf78d9a3cca44e2c002eff18d3e579d7fd2dec6384debef4c.json",
+  "versions": [
+    {
+      "sha256": "4da22077c6d23d9bf78d9a3cca44e2c002eff18d3e579d7fd2dec6384debef4c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function2aa210@@YA_NPEAXPEBEIPEAUOut_2aa210@@@Z",
+        "?g_hkMem20bce08@@3UMemRouter_2aa210@@A",
+        "?Reserve_aa36f0@@YAXPEAUMemRouter_2aa210@@PEAUByteBuf_2aa210@@HH@Z",
+        "memcpy",
+        "??1AllocTagGuard_2aa210@@QEAA@XZ",
+        "?g_tlsTag2aa210@@3IA"
+      ]
+    }
+  ]
+}

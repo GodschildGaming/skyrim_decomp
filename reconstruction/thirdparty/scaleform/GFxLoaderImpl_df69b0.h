@@ -1,10 +1,15 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
-// GFxLoaderImpl: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxLoaderImpl::lock: CRASHLOGGER_PDB(59818@2026.10.24)
-// CriticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, GLock, GLock::cs, GLock::Lock, GLock::Unlock, GMemoryHeap, GMemoryHeap::Slot01, GMemoryHeap::Slot02, GMemoryHeap::Slot03, GMemoryHeap::Slot04, GMemoryHeap::Slot05, GMemoryHeap::Slot06, GMemoryHeap::Slot07, GMemoryHeap::Slot08, GMemoryHeap::Slot09, GMemoryHeap::Slot0A, GMemoryHeap::Slot0B, GMemoryHeap::Free, g_globalHeap3275ae0, LoadProcessNode, LoadProcessNode::prev, LoadProcessNode::next, LoadProcessNode::value, LoadProcessList, LoadProcessList::sentinel, GFxLoaderImpl::UnRegisterLoadProcess, GFxLoaderImpl::loadProcesses, proc, block, section, unk00: GUESS(low)
+// Source exposure: mixed (community declarations; Fallout 4 sibling; target listing).
+// Code origin: existing target-derived Lock, Unlock and Locker helpers resemble src/RE/G/GAtomic.cpp (not opened); the loader body in the source file is adapted.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_f_f4.cpp:78
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14203be90.cpp:78 resembles Locker::~Locker (not opened; existing target-derived helper).
+// GFxLoaderImpl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LoadProcessNode, LoadProcessList, LoadProcesses, LoadProcessesLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the cited file calls this class LoaderImpl
+// GLock, GLock::Locker, GLock::Locker::lock, GLock::Lock, GLock::Unlock, GLock::cs, GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EnterCriticalSection, LeaveCriticalSection: Windows API names
-// Adapted bodies: none
+// CriticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low)
+// GMemoryHeap::Slot01, GMemoryHeap::Slot02, GMemoryHeap::Slot03, GMemoryHeap::Slot04, GMemoryHeap::Slot05, GMemoryHeap::Slot06, GMemoryHeap::Slot07, GMemoryHeap::Slot08, GMemoryHeap::Slot09, GMemoryHeap::Slot0A, GMemoryHeap::Slot0B: GUESS(low)
+// g_globalHeap3275ae0, LoadProcessNode::prev, LoadProcessNode::next, LoadProcessNode::value, LoadProcessList::prev, LoadProcessList::next, GFxLoaderTask, unk00: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -67,32 +72,19 @@ static_assert(offsetof(LoadProcessNode, next) == 0x08, "next sits at 0x08");
 static_assert(offsetof(LoadProcessNode, value) == 0x10, "value sits at 0x10");
 
 struct LoadProcessList {
-    void Remove(void* proc)
-    {
-        LoadProcessNode* const sentinel = reinterpret_cast<LoadProcessNode*>(this);
-        for (LoadProcessNode* node = next; node != sentinel; node = node->next) {
-            if (node->value == proc) {
-                node->prev->next = node->next;
-                node->next->prev = node->prev;
-                g_globalHeap3275ae0->Free(node);
-                break;
-            }
-        }
-    }
-
     LoadProcessNode* prev;
     LoadProcessNode* next;
 };
 static_assert(sizeof(LoadProcessList) == 0x10, "LoadProcessList size is 0x10");
 
-class GFxLoaderImpl {
+class GFxLoaderTask;
+class GFxLoaderImpl
+{
 public:
-    // Removes a load process entry from the active list and frees its node.
-    void UnRegisterLoadProcess(void* proc);  // compared: 0xdf69b0
-
-    std::uint8_t    unk00[0x38];
-    LoadProcessList loadProcesses;
-    GLock           lock;
+    void UnRegisterLoadProcess(GFxLoaderTask* task);
+    std::uint8_t unk00[0x38];
+    LoadProcessList LoadProcesses;
+    GLock LoadProcessesLock;
 };
-static_assert(offsetof(GFxLoaderImpl, loadProcesses) == 0x38, "loadProcesses sits at 0x38");
-static_assert(offsetof(GFxLoaderImpl, lock) == 0x48, "lock sits at 0x48");
+static_assert(offsetof(GFxLoaderImpl, LoadProcesses) == 0x38, "LoadProcesses sits at 0x38");
+static_assert(offsetof(GFxLoaderImpl, LoadProcessesLock) == 0x48, "LoadProcessesLock sits at 0x48");

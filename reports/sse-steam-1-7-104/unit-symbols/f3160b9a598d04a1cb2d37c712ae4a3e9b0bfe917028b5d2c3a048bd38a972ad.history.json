@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f3160b9a598d04a1cb2d37c712ae4a3e9b0bfe917028b5d2c3a048bd38a972ad.json",
+  "versions": [
+    {
+      "sha256": "f3160b9a598d04a1cb2d37c712ae4a3e9b0bfe917028b5d2c3a048bd38a972ad",
+      "base": null,
+      "added": [
+        "?SetFunctionMember@GASObjectInterfaced2ebe0@@QEAAXPEAVStringContextd2ebe0@@AEBVFunctionRefd2ebe0@@@Z",
+        "??0GASValued2ebe0@@QEAA@AEBVFunctionRefd2ebe0@@@Z",
+        "??1GASValued2ebe0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

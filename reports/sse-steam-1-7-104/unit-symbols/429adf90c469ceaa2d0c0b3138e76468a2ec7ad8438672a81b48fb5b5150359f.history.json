@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/429adf90c469ceaa2d0c0b3138e76468a2ec7ad8438672a81b48fb5b5150359f.json",
+  "versions": [
+    {
+      "sha256": "429adf90c469ceaa2d0c0b3138e76468a2ec7ad8438672a81b48fb5b5150359f",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@VReplyText128b220@@VStatus12eea70@@@bnet@@@Z@detail@bnet_std@@UReplyHandler13aab60@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@VReplyText128b220@@VStatus12eea70@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@VReplyText128b220@@VStatus12eea70@@@bnet@@@Z",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@VReplyText128b220@@VStatus12eea70@@@bnet@@@Z@detail@bnet_std@@UReplyHandler13b4250@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@VReplyText128b220@@VStatus12eea70@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@VReplyText128b220@@VStatus12eea70@@@bnet@@@Z",
+        "__security_cookie",
+        "??0ReplyText128b220@@QEAA@$$QEAV0@@Z",
+        "??0Status12eea70@@QEAA@$$QEAV0@@Z",
+        "?Function12fc5f0@@YAPEAURoot1305b10@@XZ",
+        "?Function1326980@@YAPEBD_K@Z",
+        "?g_format1b035a8@@3QBDB",
+        "??0Message1303900@@QEAA@PEBDZZ",
+        "?Function12fd760@@YAXI_KPEBD@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "__security_check_cookie",
+        "??1?$CallbackParams@VReplyText128b220@@VStatus12eea70@@@bnet@@QEAA@XZ",
+        "?g_format1b05388@@3QBDB"
+      ]
+    }
+  ]
+}

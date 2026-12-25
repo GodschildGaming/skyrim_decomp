@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function6f6cd0@@YAXPEAUObj_6f6cd0@@PEAUVObj_6f6cd0@@@Z": {
+      "rva": 7302352,
+      "size": 201
+    },
+    "?g_invalidSoundID20cc2f0@@3IA": {
+      "rva": 34390768,
+      "size": null
+    },
+    "?IsPlaying_cc9730@@YA_NPEAUSoundHandle_6f6cd0@@@Z": {
+      "rva": 13408048,
+      "size": null
+    },
+    "?GetAudioMgr_cca610@@YAPEAUAudioMgr_6f6cd0@@XZ": {
+      "rva": 13411856,
+      "size": null
+    },
+    "?BuildSound_ccb320@@YAXPEAUAudioMgr_6f6cd0@@PEAUSoundHandle_6f6cd0@@PEAUSoundDef_6f6cd0@@I@Z": {
+      "rva": 13415200,
+      "size": null
+    },
+    "?SetNode_cc9bb0@@YAXPEAUSoundHandle_6f6cd0@@PEAX@Z": {
+      "rva": 13409200,
+      "size": null
+    },
+    "?Play_cc95d0@@YAXPEAUSoundHandle_6f6cd0@@@Z": {
+      "rva": 13407696,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function6f6cd0@@YAXPEAUObj_6f6cd0@@PEAUVObj_6f6cd0@@@Z",
+        "rva": "0x6f6cd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_invalidSoundID20cc2f0@@3IA",
+        "rva": "0x20cc2f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsPlaying_cc9730@@YA_NPEAUSoundHandle_6f6cd0@@@Z",
+        "rva": "0xcc9730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAudioMgr_cca610@@YAPEAUAudioMgr_6f6cd0@@XZ",
+        "rva": "0xcca610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildSound_ccb320@@YAXPEAUAudioMgr_6f6cd0@@PEAUSoundHandle_6f6cd0@@PEAUSoundDef_6f6cd0@@I@Z",
+        "rva": "0xccb320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetNode_cc9bb0@@YAXPEAUSoundHandle_6f6cd0@@PEAX@Z",
+        "rva": "0xcc9bb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Play_cc95d0@@YAXPEAUSoundHandle_6f6cd0@@@Z",
+        "rva": "0xcc95d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

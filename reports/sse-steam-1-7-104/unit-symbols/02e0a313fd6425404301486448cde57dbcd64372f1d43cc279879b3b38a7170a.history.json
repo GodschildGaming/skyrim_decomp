@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/02e0a313fd6425404301486448cde57dbcd64372f1d43cc279879b3b38a7170a.json",
+  "versions": [
+    {
+      "sha256": "02e0a313fd6425404301486448cde57dbcd64372f1d43cc279879b3b38a7170a",
+      "base": null,
+      "added": [
+        "?Functionf6fb60@@YAIXZ",
+        "?g_initialized_f6fb60@@3EA",
+        "?Handler00_f6fb60@@YAXXZ",
+        "?g_slot00_f6fb60@@3P6AXXZEA",
+        "?Handler01_f6fb60@@YAXXZ",
+        "?g_slot01_f6fb60@@3P6AXXZEA",
+        "?Handler02_f6fb60@@YAXXZ",
+        "?g_slot02_f6fb60@@3P6AXXZEA",
+        "?Handler03_f6fb60@@YAXXZ",
+        "?g_slot03_f6fb60@@3P6AXXZEA",
+        "?Handler04_f6fb60@@YAXXZ",
+        "?g_slot04_f6fb60@@3P6AXXZEA",
+        "?Handler05_f6fb60@@YAXXZ",
+        "?g_slot05_f6fb60@@3P6AXXZEA",
+        "?Handler06_f6fb60@@YAXXZ",
+        "?g_slot06_f6fb60@@3P6AXXZEA",
+        "?Handler07_f6fb60@@YAXXZ",
+        "?g_slot07_f6fb60@@3P6AXXZEA",
+        "?Handler08_f6fb60@@YAXXZ",
+        "?g_slot08_f6fb60@@3P6AXXZEA",
+        "?Handler09_f6fb60@@YAXXZ",
+        "?g_slot09_f6fb60@@3P6AXXZEA",
+        "?Handler10_f6fb60@@YAXXZ",
+        "?g_slot10_f6fb60@@3P6AXXZEA",
+        "?g_flag_f6fb60@@3EA",
+        "?g_slot11_f6fb60@@3P6AXXZEA"
+      ]
+    }
+  ]
+}

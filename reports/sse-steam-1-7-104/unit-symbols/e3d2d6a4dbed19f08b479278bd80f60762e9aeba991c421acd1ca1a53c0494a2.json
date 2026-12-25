@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SaveForm@BGSSaveLoadStatsMap@@QEAAXPEAVTESForm@@UBGSChangeFlags@@PEAVBGSSaveFormBuffer@@@Z": {
+      "rva": 6510704,
+      "size": 139
+    },
+    "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA": {
+      "rva": 52575840,
+      "size": null
+    },
+    "?GetMinorVersion@BGSSaveLoadManager@@QEAAEXZ": {
+      "rva": 6435936,
+      "size": null
+    },
+    "?SetHeader@BGSSaveFormBuffer@@QEAAXIUBGSChangeFlags@@W4ENUM_FORM_ID@@E@Z": {
+      "rva": 6526944,
+      "size": null
+    },
+    "?SaveInitialData@BGSSaveLoadInitialData@@SA?AW4INITIAL_DATA_TYPE@@PEAVBGSSaveFormBuffer@@PEAVTESForm@@UBGSChangeFlags@@@Z": {
+      "rva": 6425584,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SaveForm@BGSSaveLoadStatsMap@@QEAAXPEAVTESForm@@UBGSChangeFlags@@PEAVBGSSaveFormBuffer@@@Z",
+        "rva": "0x635870",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA",
+        "rva": "0x3223e60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMinorVersion@BGSSaveLoadManager@@QEAAEXZ",
+        "rva": "0x623460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetHeader@BGSSaveFormBuffer@@QEAAXIUBGSChangeFlags@@W4ENUM_FORM_ID@@E@Z",
+        "rva": "0x6397e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveInitialData@BGSSaveLoadInitialData@@SA?AW4INITIAL_DATA_TYPE@@PEAVBGSSaveFormBuffer@@PEAVTESForm@@UBGSChangeFlags@@@Z",
+        "rva": "0x620bf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

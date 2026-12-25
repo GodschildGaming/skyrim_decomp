@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x63c160",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "SetAtImpl of reconstruction/bscore/BSTScatterTable.h (one loop)",
+        "ConditionalSetAt of the same header with ReplaceValueFunctor (two steps)",
+        "comparison member by member and in pairs"
+      ],
+      "still_differs": "loads around the search for a free place",
+      "suspected_cause": "the key is a struct of three numbers whose comparison is written differently",
+      "best_distance": 21.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

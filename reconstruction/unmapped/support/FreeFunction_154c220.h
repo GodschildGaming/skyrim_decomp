@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function154c220, a_buffer, a_property, EmissiveView154c220, unk00, emissiveColor, emissiveMult, kEmissiveColorSlot: GUESS(low) STANDIN
+// Included helper that this unit does not call: NiPoint3::Unitize (FreeFunction_1534220.h), whose header names the sibling body it resembles.
 #pragma once
 
 #include <cstddef>

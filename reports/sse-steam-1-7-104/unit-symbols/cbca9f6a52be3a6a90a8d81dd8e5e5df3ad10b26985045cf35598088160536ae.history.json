@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cbca9f6a52be3a6a90a8d81dd8e5e5df3ad10b26985045cf35598088160536ae.json",
+  "versions": [
+    {
+      "sha256": "cbca9f6a52be3a6a90a8d81dd8e5e5df3ad10b26985045cf35598088160536ae",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetPropertiesToInit@Object@BSScript@@QEAAXI@Z",
+        "?GetVariableCount@ObjectTypeInfo@BSScript@@QEBAIXZ",
+        "?Cleanup@Variable@BSScript@@QEAAXXZ",
+        "?SetInitialState@Object@BSScript@@QEAAXXZ"
+      ]
+    }
+  ]
+}

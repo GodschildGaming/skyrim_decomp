@@ -155,13 +155,15 @@ A function is accepted only when ALL of these hold:
    decision WITHOUT a calibration (`docs/authorizations.md`, Notes). The Gemini 4 Hydrogen class
    as a Reviewer is admitted as `gemini-4-hydrogen-xhigh`, `gemini-4-hydrogen-high`, and
    `gemini-4-hydrogen-medium`, under every profile, for ordinary, delta and full reviews (not
-   strong duties).
+   strong duties). The Gemini Helium class replaces Hydrogen in that role, with the same limits, as
+   `gemini-helium-xhigh`, `gemini-helium-high`, and `gemini-helium-medium`; Hydrogen stays admitted
+   for reviews already made and for operators still set to it.
 
    The Sol class as the strong Reviewer is admitted only as `gpt-6.1-sol` under `claude-low`
    for any review. Terra is the default Reviewer. For the strong duties (confirmation of a
    non-Opus `escalate` before the maintainer, and reviews of comparator, validator, verifier or
    acceptance-rule changes) the tools admit Gemini 4 Neon, Sonnet, Sol or Opus, never Terra or
-   Gemini 4 Hydrogen. Unlike Terra,
+   Gemini Hydrogen or Helium. Unlike Terra,
    Sol was admitted by maintainer decision WITHOUT a calibration:
    "sol is goood enough dont waste time" (`docs/authorizations.md`, Notes). Sol may give a fresh
    function review when confirming an escalation. Outside `claude-low`, Gemini 4 Neon, Sonnet or
@@ -338,13 +340,15 @@ Match record, recomputed from the tree:
   equal the inventory entry's, and the current symbol map places the symbol at that range.
 - **Recipe and compiler.** The recipe and `tools/verifier/pinned.sha256` match their recorded
   hashes. The recipe's compiler is the pinned `cl.exe`, and every report names that recipe's
-  hash, compiler and flags. One other compiler is accepted: a recipe whose `compiler.binary_sha256`
+  hash, compiler and flags. Two other compilers are accepted: a recipe whose `compiler.binary_sha256`
   is the `cl.exe` of `tools/verifier/pinned/19.00.23918.sha256` (VS 2015 Update 2, the build of the
-  target's Havok objects; `check.SECOND_TOOLCHAIN_PINS`) binds that pin file as its `toolchain_pin`
+  target's Havok objects) or of `tools/verifier/pinned/19.00.23506.sha256` (Update 1, for units of recorded
+  libraries; `check.SECOND_TOOLCHAIN_PINS`) binds that pin file as its `toolchain_pin`
   instead, and every host then checks its compiler binaries against that file. Which pin file applies is
   read from the recipe, never chosen by the record; other pin files under `pinned/` (the compiler-build
   sweep's stand-ins) are not accepted. Each host and the CI hash job build a unit with the toolchain its
-  recipe names (`tools/verifier/toolsets.py`) and refuse a unit whose compiler they lack.
+  recipe names (`tools/verifier/toolsets.py`) and refuse a unit whose compiler they lack: the runner, the hash job
+  and the confirm step then say `toolset <id> not installed`, which is no result for the unit.
 - **Symbol map.** The record pins the SHA-256 of the map version its runs used. It binds if that
   is the current map, or if it is an earlier version all of whose entries are present and
   identical now and nothing added since could have changed the result. The first part is proven
@@ -608,6 +612,16 @@ Reviewer re-judges every earlier reason against the blocking grounds, moves nami
 it is not evidence, and `prior_review` is ignored by the acceptance tool. When the digest is
 unchanged and the earlier rejects were naming-only, the new review is mostly a reclassification;
 when the unit changed with no verified base, the Reviewer reads the whole unit.
+
+### Small fixes from a session
+
+A maintainer's desktop session may correct small problems that the precheck or the review found with one commit on the contributor's branch
+(`pr_bot_service.py session N --fix`). Every function of the new head needs its two host results again. An approval from the
+review of the direct parent head stands for a function only when the commit edited neither file of its unit and the unit's
+source digest over its whole include closure is still the one that review read. Every other function gets a new review by a fresh reviewer who
+did not make the fix; no tool can check that, so the operator answers for it. The same digest rule carries the approvals of a session
+review over the bot's own merge of main into the branch. The author's self-review of the parent head still counts for that one commit; any later push makes
+it stale as usual.
 
 ### Temporary holds
 

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7c818f598a5cf9ba73aa4f118c4ff4df6db169c9ac2cba7cf3e08b68c26c32d2.json",
+  "versions": [
+    {
+      "sha256": "7c818f598a5cf9ba73aa4f118c4ff4df6db169c9ac2cba7cf3e08b68c26c32d2",
+      "base": null,
+      "added": [
+        "?LoadGame@BGSStoryEvent@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "?QInstance@BGSStoryEventManager@@SAAEAV1@XZ",
+        "?GetEventIndex@BGSStoryEventManager@@QEBAII@Z",
+        "?GetEventData@BGSStoryEventManager@@QEBAPEBUBGSRegisteredStoryEvent@@I@Z",
+        "?LoadFormID@BGSLoadGameBuffer@@QEAA_NAEAI@Z",
+        "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
+        "??_R0?AVBGSKeyword@@@8",
+        "??_R0?AVBGSLocation@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "??_R0?AVTESObjectREFR@@@8",
+        "?g_nullHandle219e55c@@3IB",
+        "?CreateHandle@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA?AV?$BSPointerHandle@VTESObjectREFR@@@@PEAVTESObjectREFR@@@Z"
+      ]
+    }
+  ]
+}

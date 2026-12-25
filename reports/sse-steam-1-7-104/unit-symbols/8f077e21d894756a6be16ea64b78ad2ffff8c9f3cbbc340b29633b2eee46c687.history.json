@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8f077e21d894756a6be16ea64b78ad2ffff8c9f3cbbc340b29633b2eee46c687.json",
+  "versions": [
+    {
+      "sha256": "8f077e21d894756a6be16ea64b78ad2ffff8c9f3cbbc340b29633b2eee46c687",
+      "base": null,
+      "added": [
+        "local-4ewy73co-yhgjpus3-ykqkjp3n-ea4yrlzx-hvlct43f-yqvz3kxd-qgqq",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??GetSingleton@?$BSTCreateFactoryManager@VBSFixedStringCI@@VBSAudio@@$03@@SAAEAV2@XZ@4HA",
+        "local-runv5ke7-d35tbry7-byxcxml5-2kjowftk-6wnlrowr-scjywu7q-bo3a",
+        "?g_unk3273ac8@Obj17b0e50@@2VBSFixedString@@A",
+        "?instance@?1??GetSingleton@?$BSTCreateFactoryManager@VBSFixedStringCI@@VBSAudio@@$03@@SAAEAV2@XZ@4V2@A",
+        "?SetAtImpl@?$CreatorTable88820@VBSFixedString@@U?$IBSTCreator@VBSAudio@@@@$07@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VBSAudio@@@@AEAUNoOpPreviousValueFunctor@@@Z",
+        "??_7?$AutoRegisterCreator@VBSNullImplAudio@@V?$BSTCreateFactoryManager@VBSFixedStringCI@@VBSAudio@@$03@@@@6B@",
+        "local-uly63hh3-fdpbca6k-t5lznyuh-vpttwu46-pu4b63tu-qgn6xj3l-tryq",
+        "atexit",
+        "_Init_thread_header",
+        "memset",
+        "?sentinel@?$CreatorTable88820@VBSFixedString@@U?$IBSTCreator@VBSAudio@@@@$07@@2IA",
+        "??__Finstance@?1??GetSingleton@?$BSTCreateFactoryManager@VBSFixedStringCI@@VBSAudio@@$03@@SAAEAV1@XZ@YAXXZ",
+        "_Init_thread_footer",
+        "??1?$BSTDerivedCreator@VBSNullImplAudio@@VBSAudio@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

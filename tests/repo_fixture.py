@@ -6,6 +6,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from digest_v2 import tu_digest  # noqa: E402
@@ -53,6 +54,19 @@ def kept_environment():
     names = ('PATH', 'PATHEXT', 'SYSTEMROOT', 'SYSTEMDRIVE', 'COMSPEC', 'WINDIR', 'TEMP', 'TMP', 'USERPROFILE',
              'HOMEDRIVE', 'HOMEPATH', 'LOCALAPPDATA', 'APPDATA', 'PROGRAMDATA', 'PROGRAMFILES')
     return {k: v for k, v in os.environ.items() if k.upper() in names}
+
+
+def _can_symlink():
+    """False only where Windows withholds the symlink privilege (WinError 1314); any other failure stays visible."""
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            os.symlink('target', os.path.join(tmp, 'link'))
+        except OSError as error:
+            return getattr(error, 'winerror', None) != 1314
+    return True
+
+
+CAN_SYMLINK = _can_symlink()
 
 
 def rmtree(path):

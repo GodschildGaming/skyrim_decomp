@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?Functionb6b0a0@hkpWorld_b6b0a0@@QEAAXAEBUhkpContactPointEvent@@@Z": {
+      "rva": 11972768,
+      "size": 336
+    },
+    "?Functionb6c6b0@hkpWorld_b6b0a0@@QEAAXPEAUhkpContactImpulseLimitBreachedListenerInfo@@H@Z": {
+      "rva": 11978416,
+      "size": 368
+    },
+    "?Functionb6c830@hkpWorld_b6b0a0@@QEAAXAEAUhkpContactPointAddedEvent@@@Z": {
+      "rva": 11978800,
+      "size": 352
+    },
+    "?Functionb6c9a0@hkpWorld_b6b0a0@@QEAAXAEAUhkpContactPointRemovedEvent@@@Z": {
+      "rva": 11979168,
+      "size": 352
+    },
+    "?Functionb6cb10@hkpWorld_b6b0a0@@QEAAXAEAUhkpContactProcessEvent@@@Z": {
+      "rva": 11979536,
+      "size": 352
+    },
+    "?g_timerEndList@@3QBDB": {
+      "rva": 27003328,
+      "size": null
+    },
+    "?g_timer19f56d4@@3QBDB": {
+      "rva": 27219668,
+      "size": null
+    },
+    "?g_hkMonitorStreamTlsIndex@@3IA": {
+      "rva": 52799712,
+      "size": null
+    },
+    "?g_timer19f5858@@3QBDB": {
+      "rva": 27220056,
+      "size": null
+    },
+    "?g_timer19f5700@@3QBDB": {
+      "rva": 27219712,
+      "size": null
+    },
+    "?g_timer19f5710@@3QBDB": {
+      "rva": 27219728,
+      "size": null
+    },
+    "?g_timer19f5878@@3QBDB": {
+      "rva": 27220088,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb6b0a0@hkpWorld_b6b0a0@@QEAAXAEBUhkpContactPointEvent@@@Z",
+        "rva": "0xb6b0a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb6c6b0@hkpWorld_b6b0a0@@QEAAXPEAUhkpContactImpulseLimitBreachedListenerInfo@@H@Z",
+        "rva": "0xb6c6b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb6c830@hkpWorld_b6b0a0@@QEAAXAEAUhkpContactPointAddedEvent@@@Z",
+        "rva": "0xb6c830",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb6c9a0@hkpWorld_b6b0a0@@QEAAXAEAUhkpContactPointRemovedEvent@@@Z",
+        "rva": "0xb6c9a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb6cb10@hkpWorld_b6b0a0@@QEAAXAEAUhkpContactProcessEvent@@@Z",
+        "rva": "0xb6cb10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timerEndList@@3QBDB",
+        "rva": "0x19c09c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timer19f56d4@@3QBDB",
+        "rva": "0x19f56d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkMonitorStreamTlsIndex@@3IA",
+        "rva": "0x325a8e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timer19f5858@@3QBDB",
+        "rva": "0x19f5858",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timer19f5700@@3QBDB",
+        "rva": "0x19f5700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timer19f5710@@3QBDB",
+        "rva": "0x19f5710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timer19f5878@@3QBDB",
+        "rva": "0x19f5878",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

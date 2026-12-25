@@ -3,7 +3,7 @@
 
     twins.py index  [--config analysis.json] [--export export.txt] [--jobs 2] [--full]
     twins.py report                                   # coverage counts, strict and loose
-    twins.py plan   [--level strict|loose] [--skip-claim N ...] [--skip-names REGEX] [--skip-file F]
+    twins.py plan   [--level strict|loose] [--skip-names REGEX] [--skip-file F]
     twins.py stamp  [--limit N] [--jobs 4] [--redo]   # write units, compile and compare on the runner host
     twins.py status                                   # results so far, by level and reason
 
@@ -69,15 +69,13 @@ def cmd_report(a):
     (state_dir() / 'coverage.json').write_text(json.dumps(out, indent=1))
 
 
-def skips(a):
-    out = set()
-    if a.skip_file:
-        out |= {int(x, 16) for x in Path(a.skip_file).read_text().split()}
-    if a.skip_claim:
-        out |= T.claim_rvas(a.skip_claim, cwd=ROOT)
-    if a.skip_open_prs:
-        out |= T.open_pr_rvas(cwd=ROOT)
-    return out
+def held_by_others():
+    import contrib
+    try:
+        return T.held_by_others()
+    except contrib.Offline as exc:
+        raise SystemExit(f'claims not checked: {exc}. Without them the twins include functions other people hold; '
+                         'sign in with `gh auth login` and run this again') from exc
 
 
 def loose_diffs(plan):
@@ -111,7 +109,8 @@ def loose_diffs(plan):
 def cmd_plan(a):
     index = load_index()
     table = T.load_table(private('analysis/functions.jsonl'))
-    skip = skips(a)
+    held = held_by_others()
+    skip = {int(x, 16) for x in Path(a.skip_file).read_text().split()} if a.skip_file else set()
     names = None
     if a.community_names:
         from twin_names import Names
@@ -122,14 +121,13 @@ def cmd_plan(a):
         if metadata.get('build_id') != T.BUILD or inputs.get('image_sha256') != target['image_sha256']:
             inputs = {}
         names = Names(ROOT, table, inputs)
-    planner = T.Planner(ROOT, index, table, skip=skip, skip_names=a.skip_names, level=a.level, names=names)
+    planner = T.Planner(ROOT, index, table, held, skip=skip, skip_names=a.skip_names, level=a.level, names=names)
     plan, stats = planner.run(probe=not a.no_probe)
     if a.supported_only:
         plan = [r for r in plan if table[r['rva']]['v2'] == 'supported']
     if a.level == 'loose':
         plan = loose_diffs(plan)
     (state_dir() / ('plan-%s.json' % a.level)).write_text(json.dumps(plan))
-    print('skip set: %d RVAs' % len(skip))
     for k, v in sorted(stats.items()):
         print('%6d  %s' % (v, k))
     print('planned %d twins of %d exemplars' % (len(plan), len({r['exemplar'] for r in plan})))
@@ -164,8 +162,12 @@ def cmd_stamp(a):
     if a.only:
         wanted = {int(x, 16) for x in Path(a.only).read_text().split()}
         todo = [r for r in todo if r['rva'] in wanted]
-    if a.limit:
-        todo = todo[:a.limit]
+    # A plan ages: a function someone claimed after `plan` ran must not be generated.
+    held = held_by_others()
+    kept = [r for r in todo if r['rva'] not in held]
+    if len(kept) < len(todo):
+        print('left out %d twins another contributor holds' % (len(todo) - len(kept)))
+    todo = kept[:a.limit] if a.limit else kept
     tracked = set(subprocess.run(['git', 'ls-files', 'reconstruction'], cwd=ROOT,
                                  capture_output=True, text=True, check=True).stdout.splitlines())
     claimed = tracked_rvas(ROOT)
@@ -175,7 +177,7 @@ def cmd_stamp(a):
     symbols = (json.loads(contrib.symbol_map_path(ROOT, T.BUILD).read_text(encoding='utf-8'))['symbols']
                if a.retarget_callees else None)
     tasks = ctx.local / 'tasks'
-    planner = T.Planner(ROOT, index, {}, level=a.level)
+    planner = T.Planner(ROOT, index, {}, held, level=a.level)
     headers = {}
     built = {}
     log = results_path.open('a')
@@ -287,8 +289,6 @@ def main():
     sub.add_parser('report').set_defaults(f=cmd_report)
     s = sub.add_parser('plan')
     s.add_argument('--level', choices=('strict', 'loose'), default='strict')
-    s.add_argument('--skip-claim', type=int, action='append', default=[], help='claim issue number whose RVAs are skipped')
-    s.add_argument('--skip-open-prs', action='store_true')
     s.add_argument('--skip-names', help='regex over the inventory name; matching functions are skipped')
     s.add_argument('--skip-file', help='file of RVAs (hex, whitespace separated) to skip')
     s.add_argument('--supported-only', action='store_true', help='contract-v2 verdict supported only')

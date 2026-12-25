@@ -3,10 +3,12 @@ import argparse
 import importlib.util
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))  # rebuild_audit imports its siblings
 SPEC = importlib.util.spec_from_file_location('rebuild_audit', Path(__file__).resolve().parents[1] / 'tools/rebuild_audit.py')
 audit = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(audit)

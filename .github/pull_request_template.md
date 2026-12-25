@@ -21,4 +21,4 @@ Describe the result, exact target/source revisions, reproduction and limitations
 - [ ] `python3 tools/check.py --staged` before commit
 - [ ] `python3 tools/check.py`
 - [ ] `python3 -m unittest discover -s tests -v`
-- [ ] `python3 tools/build_site.py`
+- [ ] Site changes only: `python3 tools/build_site.py`, in a clone made without `--filter`

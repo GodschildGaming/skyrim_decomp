@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6b36994809a6ddf6741969f240d7bbeac0c582faa57a1e1d504cb59ff1f8b10d.json",
+  "versions": [
+    {
+      "sha256": "6b36994809a6ddf6741969f240d7bbeac0c582faa57a1e1d504cb59ff1f8b10d",
+      "base": null,
+      "added": [
+        "?Function10af390@@YAXAEAVNiStream@@AEAUProperties10af390@@@Z"
+      ]
+    }
+  ]
+}

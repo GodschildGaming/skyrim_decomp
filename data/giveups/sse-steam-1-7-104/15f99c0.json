@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15f99c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "insert of a new item at an iterator",
+        "the members of the item set in many orders, by script"
+      ],
+      "still_differs": "the sizer and the element change places in the draft",
+      "suspected_cause": "guess: the constructor of the item takes its arguments in another order",
+      "model": "claude-opus-5-6",
+      "harness": "private compare",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

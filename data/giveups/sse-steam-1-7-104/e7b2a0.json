@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe7b2a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "five rounds with early returns and a single exit"
+      ],
+      "still_differs": "the place of the bad-argument return and the register of the handle",
+      "suspected_cause": "a check macro of the library",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

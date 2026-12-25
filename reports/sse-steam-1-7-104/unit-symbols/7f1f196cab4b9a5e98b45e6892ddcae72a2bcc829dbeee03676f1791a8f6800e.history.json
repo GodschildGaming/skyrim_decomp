@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7f1f196cab4b9a5e98b45e6892ddcae72a2bcc829dbeee03676f1791a8f6800e.json",
+  "versions": [
+    {
+      "sha256": "7f1f196cab4b9a5e98b45e6892ddcae72a2bcc829dbeee03676f1791a8f6800e",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?png_error@@YAXPEAUpng_struct_def@@PEBD@Z",
+        "__security_cookie",
+        "memcpy",
+        "?png_default_error@@YAXPEAUpng_struct_def@@PEBD@Z",
+        "__security_check_cookie",
+        "__report_rangecheckfailure"
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; the pinned image listing).
-// Code origin: adapted from the merged units BSScript__NF_util__NativeFunctionBase_14a9a10 (the body) and bsscript/ScriptFunction_14e5250 (the class), over the variable table of BSScript__NF_util__NativeFunctionBase_14a9b10.h and the interface of NativeFunctionStub_14acc90.h.
+// Code origin: the InsertLocals declaration is original, from the pinned image listing; the rest is adapted from the merged units BSScript__NF_util__NativeFunctionBase_14a9a10 (the body) and bsscript/ScriptFunction_14e5250 (the class), over the variable table of BSScript__NF_util__NativeFunctionBase_14a9b10.h and the interface of NativeFunctionStub_14acc90.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ScriptFunction: EXE_RTTI STANDIN; declared here because the merged declarations of this class have no slot after the destructor and no variable table
-// GetParam, GetVarNameForStackIndex, name, objName, stateName, retType, descTable, userFlags, functionType, isStatic, docString, sourceFileName, lineNumberCount, lineNumbers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from ScriptFunction.h
+// GetParam, InsertLocals, GetVarNameForStackIndex, a_frame, name, objName, stateName, retType, descTable, userFlags, functionType, isStatic, docString, sourceFileName, lineNumberCount, lineNumbers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from ScriptFunction.h
 // unk44, unk48, unk5B, unk74: GUESS(low)
 // IFunction: from NativeFunctionStub_14acc90.h, which labels it
 // BSFixedString, BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24); declared in BSScript__NF_util__NativeFunctionBase_14a9b10.h, as are VDescEntry and VDescTable, which it labels
@@ -17,7 +17,7 @@ namespace BSScript
 {
     namespace Internal
     {
-        // A function written in script. Of its overrides only the destructor and the two compared ones are declared.
+        // A function written in script. Of its overrides only the destructor and the compared ones are declared.
         class ScriptFunction : public IFunction
         {
         public:
@@ -25,6 +25,9 @@ namespace BSScript
 
             // Writes the name and type of parameter a_idx.
             void GetParam(std::uint32_t a_idx, BSFixedString& a_nameOut, TypeInfo& a_typeOut) const override;  // compared: 0x14e5370
+
+            // Gives every local variable of the frame an empty value of its described type.
+            void InsertLocals(StackFrame* a_frame) override;  // compared: 0x14e5460
 
             // Writes the name of stack variable a_idx; false when the index is past the described variables.
             bool GetVarNameForStackIndex(std::uint32_t a_idx, BSFixedString& a_nameOut) const override;  // 0x14e5600, defined in the unit for it

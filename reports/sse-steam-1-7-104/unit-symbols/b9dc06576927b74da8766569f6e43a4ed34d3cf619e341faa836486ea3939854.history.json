@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b9dc06576927b74da8766569f6e43a4ed34d3cf619e341faa836486ea3939854.json",
+  "versions": [
+    {
+      "sha256": "b9dc06576927b74da8766569f6e43a4ed34d3cf619e341faa836486ea3939854",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?CloneNode@hkbMirrorModifier@@UEAAPEAV1@XZ",
+        "?g_memoryRouterTlsSlot@@3IA",
+        "??0hkbMirrorModifier@@QEAA@AEBV0@@Z",
+        "?AddReference@hkReferencedObject@@QEBAXXZ"
+      ]
+    }
+  ]
+}

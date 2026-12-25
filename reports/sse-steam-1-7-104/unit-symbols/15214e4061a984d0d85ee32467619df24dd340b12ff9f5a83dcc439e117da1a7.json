@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??1LoadWaitSpinner@@UEAA@XZ": {
+      "rva": 5999936,
+      "size": 245
+    },
+    "??_7LoadWaitSpinner@@6BSpinnerIMenuBase@@@": {
+      "rva": 26169664,
+      "size": null
+    },
+    "??_7LoadWaitSpinner@@6BSpinnerEventSink30@@@": {
+      "rva": 26169744,
+      "size": null
+    },
+    "??_7LoadWaitSpinner@@6BSpinnerEventSink38@@@": {
+      "rva": 26169768,
+      "size": null
+    },
+    "??_7LoadWaitSpinner@@6BSpinnerEventSink40@@@": {
+      "rva": 26169792,
+      "size": null
+    },
+    "?gSpinnerSource40@@3PEAEEA": {
+      "rva": 52575840,
+      "size": null
+    },
+    "?RemoveSpinnerSink40@@YAXPEAXPEAVSpinnerEventSink40@@@Z": {
+      "rva": 6003264,
+      "size": null
+    },
+    "?GetSpinnerSource38@@YAPEAEXZ": {
+      "rva": 13610112,
+      "size": null
+    },
+    "?RemoveSpinnerSink38@@YAXPEAXPEAVSpinnerEventSink38@@@Z": {
+      "rva": 6003664,
+      "size": null
+    },
+    "?GetSpinnerSource30@@YAPEAEXZ": {
+      "rva": 22646512,
+      "size": null
+    },
+    "?RemoveSpinnerSink30@@YAXPEAXPEAVSpinnerEventSink30@@@Z": {
+      "rva": 1793808,
+      "size": null
+    },
+    "?ReleaseSpinnerGFxValue@@YAXPEAXPEAUSpinnerGFxValue@@0@Z": {
+      "rva": 13592720,
+      "size": null
+    },
+    "??_7SpinnerEventSink40@@6B@": {
+      "rva": 26169640,
+      "size": null
+    },
+    "??_7SpinnerEventSink38@@6B@": {
+      "rva": 26169616,
+      "size": null
+    },
+    "??_7SpinnerEventSink30@@6B@": {
+      "rva": 25116272,
+      "size": null
+    },
+    "??1SpinnerIMenuBase@@UEAA@XZ": {
+      "rva": 18279808,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1LoadWaitSpinner@@UEAA@XZ",
+        "rva": "0x5b8d40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7LoadWaitSpinner@@6BSpinnerIMenuBase@@@",
+        "rva": "0x18f5140",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7LoadWaitSpinner@@6BSpinnerEventSink30@@@",
+        "rva": "0x18f5190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7LoadWaitSpinner@@6BSpinnerEventSink38@@@",
+        "rva": "0x18f51a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7LoadWaitSpinner@@6BSpinnerEventSink40@@@",
+        "rva": "0x18f51c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gSpinnerSource40@@3PEAEEA",
+        "rva": "0x3223e60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveSpinnerSink40@@YAXPEAXPEAVSpinnerEventSink40@@@Z",
+        "rva": "0x5b9a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSpinnerSource38@@YAPEAEXZ",
+        "rva": "0xcfac80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveSpinnerSink38@@YAXPEAXPEAVSpinnerEventSink38@@@Z",
+        "rva": "0x5b9bd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSpinnerSource30@@YAPEAEXZ",
+        "rva": "0x1598ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveSpinnerSink30@@YAXPEAXPEAVSpinnerEventSink30@@@Z",
+        "rva": "0x1b5f10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseSpinnerGFxValue@@YAXPEAXPEAUSpinnerGFxValue@@0@Z",
+        "rva": "0xcf6890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7SpinnerEventSink40@@6B@",
+        "rva": "0x18f5128",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7SpinnerEventSink38@@6B@",
+        "rva": "0x18f5110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7SpinnerEventSink30@@6B@",
+        "rva": "0x17f3e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SpinnerIMenuBase@@UEAA@XZ",
+        "rva": "0x116ed80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

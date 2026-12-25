@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetLocalYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z": {
+      "rva": 14395200,
+      "size": 306
+    },
+    "?SetLocalShortYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z": {
+      "rva": 14396832,
+      "size": 319
+    },
+    "?GetGmtShortYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z": {
+      "rva": 14398928,
+      "size": 125
+    },
+    "?SetGmtYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z": {
+      "rva": 14399408,
+      "size": 288
+    },
+    "?SetGmtShortYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z": {
+      "rva": 14400944,
+      "size": 301
+    },
+    "?CheckThisPtr_d0c840@ScriptCalld86bf0@@QEBA_NI@Z": {
+      "rva": 13682752,
+      "size": null
+    },
+    "?g_className_1a2d528@@3QBDB": {
+      "rva": 27448616,
+      "size": null
+    },
+    "?ThisPtrError_d0dd80@ScriptCalld86bf0@@QEBAXPEBD0H@Z": {
+      "rva": 13688192,
+      "size": null
+    },
+    "?Arg_d0c7f0@ScriptCalld86bf0@@QEBAPEAVGASValue@@I@Z": {
+      "rva": 13682672,
+      "size": null
+    },
+    "?ToNumber_d0e090@GASValue@@QEBANPEAVGASEnvironment@@@Z": {
+      "rva": 13688976,
+      "size": null
+    },
+    "?IsLeapYear_dbd660@@YA_NH@Z": {
+      "rva": 14407264,
+      "size": null
+    },
+    "?UpdateGMT_dbdbe0@GASDate@@QEAAXXZ": {
+      "rva": 14408672,
+      "size": null
+    },
+    "?DropRefs@GASValue@@QEAAXXZ": {
+      "rva": 13684080,
+      "size": null
+    },
+    "?UpdateLocal_dbdd00@GASDate@@QEAAXXZ": {
+      "rva": 14408960,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetLocalYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z",
+        "rva": "0xdba740",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetLocalShortYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z",
+        "rva": "0xdbada0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetGmtShortYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z",
+        "rva": "0xdbb5d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetGmtYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z",
+        "rva": "0xdbb7b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetGmtShortYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z",
+        "rva": "0xdbbdb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckThisPtr_d0c840@ScriptCalld86bf0@@QEBA_NI@Z",
+        "rva": "0xd0c840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_className_1a2d528@@3QBDB",
+        "rva": "0x1a2d528",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ThisPtrError_d0dd80@ScriptCalld86bf0@@QEBAXPEBD0H@Z",
+        "rva": "0xd0dd80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Arg_d0c7f0@ScriptCalld86bf0@@QEBAPEAVGASValue@@I@Z",
+        "rva": "0xd0c7f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToNumber_d0e090@GASValue@@QEBANPEAVGASEnvironment@@@Z",
+        "rva": "0xd0e090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsLeapYear_dbd660@@YA_NH@Z",
+        "rva": "0xdbd660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateGMT_dbdbe0@GASDate@@QEAAXXZ",
+        "rva": "0xdbdbe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DropRefs@GASValue@@QEAAXXZ",
+        "rva": "0xd0cd70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateLocal_dbdd00@GASDate@@QEAAXXZ",
+        "rva": "0xdbdd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

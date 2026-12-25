@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7870c0e658135413ef02047e634d679732d7a4471c481a44e447336e85f8f58b.json",
+  "versions": [
+    {
+      "sha256": "7870c0e658135413ef02047e634d679732d7a4471c481a44e447336e85f8f58b",
+      "base": null,
+      "added": [
+        "?SetContents@hkPackfileWriter@@UEAAXPEBXPEBVhkClass@@PEBVhkVtableClassRegistry@@PEAX@Z",
+        "?g_builtinTypeRegistry@@3PEAVhkBuiltinTypeRegistry@@EA",
+        "?HasVtable@hkClass@@QEBA?AUhkBool@@XZ",
+        "?g_defaultObjectListener@@3PEAXEA",
+        "?AddObject@hkPackfileWriter@@QEAAXPEBXPEBVhkClass@@PEBVhkVtableClassRegistry@@PEAX3@Z",
+        "?GetWithDefault@hkPointerMapStorage@@QEBA_K_K0@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5db5ecc12448b3fb354c61217e7db83f17cd84f386d6f708627b2b745eaa5615.json",
+  "versions": [
+    {
+      "sha256": "5db5ecc12448b3fb354c61217e7db83f17cd84f386d6f708627b2b745eaa5615",
+      "base": null,
+      "added": [
+        "?UpdateDataFromReference@RagDollData@@QEAA_NPEAVTESObjectREFR@@@Z",
+        "?ToEulerAnglesXYZ@NiMatrix3@@QEBA_NAEAM00@Z",
+        "?CreateData@RagDollData@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?UpdateBones@RagDollData@@QEAA_NPEAVNiNode@@AEAI_N@Z"
+      ]
+    }
+  ]
+}

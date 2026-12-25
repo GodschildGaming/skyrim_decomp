@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2a874bf5cb0cf4c276952a72874fa27f4d7746d6bfe045844c6ac2c51524bb20.json",
+  "versions": [
+    {
+      "sha256": "2a874bf5cb0cf4c276952a72874fa27f4d7746d6bfe045844c6ac2c51524bb20",
+      "base": null,
+      "added": [
+        "?Reset@ActorValueReset@P206Sol@@QEAAX_N@Z",
+        "?ResetCache@AIProcessTargetPrefix@P206Target@@QEAAXXZ",
+        "?Clear@ActorValueStorage@P206Target@@QEAAXXZ"
+      ]
+    }
+  ]
+}

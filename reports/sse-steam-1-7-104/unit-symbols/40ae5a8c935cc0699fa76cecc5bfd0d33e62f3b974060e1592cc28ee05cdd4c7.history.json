@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/40ae5a8c935cc0699fa76cecc5bfd0d33e62f3b974060e1592cc28ee05cdd4c7.json",
+  "versions": [
+    {
+      "sha256": "40ae5a8c935cc0699fa76cecc5bfd0d33e62f3b974060e1592cc28ee05cdd4c7",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?CreateArray2@VirtualMachine@Internal@BSScript@@UEAA_NW4RawType@TypeInfo@3@AEBVBSFixedString@@IAEAV?$BSTSmartPointer@VArray@BSScript@@@@@Z",
+        "?CreateArray1@VirtualMachine@Internal@BSScript@@UEAA_NAEBVTypeInfo@3@IAEAV?$BSTSmartPointer@VArray@BSScript@@@@@Z",
+        "?CreateArrayInternal@VirtualMachine@Internal@BSScript@@QEAA_NAEBVTypeInfo@3@IAEAV?$BSTSmartPointer@VArray@BSScript@@@@@Z",
+        "??1ObjectTypeInfo@BSScript@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "??1?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@QEAA@XZ",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?TryRelease@?$BSTSmartPointer@VArray@BSScript@@@@SAXPEAVArray@BSScript@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0Array@BSScript@@QEAA@AEBVTypeInfo@1@I@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3Array@BSScript@@SAXPEAXI@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

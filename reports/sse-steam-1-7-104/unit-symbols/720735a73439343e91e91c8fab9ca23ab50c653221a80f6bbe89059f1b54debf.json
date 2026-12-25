@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionb89320@@YAHPEBUSolverInput_b893d0@@@Z": {
+      "rva": 12096288,
+      "size": 158
+    },
+    "?Functionb8a7d0@@YAHPEBUSolverInput_b893d0@@@Z": {
+      "rva": 12101584,
+      "size": 158
+    },
+    "?Functionb893d0@@YAHPEBUSolverInput_b893d0@@PEAXHPEAUSolverWorkspace_b893d0@@@Z": {
+      "rva": 12096464,
+      "size": null
+    },
+    "?unk@Global20bce08@@2VHeapAllocator20bce08@@A": {
+      "rva": 34328072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionb89320@@YAHPEBUSolverInput_b893d0@@@Z",
+        "rva": "0xb89320",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb8a7d0@@YAHPEBUSolverInput_b893d0@@@Z",
+        "rva": "0xb8a7d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb893d0@@YAHPEBUSolverInput_b893d0@@PEAXHPEAUSolverWorkspace_b893d0@@@Z",
+        "rva": "0xb893d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?unk@Global20bce08@@2VHeapAllocator20bce08@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

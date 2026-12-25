@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function71d470@@YA_NPEAUActor_71d470@@PEAUTargetActor_71d470@@@Z": {
+      "rva": 7459952,
+      "size": 204
+    },
+    "?HasAggroRadius_1dede0@@YA_NPEAUSubB0_71d470@@@Z": {
+      "rva": 1961440,
+      "size": null
+    },
+    "?g_player_71d470@@3PEAUTargetActor_71d470@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?CheckA_6a41c0@@YA_NPEAUActor_71d470@@PEAUTargetActor_71d470@@I@Z": {
+      "rva": 6963648,
+      "size": null
+    },
+    "?IsCombatTarget_6c9f60@@YA_NPEAUActor_71d470@@PEAUTargetActor_71d470@@@Z": {
+      "rva": 7118688,
+      "size": null
+    },
+    "?CheckB_68c110@@YA_NPEAUActor_71d470@@PEAUTargetActor_71d470@@_N@Z": {
+      "rva": 6865168,
+      "size": null
+    },
+    "?GetPackage_721f50@@YAPEAUPackage_71d470@@PEAX@Z": {
+      "rva": 7479120,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function71d470@@YA_NPEAUActor_71d470@@PEAUTargetActor_71d470@@@Z",
+        "rva": "0x71d470",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasAggroRadius_1dede0@@YA_NPEAUSubB0_71d470@@@Z",
+        "rva": "0x1dede0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player_71d470@@3PEAUTargetActor_71d470@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckA_6a41c0@@YA_NPEAUActor_71d470@@PEAUTargetActor_71d470@@I@Z",
+        "rva": "0x6a41c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsCombatTarget_6c9f60@@YA_NPEAUActor_71d470@@PEAUTargetActor_71d470@@@Z",
+        "rva": "0x6c9f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckB_68c110@@YA_NPEAUActor_71d470@@PEAUTargetActor_71d470@@_N@Z",
+        "rva": "0x68c110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPackage_721f50@@YAPEAUPackage_71d470@@PEAX@Z",
+        "rva": "0x721f50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

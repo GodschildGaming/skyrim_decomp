@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/82a649f327271b33ae18434ea40f4c657f94dee8119c09154d7147ec220a0a49.json",
+  "versions": [
+    {
+      "sha256": "82a649f327271b33ae18434ea40f4c657f94dee8119c09154d7147ec220a0a49",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RemoveDependentGraphs@RefValueList18ce80@@QEBAXPEAVTESObjectREFR18ce80@@@Z",
+        "?AddDependentGraphs@RefValueList18ce80@@QEBAXPEAVTESObjectREFR18ce80@@@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR18ce80@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR18ce80@@@@AEAV?$NiPointer@VTESObjectREFR18ce80@@@@@Z",
+        "?Functionbc0fb0@BSAnimationGraphManager@@QEAA_NAEBV?$BSTSmartPointer18ce80@VBSAnimationGraphManager@@@@@Z",
+        "??1?$BSTSmartPointer18ce80@VBSAnimationGraphManager@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR18ce80@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR18ce80@@@@QEAA@XZ",
+        "?Functionbc0e60@BSAnimationGraphManager@@QEAA_NAEBV?$BSTSmartPointer18ce80@VBSAnimationGraphManager@@@@_N@Z"
+      ]
+    }
+  ]
+}

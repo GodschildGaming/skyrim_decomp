@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AdjustActiveEffect@ActorMagicCaster@@UEAAXPEAVActiveEffect5c1a70@@M_N@Z": {
+      "rva": 6036080,
+      "size": 141
+    },
+    "?AdjustActiveEffect@MagicCaster@@UEAAXPEAVActiveEffect5c1a70@@M_N@Z": {
+      "rva": 6090368,
+      "size": null
+    },
+    "?CalculateCost@MagicItem5c1a70@@QEAAMPEAVActor5c1a70@@@Z": {
+      "rva": 1382272,
+      "size": null
+    },
+    "?GetDualCastPower@ActorValueOwner5c1a70@@QEAAMM@Z": {
+      "rva": 4333984,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AdjustActiveEffect@ActorMagicCaster@@UEAAXPEAVActiveEffect5c1a70@@M_N@Z",
+        "rva": "0x5c1a70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AdjustActiveEffect@MagicCaster@@UEAAXPEAVActiveEffect5c1a70@@M_N@Z",
+        "rva": "0x5cee80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalculateCost@MagicItem5c1a70@@QEAAMPEAVActor5c1a70@@@Z",
+        "rva": "0x151780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDualCastPower@ActorValueOwner5c1a70@@QEAAMM@Z",
+        "rva": "0x4221a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

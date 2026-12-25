@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14321a0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "measured on this function: the class with a compiler-written destructor gives the same code as the image",
+        "a destructor written by hand or defaulted outside the class: it also stores the tables of its own class, which the image does not"
+      ],
+      "still_differs": "nothing in the code; only the way to make the compiler write the destructor is missing",
+      "suspected_cause": "the deleting destructor of the class is matched in another unit, so an empty constructor may not serve as the emission helper here; merge the two units",
+      "best_similarity": 37.27,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

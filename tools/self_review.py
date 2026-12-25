@@ -19,6 +19,7 @@ CHECKS = ('String literals', 'Attributes justified only by bytes', 'Provenance l
 CHECK_RESULT = re.compile(r'(?i:none found)|[0-9]+(?: \S.*)?')
 VERDICTS = {'ready', 'not-ready'}
 BRIEF = Path(__file__).resolve().parents[1] / 'docs/self-review.md'
+RUNBOOK = BRIEF.with_name('reviewer-runbook.md')
 MAX_LENGTH = 60000
 # A ready verdict vouches for each function only when its result names it, so the Coverage section lists every
 # function the changed units claim. `unchanged` is allowed only for one the unit already claimed on the base.
@@ -39,10 +40,18 @@ class FormatError(ValueError):
     """A result that cannot be posted as a v2 self-review."""
 
 
+def plausible_source():
+    """The reviewer runbook's "Plausible source" rule, which the project's own review rejects by."""
+    found = re.search(r'^1\. (\*\*Plausible source\.\*\*.*?)\n(?=2\. )', RUNBOOK.read_text(encoding='utf-8'), re.M | re.S)
+    if not found:
+        raise ValueError(f'{RUNBOOK.name} has no "1. **Plausible source.**" item to quote in the self-review brief')
+    return found[1].rstrip()
+
+
 def brief(repo, number, head, expected=None):
     """The pinned brief, with one Coverage line per changed unit listing each function it claims."""
     return BRIEF.read_text(encoding='utf-8').split('~~~text\n', 1)[1].split('\n~~~', 1)[0].format(
-        repo=repo, pr=number, head=head, coverage=coverage_template(expected or {}))
+        repo=repo, pr=number, head=head, plausible=plausible_source(), coverage=coverage_template(expected or {}))
 
 
 def changed_units(files):

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/922ac3b6195ea3639270f69fd4f7a0e659e4682513fe0388ee824b17b0a37d39.json",
+  "versions": [
+    {
+      "sha256": "922ac3b6195ea3639270f69fd4f7a0e659e4682513fe0388ee824b17b0a37d39",
+      "base": null,
+      "added": [
+        "?Function12f5060@@YAPEAXPEB_K0000PEBI000PEAX@Z",
+        "?g_alloc_12f5060@@3P6APEAX_K@ZEA",
+        "?InitObject_12f5060@@YAPEAXPEAX_K1111I1110@Z"
+      ]
+    }
+  ]
+}

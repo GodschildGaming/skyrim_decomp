@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd559e0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "explicit instantiation of the set's inserts, CheckExpand, Clear and destructor in combinations of up to four members",
+        "explicit instantiation of the base set's own Clear next to the insert"
+      ],
+      "still_differs": "The grow function in the image calls the table's Clear; ours holds an inlined copy of it. Its insert compare equal with the same template",
+      "suspected_cause": "A second user of Clear in the original file, not identified yet. The function compares equal once the set container gets a Clear of its own that only forwards to the base; the community set has none, so that was not kept",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8296d0f6dc16793048aee373126abc9d8c2658a2ffcb813f4ea986bf616e05f8.json",
+  "versions": [
+    {
+      "sha256": "8296d0f6dc16793048aee373126abc9d8c2658a2ffcb813f4ea986bf616e05f8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0?$vector@UItem126c120@@V?$HookAllocator126c120@UItem126c120@@@@@std@@QEAA@AEBV01@@Z",
+        "??$_Emplace_reallocate@UItem13cea00@@@?$vector@UItem13cea00@@V?$HookAllocator126c120@UItem13cea00@@@@@std@@QEAAPEAUItem13cea00@@QEAU2@$$QEAU2@@Z",
+        "??0?$vector@UItem14583e0@@V?$HookAllocator126c120@UItem14583e0@@@@@std@@QEAA@AEBV01@@Z",
+        "?_Change_array@?$vector@UItemC0@@V?$HookAllocator126c120@UItemC0@@@@@std@@AEAAXQEAUItemC0@@_K1@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "??$_Ucopy@PEAUItem126c120@@@?$vector@UItem126c120@@V?$HookAllocator126c120@UItem126c120@@@@@std@@AEAAPEAUItem126c120@@PEAU2@00@Z",
+        "?_Xlength@?$vector@UItem126c120@@V?$HookAllocator126c120@UItem126c120@@@@@std@@CAXXZ",
+        "?_Tidy@?$vector@UItem126c120@@V?$HookAllocator126c120@UItem126c120@@@@@std@@AEAAXXZ",
+        "_CxxThrowException",
+        "??$construct@UItem13cea00@@U1@@?$HookAllocator126c120@UItem13cea00@@@@QEAAXPEAUItem13cea00@@$$QEAU1@@Z",
+        "??$_Uninitialized_move@PEAUItem13cea00@@PEAU1@V?$HookAllocator126c120@UItem13cea00@@@@@std@@YAPEAUItem13cea00@@QEAU1@0PEAU1@AEAV?$HookAllocator126c120@UItem13cea00@@@@@Z",
+        "?_Change_array@?$vector@UItem13cea00@@V?$HookAllocator126c120@UItem13cea00@@@@@std@@AEAAXQEAUItem13cea00@@_K1@Z",
+        "?_Xlength@?$vector@UItem13cea00@@V?$HookAllocator126c120@UItem13cea00@@@@@std@@CAXXZ",
+        "?_Destroy@?$vector@UItem13cea00@@V?$HookAllocator126c120@UItem13cea00@@@@@std@@AEAAXPEAUItem13cea00@@0@Z",
+        "?deallocate@?$HookAllocator1382db0@UItem13cea00@@@@QEAAXPEAUItem13cea00@@_K@Z",
+        "??$_Ucopy@PEAUItem14583e0@@@?$vector@UItem14583e0@@V?$HookAllocator126c120@UItem14583e0@@@@@std@@AEAAPEAUItem14583e0@@PEAU2@00@Z",
+        "?_Xlength@?$vector@UItem14583e0@@V?$HookAllocator126c120@UItem14583e0@@@@@std@@CAXXZ",
+        "?_Tidy@?$vector@UItem14583e0@@V?$HookAllocator126c120@UItem14583e0@@@@@std@@AEAAXXZ",
+        "??1ItemC0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

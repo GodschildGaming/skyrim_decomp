@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/48946d318edb879ca3edc318d2bec7ae6e8b917b632620056ae3e3c54ee92cf6.json",
+  "versions": [
+    {
+      "sha256": "48946d318edb879ca3edc318d2bec7ae6e8b917b632620056ae3e3c54ee92cf6",
+      "base": null,
+      "added": [
+        "__real@3d088889",
+        "__real@3e4ccccd",
+        "?ReleaseFinishedSpeech@BSFaceGenAnimationData_4231a0@@QEAAXXZ",
+        "?Function246fe0@@YAXPEAVEntry246fe0@@@Z"
+      ]
+    }
+  ]
+}

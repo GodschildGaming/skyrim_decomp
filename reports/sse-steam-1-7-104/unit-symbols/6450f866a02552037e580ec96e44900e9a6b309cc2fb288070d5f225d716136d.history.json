@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6450f866a02552037e580ec96e44900e9a6b309cc2fb288070d5f225d716136d.json",
+  "versions": [
+    {
+      "sha256": "6450f866a02552037e580ec96e44900e9a6b309cc2fb288070d5f225d716136d",
+      "base": null,
+      "added": [
+        "__real@41200000",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__real@43340000",
+        "?CheckEndLocationAgainstHighLevelPath@@YA?AW4CHECK_END_LOCATION_RESULT@@AEBVBSPathingRequest120a470@@AEBVBSPathingSolution@@IAEBVNiPoint3@@M@Z",
+        "?IsVirtualTeleportDoorNode@BSVirtualPathingNode@@QEBA_NXZ"
+      ]
+    }
+  ]
+}

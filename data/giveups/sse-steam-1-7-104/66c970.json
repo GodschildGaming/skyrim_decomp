@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x66c970",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "SetAtImpl of reconstruction/bscore/BSTScatterTable.h (one loop)",
+        "ConditionalSetAt of the same header with ReplaceValueFunctor (two steps)",
+        "hash written with the shift before and after the conversion"
+      ],
+      "still_differs": "the address of the key is shortened to 32 bits before the shift in the original and after it in the draft",
+      "suspected_cause": "the hash policy of the counted pointer key",
+      "best_distance": 20.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "31 variants in 6 rounds"
+      ],
+      "still_differs": "the draft keeps the bucket mask in a saved register for the second bucket lookup; the original builds it again",
+      "suspected_cause": "the second lookup is a separate inlined helper that reads the capacity again",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

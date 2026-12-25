@@ -1,4 +1,4 @@
-// Source exposure: mixed (CommonLibSSE-NG declarations; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (CommonLibSSE-NG declarations; the executable's RTTI; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x791b50 ActorMover::Function791b50

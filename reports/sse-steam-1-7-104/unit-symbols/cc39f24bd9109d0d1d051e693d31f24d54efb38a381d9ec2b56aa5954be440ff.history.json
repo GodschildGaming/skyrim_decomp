@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cc39f24bd9109d0d1d051e693d31f24d54efb38a381d9ec2b56aa5954be440ff.json",
+  "versions": [
+    {
+      "sha256": "cc39f24bd9109d0d1d051e693d31f24d54efb38a381d9ec2b56aa5954be440ff",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Clone@hkpCallbackConstraintMotor@@UEBAPEAVhkpConstraintMotor@@XZ",
+        "?g_memoryRouterTlsSlot@@3IA",
+        "??_7hkpConstraintMotor@@6B@",
+        "??_7hkpLimitedForceConstraintMotor@@6B@",
+        "??_7hkpCallbackConstraintMotor@@6B@"
+      ]
+    }
+  ]
+}

@@ -5,5 +5,3 @@
 #pragma once
 
 #include "NiTransformData_f70c60.h"
-
-class NiTransformData;

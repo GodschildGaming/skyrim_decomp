@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@ff7fffff": {
+      "rva": 25117256,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?GenInterp@NiFloatKey@@SAMMPEBV1@W4KeyType@NiAnimationKey@@IAEAIE@Z": {
+      "rva": 16182448,
+      "size": 432
+    },
+    "?GenInterp@NiColorKey@@SA?AVNiColorA@@MPEBV1@W4KeyType@NiAnimationKey@@IAEAIE@Z": {
+      "rva": 16183632,
+      "size": 442
+    },
+    "?GenInterp@NiRotKey@@SA?AVNiQuaternion@@MPEBV1@W4KeyType@NiAnimationKey@@IAEAIE@Z": {
+      "rva": 16185440,
+      "size": 517
+    },
+    "?g_keyInterpFunctions331e040@@3PAY05P6AXMPEBVNiAnimationKey@@0PEAX@ZA": {
+      "rva": 53600320,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@ff7fffff",
+        "rva": "0x17f4248",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GenInterp@NiFloatKey@@SAMMPEBV1@W4KeyType@NiAnimationKey@@IAEAIE@Z",
+        "rva": "0xf6ecb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GenInterp@NiColorKey@@SA?AVNiColorA@@MPEBV1@W4KeyType@NiAnimationKey@@IAEAIE@Z",
+        "rva": "0xf6f150",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GenInterp@NiRotKey@@SA?AVNiQuaternion@@MPEBV1@W4KeyType@NiAnimationKey@@IAEAIE@Z",
+        "rva": "0xf6f860",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_keyInterpFunctions331e040@@3PAY05P6AXMPEBVNiAnimationKey@@0PEAX@ZA",
+        "rva": "0x331e040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

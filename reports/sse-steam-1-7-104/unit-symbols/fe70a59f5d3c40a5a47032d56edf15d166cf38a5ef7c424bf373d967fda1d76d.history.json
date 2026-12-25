@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fe70a59f5d3c40a5a47032d56edf15d166cf38a5ef7c424bf373d967fda1d76d.json",
+  "versions": [
+    {
+      "sha256": "fe70a59f5d3c40a5a47032d56edf15d166cf38a5ef7c424bf373d967fda1d76d",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "?IsLeftOfClosestEdge12471c0@@YA_NPEAUNavmeshPolygon12471c0@@AEBVNiPoint3@@@Z",
+        "?DistanceFromSegment@BSNavmeshMath@@SAMAEBVNiPoint3@@00PEA_NPEAV2@@Z",
+        "?IsPointLeft@BSNavmeshMath@@SA_NAEBVNiPoint3@@00@Z"
+      ]
+    }
+  ]
+}

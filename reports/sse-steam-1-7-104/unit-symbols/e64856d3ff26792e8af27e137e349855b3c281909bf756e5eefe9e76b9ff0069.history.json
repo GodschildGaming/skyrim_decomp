@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e64856d3ff26792e8af27e137e349855b3c281909bf756e5eefe9e76b9ff0069.json",
+  "versions": [
+    {
+      "sha256": "e64856d3ff26792e8af27e137e349855b3c281909bf756e5eefe9e76b9ff0069",
+      "base": null,
+      "added": [
+        "?IsDangerousObject@@YA_NPEAVTESBoundObject@@@Z",
+        "?GetDestructibleForm@TESBoundObject@@SAPEAVBGSDestructibleObjectForm@@PEAV1@@Z",
+        "?g_dangerousRadius20a4608@@3VSetting@@A",
+        "?Function261290@BGSExplosion@@QEBAMXZ",
+        "?g_dangerousDamage20a45f0@@3VSetting@@A"
+      ]
+    }
+  ]
+}

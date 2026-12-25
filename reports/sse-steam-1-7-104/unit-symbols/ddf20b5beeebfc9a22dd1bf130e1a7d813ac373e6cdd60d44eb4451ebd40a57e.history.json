@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ddf20b5beeebfc9a22dd1bf130e1a7d813ac373e6cdd60d44eb4451ebd40a57e.json",
+  "versions": [
+    {
+      "sha256": "ddf20b5beeebfc9a22dd1bf130e1a7d813ac373e6cdd60d44eb4451ebd40a57e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BGSProcedureKeepAnEyeOnExecState@@UEAA@XZ",
+        "??_7BGSProcedureKeepAnEyeOnExecState@@6B@",
+        "?Get449860@StatePools@@SAPEAV1@XZ",
+        "?Find461a70@StatePools@@QEAAPEAVStatePool@@AEBQEBX@Z",
+        "??_7IProcedureTreeExecState@@6B@"
+      ]
+    }
+  ]
+}

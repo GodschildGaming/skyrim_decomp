@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e78cbf57587f7bae46060f6739c1046aaebfd159d3b78e453f48c2664d3c2c0e.json",
+  "versions": [
+    {
+      "sha256": "e78cbf57587f7bae46060f6739c1046aaebfd159d3b78e453f48c2664d3c2c0e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BSParticleShaderProperty@@UEAA@XZ",
+        "??_7BSParticleShaderProperty@@6B@",
+        "?g_particleSharedRefCount@@3HA",
+        "?g_particleSharedBuffer@@3PEAUParticleSharedBuffer@@EA",
+        "?g_particleShaderMemInitState@@3IA",
+        "?g_particleShaderMemManager@@3UParticleShaderMemManager@@A",
+        "?Initialize@ParticleShaderMemManager@@QEAAXPEAI@Z",
+        "?ReleaseBlock@ParticleShaderMemManager@@QEAAXPEAX_N@Z",
+        "??1ParticleShaderList@@QEAA@XZ",
+        "??1ParticleShaderBase@@UEAA@XZ"
+      ]
+    }
+  ]
+}

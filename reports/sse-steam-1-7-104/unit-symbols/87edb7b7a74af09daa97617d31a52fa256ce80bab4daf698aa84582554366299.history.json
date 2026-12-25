@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/87edb7b7a74af09daa97617d31a52fa256ce80bab4daf698aa84582554366299.json",
+  "versions": [
+    {
+      "sha256": "87edb7b7a74af09daa97617d31a52fa256ce80bab4daf698aa84582554366299",
+      "base": null,
+      "added": [
+        "?GetPoint180@hkgpConvexHull@@QEBAAEBUhkVector4@@XZ",
+        "?GetPoint160@hkgpConvexHull@@QEBAAEBUhkVector4@@XZ",
+        "?CollectFaces8@hkgpConvexHull@@QEAAHHAEAU?$hkArray@E@@AEAU?$hkArray@G@@UhkBool@@@Z",
+        "?CollectFaces32@hkgpConvexHull@@QEAAHHAEAU?$hkArray@H@@0UhkBool@@@Z",
+        "??0hkErrStream@@QEAA@PEAXH@Z",
+        "?kNoMassPropertiesText@@3QBDB",
+        "??6hkOstream@@QEAAAEAV0@PEBD@Z",
+        "??6hkOstream@@QEAAAEAV0@H@Z",
+        "?kNoMassPropertiesHint@@3QBDB",
+        "?g_errorReporter@@3PEAVhkError@@EA",
+        "?kHullSourceFile@@3QBDB",
+        "??1hkOstream@@QEAA@XZ",
+        "?CollectFaces8@hkgpConvexHullImpl@@QEAAHAEAU?$hkArray@E@@AEAU?$hkArray@G@@_N2@Z",
+        "?CollectFaces32@hkgpConvexHullImpl@@QEAAHAEAU?$hkArray@H@@0_N1@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "0bdb09cd794a5642a1916385b1e9a9756cf620c97dd69e8f82dd8c4a40ad05da",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/hkArray.h",
+          "reconstruction/bshavok/hkHeapArray_b96a60.h",
+          "reconstruction/bshavok/hkReferencedObject.h",
+          "reconstruction/bshavok/hkReferencedObjectInlineView.h",
+          "reconstruction/bshavok/hkpSerializedDisplayMarkerList_b9bbb0.cpp",
+          "reconstruction/bshavok/hkpSerializedDisplayMarkerList_b9bbb0.h",
+          "reconstruction/bshavok/hkpUnaryAction_b50130.h",
+          "reconstruction/unmapped/support/Global20bce08.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "754e1172a6deb67a927911dcc56cd78ed68732ab",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "71f2dc229c442a1a4ad49cbe8683e9825859bd01",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "a528e347c286332aa9fbc5d505a1f876753132c1273d37221e5bebe5b17e6d60",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "6fe51555521babb69131cb3ca92fa5aa1f6046f546e75d801baf27a9bbd1dbcc",
+    "os": "windows",
+    "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51814016611,
+    "rva": "0xb9bbb0",
+    "schema": 2,
+    "source_sha256": "df42cb6748e593d43f70f139b4f9da783af9e49ae035a3d0c8f79ecf4e9acce5",
+    "status": "pass",
+    "symbols": [
+      "??1hkpSerializedDisplayMarkerList@@UEAA@XZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "a528e347c286332aa9fbc5d505a1f876753132c1273d37221e5bebe5b17e6d60",
+      "normalized_sha256": "6fe51555521babb69131cb3ca92fa5aa1f6046f546e75d801baf27a9bbd1dbcc",
+      "rva": 12172208,
+      "size": 161
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/hkpSerializedDisplayMarkerList_b9bbb0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0xb9bbb0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+    "sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "86b7153c63160f12ff2c420e5d837715ff6512e17f0ebefbe5455240bf51ae7b",
+          "code_sections": 1,
+          "object_sha256": "0bdb09cd794a5642a1916385b1e9a9756cf620c97dd69e8f82dd8c4a40ad05da"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 20,
+          "code_bytes_exact": 141,
+          "code_bytes_total": 161,
+          "eh": {
+            "bytes": 80,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 12,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 5
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 32,
+          "unwind_chained_entries": 4,
+          "unwind_entries": 5
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 12172208,
+          "size": 161,
+          "symbol": "??1hkpSerializedDisplayMarkerList@@UEAA@XZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "6eb5a82907d122084c992c75c3f5700da764aebee8fa5371fb816a9bff770902",
+          "compiler_version": "19.00.23918 for x64 (toolset dir 14.00.23918, VS 2015 Update 2 packages of Microsoft's vs2015.2.com_enu image)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/hkpSerializedDisplayMarkerList_b9bbb0.cpp",
+          "source_revision": "df42cb6748e593d43f70f139b4f9da783af9e49ae035a3d0c8f79ecf4e9acce5"
+        },
+        "symbol_map_sha256": "f6ea0e5ea4fdc1cdac89fadbcb6355207947fc02a0818d532b7fffec00924288",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xb9bbb0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/hkpSerializedDisplayMarkerList_b9bbb0.cpp",
+    "digest": "df42cb6748e593d43f70f139b4f9da783af9e49ae035a3d0c8f79ecf4e9acce5",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/hkArray.h",
+      "reconstruction/bshavok/hkHeapArray_b96a60.h",
+      "reconstruction/bshavok/hkReferencedObject.h",
+      "reconstruction/bshavok/hkReferencedObjectInlineView.h",
+      "reconstruction/bshavok/hkpSerializedDisplayMarkerList_b9bbb0.cpp",
+      "reconstruction/bshavok/hkpSerializedDisplayMarkerList_b9bbb0.h",
+      "reconstruction/bshavok/hkpUnaryAction_b50130.h",
+      "reconstruction/unmapped/support/Global20bce08.h"
+    ]
+  },
+  "submitter": "computergiraffics",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/f6ea0e5ea4fdc1cdac89fadbcb6355207947fc02a0818d532b7fffec00924288.json",
+    "sha256": "f6ea0e5ea4fdc1cdac89fadbcb6355207947fc02a0818d532b7fffec00924288"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned/19.00.23918.sha256",
+    "sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84"
+  }
+}

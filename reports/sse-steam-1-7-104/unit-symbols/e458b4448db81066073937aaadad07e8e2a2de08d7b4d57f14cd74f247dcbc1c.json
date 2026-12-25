@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Invoke@?$SocketSendResult1468470@$1?g_pongSendFormat1b1da08@@3QBDB@@QEAAX$$QEAUEvent1468070@@@Z": {
+      "rva": 21398640,
+      "size": 284
+    },
+    "?Invoke@?$SocketSendResult1468470@$1?g_pingSendFormat1b1da48@@3QBDB@@QEAAX$$QEAUEvent1468070@@@Z": {
+      "rva": 21399152,
+      "size": 284
+    },
+    "??0EventBody1460320@@QEAA@$$QEAU0@@Z": {
+      "rva": 21365536,
+      "size": null
+    },
+    "gLogChannel_20d5020": {
+      "rva": 34426912,
+      "size": null
+    },
+    "?LogFilter1468470@@YA_NIH@Z": {
+      "rva": 19448672,
+      "size": null
+    },
+    "LogConsoleEn_128c380": {
+      "rva": 19448704,
+      "size": null
+    },
+    "?g_successText1b1da00@@3QBDB": {
+      "rva": 28432896,
+      "size": null
+    },
+    "?g_failedText1b0f2cc@@3QBDB": {
+      "rva": 28373708,
+      "size": null
+    },
+    "LogVerbosity_128c340": {
+      "rva": 19448640,
+      "size": null
+    },
+    "?g_pongSendFormat1b1da08@@3QBDB": {
+      "rva": 28432904,
+      "size": null
+    },
+    "?Function12f8170@Obj12f8170@@SAXIPEBDZZ": {
+      "rva": 19890544,
+      "size": null
+    },
+    "LogSinkEn_128c1a0": {
+      "rva": 19448224,
+      "size": null
+    },
+    "?Function12f81e0@Obj12f81e0@@SAXIPEBDZZ": {
+      "rva": 19890656,
+      "size": null
+    },
+    "?g_memoryHooks3356368@@3UMemoryHooks@@A": {
+      "rva": 53830504,
+      "size": null
+    },
+    "??1Event1468070@@QEAA@XZ": {
+      "rva": 20515344,
+      "size": null
+    },
+    "?g_pingSendFormat1b1da48@@3QBDB": {
+      "rva": 28432968,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Invoke@?$SocketSendResult1468470@$1?g_pongSendFormat1b1da08@@3QBDB@@QEAAX$$QEAUEvent1468070@@@Z",
+        "rva": "0x1468470",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Invoke@?$SocketSendResult1468470@$1?g_pingSendFormat1b1da48@@3QBDB@@QEAAX$$QEAUEvent1468070@@@Z",
+        "rva": "0x1468670",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0EventBody1460320@@QEAA@$$QEAU0@@Z",
+        "rva": "0x1460320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "gLogChannel_20d5020",
+        "rva": "0x20d5020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogFilter1468470@@YA_NIH@Z",
+        "rva": "0x128c360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "LogConsoleEn_128c380",
+        "rva": "0x128c380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_successText1b1da00@@3QBDB",
+        "rva": "0x1b1da00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_failedText1b0f2cc@@3QBDB",
+        "rva": "0x1b0f2cc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "LogVerbosity_128c340",
+        "rva": "0x128c340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pongSendFormat1b1da08@@3QBDB",
+        "rva": "0x1b1da08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function12f8170@Obj12f8170@@SAXIPEBDZZ",
+        "rva": "0x12f8170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "LogSinkEn_128c1a0",
+        "rva": "0x128c1a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function12f81e0@Obj12f81e0@@SAXIPEBDZZ",
+        "rva": "0x12f81e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryHooks3356368@@3UMemoryHooks@@A",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Event1468070@@QEAA@XZ",
+        "rva": "0x1390a10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pingSendFormat1b1da48@@3QBDB",
+        "rva": "0x1b1da48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

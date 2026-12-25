@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4290e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the list beside the group",
+        "the list inside the group",
+        "a helper of the manager that adds",
+        "a count of one or two"
+      ],
+      "still_differs": "in the target the loop reaches the list from the manager and the other arm reaches it from the group",
+      "suspected_cause": "a helper of the original that is used in one arm only; writing the two arms differently gives the same code, but without a reason a programmer had",
+      "best_similarity": 93.65,
+      "similarity_basis": "candidate code size over target code size, not a byte score",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

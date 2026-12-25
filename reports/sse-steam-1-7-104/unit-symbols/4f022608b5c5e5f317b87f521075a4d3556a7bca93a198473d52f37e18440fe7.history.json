@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4f022608b5c5e5f317b87f521075a4d3556a7bca93a198473d52f37e18440fe7.json",
+  "versions": [
+    {
+      "sha256": "4f022608b5c5e5f317b87f521075a4d3556a7bca93a198473d52f37e18440fe7",
+      "base": null,
+      "added": [
+        "?EvaluateReferenceforGuardorFriend@FleePackage@@SA_NPEAVTESObjectREFR@@_J@Z",
+        "?Function5610d0@CombatController@@QEBA_NPEAVActor@@@Z",
+        "?gActor31df300@@3PEAVActor@@EA",
+        "?Function673b00@SwimActor7bafd0@@QEBA_NXZ",
+        "?Function674540@SwimActor7bafd0@@QEBA_NXZ",
+        "?SwimsOnly@SwimActor7bafd0@@QEBA_NXZ",
+        "?GetWaterHeight@TESObjectREFR@@QEBAMXZ",
+        "?g_guardOrFriend3250798@@3PEAVTESObjectREFR@@EA"
+      ]
+    }
+  ]
+}

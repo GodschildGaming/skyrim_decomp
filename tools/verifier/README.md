@@ -43,11 +43,11 @@ the compiler binaries it ran, and the seconds each phase took. Each host has `ma
 A host can carry the toolchain of a second compiler build for units whose recipe names it: `"toolchains":
 {"19.00.23918": "<dir>"}` beside `msvc` (the default 19.16.27054 toolchain). A unit's compiler is the toolset whose
 pin file holds the `cl.exe` hash its recipe records (`toolsets.py`; VS 2015 Update 2 for the Havok objects,
-recipes `msvc-19.00.23918-o2*`). `unit_spec` then carries `toolset` and `pins`, the host agent picks the toolchain
+recipes `msvc-19.00.23918-o2*`; Update 1, `19.00.23506`, for units of recorded libraries, recipes
+`msvc-19.00.23506-o2-gs*`). `unit_spec` then carries `toolset` and `pins`, the host agent picks the toolchain
 (`--toolchain ID=DIR`, repeated; exit 44 `toolchain-missing` when the host has none, never a verdict), `unit_build`
 checks the binaries against that pin file, `attempt` and `compare_batch` send the unit to a host that has it, and
-`confirm` refuses a host pair where one lacks it (the `ci-hash` host installs it itself). `runners.py status` shows
-each extra toolchain.
+`confirm` refuses a host pair where one lacks it (the `ci-hash` host installs 19.00.23918 and 19.00.23506 itself). `runners.py status` shows each extra toolchain.
 
 A machine that only orchestrates sets a top-level `"local_max_heavy": N` in the same file (default: no
 cap, so contributors and CI are unaffected). Every heavy local job of every checkout sharing that
@@ -158,8 +158,8 @@ objects, validates records before publication, and refuses to overwrite records 
   checks the compiler binaries against `pinned.sha256`. Running it accepts the Microsoft Build
   Tools licence (`--accept-license`); only run it where that licence basis is recorded.
 - `pinned.sha256`: expected SHA-256 of `cl.exe`, `c1xx.dll`, `c2.dll` and `link.exe`.
-  `pinned/<toolset>.sha256`: the same four for another compiler build (the sweep's stand-ins and
-  `19.00.23918`, the only one besides the default that the match gate accepts).
+  `pinned/<toolset>.sha256`: the same four for another compiler build (the sweep's stand-ins, and
+  `19.00.23918` and `19.00.23506`, the only ones besides the default that the match gate accepts).
 - `toolsets.py`: which compiler a unit uses, from its recipe's `compiler.binary_sha256`; the pin-file
   lookup every host, the CI jobs, the contributor helper and the bot share.
 - `vs2015_u2.py`, `vs2015-u2-packages.json`, `setup_toolchain_u2.sh`: install the VS 2015 Update 2 (19.00.23918)
@@ -171,6 +171,8 @@ objects, validates records before publication, and refuses to overwrite records 
   `python vs2015_u2.py install --accept-license --root <dir> --sdk-from <pinned toolchain>`. Running either uses
   Microsoft's Visual Studio 2015 Community licence terms, so it needs the flag. The same image link, table and
   pins serve the PR check and CI confirm workflows, which install it only when a unit's recipe names it.
+  With `--toolset 19.00.23506` both install Update 1 instead, from `vs2015.1.com_enu.iso` (6.2 GB), its own table
+  (`vs2015-u1-packages.json`) and `pinned/19.00.23506.sha256`; the two workflows do that the same way.
 - `build_pilot.sh <msvc-dir> <new-output-dir>`: compiles `synthetic/pilot.cpp` and
   `synthetic/pilot_variant.cpp` and links `pilot.dll` with a map file. Run it twice.
 - `pilot_compare.py determinism A B`: attributes every differing byte between two builds to a

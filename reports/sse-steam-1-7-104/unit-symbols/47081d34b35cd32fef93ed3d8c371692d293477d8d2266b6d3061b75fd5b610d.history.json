@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/47081d34b35cd32fef93ed3d8c371692d293477d8d2266b6d3061b75fd5b610d.json",
+  "versions": [
+    {
+      "sha256": "47081d34b35cd32fef93ed3d8c371692d293477d8d2266b6d3061b75fd5b610d",
+      "base": null,
+      "added": [
+        "?GuaranteeTimeRange@NiInterpController@@SAXPEAVNiAVObject@@MM@Z",
+        "?g_niInterpControllerRTTI@@3VNiRTTI@@B"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f1c50b1e6d90b2bdaf75f0e7aa8d070ee21d300a890cfa705c66d16747c6abdc.json",
+  "versions": [
+    {
+      "sha256": "f1c50b1e6d90b2bdaf75f0e7aa8d070ee21d300a890cfa705c66d16747c6abdc",
+      "base": null,
+      "added": [
+        "??0DerivedObj_def8c0@@QEAA@XZ",
+        "??_7SubObj_def8c0@@6B@",
+        "??_7DerivedObj_def8c0@@6B@",
+        "?InitMatrix2D_def8c0@@YAXPEAUMatrix2D_def8c0@@@Z"
+      ]
+    }
+  ]
+}

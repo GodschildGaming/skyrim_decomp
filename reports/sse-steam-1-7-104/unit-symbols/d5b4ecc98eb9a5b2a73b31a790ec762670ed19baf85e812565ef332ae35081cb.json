@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ConvertCinfo@@YAAEAUbhkRigidBodyCinfo@@AEAU1@AEBUbhkRigidBodyCinfoBefore35@@@Z": {
+      "rva": 17129024,
+      "size": 304
+    },
+    "?ConvertCinfo@@YAAEAUbhkRigidBodyCinfo@@AEAU1@AEBUbhkRigidBodyCinfoBefore37@@@Z": {
+      "rva": 17129344,
+      "size": 314
+    },
+    "?ConvertCinfo@@YAAEAUbhkRigidBodyCinfo@@AEAU1@AEBUbhkRigidBodyCinfoBefore59@@@Z": {
+      "rva": 17129664,
+      "size": 316
+    },
+    "?ConvertCinfo@@YAAEAUbhkRigidBodyCinfo@@AEAU1@AEBUbhkRigidBodyCinfoBefore61@@@Z": {
+      "rva": 17130000,
+      "size": 309
+    },
+    "?ConvertCinfo@@YAAEAUbhkRigidBodyCinfo@@AEAU1@AEBUbhkRigidBodyCinfoBefore77@@@Z": {
+      "rva": 17130320,
+      "size": 309
+    },
+    "?ConvertCinfo@@YAAEAUbhkRigidBodyCinfo@@AEAU1@AEBUbhkRigidBodyCinfoUpto100@@@Z": {
+      "rva": 17130640,
+      "size": 309
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ConvertCinfo@@YAAEAUbhkRigidBodyCinfo@@AEAU1@AEBUbhkRigidBodyCinfoBefore35@@@Z",
+        "rva": "0x1055e40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConvertCinfo@@YAAEAUbhkRigidBodyCinfo@@AEAU1@AEBUbhkRigidBodyCinfoBefore37@@@Z",
+        "rva": "0x1055f80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConvertCinfo@@YAAEAUbhkRigidBodyCinfo@@AEAU1@AEBUbhkRigidBodyCinfoBefore59@@@Z",
+        "rva": "0x10560c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConvertCinfo@@YAAEAUbhkRigidBodyCinfo@@AEAU1@AEBUbhkRigidBodyCinfoBefore61@@@Z",
+        "rva": "0x1056210",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConvertCinfo@@YAAEAUbhkRigidBodyCinfo@@AEAU1@AEBUbhkRigidBodyCinfoBefore77@@@Z",
+        "rva": "0x1056350",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConvertCinfo@@YAAEAUbhkRigidBodyCinfo@@AEAU1@AEBUbhkRigidBodyCinfoUpto100@@@Z",
+        "rva": "0x1056490",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

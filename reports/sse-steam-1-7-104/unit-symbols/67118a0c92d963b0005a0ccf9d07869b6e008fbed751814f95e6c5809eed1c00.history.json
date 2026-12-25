@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/67118a0c92d963b0005a0ccf9d07869b6e008fbed751814f95e6c5809eed1c00.json",
+  "versions": [
+    {
+      "sha256": "67118a0c92d963b0005a0ccf9d07869b6e008fbed751814f95e6c5809eed1c00",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function58ae30@@YAXPEAUInput_58ae30@@E_N@Z",
+        "?g_emptyString_58ae30@@3QBDB",
+        "?Set@BSStringBase_58ae30@@QEAAXPEBDI@Z",
+        "??0Session_58ae30@@QEAA@UBSString_58ae30@@@Z",
+        "?IsOpen@Session_58ae30@@QEAA_NXZ",
+        "?SetMode@Session_58ae30@@QEAAXE@Z",
+        "?FlushA@Session_58ae30@@QEAAXI@Z",
+        "?FlushB@Session_58ae30@@QEAAXI@Z",
+        "?Commit_58ae30@@YAXPEAUSession_58ae30@@@Z",
+        "??1Session_58ae30@@QEAA@XZ",
+        "??1BSStringBase_58ae30@@QEAA@XZ"
+      ]
+    }
+  ]
+}

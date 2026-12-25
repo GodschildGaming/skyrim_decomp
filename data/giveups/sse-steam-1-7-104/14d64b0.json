@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14d64b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the text passed by value and by reference",
+        "the type set before and after the text"
+      ],
+      "still_differs": "where the copy of the text and the type are kept",
+      "suspected_cause": "guess: the text setter was inline with a by-value argument",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

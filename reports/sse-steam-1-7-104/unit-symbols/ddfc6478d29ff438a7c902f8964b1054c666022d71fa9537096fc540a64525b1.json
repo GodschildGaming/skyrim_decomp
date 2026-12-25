@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp__itow_s": {
+      "rva": 24939768,
+      "size": null
+    },
+    "__imp_GetAddrInfoW": {
+      "rva": 24939352,
+      "size": null
+    },
+    "__imp_FreeAddrInfoW": {
+      "rva": 24939448,
+      "size": null
+    },
+    "?StartListening@?$ListeningSocket@VBSSocketServer@@@@QEAAXH@Z": {
+      "rva": 22780208,
+      "size": 204
+    },
+    "?StartListening@?$ListeningSocket@VSocketServer15b9bd0@@@@QEAAXH@Z": {
+      "rva": 22780880,
+      "size": 204
+    },
+    "__imp_socket": {
+      "rva": 24939520,
+      "size": null
+    },
+    "__imp_bind": {
+      "rva": 24939296,
+      "size": null
+    },
+    "__imp_listen": {
+      "rva": 24939376,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp__itow_s",
+        "rva": "0x17c8cf8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_GetAddrInfoW",
+        "rva": "0x17c8b58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_FreeAddrInfoW",
+        "rva": "0x17c8bb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StartListening@?$ListeningSocket@VBSSocketServer@@@@QEAAXH@Z",
+        "rva": "0x15b9930",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StartListening@?$ListeningSocket@VSocketServer15b9bd0@@@@QEAAXH@Z",
+        "rva": "0x15b9bd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_socket",
+        "rva": "0x17c8c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_bind",
+        "rva": "0x17c8b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_listen",
+        "rva": "0x17c8b70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3b808081": {
+      "rva": 28687816,
+      "size": null
+    },
+    "?GetTexturePercent@TESObjectLAND@@QEBAMEGG@Z": {
+      "rva": 2797312,
+      "size": 95
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3b808081",
+        "rva": "0x1b5bdc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTexturePercent@TESObjectLAND@@QEBAMEGG@Z",
+        "rva": "0x2aaf00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/110a2416931eeea485c4438f39b03d57bab0cf7c7f6c52f86ed3d9960d83ad26.json",
+  "versions": [
+    {
+      "sha256": "110a2416931eeea485c4438f39b03d57bab0cf7c7f6c52f86ed3d9960d83ad26",
+      "base": null,
+      "added": [
+        "?ToggleMusic@UI_SettingRow1604c00@@QEAAXXZ",
+        "?g_musicOn@@3_NA",
+        "?SendSetting@@YAXHTSettingValue@@@Z",
+        "?g_musicOnKey@@3QBDB",
+        "?g_musicOffKey@@3QBDB",
+        "?Localise@@YAPEBDPEBD@Z",
+        "?SetText@UI_Label@@QEAAXPEBD@Z"
+      ]
+    }
+  ]
+}

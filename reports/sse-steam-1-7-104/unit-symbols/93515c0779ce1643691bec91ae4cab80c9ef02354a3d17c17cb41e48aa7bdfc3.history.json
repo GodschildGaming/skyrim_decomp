@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/93515c0779ce1643691bec91ae4cab80c9ef02354a3d17c17cb41e48aa7bdfc3.json",
+  "versions": [
+    {
+      "sha256": "93515c0779ce1643691bec91ae4cab80c9ef02354a3d17c17cb41e48aa7bdfc3",
+      "base": null,
+      "added": [
+        "?SumLuminance@LightList1569070@@QEBAMPEBULightTarget1569070@@PEBVSceneLight1569070@@I@Z",
+        "?GetLuminance@SceneLight1569070@@QEBAMPEBULightTarget1569070@@PEBV1@@Z"
+      ]
+    }
+  ]
+}

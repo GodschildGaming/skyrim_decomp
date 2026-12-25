@@ -11,15 +11,10 @@
 // like the matched TESPatrolPackageData::Copy before its Compare); copyForm is not used here.
 void TESUseItemPackageData::Copy(TESPackageData* otherData, TESForm* copyForm)
 {
-    TESUseItemPackageData* other = dynamic_cast<TESUseItemPackageData*>(otherData);
-    if (other) {
-        if (searchLocation) {
-            delete searchLocation;
-            searchLocation = nullptr;
-        }
-        if (other->searchLocation) {
-            searchLocation = new Location4a13e0();
-            searchLocation->Function4a37a0(other->searchLocation, false);
-        }
+    const TESUseItemPackageData* from = dynamic_cast<const TESUseItemPackageData*>(otherData);
+    if (from == nullptr) {
+        return;
     }
+    DiscardSearchLocation();
+    DuplicateSearchLocation(from->searchLocation);
 }

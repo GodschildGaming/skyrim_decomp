@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x326090",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "fast floating point recipe for the sort compare forms; default and other recipes were worse",
+        "path buffers as plain structs at function scope; every scoped form packed them into one slot",
+        "a user constructor on the loop data to remove a zero register spill around the new",
+        "a plain template quicksort that swaps through 32 bit word references and inlines one level",
+        "resource ID assignment that copies the directory first and the file part as one 64 bit key",
+        "byte swap intrinsic for the cue copy; the shift and or form unrolled the loop",
+        "element type as float or word buffer, union, two views, separate source pointer or block base",
+        "swap by value or by reference, memcpy, unaligned pointer, early pointer, byte offset, operator[] wrapper",
+        "index as int, int32 or uint32, bound written in bytes, a while loop",
+        "copy target as data[i] or as a reference taken before the swap",
+        "exit test as not equal: keeps the index but loses the strength reduction",
+        "a volatile store as a diagnostic only: reproduces the target index store, not kept"
+      ],
+      "still_differs": "size and call set agree; in the cue point copy loop the target keeps the 32 bit index for the store and the exit test, ours reduces all accesses and counts down",
+      "suspected_cause": "loop strength reduction choice in one counted loop; no natural spelling keeps one store indexed; the prologue save order follows; permuter not run",
+      "best_similarity": 91.23,
+      "similarity_basis": "matched bytes of the best compare of the draft",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/326090.cpp"
+      }
+    }
+  ]
+}

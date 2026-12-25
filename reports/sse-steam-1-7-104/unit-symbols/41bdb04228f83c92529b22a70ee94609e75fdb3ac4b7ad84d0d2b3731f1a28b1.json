@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?CalculateValue@@YAMPEAVActorValueOwner@@PEAVTESObjectWEAP@@PEBX@Z": {
+      "rva": 4320336,
+      "size": 107
+    },
+    "?gUnk31df2c0@@3PEAVTESObjectWEAP@@EA": {
+      "rva": 52294336,
+      "size": null
+    },
+    "?Function41e9b0@@YAMPEAVActorValueOwner@@PEAVTESObjectWEAP@@PEBXMM_N@Z": {
+      "rva": 4319664,
+      "size": null
+    },
+    "?fCombatDPSMeleeSpeedMult@@3MA": {
+      "rva": 34241528,
+      "size": null
+    },
+    "?fCombatDPSBowSpeedMult@@3MA": {
+      "rva": 34241552,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalculateValue@@YAMPEAVActorValueOwner@@PEAVTESObjectWEAP@@PEBX@Z",
+        "rva": "0x41ec50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gUnk31df2c0@@3PEAVTESObjectWEAP@@EA",
+        "rva": "0x31df2c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function41e9b0@@YAMPEAVActorValueOwner@@PEAVTESObjectWEAP@@PEBXMM_N@Z",
+        "rva": "0x41e9b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fCombatDPSMeleeSpeedMult@@3MA",
+        "rva": "0x20a7bf8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fCombatDPSBowSpeedMult@@3MA",
+        "rva": "0x20a7c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

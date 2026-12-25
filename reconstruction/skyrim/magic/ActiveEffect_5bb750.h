@@ -39,7 +39,10 @@ namespace MagicSystem
         kPotion = 7,
         kWortCraft = 8,
         kLeveledSpell = 9,
-        kAddiction = 10
+        kAddiction = 10,
+        kVoicePower = 11,
+        kStaffEnchantment = 12,
+        kScroll = 13
     };
 }
 

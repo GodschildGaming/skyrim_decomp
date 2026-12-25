@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7c260d5f7e2ce09981057fbd37fc9d76fb519764895488d00a99d9683c823784.json",
+  "versions": [
+    {
+      "sha256": "7c260d5f7e2ce09981057fbd37fc9d76fb519764895488d00a99d9683c823784",
+      "base": null,
+      "added": [
+        "?Lookup@?$BSTHashMap@_KV?$BSTSmallSharedArray@VAttachedScript@Internal@BSScript@@@@@@QEBA_NAEB_KAEAV?$BSTSmallSharedArray@VAttachedScript@Internal@BSScript@@@@@Z",
+        "?GetCRC32@@YAXAEAI_K@Z",
+        "?IncRef@Object@BSScript@@QEAAXXZ",
+        "?TryRelease@?$BSTSmartPointer@VObject@BSScript@@@@SAXPEAVObject@BSScript@@@Z",
+        "??1?$BSTSmartPointer@VObject@BSScript@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

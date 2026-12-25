@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bd74691fd170d04cca1f39f22d1054f80c7fc9dfe73b812ae0ebede10e066384.json",
+  "versions": [
+    {
+      "sha256": "bd74691fd170d04cca1f39f22d1054f80c7fc9dfe73b812ae0ebede10e066384",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?Function149a1f0@@YAIPEAUOwner_149a1f0@@@Z",
+        "AcquireLockGuard_149a1f0",
+        "?ComputeCrc32U32_149a1f0@@YAXPEAII@Z",
+        "??1LockGuard_149a1f0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

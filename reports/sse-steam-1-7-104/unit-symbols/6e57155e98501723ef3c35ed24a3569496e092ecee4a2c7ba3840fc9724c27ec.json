@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@0000000000000000000000003f800000": {
+      "rva": 25275296,
+      "size": null
+    },
+    "?Function1085350@@YAXPEAUOwner1085350@@@Z": {
+      "rva": 17322832,
+      "size": 209
+    },
+    "?gScale1085350@@3MB": {
+      "rva": 25117244,
+      "size": null
+    },
+    "?gHalfVec1085350@@3T__m128@@B": {
+      "rva": 25334832,
+      "size": null
+    },
+    "?Apply@Owner1085350@@QEAAXPEBUTransform1085350@@@Z": {
+      "rva": 17215840,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@0000000000000000000000003f800000",
+        "rva": "0x181aba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1085350@@YAXPEAUOwner1085350@@@Z",
+        "rva": "0x1085350",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gScale1085350@@3MB",
+        "rva": "0x17f423c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gHalfVec1085350@@3T__m128@@B",
+        "rva": "0x1829430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Apply@Owner1085350@@QEAAXPEBUTransform1085350@@@Z",
+        "rva": "0x106b160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ReserveContactPoints@hkpSimpleConstraintContactMgr@@UEAAHH@Z": {
+      "rva": 12048112,
+      "size": 54
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ReserveContactPoints@hkpSimpleConstraintContactMgr@@UEAAHH@Z",
+        "rva": "0xb7d6f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

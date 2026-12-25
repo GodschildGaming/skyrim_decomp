@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SphereTriTestIntersect@NiSphereBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@1111@Z": {
+      "rva": 15975488,
+      "size": 389
+    },
+    "?g_pointOrigin331c458@@3VNiPoint3@@B": {
+      "rva": 53593176,
+      "size": null
+    },
+    "?Compute@NiSqrDistance@@SAMAEBVNiPoint3@@AEBVNiTrigon@@AEAM2@Z": {
+      "rva": 16031952,
+      "size": null
+    },
+    "?Compute@NiSqrDistance@@SAMAEBVNiSegment@@AEBVNiTrigon@@AEAM22@Z": {
+      "rva": 16020624,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SphereTriTestIntersect@NiSphereBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@1111@Z",
+        "rva": "0xf3c440",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Compute@NiSqrDistance@@SAMAEBVNiPoint3@@AEBVNiTrigon@@AEAM2@Z",
+        "rva": "0xf4a0d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Compute@NiSqrDistance@@SAMAEBVNiSegment@@AEBVNiTrigon@@AEAM22@Z",
+        "rva": "0xf47490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

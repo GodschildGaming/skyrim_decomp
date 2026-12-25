@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4f791bbcb564ac89b2a54ba9e2729cca6ef38d468d962701161dc8f6b208184f.json",
+  "versions": [
+    {
+      "sha256": "4f791bbcb564ac89b2a54ba9e2729cca6ef38d468d962701161dc8f6b208184f",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?GetPlaylist@LoadTaskData@MovieDataDef@GFx@Scaleform@@QEBA?BUFrame@TimelineDef@34@H@Z"
+      ]
+    }
+  ]
+}

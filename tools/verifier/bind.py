@@ -1714,7 +1714,9 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
                        'that defines a constructor or otherwise references the vftable')
         report['ignored_hints'].append({'hint': h, 'rva': hex(r), 'reason': reason})
     compared = {fn['symbol']: fn for fn in task['functions'] if fn['symbol'] in defined}
-    starts = function_starts(repo)
+    # Most attempts never need the private function table. Its cache lasts only for
+    # this process, so wait for an unlisted unwind call before parsing the whole file.
+    starts = None
     own = set(compared)
     defined_sections = set(defined.values())
     pdata = None  # the image's sorted .pdata, read once when a funclet's address must come from the image
@@ -1831,13 +1833,15 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
                         label = 'object lifetime position' if shown in life_known and shown not in known else 'position'
                         if not contradicts(target, pos - addend, label):
                             how, value = label, pos - addend
-                    elif (pos is not None and is_funclet and isinstance(state, int) and rel.kind in REL32_TAIL
-                          and starts is not None and pos in starts):
+                    elif pos is not None and is_funclet and isinstance(state, int) and rel.kind in REL32_TAIL:
                         # The compiler's own destructor of a local is a function of the image the pack
                         # need not list; the relocated target being a known function start is the evidence.
                         # Not for a catch handler (a tuple state): the Drafter writes its calls, so only a
                         # target the pack lists is evidence for those.
-                        how, value = 'unwind funclet position', pos
+                        if starts is None:
+                            starts = function_starts(repo) or set()
+                        if pos in starts:
+                            how, value = 'unwind funclet position', pos
                     contradicted = value is None and pos is not None and pos not in accept and pos - addend not in accept
                 want = pool_constant_bytes(ref) or (string_literal_bytes(ref) or (None,))[0]
                 if value is None and want is not None and image is not None:

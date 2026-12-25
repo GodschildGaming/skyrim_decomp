@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4fee08a60140f4ea9fafea508fc626c13cc04690fa953324503a7389b908e87d.json",
+  "versions": [
+    {
+      "sha256": "4fee08a60140f4ea9fafea508fc626c13cc04690fa953324503a7389b908e87d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?IsMenuOpen@MenuManager@@QEBA_NAEBVBSFixedString@@@Z",
+        "?RegisterMenuCreator@MenuManager@@QEAAXPEBDP6APEAVIMenu@@XZ@Z",
+        "?GetAt@MenuMap@@QEBA_NAEBVBSFixedString@@AEAUUIMenuEntry@@@Z",
+        "?Release@GRefCountImpl@@QEAAXXZ",
+        "??1UIMenuEntry@@QEAA@XZ",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "?SetAt@MenuTable@@QEAA_NAEBVBSFixedString@@AEBUUIMenuEntry@@AEBUSetFunctor@1@@Z",
+        "??1BSFixedString@@QEAA@XZ"
+      ]
+    }
+  ]
+}

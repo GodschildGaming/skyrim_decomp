@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dcfd56a8e8164bd4505130a0908ed2edee9b486b61579d2cb2c7629af487c278.json",
+  "versions": [
+    {
+      "sha256": "dcfd56a8e8164bd4505130a0908ed2edee9b486b61579d2cb2c7629af487c278",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__real@3dcccccd",
+        "?IntersectSegments11faaf0@@YA_NAEBVNiPoint2@@000AEAV1@@Z"
+      ]
+    }
+  ]
+}

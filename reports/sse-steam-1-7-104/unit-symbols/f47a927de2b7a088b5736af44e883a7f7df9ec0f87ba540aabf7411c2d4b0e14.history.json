@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f47a927de2b7a088b5736af44e883a7f7df9ec0f87ba540aabf7411c2d4b0e14.json",
+  "versions": [
+    {
+      "sha256": "f47a927de2b7a088b5736af44e883a7f7df9ec0f87ba540aabf7411c2d4b0e14",
+      "base": null,
+      "added": [
+        "?UpdatePackageReference6e84a0@ActorProcess@@QEAAPEAVTESObjectREFR@@PEAV2@_N@Z",
+        "?GetLightLevelTimeStamp@ActorProcess@@QEBA?AVAITimeStamp@@XZ",
+        "?FindPackageReference@ActorProcess@@AEAAPEAVTESObjectREFR@@PEAV2@PEAVTESPackage@@_N@Z",
+        "?g_nullHandle219e55c@@3IB",
+        "?CreateHandle@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA?AV?$BSPointerHandle@VTESObjectREFR@@@@PEAVTESObjectREFR@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-2owsyivj-5hm6tqkq-chj65tvd-f3j5cxwk-r6xclj32-aggbb7a4-6mqa": {
+      "rva": 910112,
+      "size": 213
+    },
+    "_Init_thread_epoch": {
+      "kind": "thread-local",
+      "tls_offset": 10760,
+      "size": null
+    },
+    "?$TSS0@?1??GetSingleton@?$BSTFactoryManager@VBSFixedString@@VBSAnimationGraphLoadScrapper@@$01VBSTSingletonImplicit@@@@SAAEAV2@XZ@4HA": {
+      "rva": 52851816,
+      "size": null
+    },
+    "local-p3spuerw-qwiagu45-zbgm35yu-ibvlemzh-ngnxntct-sa4lghis-p57a": {
+      "rva": 34364544,
+      "size": null
+    },
+    "?g_unk326fb50@Obj17b0700@@2VBSFixedString@@A": {
+      "rva": 52886352,
+      "size": null
+    },
+    "?instance@?1??GetSingleton@?$BSTFactoryManager@VBSFixedString@@VBSAnimationGraphLoadScrapper@@$01VBSTSingletonImplicit@@@@SAAEAV2@XZ@4V2@A": {
+      "rva": 52851584,
+      "size": null
+    },
+    "?SetAtImpl@?$CreatorTable88820@VBSFixedString@@VBSAnimationGraphLoadScrapper@@$07@@QEAA_NAEBVBSFixedString@@AEBQEAVBSAnimationGraphLoadScrapper@@AEAUNoOpPreviousValueFunctor@@@Z": {
+      "rva": 12409520,
+      "size": null
+    },
+    "local-zehj5rtb-y73ytgrf-fsdpqtls-65suyb75-q4vl7ntr-pun65boj-alrq": {
+      "rva": 24840784,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "_Init_thread_header": {
+      "rva": 22707468,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "?sentinel@?$CreatorTable88820@VBSFixedString@@VBSAnimationGraphLoadScrapper@@$07@@2IA": {
+      "rva": 34363952,
+      "size": null
+    },
+    "??__Finstance@?1??GetSingleton@?$BSTFactoryManager@VBSFixedString@@VBSAnimationGraphLoadScrapper@@$01VBSTSingletonImplicit@@@@SAAEAV1@XZ@YAXXZ": {
+      "rva": 24839840,
+      "size": null
+    },
+    "_Init_thread_footer": {
+      "rva": 22707372,
+      "size": null
+    },
+    "local-fmhtolfm-cxyd2sxm-hfwbso7h-t6ylq3q4-pa22vqzw-o253zxd6-g3xq": {
+      "rva": 12423296,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-2owsyivj-5hm6tqkq-chj65tvd-f3j5cxwk-r6xclj32-aggbb7a4-6mqa",
+        "rva": "0xde320",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_epoch",
+        "tls_offset": "0x2a08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS0@?1??GetSingleton@?$BSTFactoryManager@VBSFixedString@@VBSAnimationGraphLoadScrapper@@$01VBSTSingletonImplicit@@@@SAAEAV2@XZ@4HA",
+        "rva": "0x3267468",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-p3spuerw-qwiagu45-zbgm35yu-ibvlemzh-ngnxntct-sa4lghis-p57a",
+        "rva": "0x20c5c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk326fb50@Obj17b0700@@2VBSFixedString@@A",
+        "rva": "0x326fb50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?instance@?1??GetSingleton@?$BSTFactoryManager@VBSFixedString@@VBSAnimationGraphLoadScrapper@@$01VBSTSingletonImplicit@@@@SAAEAV2@XZ@4V2@A",
+        "rva": "0x3267380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAtImpl@?$CreatorTable88820@VBSFixedString@@VBSAnimationGraphLoadScrapper@@$07@@QEAA_NAEBVBSFixedString@@AEBQEAVBSAnimationGraphLoadScrapper@@AEAUNoOpPreviousValueFunctor@@@Z",
+        "rva": "0xbd5ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-zehj5rtb-y73ytgrf-fsdpqtls-65suyb75-q4vl7ntr-pun65boj-alrq",
+        "rva": "0x17b0a50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_header",
+        "rva": "0x15a7d0c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sentinel@?$CreatorTable88820@VBSFixedString@@VBSAnimationGraphLoadScrapper@@$07@@2IA",
+        "rva": "0x20c5a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__Finstance@?1??GetSingleton@?$BSTFactoryManager@VBSFixedString@@VBSAnimationGraphLoadScrapper@@$01VBSTSingletonImplicit@@@@SAAEAV1@XZ@YAXXZ",
+        "rva": "0x17b06a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_footer",
+        "rva": "0x15a7cac",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-fmhtolfm-cxyd2sxm-hfwbso7h-t6ylq3q4-pa22vqzw-o253zxd6-g3xq",
+        "rva": "0xbd9080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

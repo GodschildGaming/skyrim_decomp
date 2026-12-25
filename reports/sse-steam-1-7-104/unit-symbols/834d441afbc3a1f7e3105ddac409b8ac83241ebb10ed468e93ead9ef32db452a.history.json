@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/834d441afbc3a1f7e3105ddac409b8ac83241ebb10ed468e93ead9ef32db452a.json",
+  "versions": [
+    {
+      "sha256": "834d441afbc3a1f7e3105ddac409b8ac83241ebb10ed468e93ead9ef32db452a",
+      "base": null,
+      "added": [
+        "?RemoveContactPoint@hkpReportContactMgr@@UEAAXGPEAX@Z",
+        "?Functionb6c9a0@@YAXPEAVhkpWorld@@AEAUhkpContactPointRemovedEvent@@@Z",
+        "?Functionb68c30@@YAXPEAVhkpEntity@@AEAUhkpContactPointRemovedEvent@@@Z"
+      ]
+    }
+  ]
+}

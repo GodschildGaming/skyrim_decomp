@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5b1f6441260cf867167a8c24a865823e57352ba8ee2d8a240a64bbb4407aefd6.json",
+  "versions": [
+    {
+      "sha256": "5b1f6441260cf867167a8c24a865823e57352ba8ee2d8a240a64bbb4407aefd6",
+      "base": null,
+      "added": [
+        "?Function111fd0@@YAPEAV?$shared_ptr@UShared369ad10@@@std@@XZ",
+        "?Function1125f0@@YAPEAV?$shared_ptr@UShared369ad10@@@std@@XZ",
+        "?Function1126d0@@YAPEAV?$shared_ptr@UShared369ad10@@@std@@XZ",
+        "?Function1159a0@@YAPEAV?$shared_ptr@UShared369ad38@@@std@@XZ",
+        "?Function115e30@@YAPEAV?$shared_ptr@UShared369ad38@@@std@@XZ",
+        "?Function115eb0@@YAPEAV?$shared_ptr@UShared369ad38@@@std@@XZ",
+        "?Function1253f0@@YAPEAV?$shared_ptr@UShared369ae40@@@std@@XZ",
+        "?Function125720@@YAPEAV?$shared_ptr@UShared369ae40@@@std@@XZ",
+        "?Function125750@@YAPEAV?$shared_ptr@UShared369ae40@@@std@@XZ",
+        "?g_storage369ad10@@3T?$_Align_type@N$0BA@@std@@A",
+        "?g_storage369ad38@@3T?$_Align_type@N$0BA@@std@@A",
+        "?g_storage369ae40@@3T?$_Align_type@N$0BA@@std@@A"
+      ]
+    }
+  ]
+}

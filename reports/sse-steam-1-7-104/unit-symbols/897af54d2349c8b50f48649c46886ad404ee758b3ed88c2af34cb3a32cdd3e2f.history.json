@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/897af54d2349c8b50f48649c46886ad404ee758b3ed88c2af34cb3a32cdd3e2f.json",
+  "versions": [
+    {
+      "sha256": "897af54d2349c8b50f48649c46886ad404ee758b3ed88c2af34cb3a32cdd3e2f",
+      "base": null,
+      "added": [
+        "?Functionc4d780@hkaSplineCompressedAnimation_c4d780@@QEBAXMEEHAEAPEBEAEAUhkVector4f_c4d780@@@Z",
+        "?Functionc4d800@hkaSplineCompressedAnimation_c4d780@@QEBAXMEEHAEAPEBEAEAUhkVector4f_c4d780@@@Z",
+        "?g_default325a8b0@@3UhkVector4f_c4d780@@B",
+        "?Functionc4d910@hkaSplineCompressedAnimation_c4d780@@SAXAEAPEBEEMMEHT__m128@@AEAUhkVector4f_c4d780@@@Z",
+        "?g_default325a8d0@@3UhkVector4f_c4d780@@B"
+      ]
+    }
+  ]
+}

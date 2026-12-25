@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9138778a5b88308fa7254d807a8a2f21061d21aca421c6ad0a810f52fb94bcc6.json",
+  "versions": [
+    {
+      "sha256": "9138778a5b88308fa7254d807a8a2f21061d21aca421c6ad0a810f52fb94bcc6",
+      "base": null,
+      "added": [
+        "?Modify@hkbHandIkFixupSceneModifier@@UEAAXAEBUSceneMap@@M@Z",
+        "?DoHandIk@HandIkDriver@@QEAAXPEAX0M_N@Z"
+      ]
+    }
+  ]
+}

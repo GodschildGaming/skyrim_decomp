@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/769c90367a942e15aa62e9eee5668370e0c016f1f273b6a842c524059636eeb6.json",
+  "versions": [
+    {
+      "sha256": "769c90367a942e15aa62e9eee5668370e0c016f1f273b6a842c524059636eeb6",
+      "base": null,
+      "added": [
+        "__real@40000000",
+        "__real@40400000",
+        "__real@3f800000",
+        "?EvaluateBlendCurvead7280@@YAMW4BlendCurvead7280@@M@Z"
+      ]
+    }
+  ]
+}

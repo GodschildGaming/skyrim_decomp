@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2618f0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "measured on its sibling 0x146c70 only",
+        "about 20 ordinary spellings of the byte-swap helper and of the buffered reader"
+      ],
+      "still_differs": "inferred from the sibling, not measured here: every value is stored, read back, swapped, stored and read back again, and the swap flag is read again each time; ordinary source keeps both in registers",
+      "suspected_cause": "the swap helper works on memory through a volatile access; 0x146c70 agrees with such a helper, but nothing else supports the qualifier",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

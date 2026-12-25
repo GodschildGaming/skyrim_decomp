@@ -150,6 +150,100 @@ class Pure(unittest.TestCase):
         self.assertEqual(ub.mismatch_offset('candidate function is 3 bytes'), '-')
 
 
+class StableSource(unittest.TestCase):
+    """The compiler names unnamed namespaces and lambdas after the source's full path, so it must not vary by run."""
+
+    CPP, HEADER = 'reconstruction/a/B.cpp', 'reconstruction/a/B.h'
+
+    def setUp(self):
+        held = tempfile.TemporaryDirectory()
+        self.addCleanup(held.cleanup)
+        self.tmp = Path(held.name).resolve()
+        self.base = self.tmp / 'prep'
+
+    def run_copy(self, name, cpp='#include "B.h"\nnamespace {\nint x;\n}\n'):
+        repo = self.tmp / name / 'repo'
+        (repo / 'reconstruction/a').mkdir(parents=True)
+        (repo / self.CPP).write_text(cpp)
+        (repo / self.HEADER).write_text('#pragma once\n')
+        (repo / 'unrelated.txt').write_text(name)
+        return repo
+
+    def source(self, repo):
+        return ub.stable_source(repo, [self.CPP, self.HEADER], self.base)
+
+    def test_two_runs_of_one_source_compile_at_one_path(self):
+        first, second = self.source(self.run_copy('run-1')), self.source(self.run_copy('run-2'))
+        self.assertEqual(first, second)
+        self.assertEqual(sorted(p.relative_to(first).as_posix() for p in first.rglob('*') if p.is_file()),
+                         [self.CPP, self.HEADER])
+
+    def test_sources_that_share_a_digest_do_not_share_a_copy(self):
+        one = self.run_copy('run-1')
+        commented = self.run_copy('run-2', '// Another comment.\n#include "B.h"\nnamespace {\nint x;\n}\n')
+        moved = self.run_copy('run-3')
+        (moved / self.CPP).rename(moved / 'reconstruction/a/C.cpp')
+        renamed = ['reconstruction/a/C.cpp', self.HEADER]
+        closure = [self.CPP, self.HEADER]
+        self.assertEqual({ub.tu_digest(one, closure), ub.tu_digest(commented, closure), ub.tu_digest(moved, renamed)},
+                         {ub.tu_digest(one, closure)})
+        first = self.source(one)
+        others = [self.source(commented), ub.stable_source(moved, renamed, self.base)]
+        self.assertEqual(len({first, *others}), 3)
+        self.assertEqual((first / self.CPP).read_bytes(), (one / self.CPP).read_bytes())
+
+    def test_a_parallel_compile_in_the_copy_does_not_discard_it(self):
+        repo = self.run_copy('run-1')
+        stable = self.source(repo)
+        (stable / '.local/compile-supervisor-1').mkdir(parents=True)
+        (stable / '.local/compile-supervisor-1/out').write_text('')
+        with mock.patch.object(ub, 'discard') as discard:
+            self.assertEqual(self.source(repo), stable)
+        discard.assert_not_called()
+
+    def test_a_file_system_error_is_not_a_failed_comparison(self):
+        repo = self.run_copy('run-1')
+        with mock.patch.object(ub.os, 'utime', side_effect=OSError), self.assertRaises(ub.UnitError) as raised:
+            self.source(repo)
+        self.assertEqual(raised.exception.code, ub.EXIT_SYNC)
+
+    def test_every_unit_compiles_in_the_stable_copy(self):
+        for number, cpp in enumerate(('auto f = [] { return 1; };\n', 'namespace /* c */ {\nint x;\n}\n', 'int x;\n')):
+            with self.subTest(cpp):
+                runs = [self.source(self.run_copy(f'run-{number}-{n}', '#include "B.h"\n' + cpp)) for n in (1, 2)]
+                self.assertEqual(runs[0], runs[1])
+                self.assertEqual(runs[0].parent, self.base / ub.STABLE_COPIES)
+
+    def test_a_file_that_cannot_be_read_is_not_a_failed_comparison(self):
+        repo = self.run_copy('run-1')
+        (repo / self.HEADER).unlink()
+        with self.assertRaises(ub.UnitError) as raised:
+            self.source(repo)
+        self.assertEqual(raised.exception.code, ub.EXIT_SYNC)
+
+    def test_without_a_host_directory_the_run_copy_is_used(self):
+        repo = self.run_copy('run-1')
+        self.assertEqual(ub.stable_source(repo, [self.CPP, self.HEADER], None), repo)
+
+    def test_a_changed_or_added_file_is_never_compiled(self):
+        repo = self.run_copy('run-1')
+        stable = self.source(repo)
+        (stable / self.HEADER).write_text('int changed;\n')
+        self.assertEqual((self.source(repo) / self.HEADER).read_text(), '#pragma once\n')
+        (stable / 'reconstruction/a/Extra.h').write_text('int extra;\n')
+        self.assertFalse((self.source(repo) / 'reconstruction/a/Extra.h').exists())
+        (stable / self.HEADER).write_text('int changed;\n')
+        with mock.patch.object(ub, 'discard'), self.assertRaises(ub.UnitError):
+            self.source(repo)
+
+    def test_only_old_copies_of_other_sources_are_removed(self):
+        old, recent, last = (self.run_copy(name, f'namespace {{\nint {name};\n}}\n') for name in ('a', 'b', 'c'))
+        old, recent = self.source(old), self.source(recent)
+        os.utime(old, (1, 1))
+        kept = self.source(last)
+        self.assertEqual(sorted(p.name for p in kept.parent.iterdir()), sorted([recent.name, kept.name]))
+
+
 @unittest.skipIf(sys.platform == 'win32', 'the fake msvc-wine compiler is a bash script, which the native Windows host path cannot run')
 class HostRun(unittest.TestCase):
     def setUp(self):
@@ -240,6 +334,20 @@ class HostRun(unittest.TestCase):
         code, out = self.run_build()
         self.assertEqual(code, 0)
         self.assertIn('prep cached' if ub.boot_id() else 'prep checked', out)
+
+    def test_a_unit_compiles_in_the_stable_copy(self):
+        (self.repo / 'reconstruction/synth/Synth.cpp').write_text('#include "Synth.h"\nauto f = [] { return 1; };\n')
+        code, out = self.run_build()
+        self.assertEqual(code, 0, out)
+        copies = list((self.tmp / ub.STABLE_COPIES).iterdir())
+        self.assertEqual(len(copies), 1)
+        opened = (self.work / 'includes.txt').read_text()
+        self.assertIn(copies[0].name, opened)
+        self.assertNotIn(str(self.repo), opened)
+        # The closure check still applies there: a file the compile was not meant to open is not in the copy.
+        (self.repo / 'reconstruction/synth/Other.h').write_text('#pragma once\n')
+        code, out = self.run_build('extra')
+        self.assertEqual(code, 4, out)
 
     def test_compiler_opening_a_file_outside_the_closure_fails(self):
         (self.repo / 'reconstruction/synth/Other.h').write_text('#pragma once\n')

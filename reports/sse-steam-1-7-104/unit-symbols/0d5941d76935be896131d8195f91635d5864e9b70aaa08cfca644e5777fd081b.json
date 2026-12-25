@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Return1b4d10@StorageFreeReturnLeaves@@QEAAPEAXXZ": {
+      "rva": 1789200,
+      "size": 4
+    },
+    "?Return142bc0@StorageFreeReturnLeaves@@QEAAPEAXXZ": {
+      "rva": 1321920,
+      "size": 4
+    },
+    "?Return1433f0@StorageFreeReturnLeaves@@QEAAPEAXXZ": {
+      "rva": 1324016,
+      "size": 4
+    },
+    "?Returnd333e0@StorageFreeReturnLeaves@@QEAAIXZ": {
+      "rva": 13841376,
+      "size": 3
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Return1b4d10@StorageFreeReturnLeaves@@QEAAPEAXXZ",
+        "rva": "0x1b4d10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Return142bc0@StorageFreeReturnLeaves@@QEAAPEAXXZ",
+        "rva": "0x142bc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Return1433f0@StorageFreeReturnLeaves@@QEAAPEAXXZ",
+        "rva": "0x1433f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Returnd333e0@StorageFreeReturnLeaves@@QEAAIXZ",
+        "rva": "0xd333e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

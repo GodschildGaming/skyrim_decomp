@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5edc00",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "delete helper with an optional clean-up function, with a required one, and without one"
+      ],
+      "still_differs": "the code agrees; the exception frame without a state only appears when an unused clean-up function is passed",
+      "suspected_cause": "a call that can throw and that was optimised away in the inlined list template",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

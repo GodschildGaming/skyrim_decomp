@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ca1bbf9c83b7184ed131a39879f41ad9bd56596d71b5d6df89ab3ed398e61411.json",
+  "versions": [
+    {
+      "sha256": "ca1bbf9c83b7184ed131a39879f41ad9bd56596d71b5d6df89ab3ed398e61411",
+      "base": null,
+      "added": [
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "?DestroyStorageOwner_13c7e0@@YAPEAUStorageOwner_13c7e0@@PEAU1@@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

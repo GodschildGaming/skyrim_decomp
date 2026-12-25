@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6031a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "shared split over a scratch-heap array with a descending float order",
+        "both exchanges with std swap",
+        "order object passed by value",
+        "order written as one conditional expression",
+        "diagnostic: exchange starting from the high element",
+        "fast float recipe",
+        "scratch-heap block read through an accessor"
+      ],
+      "still_differs": "the two exchanges of elements use other registers",
+      "suspected_cause": "how the elements are exchanged",
+      "best_similarity": 86.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/6031a0/1"
+      }
+    }
+  ]
+}

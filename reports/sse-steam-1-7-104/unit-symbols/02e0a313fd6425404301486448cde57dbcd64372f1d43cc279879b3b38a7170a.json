@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionf6fb60@@YAIXZ": {
+      "rva": 16186208,
+      "size": 197
+    },
+    "?g_initialized_f6fb60@@3EA": {
+      "rva": 53603636,
+      "size": null
+    },
+    "?Handler00_f6fb60@@YAXXZ": {
+      "rva": 16186544,
+      "size": null
+    },
+    "?g_slot00_f6fb60@@3P6AXXZEA": {
+      "rva": 53599792,
+      "size": null
+    },
+    "?Handler01_f6fb60@@YAXXZ": {
+      "rva": 16186624,
+      "size": null
+    },
+    "?g_slot01_f6fb60@@3P6AXXZEA": {
+      "rva": 53602672,
+      "size": null
+    },
+    "?Handler02_f6fb60@@YAXXZ": {
+      "rva": 16188464,
+      "size": null
+    },
+    "?g_slot02_f6fb60@@3P6AXXZEA": {
+      "rva": 53601520,
+      "size": null
+    },
+    "?Handler03_f6fb60@@YAXXZ": {
+      "rva": 16188480,
+      "size": null
+    },
+    "?g_slot03_f6fb60@@3P6AXXZEA": {
+      "rva": 53601808,
+      "size": null
+    },
+    "?Handler04_f6fb60@@YAXXZ": {
+      "rva": 16188496,
+      "size": null
+    },
+    "?g_slot04_f6fb60@@3P6AXXZEA": {
+      "rva": 53602096,
+      "size": null
+    },
+    "?Handler05_f6fb60@@YAXXZ": {
+      "rva": 16188448,
+      "size": null
+    },
+    "?g_slot05_f6fb60@@3P6AXXZEA": {
+      "rva": 53600080,
+      "size": null
+    },
+    "?Handler06_f6fb60@@YAXXZ": {
+      "rva": 16188528,
+      "size": null
+    },
+    "?g_slot06_f6fb60@@3P6AXXZEA": {
+      "rva": 53600368,
+      "size": null
+    },
+    "?Handler07_f6fb60@@YAXXZ": {
+      "rva": 16188576,
+      "size": null
+    },
+    "?g_slot07_f6fb60@@3P6AXXZEA": {
+      "rva": 53600656,
+      "size": null
+    },
+    "?Handler08_f6fb60@@YAXXZ": {
+      "rva": 16188624,
+      "size": null
+    },
+    "?g_slot08_f6fb60@@3P6AXXZEA": {
+      "rva": 53600944,
+      "size": null
+    },
+    "?Handler09_f6fb60@@YAXXZ": {
+      "rva": 16186704,
+      "size": null
+    },
+    "?g_slot09_f6fb60@@3P6AXXZEA": {
+      "rva": 53601232,
+      "size": null
+    },
+    "?Handler10_f6fb60@@YAXXZ": {
+      "rva": 16188512,
+      "size": null
+    },
+    "?g_slot10_f6fb60@@3P6AXXZEA": {
+      "rva": 53602960,
+      "size": null
+    },
+    "?g_flag_f6fb60@@3EA": {
+      "rva": 53603206,
+      "size": null
+    },
+    "?g_slot11_f6fb60@@3P6AXXZEA": {
+      "rva": 53602384,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionf6fb60@@YAIXZ",
+        "rva": "0xf6fb60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_initialized_f6fb60@@3EA",
+        "rva": "0x331ed34",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Handler00_f6fb60@@YAXXZ",
+        "rva": "0xf6fcb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_slot00_f6fb60@@3P6AXXZEA",
+        "rva": "0x331de30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Handler01_f6fb60@@YAXXZ",
+        "rva": "0xf6fd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_slot01_f6fb60@@3P6AXXZEA",
+        "rva": "0x331e970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Handler02_f6fb60@@YAXXZ",
+        "rva": "0xf70430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_slot02_f6fb60@@3P6AXXZEA",
+        "rva": "0x331e4f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Handler03_f6fb60@@YAXXZ",
+        "rva": "0xf70440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_slot03_f6fb60@@3P6AXXZEA",
+        "rva": "0x331e610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Handler04_f6fb60@@YAXXZ",
+        "rva": "0xf70450",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_slot04_f6fb60@@3P6AXXZEA",
+        "rva": "0x331e730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Handler05_f6fb60@@YAXXZ",
+        "rva": "0xf70420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_slot05_f6fb60@@3P6AXXZEA",
+        "rva": "0x331df50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Handler06_f6fb60@@YAXXZ",
+        "rva": "0xf70470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_slot06_f6fb60@@3P6AXXZEA",
+        "rva": "0x331e070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Handler07_f6fb60@@YAXXZ",
+        "rva": "0xf704a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_slot07_f6fb60@@3P6AXXZEA",
+        "rva": "0x331e190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Handler08_f6fb60@@YAXXZ",
+        "rva": "0xf704d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_slot08_f6fb60@@3P6AXXZEA",
+        "rva": "0x331e2b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Handler09_f6fb60@@YAXXZ",
+        "rva": "0xf6fd50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_slot09_f6fb60@@3P6AXXZEA",
+        "rva": "0x331e3d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Handler10_f6fb60@@YAXXZ",
+        "rva": "0xf70460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_slot10_f6fb60@@3P6AXXZEA",
+        "rva": "0x331ea90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flag_f6fb60@@3EA",
+        "rva": "0x331eb86",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_slot11_f6fb60@@3P6AXXZEA",
+        "rva": "0x331e850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

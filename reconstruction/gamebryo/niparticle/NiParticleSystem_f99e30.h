@@ -1,243 +1,77 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
-// Code origin: original reconstruction from the pinned image listing and CrashLogger PDB layout.
-// SPDX-License-Identifier: CC0-1.0
-// NiObject, NiObjectNET, NiAVObject, BSGeometry, NiParticles, NiParticlesData, NiPSysData, NiPSysModifier, NiTimeController, NiParticleSystem, NiParticleSystem::PerformSystemReset, NiRTTI, NiPoint3, NiBound, BSGeometry::modelBound, NiParticles::particleData, NiParticleSystem::modifierList, NiParticleSystem::lastUpdate, NiPSysData::addedParticleCount, NiPSysData::addedParticlesBase: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_niPointZero, NiPointer, NiTListItem, NiTPointerList, NiPSysCtlr, g_psysCtlrRTTI, CastPSysCtlr, NiPSysData::ClearAllParticles, NiPSysModifier::HandleReset, NiPSysCtlr::Reset: GUESS(low)
+// Source exposure: mixed (community declarations; Fallout 4 sibling; target listing).
+// Code origin: original reconstruction of the layouts and helpers; virtual declarations from the community headers and the cited sibling file.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSGeometry, NiParticles, NiPSysData, NiPSysModifier, NiParticleSystem, NiParticleSystem::PerformSystemReset, NiBound, BSGeometry::modelBound, NiParticles::particleData, NiParticleSystem::modifierList, NiParticleSystem::lastUpdate, NiParticleSystem::resetSystem, NiParticleSystem::dynamicBounds, NiParticleSystem::isWorldspace, NiPSysData::addedParticleCount, NiPSysData::addedParticlesBase: CRASHLOGGER_PDB(59818@2026.10.24)
+// g_niPointZero, g_psysCtlrRTTI, CastPSysCtlr, NiPSysData::ClearAllParticles, NiPSysModifierCtlr::Reset: GUESS(low)
+// NiTListItem, NiTPointerList, NiPSysModifier::Update, NiPSysModifier::Initialize, NiInterpolator, NiBlendInterpolator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c50000_8_o2_mnipoint3copy.cpp:8
+// NiPSysModifierCtlr, GetInterpolatorCount, GetInterpolatorID, GetInterpolatorIndex, GetInterpolatorIndexFx, GetInterpolator, SetInterpolator, ResetTimeExtrema, GetCtlrID, CreatePoseInterpolator, SynchronizePoseInterpolator, CreateBlendInterpolator, GuaranteeTimeRange, InterpolatorIsCorrectType, TargetIsRequired: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// The cited sibling file attributes its bound setter and runtime-type cast to an SDK; neither was taken. The setter here and the cast in the source file were reconstructed independently.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427d0000_2_o2.cpp:451 resembles NiBound::SetCenterAndRadius (not opened; existing independently reconstructed helper).
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326 resembles NiTPointerList::GetNext (not opened; existing independently reconstructed helper).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ca0000_b_o2.cpp:136 resembles NiTPointerList::GetNext (not opened; existing independently reconstructed helper).
+// NiPSysModifier::HandleReset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cfloat>
 #include <cstddef>
 #include <cstdint>
+#include "gamebryo/nimain/NiAVObject_ee05a0.h"
 
-struct NiRTTI
-{
-    const char*   name;     // 00
-    const NiRTTI* baseRTTI; // 08
-};
-static_assert(sizeof(NiRTTI) == 0x10, "NiRTTI size");
-static_assert(offsetof(NiRTTI, baseRTTI) == 0x08, "NiRTTI::baseRTTI offset");
-
-struct NiPoint3
-{
-    float x; // 00
-    float y; // 04
-    float z; // 08
-};
-static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
-
-extern const NiPoint3 g_niPointZero; // external global at 0x331c458
-
+extern const NiPoint3 g_niPointZero;
 struct NiBound
 {
-    NiPoint3 center; // 00
-    float    radius; // 0C
-
-    void SetCenterAndRadius(const NiPoint3& a_center, float a_radius)
+    NiPoint3 center;
+    float radius;
+    // Replaces the sphere with the given centre and radius.
+    void SetCenterAndRadius(const NiPoint3& point, float value)
     {
-        center.x = a_center.x;
-        center.y = a_center.y;
-        center.z = a_center.z;
-        radius = a_radius;
+        center.x = point.x;
+        center.y = point.y;
+        center.z = point.z;
+        radius = value;
     }
 };
 static_assert(sizeof(NiBound) == 0x10, "NiBound size");
 static_assert(offsetof(NiBound, radius) == 0x0C, "NiBound::radius offset");
-
-template <typename T>
-class NiPointer
-{
-public:
-    T* get() const { return ptr; }
-    T* operator->() const { return ptr; }
-
-    T* ptr; // 00
-};
-static_assert(sizeof(NiPointer<void>) == 0x08, "NiPointer size");
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void          VFunc01();
-    virtual const NiRTTI* GetRTTI() const; // 02 (+0x10)
-
-    bool IsKindOf(const NiRTTI* a_rtti) const
-    {
-        for (const NiRTTI* iter = GetRTTI(); iter != nullptr; iter = iter->baseRTTI) {
-            if (iter == a_rtti) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    std::uint32_t refCount; // 08
-};
-static_assert(sizeof(NiObject) == 0x10, "NiObject size");
-
 class NiPSysData : public NiObject
 {
 public:
-    virtual void VFunc03();
-    virtual void VFunc04();
-    virtual void VFunc05();
-    virtual void VFunc06();
-    virtual void VFunc07();
-    virtual void VFunc08();
-    virtual void VFunc09();
-    virtual void VFunc0A();
-    virtual void VFunc0B();
-    virtual void VFunc0C();
-    virtual void VFunc0D();
-    virtual void VFunc0E();
-    virtual void VFunc0F();
-    virtual void VFunc10();
-    virtual void VFunc11();
-    virtual void VFunc12();
-    virtual void VFunc13();
-    virtual void VFunc14();
-    virtual void VFunc15();
-    virtual void VFunc16();
-    virtual void VFunc17();
-    virtual void VFunc18();
-    virtual void VFunc19();
-    virtual void VFunc1A();
-    virtual void VFunc1B();
-    virtual void VFunc1C();
-    virtual void VFunc1D();
-    virtual void VFunc1E();
-    virtual void VFunc1F();
-    virtual void VFunc20();
-    virtual void VFunc21();
-    virtual void VFunc22();
-    virtual void VFunc23();
-    virtual void VFunc24();
-    virtual void ClearAllParticles(std::uint16_t a_count); // 25 (+0x128)
-
-    std::uint8_t  unk10[0x90];        // 10
-    std::uint16_t addedParticleCount; // A0
-    std::uint16_t addedParticlesBase; // A2
-    std::uint32_t unkA4;              // A4
+    virtual void ClearAllParticles(std::uint16_t count);
+    unsigned char unk10[0x90];
+    std::uint16_t addedParticleCount;
+    std::uint16_t addedParticlesBase;
+    std::uint32_t unkA4;
 };
 static_assert(sizeof(NiPSysData) == 0xA8, "NiPSysData size");
 static_assert(offsetof(NiPSysData, addedParticleCount) == 0xA0, "NiPSysData::addedParticleCount offset");
 static_assert(offsetof(NiPSysData, addedParticlesBase) == 0xA2, "NiPSysData::addedParticlesBase offset");
-
 class NiPSysModifier : public NiObject
 {
 public:
-    virtual void VFunc03();
-    virtual void VFunc04();
-    virtual void VFunc05();
-    virtual void VFunc06();
-    virtual void VFunc07();
-    virtual void VFunc08();
-    virtual void VFunc09();
-    virtual void VFunc0A();
-    virtual void VFunc0B();
-    virtual void VFunc0C();
-    virtual void VFunc0D();
-    virtual void VFunc0E();
-    virtual void VFunc0F();
-    virtual void VFunc10();
-    virtual void VFunc11();
-    virtual void VFunc12();
-    virtual void VFunc13();
-    virtual void VFunc14();
-    virtual void VFunc15();
-    virtual void VFunc16();
-    virtual void VFunc17();
-    virtual void VFunc18();
-    virtual void VFunc19();
-    virtual void VFunc1A();
-    virtual void VFunc1B();
-    virtual void VFunc1C();
-    virtual void VFunc1D();
-    virtual void VFunc1E();
-    virtual void VFunc1F();
-    virtual void VFunc20();
-    virtual void VFunc21();
-    virtual void VFunc22();
-    virtual void VFunc23();
-    virtual void VFunc24();
-    virtual void VFunc25();
-    virtual void VFunc26();
-    virtual void HandleReset(); // 27 (+0x138)
+    virtual void Update();
+    virtual void Initialize();
+    virtual void HandleReset();
 };
-
-class NiTimeController : public NiObject
+class NiPSysModifierCtlr : public NiTimeController
 {
 public:
-    std::uint8_t      unk10[0x30]; // 10
-    NiTimeController* next;        // 40
+    virtual unsigned short GetInterpolatorCount() const;
+    virtual const char* GetInterpolatorID(unsigned short index) const;
+    virtual unsigned short GetInterpolatorIndex(const char* id) const;
+    virtual unsigned short GetInterpolatorIndexFx(const BSFixedString& id) const;
+    virtual class NiInterpolator* GetInterpolator(unsigned short index) const;
+    virtual void SetInterpolator(NiInterpolator* interpolator, unsigned short index);
+    virtual void ResetTimeExtrema();
+    virtual const char* GetCtlrID() const;
+    virtual NiInterpolator* CreatePoseInterpolator(unsigned short index);
+    virtual void SynchronizePoseInterpolator(NiInterpolator* interpolator, unsigned short index);
+    virtual class NiBlendInterpolator* CreateBlendInterpolator(unsigned short index, bool managed, bool accumulate, float threshold, unsigned char count);
+    virtual void GuaranteeTimeRange(float start, float end);
+    virtual bool InterpolatorIsCorrectType(NiInterpolator* interpolator, unsigned short index) const;
+    virtual bool TargetIsRequired(NiObjectNET* object) const;
+    virtual void Reset();
 };
-static_assert(sizeof(NiTimeController) == 0x48, "NiTimeController size");
-static_assert(offsetof(NiTimeController, next) == 0x40, "NiTimeController::next offset");
-
-class NiPSysCtlr : public NiTimeController
-{
-public:
-    virtual void VFunc03();
-    virtual void VFunc04();
-    virtual void VFunc05();
-    virtual void VFunc06();
-    virtual void VFunc07();
-    virtual void VFunc08();
-    virtual void VFunc09();
-    virtual void VFunc0A();
-    virtual void VFunc0B();
-    virtual void VFunc0C();
-    virtual void VFunc0D();
-    virtual void VFunc0E();
-    virtual void VFunc0F();
-    virtual void VFunc10();
-    virtual void VFunc11();
-    virtual void VFunc12();
-    virtual void VFunc13();
-    virtual void VFunc14();
-    virtual void VFunc15();
-    virtual void VFunc16();
-    virtual void VFunc17();
-    virtual void VFunc18();
-    virtual void VFunc19();
-    virtual void VFunc1A();
-    virtual void VFunc1B();
-    virtual void VFunc1C();
-    virtual void VFunc1D();
-    virtual void VFunc1E();
-    virtual void VFunc1F();
-    virtual void VFunc20();
-    virtual void VFunc21();
-    virtual void VFunc22();
-    virtual void VFunc23();
-    virtual void VFunc24();
-    virtual void VFunc25();
-    virtual void VFunc26();
-    virtual void VFunc27();
-    virtual void VFunc28();
-    virtual void VFunc29();
-    virtual void VFunc2A();
-    virtual void VFunc2B();
-    virtual void VFunc2C();
-    virtual void VFunc2D();
-    virtual void VFunc2E();
-    virtual void VFunc2F();
-    virtual void VFunc30();
-    virtual void VFunc31();
-    virtual void VFunc32();
-    virtual void VFunc33();
-    virtual void VFunc34();
-    virtual void VFunc35();
-    virtual void VFunc36();
-    virtual void VFunc37();
-    virtual void VFunc38();
-    virtual void VFunc39();
-    virtual void VFunc3A();
-    virtual void VFunc3B();
-    virtual void VFunc3C();
-    virtual void Reset(); // 3D (+0x1E8)
-};
-
 extern const NiRTTI g_psysCtlrRTTI; // external global at 0x331f1b0
 
 template <typename T>
@@ -255,6 +89,7 @@ struct NiTPointerList
     NiTListItem<T>* tail;  // 08
     std::uint64_t   count; // 10
 
+    // Returns the element at the position and advances the position.
     const T& GetNext(NiTListItem<T>*& a_pos) const
     {
         const T& element = a_pos->element;
@@ -263,23 +98,6 @@ struct NiTPointerList
     }
 };
 static_assert(sizeof(NiTPointerList<NiPointer<NiPSysModifier>>) == 0x18, "NiTPointerList size");
-
-class NiObjectNET : public NiObject
-{
-public:
-    const char*       name;        // 10
-    NiTimeController* controllers; // 18
-    std::uint8_t      unk20[0x10]; // 20
-};
-static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
-static_assert(offsetof(NiObjectNET, controllers) == 0x18, "NiObjectNET::controllers offset");
-
-class NiAVObject : public NiObjectNET
-{
-public:
-    std::uint8_t unk30[0xE0]; // 30
-};
-static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
 class BSGeometry : public NiAVObject
 {

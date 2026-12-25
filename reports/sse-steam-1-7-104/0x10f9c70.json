@@ -1,0 +1,214 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "local-native": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "48de0d39a32c0f0e99c318eaf83323875410d3008b8f43752a958f22834d6070",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/ConvexHullImpl10f9c70_10f9c70.cpp",
+          "reconstruction/bshavok/ConvexHullImpl10f9c70_10f9c70.h",
+          "reconstruction/bshavok/hkArray.h",
+          "reconstruction/bshavok/hkHeapArray_b96a60.h",
+          "reconstruction/bshavok/hkReferencedObject.h",
+          "reconstruction/bshavok/hkReferencedObjectInlineView.h",
+          "reconstruction/bshavok/hkgpAbstractMesh_10f9d70.h",
+          "reconstruction/unmapped/support/Global20bce08.h",
+          "reconstruction/unmapped/support/Obj10f0fb0.h",
+          "reconstruction/unmapped/support/Obj10f9b40.h",
+          "reconstruction/unmapped/support/Obj10f9bb0.h",
+          "reconstruction/unmapped/support/Owner10f9c20_10f9c20.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "32f38a3b219ab616219009e4e2f9525e4d08b572",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "local-native",
+      "loader": "native",
+      "machine": "operator-workstation",
+      "os": "windows"
+    },
+    "head_sha": "29d04581cb5a4e54e9ba879f5b69b7b1ebb88c5c",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "1dcce2c7594374765e0c03e25b1cb7a3540cffbccd7e509982aa66f6ed6240fd",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "566b38f1d5c037bc3f15e1e504728c288c77a31747988289eca2cd734b5bb003",
+    "os": "windows",
+    "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51828918401,
+    "rva": "0x10f9c70",
+    "schema": 2,
+    "source_sha256": "3a59b04854aa154aa125363bc99990e34c6edad30ba38d1d4ab9513697715d2c",
+    "status": "pass",
+    "symbols": [
+      "??1ConvexHullImpl10f9c70@@QEAA@XZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "1dcce2c7594374765e0c03e25b1cb7a3540cffbccd7e509982aa66f6ed6240fd",
+      "normalized_sha256": "566b38f1d5c037bc3f15e1e504728c288c77a31747988289eca2cd734b5bb003",
+      "rva": 17800304,
+      "size": 256
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/ConvexHullImpl10f9c70_10f9c70.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x10f9c70",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+    "sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "local-native",
+      "compiled_on": "local-native",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "2874efeb94dec05f14135415c2def392ba64d2b73388bc1a40fe429fd7ace238",
+          "code_sections": 1,
+          "object_sha256": "48de0d39a32c0f0e99c318eaf83323875410d3008b8f43752a958f22834d6070"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 52,
+          "code_bytes_exact": 204,
+          "code_bytes_total": 256,
+          "eh": {
+            "bytes": 12,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 13
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 12,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 17800304,
+          "size": 256,
+          "symbol": "??1ConvexHullImpl10f9c70@@QEAA@XZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "6eb5a82907d122084c992c75c3f5700da764aebee8fa5371fb816a9bff770902",
+          "compiler_version": "19.00.23918 for x64 (toolset dir 14.00.23918, VS 2015 Update 2 packages of Microsoft's vs2015.2.com_enu image)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/ConvexHullImpl10f9c70_10f9c70.cpp",
+          "source_revision": "3a59b04854aa154aa125363bc99990e34c6edad30ba38d1d4ab9513697715d2c"
+        },
+        "symbol_map_sha256": "2f768d63928864f8a5cf18533cd49e34d11f67160e6f3711c99e86d3d73d5193",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x10f9c70"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/ConvexHullImpl10f9c70_10f9c70.cpp",
+    "digest": "3a59b04854aa154aa125363bc99990e34c6edad30ba38d1d4ab9513697715d2c",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/ConvexHullImpl10f9c70_10f9c70.cpp",
+      "reconstruction/bshavok/ConvexHullImpl10f9c70_10f9c70.h",
+      "reconstruction/bshavok/hkArray.h",
+      "reconstruction/bshavok/hkHeapArray_b96a60.h",
+      "reconstruction/bshavok/hkReferencedObject.h",
+      "reconstruction/bshavok/hkReferencedObjectInlineView.h",
+      "reconstruction/bshavok/hkgpAbstractMesh_10f9d70.h",
+      "reconstruction/unmapped/support/Global20bce08.h",
+      "reconstruction/unmapped/support/Obj10f0fb0.h",
+      "reconstruction/unmapped/support/Obj10f9b40.h",
+      "reconstruction/unmapped/support/Obj10f9bb0.h",
+      "reconstruction/unmapped/support/Owner10f9c20_10f9c20.h"
+    ]
+  },
+  "submitter": "computergiraffics",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/2f768d63928864f8a5cf18533cd49e34d11f67160e6f3711c99e86d3d73d5193.json",
+    "sha256": "2f768d63928864f8a5cf18533cd49e34d11f67160e6f3711c99e86d3d73d5193"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned/19.00.23918.sha256",
+    "sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84"
+  }
+}

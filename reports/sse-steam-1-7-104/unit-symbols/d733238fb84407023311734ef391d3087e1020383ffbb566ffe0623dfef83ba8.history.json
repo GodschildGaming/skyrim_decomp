@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d733238fb84407023311734ef391d3087e1020383ffbb566ffe0623dfef83ba8.json",
+  "versions": [
+    {
+      "sha256": "d733238fb84407023311734ef391d3087e1020383ffbb566ffe0623dfef83ba8",
+      "base": null,
+      "added": [
+        "?Partition8221d0@@YAIAEAV?$IndexedScrapArray@U?$BSTTuple@MVBGSWorldLocation@@@@@@AEBU?$FirstObjectSortingFunctor@MVBGSWorldLocation@@@TupleUtils@@II@Z",
+        "?Functionce0f40@Unlockce0f40@@SAXPEAX00I@Z"
+      ]
+    }
+  ]
+}

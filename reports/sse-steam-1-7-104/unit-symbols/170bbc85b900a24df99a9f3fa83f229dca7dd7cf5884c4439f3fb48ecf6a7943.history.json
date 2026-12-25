@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/170bbc85b900a24df99a9f3fa83f229dca7dd7cf5884c4439f3fb48ecf6a7943.json",
+  "versions": [
+    {
+      "sha256": "170bbc85b900a24df99a9f3fa83f229dca7dd7cf5884c4439f3fb48ecf6a7943",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__real@3a83126f",
+        "__real@3f800000",
+        "?Exponentialf0a820@@YA?AUQuaternionf0a820@@AEBU1@@Z",
+        "__libm_sse2_sincosf_",
+        "??0Quaternionf0a820@@QEAA@MMMM@Z"
+      ]
+    }
+  ]
+}

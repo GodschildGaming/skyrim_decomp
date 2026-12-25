@@ -120,12 +120,19 @@ jobs:
         id: u2
         shell: pwsh
         run: python tools/verifier/vs2015_u2.py install --accept-license --root "$env:RUNNER_TEMP/msvc-v140u2" --sdk-from "$env:RUNNER_TEMP/msvc-v141" --work "$env:RUNNER_TEMP/u2-work"
+      # The same for Update 1 (code of recorded libraries; docs/authorizations.md).
+      - name: Install the VS2015 Update 1 compiler when a recipe names it
+        if: steps.prepare.outputs.mode == 'check' && contains(steps.prepare.outputs.toolsets, '19.00.23506')
+        id: u1
+        shell: pwsh
+        run: python tools/verifier/vs2015_u2.py install --accept-license --toolset 19.00.23506 --root "$env:RUNNER_TEMP/msvc-v140u1" --sdk-from "$env:RUNNER_TEMP/msvc-v141" --work "$env:RUNNER_TEMP/u1-work"
       - name: Compile at base and head; block only on regressions
         if: steps.prepare.outputs.mode == 'check'
         shell: pwsh
         env:
           MSVC_BIN: ${{ steps.setup.outputs.bin }}
           U2_BIN: ${{ steps.u2.outputs.bin }}
+          U1_BIN: ${{ steps.u1.outputs.bin }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
@@ -133,6 +140,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $extra = @()
           if ($env:U2_BIN) { $extra += @('--toolchain', "19.00.23918=$env:U2_BIN") }
+          if ($env:U1_BIN) { $extra += @('--toolchain', "19.00.23506=$env:U1_BIN") }
           python tools/ci_target_hash_check.py regress --base "$env:BASE_SHA" --head "$env:PR_HEAD" --bin "$env:MSVC_BIN" @extra --work "$env:RUNNER_TEMP/target-hash" --out "$env:RUNNER_TEMP/target-result.json" --map-out "$env:RUNNER_TEMP/hash-result.json"
       # Statuses and fixed reason codes only: no compiler diagnostics, objects or game bytes.
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9de6f1fd47de85ccb9df8cb80bb942edc70722a2fa8fc2bf006e9f1a759d269d.json",
+  "versions": [
+    {
+      "sha256": "9de6f1fd47de85ccb9df8cb80bb942edc70722a2fa8fc2bf006e9f1a759d269d",
+      "base": null,
+      "added": [
+        "?EndRemapping@RemapHandler9a8d00@@QEAAXXZ",
+        "?g_global31dfd78@@3PEAVMenuControls9a8d00@@EA",
+        "?g_playerControls31a5698@@3PEAVPlayerControls9a8d00@@EA",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?g_inputDeviceManager3204b30@@3PEAVBSInputDeviceManager9a8d00@@EA",
+        "?RemoveEventSink@BSInputDeviceManager9a8d00@@QEAAXPEAVRemapHandler9a8d00@@@Z"
+      ]
+    }
+  ]
+}

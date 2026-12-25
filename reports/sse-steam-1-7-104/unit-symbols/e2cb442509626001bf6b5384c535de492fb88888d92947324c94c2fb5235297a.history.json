@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e2cb442509626001bf6b5384c535de492fb88888d92947324c94c2fb5235297a.json",
+  "versions": [
+    {
+      "sha256": "e2cb442509626001bf6b5384c535de492fb88888d92947324c94c2fb5235297a",
+      "base": null,
+      "added": [
+        "?SetInternalState@hkbEventsFromRangeModifier@@UEAAXAEBUhkbEventsFromRangeModifierInternalState@@@Z",
+        "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A"
+      ]
+    }
+  ]
+}

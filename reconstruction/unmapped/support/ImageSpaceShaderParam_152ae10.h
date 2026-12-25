@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // ImageSpaceShaderParam, ImageSpaceShaderParam::ImageSpaceShaderParam, ImageSpaceEffectParam, ImageSpaceShaderParam::SLIMode, ImageSpaceShaderParam::vertexConstantGroup, ImageSpaceShaderParam::vertexConstantGroupSize, ImageSpaceShaderParam::pixelConstantGroup, ImageSpaceShaderParam::pixelConstantGroupSize, ImageSpaceShaderParam::textures, ImageSpaceShaderParam::textureFilterModes: CRASHLOGGER_PDB(59818@2026.10.24)
-// ShaderTextureRef, ShaderTextureRef::ptr, ShaderArrayBase, ShaderArrayBase::data, ShaderArrayBase::capacity, ShaderArrayBase::firstFreeEntry, ShaderArrayBase::size, ShaderArrayBase::growthSize, ShaderTextureArray, ShaderFilterModeArray, ImageSpaceShaderParam::unk08, ImageSpaceShaderParam::unk10, ImageSpaceShaderParam::unk18, ImageSpaceShaderParam::unk20, ImageSpaceShaderParam::unk24, ImageSpaceShaderParam::unk28, ImageSpaceShaderParam::unk2C, ImageSpaceShaderParam::unk3C, ImageSpaceShaderParam::unk4C: GUESS(low)
+// ShaderTextureRef, ShaderTextureRef::ptr, ShaderArrayBase, ShaderArrayBase::data, ShaderArrayBase::capacity, ShaderArrayBase::firstFreeEntry, ShaderArrayBase::size, ShaderArrayBase::growthSize, ShaderTextureArray, ShaderFilterModeArray, ImageSpaceShaderParam::unk08, ImageSpaceShaderParam::unk10, ImageSpaceShaderParam::unk18, ImageSpaceShaderParam::unk20, ImageSpaceShaderParam::unk24, ImageSpaceShaderParam::unk28, ImageSpaceShaderParam::unk2C, ImageSpaceShaderParam::unk3C, ImageSpaceShaderParam::unk4C, ImageSpaceShaderParam::ResizeConstantGroup, ImageSpaceShaderParam::SetPixelConstant: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -83,6 +83,11 @@ class ImageSpaceShaderParam : public ImageSpaceEffectParam
 public:
     ImageSpaceShaderParam();
     ~ImageSpaceShaderParam() override;
+
+    // Allocates room for the given numbers of four-component constants.
+    void ResizeConstantGroup(std::int32_t a_vertexCount, std::int32_t a_pixelCount);  // callee at 0x150b630
+    // Stores one four-component pixel shader constant.
+    void SetPixelConstant(std::int32_t a_index, float a_x, float a_y, float a_z, float a_w);  // callee at 0x152b170
 
     std::uint32_t unk08;                     // 08
     bool SLIMode;                            // 0C

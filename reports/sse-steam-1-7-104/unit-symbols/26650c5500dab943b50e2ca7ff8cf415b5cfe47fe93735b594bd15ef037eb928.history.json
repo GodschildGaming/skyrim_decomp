@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/26650c5500dab943b50e2ca7ff8cf415b5cfe47fe93735b594bd15ef037eb928.json",
+  "versions": [
+    {
+      "sha256": "26650c5500dab943b50e2ca7ff8cf415b5cfe47fe93735b594bd15ef037eb928",
+      "base": null,
+      "added": [
+        "?Cleanup@hkpBvTreeAgent@@UEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

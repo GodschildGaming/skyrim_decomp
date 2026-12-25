@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:2753
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RefObject2204f0, RefPtr2204f0, SceneNode2204f0, SceneHolder2204f0, TargetSlot2204f0, TargetEntry2204f0, AnimTarget2204f0, DeleteThis, DecRefCount, Reset, GetObjectByName, RefreshTargets, refCount, object, root, refObj, ptr10, flag18, name, count, slots, entries, holder, rootName, rootNode, gDefaultFlag2204f0: GUESS(low)
+// SceneNode2204f0::Function26, Unk_27, Unk_28, GetScene, GetChildByName, SceneNode2204f0::unk08, SceneNode2204f0::name: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -87,6 +88,14 @@ public:
     virtual void Unk_23();
     virtual void Unk_24();
     virtual SceneNode2204f0* GetObjectByName(const char** name);
+    virtual void Function26(const char** name, SceneNode2204f0* object);
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual SceneNode2204f0* GetScene();
+    virtual SceneNode2204f0* GetChildByName(const char** name);
+
+    std::uint64_t unk08;  // 08
+    const char* name;     // 10
 };
 
 struct SceneHolder2204f0

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/76656e0d4c0b2ff1994ab71e4ba9276e7de54f7d4c06a2e5fa66408088b27e17.json",
+  "versions": [
+    {
+      "sha256": "76656e0d4c0b2ff1994ab71e4ba9276e7de54f7d4c06a2e5fa66408088b27e17",
+      "base": null,
+      "added": [
+        "__xmm@3f8000003f8000000000000000000000",
+        "??0UI_button2@@QEAA@XZ",
+        "??0UI_DialogElement@@QEAA@PEAXIAEBUDialogRect@@@Z",
+        "??_7UI_button2@@6B@"
+      ]
+    }
+  ]
+}

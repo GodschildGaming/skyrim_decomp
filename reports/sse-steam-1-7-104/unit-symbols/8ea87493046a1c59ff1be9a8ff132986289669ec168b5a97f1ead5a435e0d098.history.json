@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8ea87493046a1c59ff1be9a8ff132986289669ec168b5a97f1ead5a435e0d098.json",
+  "versions": [
+    {
+      "sha256": "8ea87493046a1c59ff1be9a8ff132986289669ec168b5a97f1ead5a435e0d098",
+      "base": null,
+      "added": [
+        "__real@3faaaaab",
+        "?PositionCraftingItem@@YAXXZ",
+        "?g_screenWidth@@3IA",
+        "?g_screenHeight@@3IA",
+        "?g_itemPosZWide20baa80@@3VSetting@@A",
+        "?g_itemPosXWide20baa50@@3VSetting@@A",
+        "?g_itemPosYWide20baa68@@3VSetting@@A",
+        "?g_itemScaleWide20baa98@@3VSetting@@A",
+        "?g_itemPosZ20baa20@@3VSetting@@A",
+        "?g_itemPosX20ba9f0@@3VSetting@@A",
+        "?g_itemPosY20baa08@@3VSetting@@A",
+        "?g_itemScale20baa38@@3VSetting@@A",
+        "?g_inventory3DManager@@3PEAVInventory3DManager@@EA",
+        "?SetModelTransform@Inventory3DManager@@QEAAXPEBUNiPoint3@@M@Z"
+      ]
+    }
+  ]
+}

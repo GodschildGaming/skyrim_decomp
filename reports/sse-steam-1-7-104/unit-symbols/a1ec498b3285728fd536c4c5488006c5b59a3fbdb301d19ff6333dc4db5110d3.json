@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Find_OBBvsOBBf22210@@YAHMPEAVNiAVObject@@0AEAURecord@NiCollisionGroup@@1AEA_N@Z": {
+      "rva": 15868432,
+      "size": 228
+    },
+    "?Find_OBBvsTRI@@YAHMPEAVNiAVObject@@0AEAURecord@NiCollisionGroup@@1AEA_N@Z": {
+      "rva": 15868672,
+      "size": 228
+    },
+    "?Find_OBBvsABV@@YAHMPEAVNiAVObject@@0AEAURecord@NiCollisionGroup@@1_NAEAUCollisionPair@@AEA_N@Z": {
+      "rva": 15868912,
+      "size": 258
+    },
+    "?CreateWorldVerticesf23900@@YAXPEAVNiCollisionData@@@Z": {
+      "rva": 15874304,
+      "size": null
+    },
+    "?UpdateWorldVerticesf23910@@YAXPEAVNiCollisionData@@@Z": {
+      "rva": 15874320,
+      "size": null
+    },
+    "?CreateOBB@@YAXPEAVNiCollisionData@@H@Z": {
+      "rva": 15876048,
+      "size": null
+    },
+    "?FindCollisions@NiCollisionData@@QEAAHMPEAV1@PEAVNiAVObject@@111IIPEA_N@Z": {
+      "rva": 15876304,
+      "size": null
+    },
+    "?TriToBndVolFindIntersect@@YAHMPEAVNiAVObject@@0_NAEAUCollisionPair@@AEA_N@Z": {
+      "rva": 15879984,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Find_OBBvsOBBf22210@@YAHMPEAVNiAVObject@@0AEAURecord@NiCollisionGroup@@1AEA_N@Z",
+        "rva": "0xf22210",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Find_OBBvsTRI@@YAHMPEAVNiAVObject@@0AEAURecord@NiCollisionGroup@@1AEA_N@Z",
+        "rva": "0xf22300",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Find_OBBvsABV@@YAHMPEAVNiAVObject@@0AEAURecord@NiCollisionGroup@@1_NAEAUCollisionPair@@AEA_N@Z",
+        "rva": "0xf223f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateWorldVerticesf23900@@YAXPEAVNiCollisionData@@@Z",
+        "rva": "0xf23900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateWorldVerticesf23910@@YAXPEAVNiCollisionData@@@Z",
+        "rva": "0xf23910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateOBB@@YAXPEAVNiCollisionData@@H@Z",
+        "rva": "0xf23fd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindCollisions@NiCollisionData@@QEAAHMPEAV1@PEAVNiAVObject@@111IIPEA_N@Z",
+        "rva": "0xf240d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TriToBndVolFindIntersect@@YAHMPEAVNiAVObject@@0_NAEAUCollisionPair@@AEA_N@Z",
+        "rva": "0xf24f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

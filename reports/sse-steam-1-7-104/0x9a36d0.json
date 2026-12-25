@@ -1,0 +1,202 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "local-native": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "3f5ddf940bc5711f2568404805428776967869c802b5b4f4840d47c5e43a11c0",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSTArray.h",
+          "reconstruction/bscore/Unlockce0980.h",
+          "reconstruction/skyrim/interface/FavoriteSpellHandler_9a4a00.cpp",
+          "reconstruction/skyrim/interface/FavoriteSpellHandler_9a4a00.h",
+          "reconstruction/skyrim/magic/ActiveEffect_5bb750.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "ab28800d726d4dd75e0a48443f920b40a9d62f7a",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "local-native",
+      "loader": "native",
+      "machine": "operator-workstation",
+      "os": "windows"
+    },
+    "head_sha": "2ba5bbc20f5f08a904d43488c8180ed2229414ed",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "41e0ec761767bad2fab826282787a10eae85fed3d50e67c80e546e0cde555415",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "7d924f9d9b98b7248e7d6d7b353910b8d8dde63d069a24a852882e04dd82b566",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51475921098,
+    "rva": "0x9a36d0",
+    "schema": 2,
+    "source_sha256": "5e310173e912e1fb19865f5f75bad9bc3bb224b8153a09e51c77bbdc54c2991d",
+    "status": "pass",
+    "symbols": [
+      "?ProcessEvent@FavoriteSpellHandler@@UEAA?AW4BSEventNotifyControl@@PEBUEvent@SpellAttack@@PEAV?$BSTEventSource@UEvent@SpellAttack@@@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "41e0ec761767bad2fab826282787a10eae85fed3d50e67c80e546e0cde555415",
+      "normalized_sha256": "7d924f9d9b98b7248e7d6d7b353910b8d8dde63d069a24a852882e04dd82b566",
+      "rva": 10106576,
+      "size": 147
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/interface/FavoriteSpellHandler_9a4a00.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6 and qwen4",
+  "function_id": "sse-steam-1-7-104-0x9a36d0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "local-native",
+      "compiled_on": "local-native",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "4631808d7a0f9991c3d55e0272660ca6db2c3e60764b41d3fab20eb4516cde3b",
+          "code_sections": 1,
+          "object_sha256": "3f5ddf940bc5711f2568404805428776967869c802b5b4f4840d47c5e43a11c0"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 8,
+          "code_bytes_exact": 139,
+          "code_bytes_total": 147,
+          "eh": {
+            "bytes": 48,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 6,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 2
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 24,
+          "unwind_chained_entries": 2,
+          "unwind_entries": 3
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 10106576,
+          "size": 147,
+          "symbol": "?ProcessEvent@FavoriteSpellHandler@@UEAA?AW4BSEventNotifyControl@@PEBUEvent@SpellAttack@@PEAV?$BSTEventSource@UEvent@SpellAttack@@@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/interface/FavoriteSpellHandler_9a4a00.cpp",
+          "source_revision": "5e310173e912e1fb19865f5f75bad9bc3bb224b8153a09e51c77bbdc54c2991d"
+        },
+        "symbol_map_sha256": "37c5b844df7f05e041b054122d068e858270ea573a56771b462bfa91aace2907",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x9a36d0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/interface/FavoriteSpellHandler_9a4a00.cpp",
+    "digest": "5e310173e912e1fb19865f5f75bad9bc3bb224b8153a09e51c77bbdc54c2991d",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSTArray.h",
+      "reconstruction/bscore/Unlockce0980.h",
+      "reconstruction/skyrim/interface/FavoriteSpellHandler_9a4a00.cpp",
+      "reconstruction/skyrim/interface/FavoriteSpellHandler_9a4a00.h",
+      "reconstruction/skyrim/magic/ActiveEffect_5bb750.h"
+    ]
+  },
+  "submitter": "camerongbell",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/37c5b844df7f05e041b054122d068e858270ea573a56771b462bfa91aace2907.json",
+    "sha256": "37c5b844df7f05e041b054122d068e858270ea573a56771b462bfa91aace2907"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

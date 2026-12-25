@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/40a114fff23d0b0a0aede3edda0fc24c0844cb6b3faa5016076e7dae6997d396.json",
+  "versions": [
+    {
+      "sha256": "40a114fff23d0b0a0aede3edda0fc24c0844cb6b3faa5016076e7dae6997d396",
+      "base": null,
+      "added": [
+        "__imp_LeaveCriticalSection",
+        "?Functiondeb070@Objdeb070@@QEAAXXZ"
+      ]
+    }
+  ]
+}

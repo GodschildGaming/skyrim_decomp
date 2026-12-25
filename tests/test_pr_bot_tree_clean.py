@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -55,6 +56,27 @@ class PrepareTreeTests(unittest.TestCase):
         with self.assertRaises(pr_bot.Stop) as caught:
             self.bot.prepare_tree(git(self.root, 'rev-parse', 'HEAD'))
         self.assertIn('other/y.md', str(caught.exception))
+
+    def test_an_edit_of_the_last_pr_never_reaches_the_next_when_a_git_command_dies(self):
+        for command in ('rev-parse', 'reset'):
+            with self.subTest(command=command):
+                self.bot.prepare_tree(self.first)
+                edited = self.bot.tree / 'a.txt'
+                edited.write_text('last PR')
+                run = self.bot.run
+
+                def dying(argv, *args, check=True, **kwargs):
+                    if argv[:2] != ['git', command]:
+                        return run(argv, *args, check=check, **kwargs)
+                    if check:
+                        raise pr_bot.Stop('git was killed')
+                    return subprocess.CompletedProcess(argv, -9, b'', b'')
+                with mock.patch.object(self.bot, 'run', dying):
+                    try:
+                        self.bot.prepare_tree(self.second)
+                    except pr_bot.Stop:
+                        continue  # nothing is compared in this tree until a later try has reset it
+                self.assertEqual(edited.read_text(), 'a')
 
 
 if __name__ == '__main__':

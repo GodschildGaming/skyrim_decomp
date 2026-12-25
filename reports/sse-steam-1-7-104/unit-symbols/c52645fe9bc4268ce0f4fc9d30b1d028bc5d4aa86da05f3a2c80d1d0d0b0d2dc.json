@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?LoadGame823820@CombatObjectList@@QEAAXPEAVBGSLoadGameBuffer@@@Z": {
+      "rva": 8534048,
+      "size": 290
+    },
+    "?LoadPackedSize@BGSLoadGameBuffer@@QEAAIXZ": {
+      "rva": 6520336,
+      "size": null
+    },
+    "?Resize@CombatObjectArray823820@@QEAAXI@Z": {
+      "rva": 8570992,
+      "size": null
+    },
+    "?LoadObject@BGSLoadGameBuffer@@QEAAPEAVCombatObject@@XZ": {
+      "rva": 8736912,
+      "size": null
+    },
+    "?RemoveRange@CombatObjectArray823820@@QEAAXII@Z": {
+      "rva": 8570128,
+      "size": null
+    },
+    "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z": {
+      "rva": 6520432,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?LoadGame823820@CombatObjectList@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "rva": "0x823820",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadPackedSize@BGSLoadGameBuffer@@QEAAIXZ",
+        "rva": "0x637e10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Resize@CombatObjectArray823820@@QEAAXI@Z",
+        "rva": "0x82c870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadObject@BGSLoadGameBuffer@@QEAAPEAVCombatObject@@XZ",
+        "rva": "0x855090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveRange@CombatObjectArray823820@@QEAAXII@Z",
+        "rva": "0x82c510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "rva": "0x637e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

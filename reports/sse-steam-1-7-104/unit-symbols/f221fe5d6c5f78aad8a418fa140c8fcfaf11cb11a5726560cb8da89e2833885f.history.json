@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f221fe5d6c5f78aad8a418fa140c8fcfaf11cb11a5726560cb8da89e2833885f.json",
+  "versions": [
+    {
+      "sha256": "f221fe5d6c5f78aad8a418fa140c8fcfaf11cb11a5726560cb8da89e2833885f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function12bfc80@@YA_JPEAUService_12bfc80@@UParamStr_12bfc80@@V?$function@$$A6AXXZ@std@@@Z",
+        "??0Converted_12bfc80@@QEAA@AEBUParamStr_12bfc80@@@Z",
+        "?Dispatch_12bfc80@@YA_JPEAUClient_12bfc80@@UConverted_12bfc80@@V?$function@$$A6AXXZ@std@@@Z",
+        "??1ParamStr_12bfc80@@QEAA@XZ",
+        "??1?$function@$$A6AXXZ@std@@QEAA@XZ",
+        "??1?$_Func_class@X$$V@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

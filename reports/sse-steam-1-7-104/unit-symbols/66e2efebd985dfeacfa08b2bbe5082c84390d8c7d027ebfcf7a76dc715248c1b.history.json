@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/66e2efebd985dfeacfa08b2bbe5082c84390d8c7d027ebfcf7a76dc715248c1b.json",
+  "versions": [
+    {
+      "sha256": "66e2efebd985dfeacfa08b2bbe5082c84390d8c7d027ebfcf7a76dc715248c1b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1CallbackHash@FxDelegate@@QEAA@XZ",
+        "?Release@GRefCountImpl@@QEAAXXZ",
+        "?g_globalHeap@@3PEAVGMemoryHeap@@EA"
+      ]
+    }
+  ]
+}

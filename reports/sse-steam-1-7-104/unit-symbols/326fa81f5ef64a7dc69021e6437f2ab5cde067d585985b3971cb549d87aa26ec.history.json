@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/326fa81f5ef64a7dc69021e6437f2ab5cde067d585985b3971cb549d87aa26ec.json",
+  "versions": [
+    {
+      "sha256": "326fa81f5ef64a7dc69021e6437f2ab5cde067d585985b3971cb549d87aa26ec",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3f733333",
+        "?AsyncSlot01@ProgressJob13a52b0@@UEAAMXZ",
+        "?AsyncSlot01@ProgressJob13aa580@@UEAAMXZ"
+      ]
+    }
+  ]
+}

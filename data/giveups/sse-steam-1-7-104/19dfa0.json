@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x19dfa0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "measured on this function",
+        "about 20 variants of the chain walk, the result flag and the early return"
+      ],
+      "still_differs": "calls, blocks and operations agree; two registers are saved in another place, the loop head is not aligned and the loop exit returns by itself",
+      "suspected_cause": "the result of the removal is held in a small object rather than in a plain flag",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

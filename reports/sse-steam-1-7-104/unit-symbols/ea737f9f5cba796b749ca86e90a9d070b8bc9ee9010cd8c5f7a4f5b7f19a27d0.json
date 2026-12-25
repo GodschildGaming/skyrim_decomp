@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@44800000": {
+      "rva": 25117248,
+      "size": null
+    },
+    "?Functione6e2e0@@YAPEAURect_e6e2e0@@PEAUObj_e6e2e0@@PEAU1@_N2@Z": {
+      "rva": 15131360,
+      "size": 211
+    },
+    "?ApplyTransform_e6e2e0@@YAPEAUPoint_e6e2e0@@PEAUTransform_e6e2e0@@PEAU1@PEBU1@@Z": {
+      "rva": 13647504,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@44800000",
+        "rva": "0x17f4240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functione6e2e0@@YAPEAURect_e6e2e0@@PEAUObj_e6e2e0@@PEAU1@_N2@Z",
+        "rva": "0xe6e2e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyTransform_e6e2e0@@YAPEAUPoint_e6e2e0@@PEAUTransform_e6e2e0@@PEAU1@PEBU1@@Z",
+        "rva": "0xd03e90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

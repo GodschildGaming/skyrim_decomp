@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4b3210",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "face normal declared before the loop, lane mask as an extern const, by value float normal packing",
+        "vertex description as a plain 64 bit value with static helpers, cross product by const reference",
+        "capacity test at the call site on the member, LOD blend as one result flag with a conditional",
+        "LOD blend with and chains, early return, switch, int return and split helpers (all folded)",
+        "named offsets or none, multiplier order, indexed reads with one index step of three",
+        "16 bit index locals, stores before or after the cross product, positions first or interleaved",
+        "arrays at function scope, a while loop, in place offset mutation",
+        "declaration orders, a 64 bit flag, no flag variable, an if assigned normals pointer",
+        "testing the pointer inside the loop (much worse), early return operand order",
+        "recipe sweep: default and fast floating point tie"
+      ],
+      "still_differs": "calls and branches agree; in the loop body ours keeps each index in its load register and offsets in a new one, the target reverses this; two spills swap",
+      "suspected_cause": "register colouring in the loop body, which gives the whole size gap, and spill slot order; permuter not run",
+      "best_similarity": 87.94,
+      "similarity_basis": "matched bytes of the best compare of the draft",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/4b3210.cpp"
+      }
+    }
+  ]
+}

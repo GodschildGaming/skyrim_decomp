@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Update@NiFloatsExtraDataPoint3Controller@@UEAAXAEBUNiUpdateData@@@Z": {
+      "rva": 16240848,
+      "size": 294
+    },
+    "?g_invalidTime@@3MB": {
+      "rva": 27603344,
+      "size": null
+    },
+    "?SetValue@NiFloatsExtraData@@QEAAXHM@Z": {
+      "rva": 15800400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Update@NiFloatsExtraDataPoint3Controller@@UEAAXAEBUNiUpdateData@@@Z",
+        "rva": "0xf7d0d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_invalidTime@@3MB",
+        "rva": "0x1a53190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetValue@NiFloatsExtraData@@QEAAXHM@Z",
+        "rva": "0xf11850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

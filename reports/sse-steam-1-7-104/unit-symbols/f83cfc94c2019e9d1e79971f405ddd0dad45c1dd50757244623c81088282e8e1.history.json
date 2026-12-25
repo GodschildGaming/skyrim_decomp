@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f83cfc94c2019e9d1e79971f405ddd0dad45c1dd50757244623c81088282e8e1.json",
+  "versions": [
+    {
+      "sha256": "f83cfc94c2019e9d1e79971f405ddd0dad45c1dd50757244623c81088282e8e1",
+      "base": null,
+      "added": [
+        "?Commit@BGSQueuedObjectInitialLoad_51b460@@UEAAXXZ",
+        "?Function509980@@YAXPEAVEntry509980@@@Z",
+        "?Function505710@@YAXPEAX@Z"
+      ]
+    }
+  ]
+}

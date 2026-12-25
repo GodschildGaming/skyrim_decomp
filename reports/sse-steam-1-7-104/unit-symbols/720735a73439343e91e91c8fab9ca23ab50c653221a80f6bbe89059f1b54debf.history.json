@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/720735a73439343e91e91c8fab9ca23ab50c653221a80f6bbe89059f1b54debf.json",
+  "versions": [
+    {
+      "sha256": "720735a73439343e91e91c8fab9ca23ab50c653221a80f6bbe89059f1b54debf",
+      "base": null,
+      "added": [
+        "?Functionb89320@@YAHPEBUSolverInput_b893d0@@@Z",
+        "?Functionb8a7d0@@YAHPEBUSolverInput_b893d0@@@Z",
+        "?Functionb893d0@@YAHPEBUSolverInput_b893d0@@PEAXHPEAUSolverWorkspace_b893d0@@@Z",
+        "?unk@Global20bce08@@2VHeapAllocator20bce08@@A"
+      ]
+    }
+  ]
+}

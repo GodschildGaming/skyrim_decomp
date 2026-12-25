@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@43340000": {
+      "rva": 28688196,
+      "size": null
+    },
+    "?FindClosestXYPointFunctor@@YA_NAEBVNiPoint3@@00AEAV1@AEAM2@Z": {
+      "rva": 18719360,
+      "size": 320
+    },
+    "?g_unitZ20ced68@@3VNiPoint3@@B": {
+      "rva": 34401640,
+      "size": null
+    },
+    "?ClosestPointBetweenSegments@BSNavmeshMath@@SAXAEBVNiPoint3@@000AEAMAEAV2@12@Z": {
+      "rva": 18856064,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@43340000",
+        "rva": "0x1b5bf44",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindClosestXYPointFunctor@@YA_NAEBVNiPoint3@@00AEAV1@AEAM2@Z",
+        "rva": "0x11da280",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unitZ20ced68@@3VNiPoint3@@B",
+        "rva": "0x20ced68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClosestPointBetweenSegments@BSNavmeshMath@@SAXAEBVNiPoint3@@000AEAMAEAV2@12@Z",
+        "rva": "0x11fb880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

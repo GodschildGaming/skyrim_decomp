@@ -99,7 +99,8 @@ def compile_batch(request, tree, bindirs, work):
         objects = []
         # The unit's recipe names its compiler by cl.exe hash; a host without it refuses the unit.
         toolset = toolsets.toolset_of_recipe(ROOT, unit['recipe'])
-        evidence.require(toolset in bindirs, 'no toolchain for the recipe compiler')
+        if toolset not in bindirs:
+            raise toolsets.ToolsetMissing(toolset)
         bindir = bindirs[toolset]
         tool = dict(status='ok', flavour='native', bin=str(bindir), root=str(bindir.parents[6]))
         for attempt in range(2):
@@ -197,7 +198,8 @@ def main():
         report['conclusion'] = 'success'
     except Exception as exc:
         # Never publish compiler diagnostics, candidate bytes or runner paths.
-        report.update(conclusion='failure', error=type(exc).__name__)
+        report.update(conclusion='failure',
+                      error=str(exc) if isinstance(exc, toolsets.ToolsetMissing) else type(exc).__name__)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(dict(conclusion=report['conclusion'], functions=len(report.get('functions', [])))))

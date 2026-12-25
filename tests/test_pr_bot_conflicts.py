@@ -251,6 +251,18 @@ class MergeMainTests(unittest.TestCase):
         self.assertIs(state.get('conflict_merge_error'), True)
         self.assertNotIn(pr_bot.FIX_DEADLINE_NOTICE, bot.said[-1][0])
 
+    def test_a_head_replaced_meanwhile_gets_no_conflict_notice(self):
+        head = self.pr_commit(header=['// Evidence: pr\n'])
+        bot = self.bot()
+        bot.merge_main_into_branch = mock.Mock(return_value=None)
+        bot.check_head = mock.Mock(side_effect=pr_bot.HeadMoved('moved'))
+        pr = dict(shared.PR, headRefOid=head, mergeable='CONFLICTING')
+        state = pr_bot.State(self.work / 'state', pr['number'], head)
+        with self.assertRaises(pr_bot.HeadMoved):
+            bot.conflicting(pr, state)
+        self.assertEqual(bot.said, [])
+        self.assertFalse(state.get('done'))
+
     def test_a_failure_of_the_merge_step_falls_back_to_the_sticky_comment(self):
         head = self.pr_commit(header=['// Evidence: pr\n'])
         bot = self.bot()

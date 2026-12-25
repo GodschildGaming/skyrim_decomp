@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function1cd1c0@TESFile@@QEAAXXZ": {
+      "rva": 1888704,
+      "size": 194
+    },
+    "?g_suppressCellCreation_tls_0x5d8@@3EA": {
+      "kind": "thread-local",
+      "tls_offset": 1496,
+      "size": null
+    },
+    "?g_seekFromEnd1a41408@@3HB": {
+      "rva": 27530248,
+      "size": null
+    },
+    "?g_seekOrigin@@3IB": {
+      "rva": 27530240,
+      "size": null
+    },
+    "?Function1cfe50@TESFile@@QEAA_NPEBXI@Z": {
+      "rva": 1900112,
+      "size": null
+    },
+    "?Function1ccc80@TESFile@@QEAAXXZ": {
+      "rva": 1887360,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function1cd1c0@TESFile@@QEAAXXZ",
+        "rva": "0x1cd1c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_suppressCellCreation_tls_0x5d8@@3EA",
+        "tls_offset": "0x5d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_seekFromEnd1a41408@@3HB",
+        "rva": "0x1a41408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_seekOrigin@@3IB",
+        "rva": "0x1a41400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1cfe50@TESFile@@QEAA_NPEBXI@Z",
+        "rva": "0x1cfe50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1ccc80@TESFile@@QEAAXXZ",
+        "rva": "0x1ccc80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

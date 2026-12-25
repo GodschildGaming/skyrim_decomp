@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2d11988a8d20fbc1c541af50e448515f35fe0cc26b688f4c69d351dc9d714486.json",
+  "versions": [
+    {
+      "sha256": "2d11988a8d20fbc1c541af50e448515f35fe0cc26b688f4c69d351dc9d714486",
+      "base": null,
+      "added": [
+        "?Function43b380@@YAPEAUChild_43b380@@PEAUContainer_43b380@@@Z",
+        "?g_targetRtti_43b380@@3URtti_43b380@@B"
+      ]
+    }
+  ]
+}

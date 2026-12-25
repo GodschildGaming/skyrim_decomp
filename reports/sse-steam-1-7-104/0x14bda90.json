@@ -1,0 +1,240 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "local-native": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "d482e53a98ffdebff948e9cc55d5744cc1699def3d1f3274d17e61f24568fd3c",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bsscript/BSTHashMap_14b0e40.h",
+          "reconstruction/bsscript/ErrorLogger_149a140.h",
+          "reconstruction/bsscript/LinkerProcessor_14de860.h",
+          "reconstruction/bsscript/ObjectTypeInfo_1492e00.h",
+          "reconstruction/bsscript/VirtualMachine_14b0e40.h",
+          "reconstruction/bsscript/VirtualMachine_14b2600.cpp",
+          "reconstruction/bsscript/VirtualMachine_14b2600.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "7df9f24a65a242b9aaec554a97d71379006bc65d",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "local-native",
+      "loader": "native",
+      "machine": "operator-workstation",
+      "os": "windows"
+    },
+    "head_sha": "01abbcc9bcc66d6d6664787d06f7a9f76a17bc8e",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "d64f4bbc342496f4d6e94c7a41ed3ec738dd212c80ec1a47c6e9da2447cf92a5",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "5b8a6ac962807b7b68d1b7c6515d2bddd8d927e4778db367731fd522a50497db",
+    "os": "windows",
+    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51820807288,
+    "rva": "0x14bda90",
+    "schema": 2,
+    "source_sha256": "43b706bee34079ebf95416d2ebebf7ad04442f52209e9940b977cce8125e3a8d",
+    "status": "pass",
+    "symbols": [
+      "?FindAttachedObject@VirtualMachine@Internal@BSScript@@QEBA_N_KPEBD_NAEAV?$BSTSmartPointer@VObject@BSScript@@@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "d64f4bbc342496f4d6e94c7a41ed3ec738dd212c80ec1a47c6e9da2447cf92a5",
+      "normalized_sha256": "5b8a6ac962807b7b68d1b7c6515d2bddd8d927e4778db367731fd522a50497db",
+      "rva": 21748368,
+      "size": 316
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bsscript/VirtualMachine_14b2600.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x14bda90",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
+    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "local-native",
+      "compiled_on": "local-native",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "4408cf2ec26d23b80c43707893c54c76f9badc9b72082238347a06c5d8e63fdf",
+          "code_sections": 5,
+          "object_sha256": "d482e53a98ffdebff948e9cc55d5744cc1699def3d1f3274d17e61f24568fd3c"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 52,
+          "code_bytes_exact": 264,
+          "code_bytes_total": 316,
+          "eh": {
+            "bytes": 144,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 16,
+            "ref_fields": 16,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 6,
+              "unwind_map_entry": 4
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 16,
+          "funclet_bytes_exact": 32,
+          "funclet_bytes_total": 48,
+          "funclet_end_evidence": {
+            "compared-code": 3,
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              24276145,
+              12
+            ],
+            [
+              24276157,
+              12
+            ],
+            [
+              24276169,
+              12
+            ],
+            [
+              24276181,
+              12
+            ]
+          ],
+          "funclet_sections": 4,
+          "relocations_by_type": {
+            "REL32": 17
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 16,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 21748368,
+          "size": 316,
+          "symbol": "?FindAttachedObject@VirtualMachine@Internal@BSScript@@QEBA_N_KPEBD_NAEAV?$BSTSmartPointer@VObject@BSScript@@@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bsscript/VirtualMachine_14b2600.cpp",
+          "source_revision": "43b706bee34079ebf95416d2ebebf7ad04442f52209e9940b977cce8125e3a8d"
+        },
+        "symbol_map_sha256": "bd813ea68c087ccff6cae94c6e7d536d2cc334a7d4fad5339d4256b5a224eb76",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x14bda90"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bsscript/VirtualMachine_14b2600.cpp",
+    "digest": "43b706bee34079ebf95416d2ebebf7ad04442f52209e9940b977cce8125e3a8d",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bsscript/BSTHashMap_14b0e40.h",
+      "reconstruction/bsscript/ErrorLogger_149a140.h",
+      "reconstruction/bsscript/LinkerProcessor_14de860.h",
+      "reconstruction/bsscript/ObjectTypeInfo_1492e00.h",
+      "reconstruction/bsscript/VirtualMachine_14b0e40.h",
+      "reconstruction/bsscript/VirtualMachine_14b2600.cpp",
+      "reconstruction/bsscript/VirtualMachine_14b2600.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/bd813ea68c087ccff6cae94c6e7d536d2cc334a7d4fad5339d4256b5a224eb76.json",
+    "sha256": "bd813ea68c087ccff6cae94c6e7d536d2cc334a7d4fad5339d4256b5a224eb76"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

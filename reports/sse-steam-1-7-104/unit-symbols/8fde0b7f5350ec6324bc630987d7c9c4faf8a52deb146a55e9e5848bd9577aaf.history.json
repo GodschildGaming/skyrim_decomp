@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8fde0b7f5350ec6324bc630987d7c9c4faf8a52deb146a55e9e5848bd9577aaf.json",
+  "versions": [
+    {
+      "sha256": "8fde0b7f5350ec6324bc630987d7c9c4faf8a52deb146a55e9e5848bd9577aaf",
+      "base": null,
+      "added": [
+        "?Deactivate@hkpBroadPhaseBorder@@UEAAXXZ",
+        "?Functionb56780@hkpWorld@@QEAAXPEBQEAVhkpPhantom@@H@Z",
+        "?Functionb6f710@hkpPhantom@@QEAAXPEAVhkpPhantomOverlapListener@@@Z",
+        "?RemoveReference@hkReferencedObject@@QEBAXXZ"
+      ]
+    }
+  ]
+}

@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1f6c90 Function1f6c90
 // CI hash: 0x1f6c90 ?Function1f6c90@@YA_NXZ
+// 0x1741750 technique
+// CI hash: 0x1741750 ??__Ftechnique@?1??Function1f6c90@@YA_NXZ@YAXXZ
 // Adapted bodies: the body of 0x1f6b50, names replaced
 #include "FreeFunction_1f6c90.h"
 

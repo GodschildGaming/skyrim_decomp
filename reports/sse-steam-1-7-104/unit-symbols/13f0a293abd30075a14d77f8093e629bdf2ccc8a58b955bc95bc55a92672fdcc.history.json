@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/13f0a293abd30075a14d77f8093e629bdf2ccc8a58b955bc95bc55a92672fdcc.json",
+  "versions": [
+    {
+      "sha256": "13f0a293abd30075a14d77f8093e629bdf2ccc8a58b955bc95bc55a92672fdcc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??1ScatterTable_293d50@@QEAA@XZ",
+        "?DestroyValue_294280@BSTScatterTableEntry_293d50@@QEAAXPEAI@Z",
+        "?Deallocate@ScrapHeap@@QEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14bc440",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the class tested in one condition and in two",
+        "a local copy of the class pointer"
+      ],
+      "still_differs": "which copy of the class pointer the second test uses",
+      "suspected_cause": "guess: the second test is an inline member of the class",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

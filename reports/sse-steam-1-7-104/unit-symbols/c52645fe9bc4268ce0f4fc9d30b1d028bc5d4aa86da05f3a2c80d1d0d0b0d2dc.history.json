@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c52645fe9bc4268ce0f4fc9d30b1d028bc5d4aa86da05f3a2c80d1d0d0b0d2dc.json",
+  "versions": [
+    {
+      "sha256": "c52645fe9bc4268ce0f4fc9d30b1d028bc5d4aa86da05f3a2c80d1d0d0b0d2dc",
+      "base": null,
+      "added": [
+        "?LoadGame823820@CombatObjectList@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?LoadPackedSize@BGSLoadGameBuffer@@QEAAIXZ",
+        "?Resize@CombatObjectArray823820@@QEAAXI@Z",
+        "?LoadObject@BGSLoadGameBuffer@@QEAAPEAVCombatObject@@XZ",
+        "?RemoveRange@CombatObjectArray823820@@QEAAXII@Z",
+        "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z"
+      ]
+    }
+  ]
+}

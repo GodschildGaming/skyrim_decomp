@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Save@hkBinaryTagfileWriter@@UEAAHAEBVhkDataObject@@PEAVTagfileStream@@PEBX2@Z": {
+      "rva": 13018544,
+      "size": 121
+    },
+    "??0TagfileOutput@@QEAA@PEAVTagfileStream@@PEBX1@Z": {
+      "rva": 13019776,
+      "size": null
+    },
+    "?Write@TagfileOutput@@QEAAXAEBVhkDataObject@@@Z": {
+      "rva": 13031248,
+      "size": null
+    },
+    "??1TagfileOutput@@QEAA@XZ": {
+      "rva": 13020544,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Save@hkBinaryTagfileWriter@@UEAAHAEBVhkDataObject@@PEAVTagfileStream@@PEBX2@Z",
+        "rva": "0xc6a5b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0TagfileOutput@@QEAA@PEAVTagfileStream@@PEBX1@Z",
+        "rva": "0xc6aa80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Write@TagfileOutput@@QEAAXAEBVhkDataObject@@@Z",
+        "rva": "0xc6d750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1TagfileOutput@@QEAA@XZ",
+        "rva": "0xc6ad80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

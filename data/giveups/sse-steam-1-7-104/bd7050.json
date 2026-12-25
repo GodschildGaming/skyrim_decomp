@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbd7050",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "a class that derives from the array",
+        "a class that holds the array as a member, with a written and a generated copy constructor",
+        "the constructor of the plain array"
+      ],
+      "still_differs": "the code is equal, but the draft has one more state in its exception table",
+      "suspected_cause": "the class around the array takes over the array's constructor in a way the draft does not have",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

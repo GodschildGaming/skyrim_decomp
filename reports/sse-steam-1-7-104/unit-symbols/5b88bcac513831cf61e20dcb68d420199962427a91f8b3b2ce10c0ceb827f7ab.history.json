@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5b88bcac513831cf61e20dcb68d420199962427a91f8b3b2ce10c0ceb827f7ab.json",
+  "versions": [
+    {
+      "sha256": "5b88bcac513831cf61e20dcb68d420199962427a91f8b3b2ce10c0ceb827f7ab",
+      "base": null,
+      "added": [
+        "??MObjectListItem@@QEBA_NAEBV0@@Z",
+        "??NObjectListItem@@QEBA_NAEBV0@@Z",
+        "??OObjectListItem@@QEBA_NAEBV0@@Z",
+        "??PObjectListItem@@QEBA_NAEBV0@@Z"
+      ]
+    }
+  ]
+}

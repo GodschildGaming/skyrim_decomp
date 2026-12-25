@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1cb77d5ebc5fdee037409344e653ffdd06e4a43c0414e13c6acdce7fe65ce84b.json",
+  "versions": [
+    {
+      "sha256": "1cb77d5ebc5fdee037409344e653ffdd06e4a43c0414e13c6acdce7fe65ce84b",
+      "base": null,
+      "added": [
+        "?ResizeNoConstruct@TextRunArraye44e00@@QEAAXPEBX_K@Z",
+        "?FreeTabStops@ParagraphFormat@Text@Render@Scaleform@@QEAAXXZ",
+        "??1TextFormatd403b0@@QEAA@XZ",
+        "?Reserve@TextRunArraye44e00@@QEAAXPEBX_K@Z"
+      ]
+    }
+  ]
+}

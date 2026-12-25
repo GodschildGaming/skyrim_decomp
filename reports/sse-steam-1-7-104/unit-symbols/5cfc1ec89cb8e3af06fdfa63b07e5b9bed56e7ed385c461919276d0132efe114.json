@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3a83126f": {
+      "rva": 28687812,
+      "size": null
+    },
+    "__real@40a00000": {
+      "rva": 28687980,
+      "size": null
+    },
+    "?Function610590@@YAXPEAUObj_610590@@@Z": {
+      "rva": 6358416,
+      "size": 203
+    },
+    "?ReadClock_610590@@YA_JPEAUTimer_610590@@@Z": {
+      "rva": 13534256,
+      "size": null
+    },
+    "?g_freq_610590@@3MA": {
+      "rva": 52909536,
+      "size": null
+    },
+    "?UpdateTimer_610590@@YAXPEAUTimer_610590@@_J@Z": {
+      "rva": 13514416,
+      "size": null
+    },
+    "??_7?$_Func_impl_no_alloc@V<lambda_fba43d8375bda7f95f72f5ffa8c47520>@@XI_KPEBX@std@@6B@": {
+      "rva": 26241440,
+      "size": null
+    },
+    "?g_platform_610590@@3PEAXEA": {
+      "rva": 52298040,
+      "size": null
+    },
+    "?SubmitCallback_610590@@YAXPEAXV?$function@$$A6AXI_KPEBX@Z@std@@@Z": {
+      "rva": 19218144,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3a83126f",
+        "rva": "0x1b5bdc4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40a00000",
+        "rva": "0x1b5be6c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function610590@@YAXPEAUObj_610590@@@Z",
+        "rva": "0x610590",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadClock_610590@@YA_JPEAUTimer_610590@@@Z",
+        "rva": "0xce8430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_freq_610590@@3MA",
+        "rva": "0x32755e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateTimer_610590@@YAXPEAUTimer_610590@@_J@Z",
+        "rva": "0xce36b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$_Func_impl_no_alloc@V<lambda_fba43d8375bda7f95f72f5ffa8c47520>@@XI_KPEBX@std@@6B@",
+        "rva": "0x19069a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_platform_610590@@3PEAXEA",
+        "rva": "0x31e0138",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SubmitCallback_610590@@YAXPEAXV?$function@$$A6AXI_KPEBX@Z@std@@@Z",
+        "rva": "0x1253ee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

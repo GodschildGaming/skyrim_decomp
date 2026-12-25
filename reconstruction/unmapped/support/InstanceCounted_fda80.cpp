@@ -6,9 +6,5 @@
 // 0xfda90 InstanceCounted<Counted3356640>::live (initializer)
 // CI hash: 0xfda90 ??__E?live@?$InstanceCounted@UCounted3356640@@@@2VInstanceCounter@@A@@YAXXZ
 // Adapted bodies: none.
-// Copies: GUESS(medium); each translation unit that uses a family has its own copy of the initializer, which stores to the same counter.
+// Copies: GUESS(medium); each translation unit that uses a counted class has its own copy of the initializer, which stores to the same counter.
 #include "InstanceCounted_fda80.h"
-
-// The counters this translation unit uses.
-template InstanceCounter InstanceCounted<Counted3351410>::live;
-template InstanceCounter InstanceCounted<Counted3356640>::live;

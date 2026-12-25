@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2fe9f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft: walk the factory list and compare names ignoring case",
+        "while loop with a break and a single return; while loop whose condition holds both tests",
+        "name comparison moved to an inline predicate",
+        "do-while inside a null test with an early return; tried recipe o2-os with unchanged source",
+        "tried recipe msvc-19.00.23918-o2 with unchanged source",
+        "final files with labels and CI hash; head read into the result, next entry in a local",
+        "comparison result kept in a local; differing name goes on to the next entry; returns the walked entry after the loop"
+      ],
+      "still_differs": "same steps and length; the draft uses another register for the virtual table of the second call",
+      "suspected_cause": "the declaration of the call that gives the next factory",
+      "best_similarity": 94.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/2fe9f0/1"
+      }
+    }
+  ]
+}

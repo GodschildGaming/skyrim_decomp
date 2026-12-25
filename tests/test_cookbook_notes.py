@@ -154,7 +154,9 @@ class Credits(unittest.TestCase):
             (notes / '1de5e0-first.md').write_text(good())
             (notes / 'README.md').write_text('x')
             git('add', '.')
-            git('commit', '-q', '-m', 'merge', '-m', 'Co-authored-by: Alice <12+Alice@users.noreply.github.com>')
+            git('commit', '-q', '-m', 'merge', '-m', 'Small fix by Bob: 0x1de5e0',
+                '-m', 'Co-authored-by: Alice <12+Alice@users.noreply.github.com>\n'
+                      'Co-authored-by: Bob <13+Bob@users.noreply.github.com>')
             (notes / '2de5e0-second.md').write_text(good())
             git('add', '.')
             git('commit', '-q', '-m', 'merge', '-m', 'no trailer here')

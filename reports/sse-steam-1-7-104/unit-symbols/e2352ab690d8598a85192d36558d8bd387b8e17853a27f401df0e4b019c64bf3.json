@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$SetBit@$01@PadMotionFilter@@SA?AW4PadResult@@H_N@Z": {
+      "rva": 15186848,
+      "size": 168
+    },
+    "??$SetBit@$03@PadMotionFilter@@SA?AW4PadResult@@H_N@Z": {
+      "rva": 15187408,
+      "size": 168
+    },
+    "?g_isStarted32768f6@@3_NA": {
+      "rva": 52914422,
+      "size": null
+    },
+    "?Lockea4a00@@YAHXZ": {
+      "rva": 15354368,
+      "size": null
+    },
+    "?CheckHandleea3c80@@YAHH@Z": {
+      "rva": 15350912,
+      "size": null
+    },
+    "?Unlockea4a30@@YAXXZ": {
+      "rva": 15354416,
+      "size": null
+    },
+    "?GetMotionFilterea4b80@@YAHHPEAI@Z": {
+      "rva": 15354752,
+      "size": null
+    },
+    "?SetMotionFilterea4be0@@YAHHI@Z": {
+      "rva": 15354848,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$SetBit@$01@PadMotionFilter@@SA?AW4PadResult@@H_N@Z",
+        "rva": "0xe7bba0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$SetBit@$03@PadMotionFilter@@SA?AW4PadResult@@H_N@Z",
+        "rva": "0xe7bdd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_isStarted32768f6@@3_NA",
+        "rva": "0x32768f6",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Lockea4a00@@YAHXZ",
+        "rva": "0xea4a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckHandleea3c80@@YAHH@Z",
+        "rva": "0xea3c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unlockea4a30@@YAXXZ",
+        "rva": "0xea4a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMotionFilterea4b80@@YAHHPEAI@Z",
+        "rva": "0xea4b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMotionFilterea4be0@@YAHHI@Z",
+        "rva": "0xea4be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

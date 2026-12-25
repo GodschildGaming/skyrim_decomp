@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/19c8cd79c55d8b6aa610a481ccac4614a8f2c76c7048ec1f8a9b1b50da1d56c6.json",
+  "versions": [
+    {
+      "sha256": "19c8cd79c55d8b6aa610a481ccac4614a8f2c76c7048ec1f8a9b1b50da1d56c6",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "?FreeFunction_a21250@@YAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_lock3259e28@@3VBSSpinLock@@A",
+        "?g_owned3259e30@@3PEAVOwnedff9de0@@EA",
+        "??1Ownedff9de0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

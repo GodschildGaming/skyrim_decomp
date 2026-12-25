@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Deactivate@hkpBroadPhaseBorder@@UEAAXXZ": {
+      "rva": 12044960,
+      "size": 142
+    },
+    "?Functionb56780@hkpWorld@@QEAAXPEBQEAVhkpPhantom@@H@Z": {
+      "rva": 11888512,
+      "size": null
+    },
+    "?Functionb6f710@hkpPhantom@@QEAAXPEAVhkpPhantomOverlapListener@@@Z": {
+      "rva": 11990800,
+      "size": null
+    },
+    "?RemoveReference@hkReferencedObject@@QEBAXXZ": {
+      "rva": 11151216,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Deactivate@hkpBroadPhaseBorder@@UEAAXXZ",
+        "rva": "0xb7caa0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb56780@hkpWorld@@QEAAXPEBQEAVhkpPhantom@@H@Z",
+        "rva": "0xb56780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb6f710@hkpPhantom@@QEAAXPEAVhkpPhantomOverlapListener@@@Z",
+        "rva": "0xb6f710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference@hkReferencedObject@@QEBAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

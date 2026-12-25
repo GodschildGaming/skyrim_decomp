@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c908fb126736dfbb6c59d5ddc7937d81a01565a7832eb2bf8d5f607e69ee613e.json",
+  "versions": [
+    {
+      "sha256": "c908fb126736dfbb6c59d5ddc7937d81a01565a7832eb2bf8d5f607e69ee613e",
+      "base": null,
+      "added": [
+        "?FindMinBeginKeyTimeRecursive@NiParticleSystem@@KAXPEAVNiAVObject@@AEAM@Z",
+        "?g_niParticleSystemRTTI@@3VNiRTTI@@B",
+        "?g_psysCtlrRTTI@@3VNiRTTI@@B"
+      ]
+    }
+  ]
+}

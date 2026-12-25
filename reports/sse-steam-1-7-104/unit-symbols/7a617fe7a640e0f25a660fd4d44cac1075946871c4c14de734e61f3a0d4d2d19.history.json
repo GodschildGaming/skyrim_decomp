@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7a617fe7a640e0f25a660fd4d44cac1075946871c4c14de734e61f3a0d4d2d19.json",
+  "versions": [
+    {
+      "sha256": "7a617fe7a640e0f25a660fd4d44cac1075946871c4c14de734e61f3a0d4d2d19",
+      "base": null,
+      "added": [
+        "?CompareRefFilteredEditorLocations@@YA_NPEAVTESObjectREFR@@0PEBVBGSKeyword@@@Z",
+        "?sub_1402427F0@BGSLocation@@QEAAPEAV1@PEBVBGSKeyword@@@Z"
+      ]
+    }
+  ]
+}

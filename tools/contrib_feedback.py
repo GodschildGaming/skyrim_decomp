@@ -4,8 +4,10 @@ import json
 import re
 import subprocess
 
+import gh_reads
 import pr_claims
 import repo_slug
+import rest_fallback
 
 
 class Unavailable(Exception):
@@ -50,13 +52,28 @@ class Reader:
         self.gh = github.gh()
         if not self.gh:
             raise Unavailable('Feedback unavailable: install GitHub CLI (gh) and run gh auth login.')
+        self.rest = github.rest  # shared: one object knows which quota is used up
+        self.reads = github.reads
 
-    def read(self, path, *fields):
+    def run_gh(self, argv):
         try:
-            proc = self.ctx.run([self.gh, 'api', path, *fields], capture_output=True, text=True,
-                                encoding='utf-8', timeout=20)
+            return self.ctx.run([self.gh, *argv], capture_output=True, text=True, encoding='utf-8', timeout=20)
         except (OSError, subprocess.SubprocessError):
             raise Unavailable('Feedback unavailable: GitHub could not be reached; check the network and gh auth status.') from None
+
+    def read(self, path, *fields):
+        argv = ['api', path, *fields]
+        try:
+            if path == 'graphql':
+                proc = self.rest.ask(argv)
+            else:
+                proc = None if self.rest.spent else gh_reads.read(
+                    [self.gh, *argv], lambda words: self.run_gh(words[1:]), self.reads)
+                if proc is None or proc.returncode and rest_fallback.limited(proc.stderr):
+                    self.rest.spent = True
+                    return self.rest.read(path)
+        except rest_fallback.Unavailable as exc:
+            raise Unavailable(f'Feedback unavailable: {exc}.') from exc
         if proc.returncode:
             raise Unavailable('Feedback unavailable: GitHub request failed; check the network, gh auth status and repository access.')
         try:
@@ -68,6 +85,9 @@ class Reader:
         return value
 
     def pages(self, path, key=None):
+        return rest_fallback.again(lambda: self.all_pages(path, key))
+
+    def all_pages(self, path, key):
         rows = []
         for page in range(1, 101):
             value = self.read(path + ('&' if '?' in path else '?') + f'per_page=100&page={page}')

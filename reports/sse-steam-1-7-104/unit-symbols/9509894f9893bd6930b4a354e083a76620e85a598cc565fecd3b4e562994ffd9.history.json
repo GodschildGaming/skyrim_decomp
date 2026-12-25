@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9509894f9893bd6930b4a354e083a76620e85a598cc565fecd3b4e562994ffd9.json",
+  "versions": [
+    {
+      "sha256": "9509894f9893bd6930b4a354e083a76620e85a598cc565fecd3b4e562994ffd9",
+      "base": null,
+      "added": [
+        "?Functiond6bf70@@YAXPEAUSelf_d6bf70@@@Z",
+        "?g_mem_d6bf70@@3PEAUMem_d6bf70@@EA",
+        "?DestroyElem_d6bf70@@YAXPEAUElem_d6bf70@@@Z",
+        "?DestroyBase_d6bf70@@YAXPEAUSelf_d6bf70@@@Z"
+      ]
+    }
+  ]
+}

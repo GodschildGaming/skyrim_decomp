@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d68cb8fc4309e6ffb92c24b986c0953cdabf8d804f945ee93880ed3d1f139b13.json",
+  "versions": [
+    {
+      "sha256": "d68cb8fc4309e6ffb92c24b986c0953cdabf8d804f945ee93880ed3d1f139b13",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0LinkerProcessor@BSScript@@QEAA@PEAVErrorLogger@1@PEAV?$BSTHashMap@VBSFixedString@@V?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@@@@Z",
+        "?Clone@LinkerProcessor@BSScript@@UEAAPEAVIObjectProcessor@2@XZ",
+        "??_7LinkerProcessor@BSScript@@6B@",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??1IObjectProcessor@BSScript@@UEAA@XZ",
+        "??1?$BSTArray@VBSFixedString@@VBSScrapArrayAllocator@@@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

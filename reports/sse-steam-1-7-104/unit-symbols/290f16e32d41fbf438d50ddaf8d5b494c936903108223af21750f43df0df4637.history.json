@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/290f16e32d41fbf438d50ddaf8d5b494c936903108223af21750f43df0df4637.json",
+  "versions": [
+    {
+      "sha256": "290f16e32d41fbf438d50ddaf8d5b494c936903108223af21750f43df0df4637",
+      "base": null,
+      "added": [
+        "?Function1569380@@YAIPEBULightMask1569380@@PEAUShaderProperty1569380@@@Z",
+        "?gSceneNode1569380@@3PEAUSceneNode1569380@@EA",
+        "?GetLight@SceneNode1569380@@QEAAPEAVLight1569380@@I@Z",
+        "?IsValidLight@ShaderProperty1569380@@QEAA_NPEAVLight1569380@@@Z"
+      ]
+    }
+  ]
+}

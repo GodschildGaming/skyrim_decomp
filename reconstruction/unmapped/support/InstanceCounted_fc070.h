@@ -1,11 +1,12 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Counted33513f8, Counted33513f0: GUESS(low); a counted class family, named after its counter
+// Counted33513f8, Counted33513f0: GUESS(low); a counted class, named after its counter
 #pragma once
 
 #include "InstanceCounted.h"
 
-// The counted class families this translation unit uses.
-struct Counted33513f8;
-struct Counted33513f0;
+// The counted classes this source file uses, in the order of its copies: each one gives the file a copy of that
+// counter's start-up function.
+#include "Counted33513f8.h"
+#include "Counted33513f0.h"

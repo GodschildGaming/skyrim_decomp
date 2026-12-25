@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/581a8adfde43d55737c578f9ebd6c34d54ffc2ac6c476df14ccd9dd4acf00f24.json",
+  "versions": [
+    {
+      "sha256": "581a8adfde43d55737c578f9ebd6c34d54ffc2ac6c476df14ccd9dd4acf00f24",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1State@BSShaderManager@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9f8b7f9317084f0f946cf2d680b189d35ddb0bef8a97d7bfd7539e1088e87144.json",
+  "versions": [
+    {
+      "sha256": "9f8b7f9317084f0f946cf2d680b189d35ddb0bef8a97d7bfd7539e1088e87144",
+      "base": null,
+      "added": [
+        "?RemovePhantomListener@hkpPhantom_b6f620@@QEAAXPEAVhkpPhantomListener@@@Z",
+        "?RemovePhantomOverlapListener@hkpPhantom_b6f620@@QEAAXPEAVhkpPhantomOverlapListener@@@Z"
+      ]
+    }
+  ]
+}

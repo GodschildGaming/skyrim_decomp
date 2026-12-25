@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6639e3945f2c2d4db6e678998e93cbf796e52bc199fa559093c10bec5f12deda.json",
+  "versions": [
+    {
+      "sha256": "6639e3945f2c2d4db6e678998e93cbf796e52bc199fa559093c10bec5f12deda",
+      "base": null,
+      "added": [
+        "?QueueChildren@FunctionReferenced15850@@QEAAXPEAUGASRefCountCollector@@@Z"
+      ]
+    }
+  ]
+}

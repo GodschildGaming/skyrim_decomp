@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8d0ecfb2910caacf26e6e2f2ec779217d19bc3fc48bdd17f3104196eae6e0882.json",
+  "versions": [
+    {
+      "sha256": "8d0ecfb2910caacf26e6e2f2ec779217d19bc3fc48bdd17f3104196eae6e0882",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "?Function11f2cc0@@YA_NPEAUQueue_11f2cc0@@PEAUItem_11f2cc0@@@Z",
+        "?CopyOut_11f2a40@@YAXPEAUItem_11f2cc0@@PEBU1@@Z",
+        "?Erase_11f81d0@@YAXPEAUSmallArr_11f2cc0@@II@Z"
+      ]
+    }
+  ]
+}

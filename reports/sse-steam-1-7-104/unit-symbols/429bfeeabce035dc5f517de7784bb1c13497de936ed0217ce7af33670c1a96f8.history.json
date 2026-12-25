@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/429bfeeabce035dc5f517de7784bb1c13497de936ed0217ce7af33670c1a96f8.json",
+  "versions": [
+    {
+      "sha256": "429bfeeabce035dc5f517de7784bb1c13497de936ed0217ce7af33670c1a96f8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?DestroyItems_905220@@YAXPEAVGFxValue@@_K@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z"
+      ]
+    }
+  ]
+}

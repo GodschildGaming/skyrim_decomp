@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "?CastSphere@hkpSampledHeightFieldShape@@UEBAXAEBUSphereCastInput@@AEBVhkpCdBody@@AEAVhkpRayHitCollector@@@Z": {
+      "rva": 11825104,
+      "size": 117
+    },
+    "?Functionb47110@hkpSampledHeightFieldShape@@QEBAXAEBURayCastInput@@AEBVhkpCdBody@@_NMAEAVhkpRayHitCollector@@@Z": {
+      "rva": 11825424,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CastSphere@hkpSampledHeightFieldShape@@UEBAXAEBUSphereCastInput@@AEBVhkpCdBody@@AEAVhkpRayHitCollector@@@Z",
+        "rva": "0xb46fd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb47110@hkpSampledHeightFieldShape@@QEBAXAEBURayCastInput@@AEBVhkpCdBody@@_NMAEAVhkpRayHitCollector@@@Z",
+        "rva": "0xb47110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

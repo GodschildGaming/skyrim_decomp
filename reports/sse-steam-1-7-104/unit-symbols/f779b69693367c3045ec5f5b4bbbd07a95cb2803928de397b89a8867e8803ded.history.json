@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f779b69693367c3045ec5f5b4bbbd07a95cb2803928de397b89a8867e8803ded.json",
+  "versions": [
+    {
+      "sha256": "f779b69693367c3045ec5f5b4bbbd07a95cb2803928de397b89a8867e8803ded",
+      "base": null,
+      "added": [
+        "?Build@HullBuilder10f1270@@QEAAHPEBT__m128@@HAEBT2@PEBUHullConfig10f1270@@@Z",
+        "?BuildHull10fa090@@YAHPEAUHullData10f1270@@PEBT__m128@@H_NPEAX@Z"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
-// Source exposure: mixed (CrashLogger PDB class name; pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (CrashLogger PDB class name; pinned image listing; repo declarations; Fallout 4 symbol file name).
+// Code origin: original reconstruction; the key tables and the base class come from reconstruction/gamebryo/nimain/NiTransformData_f70c60.h.
 // SPDX-License-Identifier: CC0-1.0
 // 0xf75200 NiBoolData::ReplaceKeys
 // CI hash: 0xf75200 ?ReplaceKeys@NiBoolData@@QEAAXPEAVNiBoolKey@@IW4KeyType@@@Z

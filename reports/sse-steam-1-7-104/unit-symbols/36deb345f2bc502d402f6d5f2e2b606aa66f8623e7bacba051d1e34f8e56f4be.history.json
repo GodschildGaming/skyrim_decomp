@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/36deb345f2bc502d402f6d5f2e2b606aa66f8623e7bacba051d1e34f8e56f4be.json",
+  "versions": [
+    {
+      "sha256": "36deb345f2bc502d402f6d5f2e2b606aa66f8623e7bacba051d1e34f8e56f4be",
+      "base": null,
+      "added": [
+        "?SetKeyDown@GFxKeyboardStateded650@@QEAAXIEUKeyModifiersded650@@@Z",
+        "?SetKeyUp@GFxKeyboardStateded650@@QEAAXIEUKeyModifiersded650@@@Z",
+        "?PushEvent_ded4e0@DataOperations@@SAXPEAUEventQueue@DataOperationsData@@GEIIE@Z"
+      ]
+    }
+  ]
+}

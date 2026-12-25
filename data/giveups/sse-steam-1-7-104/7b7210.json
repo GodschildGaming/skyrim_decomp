@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7b7210",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first version: locked array search, append and removal",
+        "append takes the identifier by reference; removal steps written without a cached data pointer",
+        "append through a small add-slot helper; removal through a remove-run helper",
+        "identifier constructed in the new slot",
+        "new slot pointer taken into a local before construction",
+        "add-slot helper calls through a base reference",
+        "add-slot helper made a template over the array taking a pointer",
+        "append wrapped in its own helper above the add-slot helper"
+      ],
+      "still_differs": "the draft matches except for the call that grows the array",
+      "suspected_cause": "the append form of the engine array",
+      "best_similarity": 98.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/7b7210/1"
+      }
+    }
+  ]
+}

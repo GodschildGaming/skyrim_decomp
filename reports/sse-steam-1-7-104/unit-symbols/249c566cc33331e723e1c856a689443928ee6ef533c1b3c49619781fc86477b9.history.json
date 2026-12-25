@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/249c566cc33331e723e1c856a689443928ee6ef533c1b3c49619781fc86477b9.json",
+  "versions": [
+    {
+      "sha256": "249c566cc33331e723e1c856a689443928ee6ef533c1b3c49619781fc86477b9",
+      "base": null,
+      "added": [
+        "?RemoveRange8fc9b0@CameraStateList@@QEAAXII@Z",
+        "?Functionce0980@Unlockce0980@@SAXPEAX0IIII@Z"
+      ]
+    }
+  ]
+}

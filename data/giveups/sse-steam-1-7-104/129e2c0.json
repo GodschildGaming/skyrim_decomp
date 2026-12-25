@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x129e2c0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "optional value template with a plain destructor, a reset helper, a destroy helper, an accessor that throws when the value is missing"
+      ],
+      "still_differs": "the code agrees; the exception frame without a state only appears with a throwing accessor whose test can never fail there",
+      "suspected_cause": "a call that can throw and that was optimised away, in the unknown optional template",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -20,7 +20,7 @@ bool AIProcess::SetupSpecialIdle(Actor* actor, std::uint32_t action, TESIdleForm
             actionTarget = unk100 ? unk100->GetIdleTarget() : idleTarget;
         }
 
-        if (idle && (!actor->CanPlayIdle673760(idle) || (checkConditions && !idle->ConditionsHold(actor, idleTarget)))) {
+        if (idle && (!actor->CanPlayIdle673760(idle) || (checkConditions && !idle->PassesOwnConditions(actor, idleTarget)))) {
             return false;
         }
 

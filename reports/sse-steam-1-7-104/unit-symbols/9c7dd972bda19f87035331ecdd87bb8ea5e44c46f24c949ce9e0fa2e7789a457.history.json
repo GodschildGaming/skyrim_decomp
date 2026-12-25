@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9c7dd972bda19f87035331ecdd87bb8ea5e44c46f24c949ce9e0fa2e7789a457.json",
+  "versions": [
+    {
+      "sha256": "9c7dd972bda19f87035331ecdd87bb8ea5e44c46f24c949ce9e0fa2e7789a457",
+      "base": null,
+      "added": [
+        "?HasAliasWithValue@TESQuest@@QEBA_NI@Z",
+        "?Function3dffb0@BGSBaseAlias@@QEBAIXZ"
+      ]
+    }
+  ]
+}

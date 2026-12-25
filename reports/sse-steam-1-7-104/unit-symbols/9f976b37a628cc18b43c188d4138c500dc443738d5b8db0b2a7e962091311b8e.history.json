@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9f976b37a628cc18b43c188d4138c500dc443738d5b8db0b2a7e962091311b8e.json",
+  "versions": [
+    {
+      "sha256": "9f976b37a628cc18b43c188d4138c500dc443738d5b8db0b2a7e962091311b8e",
+      "base": null,
+      "added": [
+        "??1hkpListShape@@UEAA@XZ",
+        "??1hkpConvexListShape@@UEAA@XZ",
+        "??_7hkpListShape@@6BhkpShape@@@",
+        "??_7hkpListShape@@6BhkpShapeContainer@@@",
+        "?RemoveReference@ListedShape_aa2770@@QEAAXXZ",
+        "?unk@Global20bce08@@2VHeapAllocator20bce08@@A",
+        "??_7hkpShapeContainer@@6B@",
+        "??_7hkBaseObject@@6B@",
+        "??_7hkpConvexListShape@@6BhkpConvexListBase_b45150@@@",
+        "??_7hkpConvexListShape@@6BhkpShapeContainer@@@"
+      ]
+    }
+  ]
+}

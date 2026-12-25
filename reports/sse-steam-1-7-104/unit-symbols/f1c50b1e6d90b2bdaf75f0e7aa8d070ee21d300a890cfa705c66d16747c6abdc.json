@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0DerivedObj_def8c0@@QEAA@XZ": {
+      "rva": 14612672,
+      "size": 203
+    },
+    "??_7SubObj_def8c0@@6B@": {
+      "rva": 34393680,
+      "size": null
+    },
+    "??_7DerivedObj_def8c0@@6B@": {
+      "rva": 34396264,
+      "size": null
+    },
+    "?InitMatrix2D_def8c0@@YAXPEAUMatrix2D_def8c0@@@Z": {
+      "rva": 13646496,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0DerivedObj_def8c0@@QEAA@XZ",
+        "rva": "0xdef8c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7SubObj_def8c0@@6B@",
+        "rva": "0x20cce50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7DerivedObj_def8c0@@6B@",
+        "rva": "0x20cd868",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitMatrix2D_def8c0@@YAXPEAUMatrix2D_def8c0@@@Z",
+        "rva": "0xd03aa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

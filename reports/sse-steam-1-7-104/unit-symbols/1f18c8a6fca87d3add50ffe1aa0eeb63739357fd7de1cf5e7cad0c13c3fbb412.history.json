@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1f18c8a6fca87d3add50ffe1aa0eeb63739357fd7de1cf5e7cad0c13c3fbb412.json",
+  "versions": [
+    {
+      "sha256": "1f18c8a6fca87d3add50ffe1aa0eeb63739357fd7de1cf5e7cad0c13c3fbb412",
+      "base": null,
+      "added": [
+        "?GetPoints@hkpLinearParametricCurve@@UEBAXAEAU?$hkArray@UhkVector4@@@@@Z",
+        "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A"
+      ]
+    }
+  ]
+}

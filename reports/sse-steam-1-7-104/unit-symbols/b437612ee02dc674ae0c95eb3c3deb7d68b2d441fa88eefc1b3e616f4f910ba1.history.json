@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b437612ee02dc674ae0c95eb3c3deb7d68b2d441fa88eefc1b3e616f4f910ba1.json",
+  "versions": [
+    {
+      "sha256": "b437612ee02dc674ae0c95eb3c3deb7d68b2d441fa88eefc1b3e616f4f910ba1",
+      "base": null,
+      "added": [
+        "??$TraverseScenegraphGeometries@VDoClearMorphingData@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAVDoClearMorphingData@@@Z",
+        "?g_morphDataName31e76a8@@3VBSFixedString@@A",
+        "?RemoveExtraData@NiAVObject@@QEAA_NAEBVBSFixedString@@@Z",
+        "?g_morphDataName31e7650@@3VBSFixedString@@A"
+      ]
+    }
+  ]
+}

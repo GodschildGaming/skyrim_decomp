@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_EnterCriticalSection": {
+      "rva": 24937048,
+      "size": null
+    },
+    "__imp_LeaveCriticalSection": {
+      "rva": 24937040,
+      "size": null
+    },
+    "?RuntimeLock@@YAXXZ": {
+      "rva": 22707572,
+      "size": 14
+    },
+    "?RuntimeUnlock@@YAXXZ": {
+      "rva": 22707668,
+      "size": 14
+    },
+    "?RuntimeForgetTypeInfo@@YAXXZ": {
+      "rva": 22708788,
+      "size": 12
+    },
+    "?g_lock369a230@@3UCriticalSection@@A": {
+      "rva": 57254448,
+      "size": null
+    },
+    "?g_typeInfoList369a280@@3UTypeInfoList@@A": {
+      "rva": 57254528,
+      "size": null
+    },
+    "__std_type_info_destroy_list": {
+      "rva": 22714438,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_EnterCriticalSection",
+        "rva": "0x17c8258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_LeaveCriticalSection",
+        "rva": "0x17c8250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RuntimeLock@@YAXXZ",
+        "rva": "0x15a7d74",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RuntimeUnlock@@YAXXZ",
+        "rva": "0x15a7dd4",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RuntimeForgetTypeInfo@@YAXXZ",
+        "rva": "0x15a8234",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_lock369a230@@3UCriticalSection@@A",
+        "rva": "0x369a230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_typeInfoList369a280@@3UTypeInfoList@@A",
+        "rva": "0x369a280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_type_info_destroy_list",
+        "rva": "0x15a9846",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6ffc1b57d6a04bf9a5ea5eade806f4457dfaae8a4df2eb37932960cb2bc1ced8.json",
+  "versions": [
+    {
+      "sha256": "6ffc1b57d6a04bf9a5ea5eade806f4457dfaae8a4df2eb37932960cb2bc1ced8",
+      "base": null,
+      "added": [
+        "?CreateColors@NiGeometryData@@QEAAX_N@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "memset",
+        "?g_opaqueBlack20ceee0@@3UNiColorA@@B"
+      ]
+    }
+  ]
+}

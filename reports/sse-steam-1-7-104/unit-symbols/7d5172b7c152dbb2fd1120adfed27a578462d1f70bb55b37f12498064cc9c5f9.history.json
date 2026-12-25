@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7d5172b7c152dbb2fd1120adfed27a578462d1f70bb55b37f12498064cc9c5f9.json",
+  "versions": [
+    {
+      "sha256": "7d5172b7c152dbb2fd1120adfed27a578462d1f70bb55b37f12498064cc9c5f9",
+      "base": null,
+      "added": [
+        "?SaveAnimationGraphManager@IAnimationGraphManagerHolder@@SA_NAEAVIAnimationStreamWrite@@AEBV?$BSTSmartPointer@VBSAnimationGraphManager@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z",
+        "?Save@BSAnimationGraphManager@@QEBA_NAEAVIAnimationStreamWrite@@_N@Z"
+      ]
+    }
+  ]
+}

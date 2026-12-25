@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c26d1b411a5f359a567bf8605984df02a75f57c359996aab44e5ba2bc052fe01.json",
+  "versions": [
+    {
+      "sha256": "c26d1b411a5f359a567bf8605984df02a75f57c359996aab44e5ba2bc052fe01",
+      "base": null,
+      "added": [
+        "?GetEntryObject_fd66f0@@YAXAEAV?$NiPointer@VNiObject@@@@AEBQEAUResourceEntry_fd66f0@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6b13bf742b25f609437210cea18573cb89e3c46cdc0a68400cda74997510ff65.json",
+  "versions": [
+    {
+      "sha256": "6b13bf742b25f609437210cea18573cb89e3c46cdc0a68400cda74997510ff65",
+      "base": null,
+      "added": [
+        "?SetClassMemberDefault@hkDataWorldDict@@UEAAXAEAUClassHandle@@PEBDPEBX@Z",
+        "?Find@NameTable@@QEBAPEADPEBDPEAD@Z",
+        "?DuplicateString@@YAPEADPEBD@Z",
+        "?Insert@NameTable@@QEAAXPEBDPEAD@Z"
+      ]
+    }
+  ]
+}

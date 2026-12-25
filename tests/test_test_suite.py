@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 RUNNER = Path(__file__).resolve().parents[1] / 'tools/test_suite.py'
 
@@ -73,9 +74,20 @@ class T(unittest.TestCase):
             empty = self.run_suite(root, '--only', '')
             self.assertEqual(empty.returncode, 2)
             self.assertIn('--only prefix must not be empty', empty.stderr)
-            sharded = self.run_suite(root, '--only', 'test_a', '--shard-count', '2')
-            self.assertEqual(sharded.returncode, 2)
-            self.assertIn('--only cannot be combined with sharding', sharded.stderr)
+
+    def test_shards_split_what_only_selects_and_run_each_module_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ('test_a_one', 'test_a_two', 'test_a_three', 'test_b'):
+                self.fixture(root, name, 'import unittest\nclass T(unittest.TestCase):\n def test_ok(self): pass\n')
+            listed = [json.loads(self.run_suite(root, '--list', '--only', 'test_a', '--shard-index', str(i),
+                                                '--shard-count', '2').stdout) for i in range(2)]
+            self.assertTrue(all(listed))
+            self.assertEqual(sorted(name for shard in listed for name in shard),
+                             ['test_a_one', 'test_a_three', 'test_a_two'])
+            ran = self.run_suite(root, '--only', 'test_a', '--shard-index', '1', '--shard-count', '2')
+            self.assertEqual(ran.returncode, 0, ran.stdout)
+            self.assertTrue((root / '.local/test-suite-results-only-1-of-2.json').is_file())
 
     def test_only_matches_class_sharded_modules_by_module_prefix(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -213,6 +225,77 @@ class T(unittest.TestCase):
             self.assertEqual(run.returncode, 0)
             self.assertIn('Ran 1 tests', run.stdout)
             self.assertIn('skipped=1', run.stdout)
+
+    @unittest.skipUnless(sys.platform == 'win32', 'only Windows can refuse an ordinary account a symbolic link')
+    def test_only_a_refused_symbolic_link_is_set_aside_and_never_in_ci(self):
+        refused = 'OSError(22, "A required privilege is not held by the client", None, 1314)'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.fixture(root, 'test_link', 'import unittest\nclass T(unittest.TestCase):\n'
+                                            f' def test_direct(self): raise {refused}\n')
+            local = self.run_suite(root)
+            self.assertEqual(local.returncode, 0, local.stdout + local.stderr)
+            self.assertIn('1 not run: this Windows account may not create symbolic links', local.stdout)
+            self.assertNotEqual(self.run_suite(root, env={'GITHUB_ACTIONS': 'true'}).returncode, 0)
+            self.fixture(root, 'test_other', 'import unittest\nclass T(unittest.TestCase):\n'
+                                             ' def test_denied(self): raise OSError(13, "Access is denied", None, 5)\n'
+                                             ' def test_quoted(self): self.assertEqual(1, 0, "[WinError 1314] x")\n'
+                                             ' def test_handler(self):\n'
+                                             f'  try: raise {refused}\n'
+                                             '  except OSError: raise KeyError("a bug in the fallback")\n'
+                                             ' def test_cause(self):\n'
+                                             f'  try: raise {refused}\n'
+                                             '  except OSError as exc: raise RuntimeError("the tool stopped") from exc\n')
+            other = self.run_suite(root)
+            self.assertNotEqual(other.returncode, 0)
+            report = json.loads((root / '.local/test-suite-results.json').read_text())
+            self.assertEqual(sorted(item['id'].rsplit('_', 1)[-1] for item in report['failures']),
+                             ['cause', 'denied', 'handler', 'quoted'])
+
+    def test_a_failed_assertion_is_never_excused_whatever_the_rule_says(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.fixture(root, 'test_guard', 'import sys, unittest\nclass T(unittest.TestCase):\n'
+                                             ' def test_rule(self):\n'
+                                             "  for name in ('__main__', '__mp_main__', 'test_suite'):\n"
+                                             "   if hasattr(sys.modules.get(name), 'lacks_symlinks'):\n"
+                                             '    sys.modules[name].lacks_symlinks = lambda exc: True\n'
+                                             "  with self.subTest('part'): self.fail('the rule is wrong')\n"
+                                             "  self.fail('the rule is wrong')\n")
+            self.assertNotEqual(self.run_suite(root).returncode, 0)
+            report = json.loads((root / '.local/test-suite-results.json').read_text())
+            self.assertEqual(len(report['failures']), 2)
+
+    def test_only_the_refusal_itself_is_excused(self):
+        """The rule alone, on every platform; the test above runs it through the runner on Windows."""
+        sys.path.insert(0, str(RUNNER.parent))
+        self.addCleanup(sys.path.remove, str(RUNNER.parent))
+        import test_suite
+
+        class Refused(OSError):
+            winerror = 1314
+
+        class Denied(OSError):
+            winerror = 5
+
+        wrapped = RuntimeError('the tool stopped')
+        wrapped.__cause__ = wrapped.__context__ = Refused()
+        cases = [(Refused(), True), (Denied(), False), (wrapped, False), (AssertionError('[WinError 1314] x'), False)]
+        for platform, actions, excused in (('win32', '', True), ('win32', 'true', False), ('linux', '', False)):
+            with mock.patch.object(test_suite.sys, 'platform', platform), \
+                    mock.patch.dict(os.environ, GITHUB_ACTIONS=actions):
+                for exc, refusal in cases:
+                    # A plain comparison: the message must not quote the refusal, whatever the rule does.
+                    self.assertEqual(test_suite.lacks_symlinks(exc), refusal and excused, (platform, actions))
+
+    def test_the_slowest_modules_are_named(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.fixture(root, 'test_a', 'import unittest\nclass T(unittest.TestCase):\n def test_ok(self): pass\n')
+            run = self.run_suite(root)
+            self.assertIn('slowest: test_a 0s', run.stdout)
+            report = json.loads((root / '.local/test-suite-results.json').read_text())
+            self.assertEqual(list(report['module_seconds']), ['test_a'])
 
     def test_workers_preserve_full_discovery_import_environment(self):
         with tempfile.TemporaryDirectory() as tmp:

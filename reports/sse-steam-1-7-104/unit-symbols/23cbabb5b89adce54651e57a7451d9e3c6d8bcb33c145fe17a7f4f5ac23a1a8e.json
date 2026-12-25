@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0SleepWaitMenu@@QEAA@XZ": {
+      "rva": 9915520,
+      "size": 239
+    },
+    "??0IMenu@@QEAA@XZ": {
+      "rva": 18279744,
+      "size": null
+    },
+    "??_7SleepWaitMenu@@6B@": {
+      "rva": 26735848,
+      "size": null
+    },
+    "?g_movieName197f530@@3QBDB": {
+      "rva": 26735920,
+      "size": null
+    },
+    "?g_scaleformManager369b060@@3PEAVBSScaleformManager@@EA": {
+      "rva": 57258080,
+      "size": null
+    },
+    "?LoadMovie@BSScaleformManager@@QEAA_NPEAVIMenu@@AEAV?$GPtr@VGFxMovieView@@@@PEBDW4ScaleModeType@@M@Z": {
+      "rva": 18283936,
+      "size": null
+    },
+    "?g_inputDeviceManager3204b30@@3PEAVBSInputDeviceManager@@EA": {
+      "rva": 52448048,
+      "size": null
+    },
+    "?Functioncf97b0@BSInputDeviceManager@@QEAA_NXZ": {
+      "rva": 13604784,
+      "size": null
+    },
+    "?g_rootPath197f540@@3QBDB": {
+      "rva": 26735936,
+      "size": null
+    },
+    "?Function975470@SleepWaitMenu@@QEAAXXZ": {
+      "rva": 9917552,
+      "size": null
+    },
+    "?g_global3230018@@3PEAVUIBlurManager@@EA": {
+      "rva": 52625432,
+      "size": null
+    },
+    "?IncrementBlurCount@UIBlurManager@@QEAAXXZ": {
+      "rva": 10013280,
+      "size": null
+    },
+    "?kModeName197f558@@3QBDB": {
+      "rva": 26735960,
+      "size": null
+    },
+    "?PushHUDMode@SendHUDMessage@@YAXPEBD@Z": {
+      "rva": 9654416,
+      "size": null
+    },
+    "??1IMenu@@UEAA@XZ": {
+      "rva": 18279808,
+      "size": null
+    },
+    "??1GFxValue@@QEAA@XZ": {
+      "rva": 5724512,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0SleepWaitMenu@@QEAA@XZ",
+        "rva": "0x974c80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0IMenu@@QEAA@XZ",
+        "rva": "0x116ed40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7SleepWaitMenu@@6B@",
+        "rva": "0x197f4e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_movieName197f530@@3QBDB",
+        "rva": "0x197f530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_scaleformManager369b060@@3PEAVBSScaleformManager@@EA",
+        "rva": "0x369b060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadMovie@BSScaleformManager@@QEAA_NPEAVIMenu@@AEAV?$GPtr@VGFxMovieView@@@@PEBDW4ScaleModeType@@M@Z",
+        "rva": "0x116fda0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_inputDeviceManager3204b30@@3PEAVBSInputDeviceManager@@EA",
+        "rva": "0x3204b30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functioncf97b0@BSInputDeviceManager@@QEAA_NXZ",
+        "rva": "0xcf97b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_rootPath197f540@@3QBDB",
+        "rva": "0x197f540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function975470@SleepWaitMenu@@QEAAXXZ",
+        "rva": "0x975470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_global3230018@@3PEAVUIBlurManager@@EA",
+        "rva": "0x3230018",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IncrementBlurCount@UIBlurManager@@QEAAXXZ",
+        "rva": "0x98ca60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kModeName197f558@@3QBDB",
+        "rva": "0x197f558",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PushHUDMode@SendHUDMessage@@YAXPEBD@Z",
+        "rva": "0x935090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1IMenu@@UEAA@XZ",
+        "rva": "0x116ed80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GFxValue@@QEAA@XZ",
+        "rva": "0x575960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

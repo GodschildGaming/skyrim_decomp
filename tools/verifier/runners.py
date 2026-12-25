@@ -437,6 +437,7 @@ class LocalTransport:
             wine = shutil.which('wine64', path=env.get('PATH')) or shutil.which('wine', path=env.get('PATH'))
             if wine:
                 wine_env.ensure_prefix(wine, self.host['wineprefix'], env)
+                wine_env.keep_server(wine, env)
 
     def put(self, paths, remote_dir):
         for path in paths:
@@ -987,7 +988,7 @@ def for_toolset(config, host, toolset, probe_fn=None):
     for name, other in config['hosts'].items():
         if other['backend'] in ('local', 'ssh') and supports(other, toolset) and probe_fn(other):
             return other
-    raise RunnerError(f'no configured runner host has a toolchain for compiler {toolset} '
+    raise RunnerError(f'{toolsets.ToolsetMissing(toolset)}: no configured runner host has a toolchain for compiler {toolset} '
                       f'(runners.json "toolchains" on a local or ssh host; tools/verifier/setup_toolchain_u2.sh)')
 
 

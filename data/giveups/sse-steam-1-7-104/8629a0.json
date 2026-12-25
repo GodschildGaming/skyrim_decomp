@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8629a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "eight rounds with early returns, nested tests and one shared failure exit"
+      ],
+      "still_differs": "the shared failure block stands behind the null test instead of behind the zone test",
+      "suspected_cause": "an inlined validity check",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

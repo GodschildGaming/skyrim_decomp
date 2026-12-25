@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c3ffcc8bedd36c00a220ca7e3a54155ebfef544c21aa0c40877e2d4be5986e82.json",
+  "versions": [
+    {
+      "sha256": "c3ffcc8bedd36c00a220ca7e3a54155ebfef544c21aa0c40877e2d4be5986e82",
+      "base": null,
+      "added": [
+        "__imp__stricmp",
+        "?Contains@EntryList12b8300@@QEBA_NVOwner125ad10@@@Z",
+        "??_C@_00CNPNBAHC@@",
+        "??1Owner125ad10@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/33d28ffb6a5e6e2ac58557ba789d8995ff2a17a19817ea9e9be5a3147ca09a34.json",
+  "versions": [
+    {
+      "sha256": "33d28ffb6a5e6e2ac58557ba789d8995ff2a17a19817ea9e9be5a3147ca09a34",
+      "base": null,
+      "added": [
+        "?ReserveContactPoints@hkpSimpleConstraintContactMgr@@UEAAHH@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ConstraintBreakingCallback@hkpConstraintCollisionFilter@@UEAAXAEBUhkpConstraintBrokenEvent@@@Z": {
+      "rva": 12000320,
+      "size": 82
+    },
+    "?QueueOperation@hkpWorld@@QEAAXAEBUFilterUpdate@@@Z": {
+      "rva": 11911808,
+      "size": null
+    },
+    "?Functionb71d00@hkpConstraintCollisionFilter@@QEAAXPEAVhkpConstraintInstance@@UhkBool@@@Z": {
+      "rva": 12000512,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ConstraintBreakingCallback@hkpConstraintCollisionFilter@@UEAAXAEBUhkpConstraintBrokenEvent@@@Z",
+        "rva": "0xb71c40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueOperation@hkpWorld@@QEAAXAEBUFilterUpdate@@@Z",
+        "rva": "0xb5c280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb71d00@hkpConstraintCollisionFilter@@QEAAXPEAVhkpConstraintInstance@@UhkBool@@@Z",
+        "rva": "0xb71d00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

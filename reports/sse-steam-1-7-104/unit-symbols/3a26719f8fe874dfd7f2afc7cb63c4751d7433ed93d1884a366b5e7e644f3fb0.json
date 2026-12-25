@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-biob6n6b-74ndcchi-lxk7ierw-vpqyrb4s-tz3q56b3-id4yci42-peta": {
+      "rva": 24853312,
+      "size": 26
+    },
+    "??_7bhkTaskletManagerCallback@@6B@": {
+      "rva": 27771712,
+      "size": null
+    },
+    "local-svuxstvm-xvlpoyg2-bspamunx-kdbvczzz-m7pichxk-k4yeeiqc-ub4q": {
+      "rva": 53700232,
+      "size": null
+    },
+    "??1BSTaskletManagerCallback@@UEAA@XZ": {
+      "rva": 15481264,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-biob6n6b-74ndcchi-lxk7ierw-vpqyrb4s-tz3q56b3-id4yci42-peta",
+        "rva": "0x17b3b40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7bhkTaskletManagerCallback@@6B@",
+        "rva": "0x1a7c340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-svuxstvm-xvlpoyg2-bspamunx-kdbvczzz-m7pichxk-k4yeeiqc-ub4q",
+        "rva": "0x3336688",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTaskletManagerCallback@@UEAA@XZ",
+        "rva": "0xec39b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

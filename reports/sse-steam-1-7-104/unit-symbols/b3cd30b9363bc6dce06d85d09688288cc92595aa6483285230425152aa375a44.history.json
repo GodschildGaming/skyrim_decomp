@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b3cd30b9363bc6dce06d85d09688288cc92595aa6483285230425152aa375a44.json",
+  "versions": [
+    {
+      "sha256": "b3cd30b9363bc6dce06d85d09688288cc92595aa6483285230425152aa375a44",
+      "base": null,
+      "added": [
+        "?CastRayWithCollector@hkpPlaneShape@@UEBAXAEBURayCastInput@@AEBVhkpCdBody@@AEAVhkpRayHitCollector@@@Z",
+        "?SetRotatedDirection@@YAXAEAUhkVector4@@PEBXAEBU1@@Z"
+      ]
+    }
+  ]
+}

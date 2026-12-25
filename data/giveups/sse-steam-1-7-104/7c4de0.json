@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7c4de0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft from the listing",
+        "held the flag word by reference",
+        "passed the flag word's address to the virtual step",
+        "wrote the skip case as an early return",
+        "wrapped the flag word in a small type with set and test methods",
+        "kept a local copy of the flag word and reread it after the step",
+        "flags through a reference",
+        "flags as a small set class",
+        "set method reads then writes",
+        "set method takes a flag state",
+        "set operator returning a new set; early return form",
+        "recipe o2-os, first source; recipe VS2015 o2"
+      ],
+      "still_differs": "the draft does not reproduce how the original keeps and updates the flags around the virtual call",
+      "suspected_cause": "the flag type and its helpers",
+      "best_similarity": 26.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/7c4de0/1"
+      }
+    }
+  ]
+}

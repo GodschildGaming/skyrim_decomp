@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?MakeCopy@?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@SA?AV?$UniquePtr@V?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@@bnet@@AEBV1@@Z": {
+      "rva": 19499600,
+      "size": 350
+    },
+    "?NewCopy@?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@QEBAPEAV1@XZ": {
+      "rva": 19502160,
+      "size": 328
+    },
+    "?Clone@?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@UEBA?AV?$UniquePtr@V?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@@bnet@@XZ": {
+      "rva": 19507296,
+      "size": 350
+    },
+    "?MakeCopy@?$CopyableCallback1299450@_N@@SA?AV?$UniquePtr@V?$CopyableCallback1299450@_N@@@bnet@@AEBV1@@Z": {
+      "rva": 19564832,
+      "size": 350
+    },
+    "?NewCopy@?$CopyableCallback1299450@_N@@QEBAPEAV1@XZ": {
+      "rva": 19575312,
+      "size": 328
+    },
+    "?Clone@?$CopyableCallback1299450@_N@@UEBA?AV?$UniquePtr@V?$CopyableCallback1299450@_N@@@bnet@@XZ": {
+      "rva": 19590880,
+      "size": 350
+    },
+    "?NewCopy@?$CopyableCallback1299450@UCreatorCheck12bb630@@@@QEBAPEAV1@XZ": {
+      "rva": 19641904,
+      "size": 335
+    },
+    "?gGlobalAllocFn@@3P6APEAX_K@ZEA": {
+      "rva": 53830504,
+      "size": null
+    },
+    "??_7?$CallbackState1299450@Uvoid_t@bnet_std@@@@6B@": {
+      "rva": 28133640,
+      "size": null
+    },
+    "??_7?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@6B@": {
+      "rva": 28133672,
+      "size": null
+    },
+    "?Release@?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@SAXPEAV1@@Z": {
+      "rva": 19501200,
+      "size": null
+    },
+    "??_7?$CallbackState1299450@_N@@6B@": {
+      "rva": 28147600,
+      "size": null
+    },
+    "??_7?$CopyableCallback1299450@_N@@6B@": {
+      "rva": 28147632,
+      "size": null
+    },
+    "?Release@?$CopyableCallback1299450@_N@@SAXPEAV1@@Z": {
+      "rva": 19566688,
+      "size": null
+    },
+    "??_7?$CallbackState1299450@UCreatorCheck12bb630@@@@6B@": {
+      "rva": 28170664,
+      "size": null
+    },
+    "??_7?$CopyableCallback1299450@UCreatorCheck12bb630@@@@6B@": {
+      "rva": 28170696,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MakeCopy@?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@SA?AV?$UniquePtr@V?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@@bnet@@AEBV1@@Z",
+        "rva": "0x1298a50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NewCopy@?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@QEBAPEAV1@XZ",
+        "rva": "0x1299450",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Clone@?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@UEBA?AV?$UniquePtr@V?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@@bnet@@XZ",
+        "rva": "0x129a860",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MakeCopy@?$CopyableCallback1299450@_N@@SA?AV?$UniquePtr@V?$CopyableCallback1299450@_N@@@bnet@@AEBV1@@Z",
+        "rva": "0x12a8920",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NewCopy@?$CopyableCallback1299450@_N@@QEBAPEAV1@XZ",
+        "rva": "0x12ab210",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Clone@?$CopyableCallback1299450@_N@@UEBA?AV?$UniquePtr@V?$CopyableCallback1299450@_N@@@bnet@@XZ",
+        "rva": "0x12aeee0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NewCopy@?$CopyableCallback1299450@UCreatorCheck12bb630@@@@QEBAPEAV1@XZ",
+        "rva": "0x12bb630",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CallbackState1299450@Uvoid_t@bnet_std@@@@6B@",
+        "rva": "0x1ad4908",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@6B@",
+        "rva": "0x1ad4928",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@SAXPEAV1@@Z",
+        "rva": "0x1299090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CallbackState1299450@_N@@6B@",
+        "rva": "0x1ad7f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CopyableCallback1299450@_N@@6B@",
+        "rva": "0x1ad7fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@?$CopyableCallback1299450@_N@@SAXPEAV1@@Z",
+        "rva": "0x12a9060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CallbackState1299450@UCreatorCheck12bb630@@@@6B@",
+        "rva": "0x1add9a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CopyableCallback1299450@UCreatorCheck12bb630@@@@6B@",
+        "rva": "0x1add9c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

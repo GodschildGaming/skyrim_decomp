@@ -1,0 +1,376 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_GetCurrentThreadId": {
+      "rva": 24937536,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?AddFrozenStack@VirtualMachine@Internal@BSScript@@QEAAXPEAVStack@3@@Z": {
+      "rva": 21732800,
+      "size": 270
+    },
+    "?ResumeStack@VirtualMachine@Internal@BSScript@@QEAA_NPEAVStack@3@@Z": {
+      "rva": 21733984,
+      "size": 281
+    },
+    "?RetryStack@VirtualMachine@Internal@BSScript@@QEAA_NPEAVStack@3@@Z": {
+      "rva": 21743280,
+      "size": 265
+    },
+    "?PopResumedStack@VirtualMachine@Internal@BSScript@@QEAA_NPEAUSuspendedStack@23@@Z": {
+      "rva": 21744080,
+      "size": 262
+    },
+    "?AreAllStacksFrozen@VirtualMachine@Internal@BSScript@@QEBA_NXZ": {
+      "rva": 21747664,
+      "size": 406
+    },
+    "?PopFunctionMessage@VirtualMachine@Internal@BSScript@@QEAA_NPEAUFunctionMessage@23@@Z": {
+      "rva": 21748080,
+      "size": 278
+    },
+    "?Lock@BSSpinLock@@QEAAXI@Z": {
+      "rva": 1789312,
+      "size": null
+    },
+    "??1Stack@BSScript@@QEAA@XZ": {
+      "rva": 21619536,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??0CodeTasklet@Internal@BSScript@@QEAA@PEAVStack@2@PEAVVirtualMachine@12@PEAVErrorLogger@2@@Z": {
+      "rva": 21816800,
+      "size": null
+    },
+    "?QueueTasklet@VirtualMachine@Internal@BSScript@@QEAAXPEAVCodeTasklet@23@@Z": {
+      "rva": 21802896,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VCodeTasklet@Internal@BSScript@@@@QEAA@XZ": {
+      "rva": 21788672,
+      "size": null
+    },
+    "?GetObject@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VObject@BSScript@@@@XZ": {
+      "rva": 21563264,
+      "size": null
+    },
+    "?TryLockForRunning@Object@BSScript@@QEAA_NPEBVStack@2@@Z": {
+      "rva": 21558096,
+      "size": null
+    },
+    "?noTaskletMessage@@3QBDB": {
+      "rva": 28486944,
+      "size": null
+    },
+    "?WriteTrace@Stack@BSScript@@QEAAXPEBDW4Severity@ErrorLogger@2@PEADI@Z": {
+      "rva": 21605136,
+      "size": null
+    },
+    "?PostError@ErrorLogger@BSScript@@QEAAXPEBDW4Severity@12@@Z": {
+      "rva": 21601680,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VObject@BSScript@@@@QEAA@XZ": {
+      "rva": 3685232,
+      "size": null
+    },
+    "??4SuspendedStack@Internal@BSScript@@QEAAAEAU012@AEBU012@@Z": {
+      "rva": 21790560,
+      "size": null
+    },
+    "?RemoveItems@?$BSTArray@USuspendedStack@Internal@BSScript@@VBSTArrayHeapAllocator@@@@QEAAXII@Z": {
+      "rva": 21809984,
+      "size": null
+    },
+    "??1SuspendedStack@Internal@BSScript@@QEAA@XZ": {
+      "rva": 21789280,
+      "size": null
+    },
+    "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ": {
+      "rva": 13504208,
+      "size": null
+    },
+    "??4FunctionMessage@Internal@BSScript@@QEAAAEAU012@AEBU012@@Z": {
+      "rva": 21790384,
+      "size": null
+    },
+    "??1FunctionMessage@Internal@BSScript@@QEAA@XZ": {
+      "rva": 21789008,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_GetCurrentThreadId",
+        "rva": "0x17c8440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddFrozenStack@VirtualMachine@Internal@BSScript@@QEAAXPEAVStack@3@@Z",
+        "rva": "0x14b9dc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResumeStack@VirtualMachine@Internal@BSScript@@QEAA_NPEAVStack@3@@Z",
+        "rva": "0x14ba260",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RetryStack@VirtualMachine@Internal@BSScript@@QEAA_NPEAVStack@3@@Z",
+        "rva": "0x14bc6b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PopResumedStack@VirtualMachine@Internal@BSScript@@QEAA_NPEAUSuspendedStack@23@@Z",
+        "rva": "0x14bc9d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AreAllStacksFrozen@VirtualMachine@Internal@BSScript@@QEBA_NXZ",
+        "rva": "0x14bd7d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PopFunctionMessage@VirtualMachine@Internal@BSScript@@QEAA_NPEAUFunctionMessage@23@@Z",
+        "rva": "0x14bd970",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Lock@BSSpinLock@@QEAAXI@Z",
+        "rva": "0x1b4d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Stack@BSScript@@QEAA@XZ",
+        "rva": "0x149e350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0CodeTasklet@Internal@BSScript@@QEAA@PEAVStack@2@PEAVVirtualMachine@12@PEAVErrorLogger@2@@Z",
+        "rva": "0x14ce5e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueTasklet@VirtualMachine@Internal@BSScript@@QEAAXPEAVCodeTasklet@23@@Z",
+        "rva": "0x14caf90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VCodeTasklet@Internal@BSScript@@@@QEAA@XZ",
+        "rva": "0x14c7800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetObject@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VObject@BSScript@@@@XZ",
+        "rva": "0x1490780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TryLockForRunning@Object@BSScript@@QEAA_NPEBVStack@2@@Z",
+        "rva": "0x148f350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?noTaskletMessage@@3QBDB",
+        "rva": "0x1b2ad20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteTrace@Stack@BSScript@@QEAAXPEBDW4Severity@ErrorLogger@2@PEADI@Z",
+        "rva": "0x149ab10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PostError@ErrorLogger@BSScript@@QEAAXPEBDW4Severity@12@@Z",
+        "rva": "0x1499d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VObject@BSScript@@@@QEAA@XZ",
+        "rva": "0x383b70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4SuspendedStack@Internal@BSScript@@QEAAAEAU012@AEBU012@@Z",
+        "rva": "0x14c7f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveItems@?$BSTArray@USuspendedStack@Internal@BSScript@@VBSTArrayHeapAllocator@@@@QEAAXII@Z",
+        "rva": "0x14ccb40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SuspendedStack@Internal@BSScript@@QEAA@XZ",
+        "rva": "0x14c7a60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
+        "rva": "0xce0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4FunctionMessage@Internal@BSScript@@QEAAAEAU012@AEBU012@@Z",
+        "rva": "0x14c7eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1FunctionMessage@Internal@BSScript@@QEAA@XZ",
+        "rva": "0x14c7950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

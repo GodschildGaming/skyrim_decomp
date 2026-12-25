@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@41880000": {
+      "rva": 26269864,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function646470@@YAXPEAUTargetObj_646470@@M@Z": {
+      "rva": 6579312,
+      "size": 209
+    },
+    "?g_calendar_646470@@3PEAUCalendar_646470@@EA": {
+      "rva": 35259856,
+      "size": null
+    },
+    "??0DateStamp_646470@@QEAA@HGG@Z": {
+      "rva": 2239728,
+      "size": null
+    },
+    "?ApplyDateStamp_646470@@YAXPEAUTargetObj_646470@@AEBUDateStamp_646470@@@Z": {
+      "rva": 2241152,
+      "size": null
+    },
+    "??1DateStamp_646470@@QEAA@XZ": {
+      "rva": 2239824,
+      "size": null
+    },
+    "?ApplyDelta_646470@@YAXPEAUTargetObj_646470@@H@Z": {
+      "rva": 2241184,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@41880000",
+        "rva": "0x190d8a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function646470@@YAXPEAUTargetObj_646470@@M@Z",
+        "rva": "0x646470",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_calendar_646470@@3PEAUCalendar_646470@@EA",
+        "rva": "0x21a05d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0DateStamp_646470@@QEAA@HGG@Z",
+        "rva": "0x222cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyDateStamp_646470@@YAXPEAUTargetObj_646470@@AEBUDateStamp_646470@@@Z",
+        "rva": "0x223280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1DateStamp_646470@@QEAA@XZ",
+        "rva": "0x222d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyDelta_646470@@YAXPEAUTargetObj_646470@@H@Z",
+        "rva": "0x2232a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

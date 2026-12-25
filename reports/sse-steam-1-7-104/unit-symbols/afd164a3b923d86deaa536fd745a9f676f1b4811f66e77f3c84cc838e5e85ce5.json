@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@bf800000": {
+      "rva": 25045024,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@43b40000": {
+      "rva": 28688256,
+      "size": null
+    },
+    "__real@358637bd": {
+      "rva": 28687792,
+      "size": null
+    },
+    "__xmm@7fffffff7fffffff7fffffff7fffffff": {
+      "rva": 25089728,
+      "size": null
+    },
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "__real@40800000": {
+      "rva": 28687976,
+      "size": null
+    },
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "?GetInnerAngle@BSNavmeshMath@@SAMAEBVNiPoint3@@00@Z": {
+      "rva": 18844080,
+      "size": 223
+    },
+    "?GetFullXYAngle@BSNavmeshMath@@SAMAEBVNiPoint3@@00_N@Z": {
+      "rva": 18844320,
+      "size": 271
+    },
+    "?Get2DBaryCentricCoord@BSNavmeshMath@@SA_NAEBVNiPoint3@@000AEAV2@@Z": {
+      "rva": 18844784,
+      "size": 304
+    },
+    "?Get2DBaryCentricCoord@BSNavmeshMath@@SA_NAEBVNiPoint2@@000AEAVNiPoint3@@@Z": {
+      "rva": 18845104,
+      "size": 318
+    },
+    "?LineToLineSegment2DIntersection@BSNavmeshMath@@SA_NAEBVNiPoint3@@000PEAV2@@Z": {
+      "rva": 18853984,
+      "size": 303
+    },
+    "?ComputeTriangleNormalAndXYArea@BSNavmeshMath@@SAXAEBVNiPoint3@@00PEAV2@PEAM@Z": {
+      "rva": 18858448,
+      "size": 293
+    },
+    "?RaySphereIntersection@BSNavmeshMath@@SAIAEBVNiPoint3@@00MAEAM1@Z": {
+      "rva": 18862016,
+      "size": 275
+    },
+    "acosf": {
+      "rva": 22714618,
+      "size": null
+    },
+    "?g_degreesPerRadian182480c@@3MB": {
+      "rva": 25315340,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@bf800000",
+        "rva": "0x17e2820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@43b40000",
+        "rva": "0x1b5bf80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@358637bd",
+        "rva": "0x1b5bdb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "rva": "0x17ed6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40800000",
+        "rva": "0x1b5be68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetInnerAngle@BSNavmeshMath@@SAMAEBVNiPoint3@@00@Z",
+        "rva": "0x11f89b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFullXYAngle@BSNavmeshMath@@SAMAEBVNiPoint3@@00_N@Z",
+        "rva": "0x11f8aa0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Get2DBaryCentricCoord@BSNavmeshMath@@SA_NAEBVNiPoint3@@000AEAV2@@Z",
+        "rva": "0x11f8c70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Get2DBaryCentricCoord@BSNavmeshMath@@SA_NAEBVNiPoint2@@000AEAVNiPoint3@@@Z",
+        "rva": "0x11f8db0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LineToLineSegment2DIntersection@BSNavmeshMath@@SA_NAEBVNiPoint3@@000PEAV2@@Z",
+        "rva": "0x11fb060",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeTriangleNormalAndXYArea@BSNavmeshMath@@SAXAEBVNiPoint3@@00PEAV2@PEAM@Z",
+        "rva": "0x11fc1d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RaySphereIntersection@BSNavmeshMath@@SAIAEBVNiPoint3@@00MAEAM1@Z",
+        "rva": "0x11fcfc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "acosf",
+        "rva": "0x15a98fa",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_degreesPerRadian182480c@@3MB",
+        "rva": "0x182480c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

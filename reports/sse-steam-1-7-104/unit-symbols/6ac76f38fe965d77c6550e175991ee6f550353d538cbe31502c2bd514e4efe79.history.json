@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6ac76f38fe965d77c6550e175991ee6f550353d538cbe31502c2bd514e4efe79.json",
+  "versions": [
+    {
+      "sha256": "6ac76f38fe965d77c6550e175991ee6f550353d538cbe31502c2bd514e4efe79",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "?CreatePerkEntryOfType@BGSPerkEntry@@SAPEAV1@IPEAVBGSPerk@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7BGSEntryPointPerkEntry@@6B@",
+        "??_7BGSAbilityPerkEntry@@6B@",
+        "??_7BGSQuestPerkEntry@@6B@"
+      ]
+    }
+  ]
+}

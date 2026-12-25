@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function13aece0@@YA?AV?$UniquePtr@VRequest13aece0@@@bnet@@AEBV?$shared_ptr@VSource13aece0@@@std@@AEBUParams13aece0@@@Z": {
+      "rva": 20638944,
+      "size": 124
+    },
+    "?gGlobalAllocFn@@3P6APEAX_K@ZEA": {
+      "rva": 53830504,
+      "size": null
+    },
+    "??0Request13aece0@@QEAA@V?$shared_ptr@VSource13aece0@@@std@@AEBUParams13aece0@@@Z": {
+      "rva": 21187072,
+      "size": null
+    },
+    "?Delete13aece0@@YAXPEAVRequest13aece0@@@Z": {
+      "rva": 20639232,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function13aece0@@YA?AV?$UniquePtr@VRequest13aece0@@@bnet@@AEBV?$shared_ptr@VSource13aece0@@@std@@AEBUParams13aece0@@@Z",
+        "rva": "0x13aece0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Request13aece0@@QEAA@V?$shared_ptr@VSource13aece0@@@std@@AEBUParams13aece0@@@Z",
+        "rva": "0x1434a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Delete13aece0@@YAXPEAVRequest13aece0@@@Z",
+        "rva": "0x13aee00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

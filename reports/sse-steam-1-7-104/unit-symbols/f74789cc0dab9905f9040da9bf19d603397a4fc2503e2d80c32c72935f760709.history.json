@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f74789cc0dab9905f9040da9bf19d603397a4fc2503e2d80c32c72935f760709.json",
+  "versions": [
+    {
+      "sha256": "f74789cc0dab9905f9040da9bf19d603397a4fc2503e2d80c32c72935f760709",
+      "base": null,
+      "added": [
+        "?IsValid@hkbEventsFromRangeModifier@@UEBA_NAEAVhkStringPtr@@@Z",
+        "?g_firstRangeText@@3QBDB",
+        "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
+        "?g_rangeOrderText@@3QBDB"
+      ]
+    }
+  ]
+}

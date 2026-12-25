@@ -5,6 +5,8 @@
 // BGSDefaultObjectManager, BGSDefaultObjectManager::objects, ::objectInit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; layout of skyrim_shared/world/BGSDefaultObjectManager.h
 // 0x145c60 Owner145c60::Function145c60
 // CI hash: 0x145c60 ?Function145c60@Owner145c60@@SAPEAVTESForm@@XZ
+// 0x173c080 manager
+// CI hash: 0x173c080 ??__Fmanager@?1??Function145c60@Owner145c60@@SAPEAVTESForm@@XZ@YAXXZ
 #include "Owner145c60.h"
 
 // Guess: returns default object 0xC5 once it is initialised. The object is the manager the

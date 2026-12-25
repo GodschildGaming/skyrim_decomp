@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function12356c0@@YA_NPEAUOwner_12356c0@@PEAUSelector_12356c0@@PEAX2@Z": {
+      "rva": 19093184,
+      "size": 206
+    },
+    "?PrepareInfo_12356c0@@YA_NPEAUOwner_12356c0@@PEAUInfo_12356c0@@@Z": {
+      "rva": 19096448,
+      "size": null
+    },
+    "?GetFilter_12356c0@@YAPEAUFilter_12356c0@@XZ": {
+      "rva": 19098832,
+      "size": null
+    },
+    "?CommitSelection_12356c0@@YA_NPEAUOwner_12356c0@@PEAX1@Z": {
+      "rva": 19095808,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function12356c0@@YA_NPEAUOwner_12356c0@@PEAUSelector_12356c0@@PEAX2@Z",
+        "rva": "0x12356c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PrepareInfo_12356c0@@YA_NPEAUOwner_12356c0@@PEAUInfo_12356c0@@@Z",
+        "rva": "0x1236380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFilter_12356c0@@YAPEAUFilter_12356c0@@XZ",
+        "rva": "0x1236cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CommitSelection_12356c0@@YA_NPEAUOwner_12356c0@@PEAX1@Z",
+        "rva": "0x1236100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

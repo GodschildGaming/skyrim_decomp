@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6e9fcf50d03d7a7020e71f86e3892308af48454399736b21d2dbefe15c633cff.json",
+  "versions": [
+    {
+      "sha256": "6e9fcf50d03d7a7020e71f86e3892308af48454399736b21d2dbefe15c633cff",
+      "base": null,
+      "added": [
+        "?RegisterQueryHandlers@JobHandlerSetup_110c6a0@@SAXPEAVJobQueue_bf9680@@@Z",
+        "?RegisterCastHandlers@JobHandlerSetup_110c6a0@@SAXPEAVJobQueue_bf9680@@@Z",
+        "?ChooseQueryJob@@YAHPEAX000@Z",
+        "?FinishQueryJob@@YAHPEAX000@Z",
+        "?g_querySteps@@3PAP6AHPEAX0@ZA",
+        "?QueryStep1125670@@YAHPEAX0@Z",
+        "?QueryStep11259e0@@YAHPEAX0@Z",
+        "?QueryStep1125490@@YAHPEAX0@Z",
+        "?QueryStep1124cf0@@YAHPEAX0@Z",
+        "?QueryStep11250b0@@YAHPEAX0@Z",
+        "?QueryStep1126030@@YAHPEAX0@Z",
+        "?QueryStep1126170@@YAHPEAX0@Z",
+        "?SetHandler@JobQueue_bf9680@@QEAAXHUJobHandler_bf9680@@@Z",
+        "?ChooseCastJob@@YAHPEAX000@Z",
+        "?FinishCastJob@@YAHPEAX000@Z",
+        "?g_castSteps@@3PAP6AHPEAX0@ZA",
+        "?CastStep11262c0@@YAHPEAX0@Z",
+        "?CastStep1126b40@@YAHPEAX0@Z",
+        "?CastStep1127860@@YAHPEAX0@Z",
+        "?CastStep1127960@@YAHPEAX0@Z",
+        "?CastStep1127d30@@YAHPEAX0@Z",
+        "?CastStep1127720@@YAHPEAX0@Z",
+        "?CastStep11274f0@@YAHPEAX0@Z",
+        "?CastStep1127f70@@YAHPEAX0@Z"
+      ]
+    }
+  ]
+}

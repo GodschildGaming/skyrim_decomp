@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?IsValid@hkbDetectCloseToGroundModifier@@UEBA_NAEAVhkStringPtr@@@Z": {
+      "rva": 11565616,
+      "size": 182
+    },
+    "?g_ragdollBonePath@@3QBDB": {
+      "rva": 27118336,
+      "size": null
+    },
+    "?FindBindingForMember@hkbVariableBindingSet@@QEBAPEAXPEBD@Z": {
+      "rva": 11532912,
+      "size": null
+    },
+    "?g_animationBonePath@@3QBDB": {
+      "rva": 27118640,
+      "size": null
+    },
+    "?g_noBoneText@@3QBDB": {
+      "rva": 27149536,
+      "size": null
+    },
+    "??4hkStringPtr@@QEAAAEAV0@PEBD@Z": {
+      "rva": 11171824,
+      "size": null
+    },
+    "?g_twoBonesText@@3QBDB": {
+      "rva": 27149600,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?IsValid@hkbDetectCloseToGroundModifier@@UEBA_NAEAVhkStringPtr@@@Z",
+        "rva": "0xb07a30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_ragdollBonePath@@3QBDB",
+        "rva": "0x19dcb00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindBindingForMember@hkbVariableBindingSet@@QEBAPEAXPEBD@Z",
+        "rva": "0xaffa70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_animationBonePath@@3QBDB",
+        "rva": "0x19dcc30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_noBoneText@@3QBDB",
+        "rva": "0x19e44e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
+        "rva": "0xaa77f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_twoBonesText@@3QBDB",
+        "rva": "0x19e4520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

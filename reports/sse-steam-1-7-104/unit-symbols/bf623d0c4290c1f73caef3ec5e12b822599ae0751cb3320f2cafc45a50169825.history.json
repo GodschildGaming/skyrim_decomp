@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bf623d0c4290c1f73caef3ec5e12b822599ae0751cb3320f2cafc45a50169825.json",
+  "versions": [
+    {
+      "sha256": "bf623d0c4290c1f73caef3ec5e12b822599ae0751cb3320f2cafc45a50169825",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Create@EnhanceWeaponEffect@@SAPEAV1@PEAVActor@@PEAVMagicItem@@PEAUEffect@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0DualValueModifierEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAUEffect@@@Z",
+        "??_7EnhanceWeaponEffect@@6BDualValueModifierEffect@@@",
+        "??_7EnhanceWeaponEffect@@6B?$BSTEventSink@VActorInventoryEvent@@@@@",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

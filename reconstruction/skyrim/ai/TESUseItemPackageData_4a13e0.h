@@ -6,7 +6,7 @@
 // TESUseItemPackageData, TESPackageData: EXE_RTTI
 // TESPackageData::Copy, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the virtual slot declaration from TESPackageData.h
 // TESUseItemPackageData::Copy: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the override of that slot; skyrimae.rename lists Copy, Compare, SaveGame, LoadGame and the destructor of this class in address order, as the merged units place Compare at 0x4a14c0, the save function at 0x4a1540 and the destructor at 0x4a1640, after 0x4a13e0
-// TESUseItemPackageData::searchLocation, Location4a13e0, Location4a13e0::Location4a13e0, Location4a13e0::~Location4a13e0, Location4a13e0::Function4a37a0, Location4a13e0::operator new, otherData, copyForm, unk08: GUESS(low); read from the listing, target type names unverified
+// TESUseItemPackageData::searchLocation, Location4a13e0, Location4a13e0::Location4a13e0, Location4a13e0::~Location4a13e0, Location4a13e0::Function4a37a0, Location4a13e0::operator new, TESUseItemPackageData::DiscardSearchLocation, TESUseItemPackageData::DuplicateSearchLocation, otherData, copyForm, unk08: GUESS(low); read from the listing, target type names unverified
 #pragma once
 
 #include <cstddef>
@@ -47,6 +47,26 @@ class TESUseItemPackageData : public TESPackageData
 public:
     // compared: 0x4a13e0
     void Copy(TESPackageData* otherData, TESForm* copyForm) override;
+
+    // Frees the owned location, if any.
+    void DiscardSearchLocation()
+    {
+        if (searchLocation) {
+            delete searchLocation;
+            searchLocation = nullptr;
+        }
+    }
+
+    // Gives this data its own copy of source; does nothing when there is no source.
+    // source is taken by reference so it is read after the old location has been freed.
+    void DuplicateSearchLocation(Location4a13e0* const& source)
+    {
+        if (source == nullptr) {
+            return;
+        }
+        searchLocation = new Location4a13e0();
+        searchLocation->Function4a37a0(source, false);
+    }
 
     // 08
     Location4a13e0* searchLocation;

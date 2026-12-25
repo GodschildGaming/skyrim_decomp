@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x45db50",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "21 variants in 4 rounds"
+      ],
+      "still_differs": "the original makes two separate masked compares of one loaded state word; the draft merges them or shares the mask",
+      "suspected_cause": "two separate inlined state tests",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?addType@hkBuiltinTypeRegistry@@UEAAXPEBVhkTypeInfo@@PEBVhkClass@@@Z": {
+      "rva": 11724704,
+      "size": 125
+    },
+    "?init@hkDefaultBuiltinTypeRegistry@@QEAAXXZ": {
+      "rva": 11726096,
+      "size": 125
+    },
+    "?g_classNames3270918@@3PEAVhkClassNameRegistry@@EA": {
+      "rva": 52889880,
+      "size": null
+    },
+    "?getName@hkClass@@QEBAPEBDXZ": {
+      "rva": 11212480,
+      "size": null
+    },
+    "?g_typeInfos3270908@@3PEAVhkTypeInfoRegistry@@EA": {
+      "rva": 52889864,
+      "size": null
+    },
+    "?getNumInterfaces@hkClass@@QEBAHXZ": {
+      "rva": 11212720,
+      "size": null
+    },
+    "?g_vtableClasses3270910@@3PEAVhkVtableClassRegistry@@EA": {
+      "rva": 52889872,
+      "size": null
+    },
+    "?g_builtinClassList3260f78@@3PAPEBVhkClass@@A": {
+      "rva": 52825976,
+      "size": null
+    },
+    "?g_builtinTypeInfos1a866c0@@3PAPEBVhkTypeInfo@@A": {
+      "rva": 27813568,
+      "size": null
+    },
+    "?g_builtinClasses1a877f0@@3PAPEBVhkClass@@A": {
+      "rva": 27817968,
+      "size": null
+    },
+    "?registerList@hkVtableClassRegistry@@QEAAXPEBQEBVhkTypeInfo@@PEBQEBVhkClass@@@Z": {
+      "rva": 12575984,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?addType@hkBuiltinTypeRegistry@@UEAAXPEBVhkTypeInfo@@PEBVhkClass@@@Z",
+        "rva": "0xb2e7a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?init@hkDefaultBuiltinTypeRegistry@@QEAAXXZ",
+        "rva": "0xb2ed10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_classNames3270918@@3PEAVhkClassNameRegistry@@EA",
+        "rva": "0x3270918",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?getName@hkClass@@QEBAPEBDXZ",
+        "rva": "0xab16c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_typeInfos3270908@@3PEAVhkTypeInfoRegistry@@EA",
+        "rva": "0x3270908",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?getNumInterfaces@hkClass@@QEBAHXZ",
+        "rva": "0xab17b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_vtableClasses3270910@@3PEAVhkVtableClassRegistry@@EA",
+        "rva": "0x3270910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_builtinClassList3260f78@@3PAPEBVhkClass@@A",
+        "rva": "0x3260f78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_builtinTypeInfos1a866c0@@3PAPEBVhkTypeInfo@@A",
+        "rva": "0x1a866c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_builtinClasses1a877f0@@3PAPEBVhkClass@@A",
+        "rva": "0x1a877f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?registerList@hkVtableClassRegistry@@QEAAXPEBQEBVhkTypeInfo@@PEBQEBVhkClass@@@Z",
+        "rva": "0xbfe4f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

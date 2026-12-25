@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/32cab32c6c9c0c308007e0c1c98b50e63888ffd6082a61040a7e2ab81a87b2ee.json",
+  "versions": [
+    {
+      "sha256": "32cab32c6c9c0c308007e0c1c98b50e63888ffd6082a61040a7e2ab81a87b2ee",
+      "base": null,
+      "added": [
+        "?Functioneb27d0@@YAXPEAPEAUEntry_eb27d0@@PEBDIII_N@Z",
+        "?GetTable_eb2af0@@YAPEAPEAUEntry_eb27d0@@XZ",
+        "?g_poolState369ac98@@3IA",
+        "?g_pool369a810@@3UPool_eb27d0@@A",
+        "?InitPool_cde810@@YAXPEAUPool_eb27d0@@PEAI@Z",
+        "?Alloc_cde250@@YAPEAXPEAUPool_eb27d0@@_KI_N@Z",
+        "?CopyStr_10c240@@YAXPEAD_KPEBD1@Z"
+      ]
+    }
+  ]
+}

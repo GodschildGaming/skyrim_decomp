@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8453afb296bd426b80b79b2c0a301ac4406d5f94ff9922abb1ee73ed1f67db49.json",
+  "versions": [
+    {
+      "sha256": "8453afb296bd426b80b79b2c0a301ac4406d5f94ff9922abb1ee73ed1f67db49",
+      "base": null,
+      "added": [
+        "?SaveTempEffects78bf40@@YAXPEAVBGSSaveGameBuffer78bf40@@AEAV?$BSTArrayRange@V?$NiPointer@VBSTempEffect@@@@@@@Z",
+        "?SaveVariableSizedValue@BGSSaveGameBuffer78bf40@@QEAAXI@Z",
+        "?SaveDataEndian@BGSSaveGameBuffer78bf40@@QEAAXPEBXIII@Z"
+      ]
+    }
+  ]
+}

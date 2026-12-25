@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3e5587335b67e11533920ad23a50aed6b9be78e0e87501e438439c826be3b82d.json",
+  "versions": [
+    {
+      "sha256": "3e5587335b67e11533920ad23a50aed6b9be78e0e87501e438439c826be3b82d",
+      "base": null,
+      "added": [
+        "?RemoveItemsInSlots@CombatEquipment823470@@QEAAXI@Z",
+        "?RemoveRange@EquipmentItems823470@@QEAAXII@Z"
+      ]
+    }
+  ]
+}

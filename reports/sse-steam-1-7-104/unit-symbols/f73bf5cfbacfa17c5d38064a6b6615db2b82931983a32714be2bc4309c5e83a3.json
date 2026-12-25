@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?png_build_grayscale_palette@@YAXHPEAUpng_color_struct@@@Z": {
+      "rva": 18463952,
+      "size": 117
+    },
+    "?png_do_background@@YAXPEAUpng_row_info_struct@@PEAEPEAUpng_color_16_struct@@22111PEAPEAG33H@Z": {
+      "rva": 18464080,
+      "size": 4554
+    },
+    "?png_do_chop@@YAXPEAUpng_row_info_struct@@PEAE@Z": {
+      "rva": 18468640,
+      "size": 81
+    },
+    "?png_do_dither@@YAXPEAUpng_row_info_struct@@PEAE11@Z": {
+      "rva": 18468736,
+      "size": 432
+    },
+    "?png_do_expand@@YAXPEAUpng_row_info_struct@@PEAEPEAUpng_color_16_struct@@@Z": {
+      "rva": 18469168,
+      "size": 1131
+    },
+    "?png_do_expand_palette@@YAXPEAUpng_row_info_struct@@PEAEPEAUpng_color_struct@@1H@Z": {
+      "rva": 18470304,
+      "size": 608
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?png_build_grayscale_palette@@YAXHPEAUpng_color_struct@@@Z",
+        "rva": "0x119bcd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_do_background@@YAXPEAUpng_row_info_struct@@PEAEPEAUpng_color_16_struct@@22111PEAPEAG33H@Z",
+        "rva": "0x119bd50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_do_chop@@YAXPEAUpng_row_info_struct@@PEAE@Z",
+        "rva": "0x119cf20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_do_dither@@YAXPEAUpng_row_info_struct@@PEAE11@Z",
+        "rva": "0x119cf80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_do_expand@@YAXPEAUpng_row_info_struct@@PEAEPEAUpng_color_16_struct@@@Z",
+        "rva": "0x119d130",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_do_expand_palette@@YAXPEAUpng_row_info_struct@@PEAEPEAUpng_color_struct@@1H@Z",
+        "rva": "0x119d5a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

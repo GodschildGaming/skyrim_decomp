@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?SetStaticPath@ActorMover@@QEAA_NAEBV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@AEAV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z": {
+      "rva": 7930640,
+      "size": 231
+    },
+    "?QMovementControllerNPC@Actor790310@@QEBAAEBV?$BSTSmartPointer@VMovementControllerNPC@@UBSTSmartPointerIntrusiveRefCount@@@@XZ": {
+      "rva": 6967728,
+      "size": null
+    },
+    "?g_pathFollowingKey3350980@@3UMovementInterfaceKey@@B": {
+      "rva": 53807488,
+      "size": null
+    },
+    "?g_pathing31ec8d8@@3PEAVBSPathing790310@@EA": {
+      "rva": 52349144,
+      "size": null
+    },
+    "?MakeSimpleRequestFromPath@BSPathing790310@@QEBA_NAEBV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@AEAV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z": {
+      "rva": 18604992,
+      "size": null
+    },
+    "?SetActorAvoidanceParametersNoActor@BSPathingRequest@@QEAAXXZ": {
+      "rva": 18661072,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VMovementControllerNPC@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ": {
+      "rva": 3685184,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetStaticPath@ActorMover@@QEAA_NAEBV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@AEAV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "rva": "0x790310",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QMovementControllerNPC@Actor790310@@QEBAAEBV?$BSTSmartPointer@VMovementControllerNPC@@UBSTSmartPointerIntrusiveRefCount@@@@XZ",
+        "rva": "0x6a51b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pathFollowingKey3350980@@3UMovementInterfaceKey@@B",
+        "rva": "0x3350980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pathing31ec8d8@@3PEAVBSPathing790310@@EA",
+        "rva": "0x31ec8d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MakeSimpleRequestFromPath@BSPathing790310@@QEBA_NAEBV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@AEAV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "rva": "0x11be3c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetActorAvoidanceParametersNoActor@BSPathingRequest@@QEAAXXZ",
+        "rva": "0x11cbed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VMovementControllerNPC@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "rva": "0x383b40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

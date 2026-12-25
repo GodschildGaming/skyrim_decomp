@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3d1b30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "change flag tests through a by value bit index helper, stage test as a direct mask in the if",
+        "start event flag as one local set in a branch with the save written in both branches",
+        "testing an array pointer but reading size through this, diagnostic only: much closer, not kept",
+        "general array save helpers: ternary, if and else, const, size accessor, size base class",
+        "this checking accessor and a reference with an address test for the instance array",
+        "indexing forms, operator[] with three index types, pointer arithmetic, reversed subscript",
+        "element locals and references, buffer accessors, void data with a typed accessor",
+        "per element helper with a size type index, loop forms, 64 bit count compare",
+        "smart pointer element, visitor template, element save helper",
+        "recipe sweep"
+      ],
+      "still_differs": "size and EH agree; the instance array count is read through the array pointer, not through this, and one element load swaps base and index",
+      "suspected_cause": "addressing base choice after strength reduction; the count read may hide a source fact not found; permuter case",
+      "best_similarity": 98.18,
+      "similarity_basis": "matched bytes of the best compare of the draft",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/3d1b30.cpp"
+      }
+    }
+  ]
+}

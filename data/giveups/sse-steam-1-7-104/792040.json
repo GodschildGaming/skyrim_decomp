@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x792040",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "sibling controller lookup with a path request smart pointer",
+        "assignment reads both pointers into locals first",
+        "release reads the pointer into a local"
+      ],
+      "still_differs": "the draft is eight bytes longer; it keeps the controller pointer in a saved register",
+      "suspected_cause": "the smart pointer handling around the controller lookup",
+      "best_similarity": 36.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/792040/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function10e28a0@BlockPage@bhkThreadMemorySource@@QEAAXPEAUFreeBlock@2@@Z": {
+      "rva": 17705120,
+      "size": 16
+    },
+    "?Function10e29f0@Row@bhkThreadMemorySource@@QEAAXPEAUBlockPage@2@@Z": {
+      "rva": 17705456,
+      "size": 49
+    },
+    "?Function10e31a0@bhkThreadMemorySource@@QEAAPEAXPEAUHeapBlock@@AEAH@Z": {
+      "rva": 17707424,
+      "size": 30
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function10e28a0@BlockPage@bhkThreadMemorySource@@QEAAXPEAUFreeBlock@2@@Z",
+        "rva": "0x10e28a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function10e29f0@Row@bhkThreadMemorySource@@QEAAXPEAUBlockPage@2@@Z",
+        "rva": "0x10e29f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function10e31a0@bhkThreadMemorySource@@QEAAPEAXPEAUHeapBlock@@AEAH@Z",
+        "rva": "0x10e31a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

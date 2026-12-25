@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8134dab145d412ee3eb4c2a046d6fe219cc4abab556e60e6c105140d20a19ef4.json",
+  "versions": [
+    {
+      "sha256": "8134dab145d412ee3eb4c2a046d6fe219cc4abab556e60e6c105140d20a19ef4",
+      "base": null,
+      "added": [
+        "__real@33d6bf95",
+        "__real@3f800000",
+        "?ClosestPointsOnNavLines@@YAXAEBVNiPoint3@@000AEAV1@1@Z"
+      ]
+    }
+  ]
+}

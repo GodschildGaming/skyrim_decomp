@@ -454,6 +454,21 @@ class ClaimsTests(unittest.TestCase):
         item, = gh.open_claims(with_activity=True)
         self.assertEqual(claims.live_entries(item), item['entries'])
 
+    def test_sweep_reads_the_timeline_only_of_claims_that_look_lapsed(self):
+        rows = [raw(1, old=True), raw(2, entries=((0x2000, 0x2001),)), raw(3, entries=((0x1020, 0x1021),), old=True)]
+        gh = self.timeline_gh(rows, [])
+        read, api = [], gh.api
+
+        def counting(path):
+            if '/timeline' in path:
+                read.append(path)
+            return api(path)
+
+        gh.api = counting
+        self.assertEqual(claims.sweep(gh, self.matched_public(0x1000)), ([1], [3]))
+        self.assertEqual(len(read), 1)
+        self.assertIn('/issues/3/timeline', read[0])
+
     def test_sweep_command_prints_both_groups(self):
         fake = FakeGh([raw(1, old=True), raw(2, entries=((0x1020, 0x1021),))])
         out = io.StringIO()

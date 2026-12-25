@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@7f7fffff": {
+      "rva": 25089704,
+      "size": null
+    },
+    "?IsLeftOfClosestEdge12471c0@@YA_NPEAUNavmeshPolygon12471c0@@AEBVNiPoint3@@@Z": {
+      "rva": 19165632,
+      "size": 278
+    },
+    "?DistanceFromSegment@BSNavmeshMath@@SAMAEBVNiPoint3@@00PEA_NPEAV2@@Z": {
+      "rva": 18843472,
+      "size": null
+    },
+    "?IsPointLeft@BSNavmeshMath@@SA_NAEBVNiPoint3@@00@Z": {
+      "rva": 18844608,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@7f7fffff",
+        "rva": "0x17ed6a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsLeftOfClosestEdge12471c0@@YA_NPEAUNavmeshPolygon12471c0@@AEBVNiPoint3@@@Z",
+        "rva": "0x12471c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DistanceFromSegment@BSNavmeshMath@@SAMAEBVNiPoint3@@00PEA_NPEAV2@@Z",
+        "rva": "0x11f8750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsPointLeft@BSNavmeshMath@@SA_NAEBVNiPoint3@@00@Z",
+        "rva": "0x11f8bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

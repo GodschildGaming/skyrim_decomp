@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/96100e156ad5e87dd059a19df375120be4f892df235c6069bde438507ea30313.json",
+  "versions": [
+    {
+      "sha256": "96100e156ad5e87dd059a19df375120be4f892df235c6069bde438507ea30313",
+      "base": null,
+      "added": [
+        "?ASCharacter_MatrixScaleAndRotate2x2@@YAXAEAV?$Matrix2x4@M@Render@Scaleform@@MMM@Z",
+        "cosf",
+        "sinf"
+      ]
+    }
+  ]
+}

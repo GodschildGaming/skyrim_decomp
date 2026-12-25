@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x53ffc0",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "measured on its sibling 0x53ff70 only",
+        "4 scored forms of the tail jump"
+      ],
+      "still_differs": "the original jumps to its callee with the address of a local; ours makes a normal call",
+      "suspected_cause": "the compiler saw the bodies of the callees 0x5400c0 and 0x540360, so they belong in one unit",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

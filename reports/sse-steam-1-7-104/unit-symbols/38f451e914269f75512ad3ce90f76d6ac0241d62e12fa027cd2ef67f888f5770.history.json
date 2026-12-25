@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/38f451e914269f75512ad3ce90f76d6ac0241d62e12fa027cd2ef67f888f5770.json",
+  "versions": [
+    {
+      "sha256": "38f451e914269f75512ad3ce90f76d6ac0241d62e12fa027cd2ef67f888f5770",
+      "base": null,
+      "added": [
+        "__imp_DeleteCriticalSection",
+        "__CxxFrameHandler3",
+        "??1NiFixedAllocator@@QEAA@XZ",
+        "?Functioneacd60@@YAXPEAX@Z",
+        "?FreeMemoryeacd30@@YAXPEAX@Z"
+      ]
+    }
+  ]
+}

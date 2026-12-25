@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e62479f8cce72460e2cf99f726aa5eea0dea30315786e78f48fa58dbc9e4fc56.json",
+  "versions": [
+    {
+      "sha256": "e62479f8cce72460e2cf99f726aa5eea0dea30315786e78f48fa58dbc9e4fc56",
+      "base": null,
+      "added": [
+        "?TurnFriendsToFoes@TESNPC@@QEAAXXZ",
+        "?Function3a4a80@BGSRelationship@@QEBAHXZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetActorBase@Actor_72b890@@QEAAPEAVTESNPC@@XZ",
+        "?Function3a4c00@BGSRelationship@@SAPEAV1@PEAVTESNPC@@0H@Z"
+      ]
+    }
+  ]
+}

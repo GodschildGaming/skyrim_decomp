@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e3f5537345a17fa98b0caaf9b19a3246ece411895f830038af073b0a0bbde990.json",
+  "versions": [
+    {
+      "sha256": "e3f5537345a17fa98b0caaf9b19a3246ece411895f830038af073b0a0bbde990",
+      "base": null,
+      "added": [
+        "?Function6ebe40@@YA_NPEAUState_6ebe40@@PEAUActor_6ebe40@@@Z",
+        "?GetTarget_6ebe40@@YAPEAUTarget_6ebe40@@PEAUActor_6ebe40@@@Z",
+        "?EvalTarget_6ebe40@@YAPEAXPEAUTarget_6ebe40@@PEAUActor_6ebe40@@@Z",
+        "?UpdateSlot_6ebe40@@YAXPEA_KPEAUTarget_6ebe40@@PEAXPEAUActor_6ebe40@@@Z",
+        "?TouchActor_6ebe40@@YAXPEAX@Z",
+        "?ResetState_6ebe40@@YAXPEAUState_6ebe40@@I@Z",
+        "?RefreshState_6ebe40@@YAXPEAUState_6ebe40@@@Z",
+        "?IsReady_6ebe40@@YA_NPEAUActor_6ebe40@@@Z",
+        "?NotifyA_6ebe40@@YAXPEAUActor_6ebe40@@@Z",
+        "?NotifyB_6ebe40@@YAXPEAUActor_6ebe40@@@Z",
+        "?ApplySub_6ebe40@@YAXPEAUSubObj_6ebe40@@PEAUTarget_6ebe40@@@Z"
+      ]
+    }
+  ]
+}

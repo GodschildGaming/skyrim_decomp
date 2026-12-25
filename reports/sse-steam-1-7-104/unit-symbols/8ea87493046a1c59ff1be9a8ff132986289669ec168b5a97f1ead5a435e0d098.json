@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3faaaaab": {
+      "rva": 26689928,
+      "size": null
+    },
+    "?PositionCraftingItem@@YAXXZ": {
+      "rva": 9529872,
+      "size": 157
+    },
+    "?g_screenWidth@@3IA": {
+      "rva": 53699524,
+      "size": null
+    },
+    "?g_screenHeight@@3IA": {
+      "rva": 53699528,
+      "size": null
+    },
+    "?g_itemPosZWide20baa80@@3VSetting@@A": {
+      "rva": 34318976,
+      "size": null
+    },
+    "?g_itemPosXWide20baa50@@3VSetting@@A": {
+      "rva": 34318928,
+      "size": null
+    },
+    "?g_itemPosYWide20baa68@@3VSetting@@A": {
+      "rva": 34318952,
+      "size": null
+    },
+    "?g_itemScaleWide20baa98@@3VSetting@@A": {
+      "rva": 34319000,
+      "size": null
+    },
+    "?g_itemPosZ20baa20@@3VSetting@@A": {
+      "rva": 34318880,
+      "size": null
+    },
+    "?g_itemPosX20ba9f0@@3VSetting@@A": {
+      "rva": 34318832,
+      "size": null
+    },
+    "?g_itemPosY20baa08@@3VSetting@@A": {
+      "rva": 34318856,
+      "size": null
+    },
+    "?g_itemScale20baa38@@3VSetting@@A": {
+      "rva": 34318904,
+      "size": null
+    },
+    "?g_inventory3DManager@@3PEAVInventory3DManager@@EA": {
+      "rva": 52627960,
+      "size": null
+    },
+    "?SetModelTransform@Inventory3DManager@@QEAAXPEBUNiPoint3@@M@Z": {
+      "rva": 9692400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3faaaaab",
+        "rva": "0x1974188",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PositionCraftingItem@@YAXXZ",
+        "rva": "0x916a10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_screenWidth@@3IA",
+        "rva": "0x33363c4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_screenHeight@@3IA",
+        "rva": "0x33363c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_itemPosZWide20baa80@@3VSetting@@A",
+        "rva": "0x20baa80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_itemPosXWide20baa50@@3VSetting@@A",
+        "rva": "0x20baa50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_itemPosYWide20baa68@@3VSetting@@A",
+        "rva": "0x20baa68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_itemScaleWide20baa98@@3VSetting@@A",
+        "rva": "0x20baa98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_itemPosZ20baa20@@3VSetting@@A",
+        "rva": "0x20baa20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_itemPosX20ba9f0@@3VSetting@@A",
+        "rva": "0x20ba9f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_itemPosY20baa08@@3VSetting@@A",
+        "rva": "0x20baa08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_itemScale20baa38@@3VSetting@@A",
+        "rva": "0x20baa38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_inventory3DManager@@3PEAVInventory3DManager@@EA",
+        "rva": "0x32309f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetModelTransform@Inventory3DManager@@QEAAXPEBUNiPoint3@@M@Z",
+        "rva": "0x93e4f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/89006bccf1040b9946288bd5b34e3b0c72384b41d4efd08b254541bbad2102fc.json",
+  "versions": [
+    {
+      "sha256": "89006bccf1040b9946288bd5b34e3b0c72384b41d4efd08b254541bbad2102fc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@UTransfer1485790@@VReplyText1468590@@@bnet@@@Z@detail@bnet_std@@UReplyHandler1485790@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@UTransfer1485790@@VReplyText1468590@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@UTransfer1485790@@VReplyText1468590@@@bnet@@@Z",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@UTransfer1485790@@VReplyText1468590@@@bnet@@@Z@detail@bnet_std@@UReplyHandler1485870@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@UTransfer1485790@@VReplyText1468590@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@UTransfer1485790@@VReplyText1468590@@@bnet@@@Z",
+        "??0ReplyText1468590@@QEAA@$$QEAV0@@Z",
+        "?Function1486650@Operation1485790@@QEAAX_KPEBD@Z",
+        "?Function1483510@Operation1485790@@QEAAXXZ",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "??1?$CallbackParams@UTransfer1485790@@VReplyText1468590@@@bnet@@QEAA@XZ",
+        "?Function1486700@Operation1485870@@QEAAX_KPEBD@Z",
+        "?Function146e500@Text146e500@@QEAAX_K@Z",
+        "?Function1483810@Operation1485870@@QEAAXXZ"
+      ]
+    }
+  ]
+}

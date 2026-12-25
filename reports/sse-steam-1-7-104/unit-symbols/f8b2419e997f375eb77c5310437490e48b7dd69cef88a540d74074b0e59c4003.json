@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@39888889": {
+      "rva": 28687796,
+      "size": null
+    },
+    "?ProcessMessage@MarketplaceMenu_57f390@@UEAA?AW4UI_MESSAGE_RESULTS@@AEAVUIMessage@@@Z": {
+      "rva": 5763984,
+      "size": 180
+    },
+    "?ProcessMessage@IMenu@@UEAA?AW4UI_MESSAGE_RESULTS@@AEAVUIMessage@@@Z": {
+      "rva": 18279904,
+      "size": null
+    },
+    "?g_screenWidth@@3IA": {
+      "rva": 53699524,
+      "size": null
+    },
+    "?g_screenHeight@@3IA": {
+      "rva": 53699528,
+      "size": null
+    },
+    "?Function15bb830@Obj15bb830@@QEAAXXZ": {
+      "rva": 22788144,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@39888889",
+        "rva": "0x1b5bdb4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessMessage@MarketplaceMenu_57f390@@UEAA?AW4UI_MESSAGE_RESULTS@@AEAVUIMessage@@@Z",
+        "rva": "0x57f390",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessMessage@IMenu@@UEAA?AW4UI_MESSAGE_RESULTS@@AEAVUIMessage@@@Z",
+        "rva": "0x116ede0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_screenWidth@@3IA",
+        "rva": "0x33363c4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_screenHeight@@3IA",
+        "rva": "0x33363c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function15bb830@Obj15bb830@@QEAAXXZ",
+        "rva": "0x15bb830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

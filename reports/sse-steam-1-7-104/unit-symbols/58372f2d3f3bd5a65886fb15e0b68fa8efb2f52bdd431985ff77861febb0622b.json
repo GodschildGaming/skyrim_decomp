@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?IsVisiblePastOccluders1514e70@@YA_NAEBVNiPoint3@@AEAUOccluderCuller1514e70@@PEAVBoundShape1514e70@@@Z": {
+      "rva": 22105712,
+      "size": 392
+    },
+    "?g_shadowSceneNode20d68b0@@3PEAUOccluderScene1514e70@@EA": {
+      "rva": 34433200,
+      "size": null
+    },
+    "?InsidePlanes@OccluderPlane1514e70@@QEAA_NAEBVNiPoint3@@@Z": {
+      "rva": 16682976,
+      "size": null
+    },
+    "?TestViewPosition@OccluderPlane1514e70@@QEAA_NAEBVNiPoint3@@@Z": {
+      "rva": 16685472,
+      "size": null
+    },
+    "?BuildFrustumPlanes@OccluderPlane1514e70@@QEAAXAEBVNiPoint3@@@Z": {
+      "rva": 16681568,
+      "size": null
+    },
+    "?IsPotentiallyVisible@OccluderBox1514e70@@QEAA_NAEBVNiAVObject@@AEBUOccluderPlanes1514e70@@@Z": {
+      "rva": 16674192,
+      "size": null
+    },
+    "?BuildFrustumPlanes@OccluderBox1514e70@@QEAA_NAEBVNiAVObject@@@Z": {
+      "rva": 16672464,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?IsVisiblePastOccluders1514e70@@YA_NAEBVNiPoint3@@AEAUOccluderCuller1514e70@@PEAVBoundShape1514e70@@@Z",
+        "rva": "0x1514e70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowSceneNode20d68b0@@3PEAUOccluderScene1514e70@@EA",
+        "rva": "0x20d68b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InsidePlanes@OccluderPlane1514e70@@QEAA_NAEBVNiPoint3@@@Z",
+        "rva": "0xfe8fe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TestViewPosition@OccluderPlane1514e70@@QEAA_NAEBVNiPoint3@@@Z",
+        "rva": "0xfe99a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildFrustumPlanes@OccluderPlane1514e70@@QEAAXAEBVNiPoint3@@@Z",
+        "rva": "0xfe8a60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsPotentiallyVisible@OccluderBox1514e70@@QEAA_NAEBVNiAVObject@@AEBUOccluderPlanes1514e70@@@Z",
+        "rva": "0xfe6d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildFrustumPlanes@OccluderBox1514e70@@QEAA_NAEBVNiAVObject@@@Z",
+        "rva": "0xfe66d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

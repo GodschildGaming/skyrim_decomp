@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ea737f9f5cba796b749ca86e90a9d070b8bc9ee9010cd8c5f7a4f5b7f19a27d0.json",
+  "versions": [
+    {
+      "sha256": "ea737f9f5cba796b749ca86e90a9d070b8bc9ee9010cd8c5f7a4f5b7f19a27d0",
+      "base": null,
+      "added": [
+        "__real@44800000",
+        "?Functione6e2e0@@YAPEAURect_e6e2e0@@PEAUObj_e6e2e0@@PEAU1@_N2@Z",
+        "?ApplyTransform_e6e2e0@@YAPEAUPoint_e6e2e0@@PEAUTransform_e6e2e0@@PEAU1@PEBU1@@Z"
+      ]
+    }
+  ]
+}

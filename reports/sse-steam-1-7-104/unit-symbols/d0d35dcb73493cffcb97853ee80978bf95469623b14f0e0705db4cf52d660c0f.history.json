@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d0d35dcb73493cffcb97853ee80978bf95469623b14f0e0705db4cf52d660c0f.json",
+  "versions": [
+    {
+      "sha256": "d0d35dcb73493cffcb97853ee80978bf95469623b14f0e0705db4cf52d660c0f",
+      "base": null,
+      "added": [
+        "?ProcessCollision@hkpBvTreeStreamAgent@@UEAAXAEBVhkpCdBody@@AEBUCollectionBody@@AEBUhkpProcessCollisionInput@@AEAUhkpProcessCollisionOutput@@@Z",
+        "?Process@AgentTrack@@QEAAXAEBUAgentProcessInput@@@Z"
+      ]
+    }
+  ]
+}

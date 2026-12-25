@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6f6720",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "shadow scene node global read through a small inline getter so the object loads first",
+        "third person root fetched into a named local before the face node attach call",
+        "early returns inside the guard scope and no early return before it, which fixed the registers",
+        "a user written copy assignment on the handle type",
+        "a named pointer or float local for the refraction value",
+        "inline getters on the actor, reference or extra list, and an extra list accessor",
+        "static or free inner functions, one returning the refraction extra data",
+        "const variants of the getter and of SetRefraction, a non-const IsRefractive",
+        "branch swap, ternary, named bool, an inline actor helper for the whole if and else",
+        "a list pointer local before the if, which was worse elsewhere"
+      ],
+      "still_differs": "size agrees; one pair of instructions is swapped: the target forms the extra list address before loading the actor vtable for the refraction call",
+      "suspected_cause": "instruction order in one expression; a stale position binding in the task symbols from an early compare also fails the relocation check",
+      "best_similarity": 94.8,
+      "similarity_basis": "matched bytes of the best compare of the draft",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/6f6720.cpp"
+      }
+    }
+  ]
+}

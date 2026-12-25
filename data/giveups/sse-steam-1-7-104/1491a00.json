@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1491a00",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "one shared raw-type helper with the inline array and object tests",
+        "a switch over the raw type",
+        "the type read once into a local"
+      ],
+      "still_differs": "how the array, string and object tests share their reads of the type",
+      "suspected_cause": "guess: the original type tests are written over other small inline helpers",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

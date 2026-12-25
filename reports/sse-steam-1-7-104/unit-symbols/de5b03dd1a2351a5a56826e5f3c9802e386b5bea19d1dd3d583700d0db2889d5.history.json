@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/de5b03dd1a2351a5a56826e5f3c9802e386b5bea19d1dd3d583700d0db2889d5.json",
+  "versions": [
+    {
+      "sha256": "de5b03dd1a2351a5a56826e5f3c9802e386b5bea19d1dd3d583700d0db2889d5",
+      "base": null,
+      "added": [
+        "?CanRead@hkBsdSocket@@UEBA_NXZ",
+        "select"
+      ]
+    }
+  ]
+}

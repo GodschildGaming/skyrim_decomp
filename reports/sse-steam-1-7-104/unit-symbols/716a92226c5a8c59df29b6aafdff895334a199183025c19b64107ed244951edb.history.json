@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/716a92226c5a8c59df29b6aafdff895334a199183025c19b64107ed244951edb.json",
+  "versions": [
+    {
+      "sha256": "716a92226c5a8c59df29b6aafdff895334a199183025c19b64107ed244951edb",
+      "base": null,
+      "added": [
+        "?Function1516ec0@Obj1516ec0@@SA?AW4BSVisitControl@@PEAVNiAVObject@@@Z",
+        "?SetModelSpaceProjectionFlag@@YA?AW4BSVisitControl@@PEAVBSGeometry@@@Z",
+        "?TraverseScenegraphGeometries@@YA?AW4BSVisitControl@@PEAVNiAVObject@@P6A?AW41@PEAVBSGeometry@@@Z@Z"
+      ]
+    }
+  ]
+}

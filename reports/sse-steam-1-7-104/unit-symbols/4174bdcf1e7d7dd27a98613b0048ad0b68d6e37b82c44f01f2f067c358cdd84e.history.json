@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4174bdcf1e7d7dd27a98613b0048ad0b68d6e37b82c44f01f2f067c358cdd84e.json",
+  "versions": [
+    {
+      "sha256": "4174bdcf1e7d7dd27a98613b0048ad0b68d6e37b82c44f01f2f067c358cdd84e",
+      "base": null,
+      "added": [
+        "?SetState@BindStateOwnerd82ba0@@QEAAXII@Z",
+        "?Wait@StateLockd82720@@QEAAKXZ",
+        "?NotifyAll@StateChangedd82720@@QEAAXXZ",
+        "?Unlock@Mutex@Scaleform@@QEAAXXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6f75b950f3426bbfe26f18f1968350a883e254ff51a18183f3a71995c548bc82.json",
+  "versions": [
+    {
+      "sha256": "6f75b950f3426bbfe26f18f1968350a883e254ff51a18183f3a71995c548bc82",
+      "base": null,
+      "added": [
+        "?MarkCharactersCreatedAfter@GFxDisplayList@@QEAAXI@Z",
+        "?ReplaceCharacterAt@GFxDisplayList@@QEAAX_KPEAVDisplayCharacter_d3aec0@@@Z",
+        "?Release@CountedObject_d3aec0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

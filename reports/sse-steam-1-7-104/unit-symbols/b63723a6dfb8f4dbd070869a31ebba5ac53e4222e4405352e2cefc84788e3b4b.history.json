@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b63723a6dfb8f4dbd070869a31ebba5ac53e4222e4405352e2cefc84788e3b4b.json",
+  "versions": [
+    {
+      "sha256": "b63723a6dfb8f4dbd070869a31ebba5ac53e4222e4405352e2cefc84788e3b4b",
+      "base": null,
+      "added": [
+        "?MergeRegistry@hkDefaultClassNameRegistry@@UEAAXAEBVhkClassNameRegistry@@@Z",
+        "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A"
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import build_fo4_private_index as builder
 import check
-from repo_fixture import kept_environment
+from repo_fixture import CAN_SYMLINK, kept_environment
 import check_labels
 import check_origin
 import fo4_private as sibling
@@ -112,7 +112,8 @@ class SiblingPolicy(unittest.TestCase):
                 path = root / 'src' / folder / 'test.cpp'
                 path.parent.mkdir(parents=True)
                 path.write_text(f'class {name} {{ public: int Get() {{ return 2; }} }};')
-            (root / 'src/Game/linked.cpp').symlink_to(root / 'src/Havok/test.cpp')
+            if CAN_SYMLINK:  # the rest of the test runs without the link
+                (root / 'src/Game/linked.cpp').symlink_to(root / 'src/Havok/test.cpp')
             checker = check_labels.Checker({}, siblings={'fo4-private': str(root)})
             with patch('check_labels.checkout_head', return_value=sibling.REVISION):
                 index = checker.sibling_index('fo4-private')

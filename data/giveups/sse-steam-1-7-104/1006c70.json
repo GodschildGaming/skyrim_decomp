@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1006c70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the members of reconstruction/bscore/BSTArray_ce0a20.h, which match 80 other functions",
+        "the end iterator of the second loop declared in the for statement; this matches here and at 0x1de0b0",
+        "plain pointers in the second loop, with the same result",
+        "both forms make the matched copies 0x1061060, 0x11f1a40 and 0x4bef40 fail"
+      ],
+      "still_differs": "the second loop of the copy keeps its place in another register",
+      "suspected_cause": "a guess: the elements or the last loop differ in a way that one shared CopyTo does not show; a unit with its own form of the loop would match",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

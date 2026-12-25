@@ -79,7 +79,7 @@ class FakeGitHub:
 
 class Watcher:
     def __init__(self, pin=OLD):
-        self.pin, self.looks, self.last_result, self.last_error, self.testing, self.retried = pin, 5, 'current', None, None, 0
+        self.pin, self.looks, self.last_result, self.last_error, self.checking, self.retried = pin, 5, 'current', None, None, 0
 
     def pinned(self):
         return self.pin
@@ -133,6 +133,60 @@ class WorkTests(BoardCase):
         self.assertNotIn('#7', self.status())
         self.assertIn('- No PR work', self.status())
 
+    def ended(self, *, alive=T0, boot=None):
+        with unittest.mock.patch.object(bot_status, 'booted', lambda: boot):
+            board = self.board(watcher=Watcher())
+            board.tick()
+        return next((line for line in self.status().splitlines() if 'Run before this one' in line), None)
+
+    def test_the_next_process_shows_why_the_one_before_it_ended(self):
+        self.assertIsNone(self.ended())  # a first run has none before it
+        self.board(watcher=Watcher()).end(f'it crashed: OSError: {self.work}/x is gone')
+        said = self.ended()
+        self.assertIn(f'ended {bot_status.utc(self.hub.now)}: it crashed: OSError', said)
+        self.assertNotIn(str(self.work), said)
+
+    def test_a_run_cut_off_says_when_it_was_last_alive_and_whether_the_computer_restarted(self):
+        self.board(watcher=Watcher()).end('for its regular restart')
+        self.ended()  # its check-in removes the older reason
+        alive = bot_status.utc(self.hub.now)
+        self.hub.now += 3600
+        self.assertIn(f'after {alive}: it was stopped from outside or crashed; the computer was not restarted since',
+                      self.ended(boot=T0 - 86400))
+        self.assertIn('the computer was restarted', self.ended(boot=self.hub.now + 60))
+        self.assertIn('or the computer went off', self.ended())
+
+    def test_a_crash_cannot_mention_an_account_and_goes_through_the_bots_own_censor(self):
+        board = self.board(watcher=Watcher())
+        board.publish = lambda why: why.replace('Secret', '<name>')
+        board.end('it crashed: ValueError: @someone Secret')
+        said = self.ended()
+        self.assertRegex(said, r'\| `ended [^`]*@someone [^`]*` \|$')
+        self.assertNotIn('Secret', said)
+
+    def test_the_bots_root_is_hidden_whole_with_a_real_watcher(self):
+        root = r'D:\Ann Lee\skyrim'
+        watcher = pr_bot_deploy.MainWatcher(self.work / 'src', sys.executable, self.work / 'pin')
+        for given in (watcher, None):
+            board = bot_status.Board(self.hub.as_login('boss'), 9, 'boss', self.work, OLD, given, name='alpha',
+                                     clock=lambda: self.hub.now, roots=[root])
+            board.end(rf"it crashed: OSError: No such file: '{root}\tools\x.py'")
+            said = board.last_run()
+            self.assertIn('No such file', said)
+            for hidden in ('Ann', 'Lee'):
+                self.assertNotIn(hidden, said)
+
+    def test_a_reason_that_cannot_be_saved_does_no_harm(self):
+        board = self.board(watcher=Watcher())
+        board.save = lambda **_: 1 / 0
+        board.end('x')
+        self.assertTrue(any('ZeroDivisionError' in line for line in self.logged))
+
+    def test_this_computer_says_when_it_was_started(self):
+        boot = bot_status.booted()
+        self.assertIsNotNone(boot)
+        self.assertLess(boot, time.time())
+
     def test_a_second_restart_without_work_keeps_the_summary_of_the_first(self):
         first = self.board(watcher=Watcher())
         first.summary = lambda: ['Running: #7, writing the result, for 103 min']
@@ -176,6 +230,17 @@ class WorkTests(BoardCase):
         self.assertTrue(lines[3].startswith('Machine: '))
         self.assertEqual(bot_status.WorkMeter({}).lines()[0], 'No PR work')
 
+    def test_the_summary_says_how_long_the_computer_slept(self):
+        meter = bot_status.WorkMeter({}, clock=lambda: self.hub.now)
+        meter.slept(9000)  # ended over an hour ago by the time it is asked
+        self.hub.now += 4000
+        self.assertEqual(len(meter.lines()), 2)
+        meter.slept(900)
+        meter.slept(1500)
+        lines = meter.lines()
+        self.assertEqual(lines[0], bot_status.IDLE)  # `keep_work` looks for it there
+        self.assertEqual(lines[1], 'Computer asleep or bot frozen: 2x, 40 min in all, longest 25 min')
+
 
 class PostTests(BoardCase):
     def test_one_comment_is_edited_and_only_when_something_changed_or_it_is_old(self):
@@ -189,10 +254,10 @@ class PostTests(BoardCase):
         self.hub.now += 120
         board.tick()
         self.assertEqual(len(writes()), 1)
-        watcher.testing = NEW
+        watcher.checking = NEW
         board.tick()
         self.assertEqual(len(writes()), 2)
-        self.assertIn('testing', self.status())
+        self.assertIn('switching to', self.status())
         self.hub.now += bot_status.POST_EVERY
         board.tick()
         self.assertEqual(len(writes()), 3)
@@ -231,6 +296,23 @@ class PostTests(BoardCase):
             self.assertNotIn(hidden, body)
         self.assertEqual(body.count('-->'), 1)
         self.assertIsNotNone(bot_status.parse(body))
+
+    def test_an_ending_that_cannot_be_censored_is_still_told_apart_from_a_crash(self):
+        def broken(text):
+            raise ValueError('bad list')
+        board = self.board(watcher=Watcher())
+        board.publish = broken
+        board.end('it crashed: Secret')
+        saved = ''.join(p.read_text() for p in self.work.rglob('*.json'))
+        self.assertIn('for a reason that could not be shown', saved)
+        self.assertNotIn('Secret', saved)
+
+    def test_a_failed_review_can_mention_nobody(self):
+        text = bot_status.render(dict(name='a', login='b', running=OLD, started=T0, state='x', work_at='now',
+                                      work=['Steps finished: none', 'Failed review, 2x: ask @someone, see #12 at <path>']),
+                                 T0)
+        self.assertIn('- Failed review, 2x: `ask @someone, see #12 at <path>`', text)
+        self.assertIn('- Steps finished: none', text)
 
     def test_a_github_failure_is_logged_once_censored_and_never_raised(self):
         self.hub.down = True
@@ -274,6 +356,13 @@ class CommandTests(BoardCase):
         board.tick()
         self.assertFalse(board.hurry)
 
+    def test_an_approved_update_that_waits_for_the_running_prs_is_shown(self):
+        board = self.ready()
+        self.assertNotIn('an update is approved', self.status())
+        self.watcher.pin = NEW
+        board.tick()
+        self.assertIn('an update is approved', self.status())
+
     def test_the_answer_comes_after_the_restart_with_the_revision_that_runs(self):
         board = self.ready()
         self.hub.say('writer', '/update')
@@ -307,10 +396,10 @@ class CommandTests(BoardCase):
         self.hub.say('boss', '/update')
         board.tick()
         self.watcher.looks += 2
-        self.watcher.last_result, self.watcher.last_error = 'failed', 'ValueError: dry run failed'
+        self.watcher.last_result, self.watcher.last_error = 'failed', 'ValueError: it does not start'
         board.tick()
         self.assertIn('working on it', self.status())
-        self.assertIn('dry run failed', self.status())
+        self.assertIn('it does not start', self.status())
         watcher = Watcher()
         again = self.board(watcher=watcher)
         again.tick()
@@ -424,6 +513,7 @@ class WiringTests(unittest.TestCase):
     def board(self, *argv, **env):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, env), patch.object(pr_bot, 'Bot') as bot, \
                 patch.object(pr_bot, 'poll', return_value=0) as poll, patch.object(pr_bot.signal, 'signal'), \
+                patch.object(pr_bot.bot_awake, 'keep_awake', return_value='x'), \
                 patch.object(pr_bot.bot_sources, 'refresh'), patch.object(pr_bot_deploy, 'MainWatcher'):
             for name in ('SR_BOT_SRC', 'SR_BOT_WATCH_MAIN', 'SR_BOT_BOARD', 'SR_BOT_NAME'):
                 if name not in env:
@@ -461,16 +551,37 @@ class CensorTests(unittest.TestCase):
         self.assertIn('12:30:05', text)
         self.assertIn('ValueError: <path>', text)
 
+    def test_provider_accounts_and_keys_do_not_leak(self):
+        body = 'a1B2c3D4e5F6g7H8i9J0k1L2'
+        for prefix in ('org-', 'proj_', 'AI' + 'za', 'Bearer ', 'Bearer ey' + 'J', 's' + 'k-'):
+            self.assertNotIn(body, bot_status.censor(f'429 rate limit for {prefix}{body} reached'), prefix)
+        plain = 'the org-wide limit: Bearer authentication failed'
+        self.assertEqual(bot_status.censor(plain), plain)
+        for spelled in ('user-', 'acct_', 'req_', 'x-api-key: ', '?key=', 'Bearer: ', 'api_key=', 'access_token=',
+                        'OPENAI_API_KEY=', 'apiKey: ', '{"api_key": "', '{\\"key\\":\\"', 'password=', 'client_secret='):
+            self.assertNotIn('A1b2C3d4E5f6G7h8I9', bot_status.censor(f'429 at {spelled}A1b2C3d4E5f6G7h8I9'), spelled)
+        for gap in ('', ' '):
+            self.assertNotIn('123456789012', bot_status.censor(f"quota for 'project_number:{gap}123456789012'"))
+        for plain in ('invalid token: unexpected_end_of_input', 'API key: authentication_failed_error'):
+            self.assertEqual(bot_status.censor(plain), plain)
+
+    def test_no_error_text_can_close_the_hidden_row(self):
+        for closing in ('-->', '---->>', '--!>'):
+            row = dict(name='mini', login='boss', running='a' * 40, started=0, state='ok', error=f'{closing} ask @someone')
+            hidden = bot_status.render(row, 0).splitlines()[-1]
+            self.assertEqual(hidden.count('>'), 1, closing)
+            self.assertEqual(json.loads(bot_status.MARK.fullmatch(hidden)[1]), row)
+
 
 class WatcherTests(unittest.TestCase):
-    def test_a_retry_asked_for_during_a_replay_that_then_fails_is_not_held_back(self):
+    def test_a_retry_asked_for_during_a_check_that_then_fails_is_not_held_back(self):
         seen = []
 
         def deploy(revision, *args, **options):
             seen.append(revision)
             if len(seen) == 1:
                 watcher.retry_now()
-            raise ValueError('dry run failed')
+            raise ValueError('it does not start')
 
         def run(argv, **options):
             fetch_fails = 'fetch' in argv and down
@@ -480,7 +591,7 @@ class WatcherTests(unittest.TestCase):
             pin = Path(tmp) / 'pin'
             pin.write_text(OLD)
             down = []
-            watcher = pr_bot_deploy.MainWatcher(tmp, tmp, sys.executable, pin, deploy_fn=deploy, run=run,
+            watcher = pr_bot_deploy.MainWatcher(tmp, sys.executable, pin, deploy_fn=deploy, run=run,
                                                 log=lambda *a, **k: None)
             for _ in range(3):
                 pr_bot.watch_main(watcher)
@@ -489,15 +600,15 @@ class WatcherTests(unittest.TestCase):
             self.assertEqual(pr_bot.watch_main(watcher), 'unreachable')
             down.clear()
             self.assertEqual(pr_bot.watch_main(watcher), 'failed')
-            self.assertIn('dry run failed', watcher.last_error)
+            self.assertIn('it does not start', watcher.last_error)
 
-    def test_retry_now_replays_a_refused_head_and_the_error_is_kept_until_it_passes(self):
+    def test_retry_now_tries_a_refused_head_and_the_error_is_kept_until_it_passes(self):
         seen, broken, head = [], [True], [NEW]
 
         def deploy(revision, *args, **options):
-            seen.append((revision, watcher.testing))
+            seen.append((revision, watcher.checking))
             if broken[0]:
-                raise ValueError('dry run failed (KeyError)')
+                raise ValueError('it does not start (KeyError)')
 
         def run(argv, **options):
             text = head[0] if 'rev-parse' in argv else 'tools/pr_bot.py\0' if 'diff' in argv else ''
@@ -505,11 +616,11 @@ class WatcherTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             pin = Path(tmp) / 'pin'
             pin.write_text(OLD)
-            watcher = pr_bot_deploy.MainWatcher(tmp, tmp, sys.executable, pin, deploy_fn=deploy, run=run,
+            watcher = pr_bot_deploy.MainWatcher(tmp, sys.executable, pin, deploy_fn=deploy, run=run,
                                                 log=lambda *a, **k: None)
             self.assertEqual([pr_bot.watch_main(watcher) for _ in range(2)], ['failed', 'failed'])
             self.assertEqual(seen, [(NEW, NEW)])
-            self.assertIsNone(watcher.testing)
+            self.assertIsNone(watcher.checking)
             self.assertIn('KeyError', watcher.last_error)
             watcher.retry_now()
             broken[0] = False
@@ -520,6 +631,9 @@ class WatcherTests(unittest.TestCase):
 class LoopBoard:
     def keep_work(self):
         self.kept = True
+
+    def end(self, why):
+        self.ended = why
 
     def __init__(self, hurry=False, restart=False):
         self.hurry, self.restart, self.ticks = hurry, restart, []
@@ -574,9 +688,11 @@ class LoopTests(PoolTests):
         board = LoopBoard()
         self.assertFalse(self.drain(board))
         self.assertTrue(board.kept)  # an ordinary restart too
+        self.assertEqual(board.ended, 'to start on a new revision')
         board = LoopBoard(hurry=True)
         self.assertTrue(self.drain(board))
         self.assertTrue(board.kept)  # its last summary, before the exit
+        self.assertRegex(board.ended, r'^to start on a new revision, cutting off 1 PR after a wait of \d+ min$')
         self.assertFalse(self.drain(LoopBoard(hurry=True), landing=True))
         self.assertTrue(self.drain(LoopBoard(hurry=True), landing=True, elapsed=40001))
 
@@ -590,6 +706,40 @@ class LoopTests(PoolTests):
         board = LoopBoard(hurry=True, restart=True)
         self.assertFalse(self.drain(board, elapsed=10))
         self.assertIn(True, board.ticks)
+        self.assertEqual(board.ended, 'to restart, as an update command asked')
+
+    def test_a_crash_and_ctrl_c_leave_their_reason(self):
+        for error, reason in ((RuntimeError('no such lane'), 'it crashed: RuntimeError: no such lane'),
+                              (KeyboardInterrupt(), 'its operator pressed Ctrl+C')):
+            board, bot = LoopBoard(), self.pool_bot(lambda *a: [], lambda *a: None)
+            bot.work.mkdir(parents=True, exist_ok=True)
+
+            def sleep(seconds):
+                raise error
+            with self.assertRaises(type(error)):
+                pr_bot.poll(bot, 0, workers=1, sleep=sleep, board=board)
+            self.assertTrue(board.ended.startswith(reason), board.ended)
+
+    def test_a_stop_signal_leaves_its_reason_and_a_held_lock_cannot_keep_the_bot(self):
+        said, held = [], threading.Event()
+        self.addCleanup(held.set)
+        for note in (said.append, lambda why: held.wait(30)):
+            with unittest.mock.patch.object(pr_bot, 'END_NOTE', [note]), \
+                    unittest.mock.patch.object(pr_bot, 'kill_live_groups'), \
+                    unittest.mock.patch.object(pr_bot.os, '_exit') as left:
+                began = time.monotonic()
+                pr_bot.stop_on_sigterm()
+                self.assertLess(time.monotonic() - began, 10)
+                left.assert_called_once()
+        self.assertEqual(len(said), 1)
+        self.assertIn('told to stop', said[0])
+
+    def test_a_stop_signal_ends_the_bot_also_when_no_thread_can_start(self):
+        with unittest.mock.patch.object(pr_bot, 'kill_live_groups'), \
+                unittest.mock.patch.object(pr_bot.threading.Thread, 'start', side_effect=RuntimeError('no thread')), \
+                unittest.mock.patch.object(pr_bot.os, '_exit', side_effect=SystemExit) as left:
+            self.assertRaises(SystemExit, pr_bot.stop_on_sigterm)
+        left.assert_called_once()
 
 
 for name in dir(PoolTests):

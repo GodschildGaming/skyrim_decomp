@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0Derived_1303a90@@QEAA@XZ": {
+      "rva": 19937936,
+      "size": 207
+    },
+    "??_7Base_1303a90@@6B@": {
+      "rva": 28211880,
+      "size": null
+    },
+    "?gLiveCount_1303a90@@3_JA": {
+      "rva": 53810168,
+      "size": null
+    },
+    "??_7Derived_1303a90@@6B@": {
+      "rva": 28211888,
+      "size": null
+    },
+    "??0Lock_1303a90@@QEAA@XZ": {
+      "rva": 20455888,
+      "size": null
+    },
+    "?gTimeoutMs_1303a90@@3_JA": {
+      "rva": 34430528,
+      "size": null
+    },
+    "QueryPerfFrequency_1303a90": {
+      "rva": 22703850,
+      "size": null
+    },
+    "QueryPerfCounter_1303a90": {
+      "rva": 22703844,
+      "size": null
+    },
+    "??1Base_1303a90@@UEAA@XZ": {
+      "rva": 19938768,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Derived_1303a90@@QEAA@XZ",
+        "rva": "0x1303a90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Base_1303a90@@6B@",
+        "rva": "0x1ae7aa8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gLiveCount_1303a90@@3_JA",
+        "rva": "0x33513f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Derived_1303a90@@6B@",
+        "rva": "0x1ae7ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Lock_1303a90@@QEAA@XZ",
+        "rva": "0x13821d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gTimeoutMs_1303a90@@3_JA",
+        "rva": "0x20d5e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "QueryPerfFrequency_1303a90",
+        "rva": "0x15a6eea",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "QueryPerfCounter_1303a90",
+        "rva": "0x15a6ee4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Base_1303a90@@UEAA@XZ",
+        "rva": "0x1303dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

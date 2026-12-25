@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function1524950@@YAXXZ": {
+      "rva": 22169936,
+      "size": 211
+    },
+    "?g_defaultLightingMaterial@@3PEAUBaseMat_1524950@@EA": {
+      "rva": 54349232,
+      "size": null
+    },
+    "??0BaseMat_1524950@@QEAA@XZ": {
+      "rva": 22500784,
+      "size": null
+    },
+    "?g_vec20cee50@@3UVec3_1524950@@B": {
+      "rva": 34401872,
+      "size": null
+    },
+    "?g_vec1a6fc00@@3T__m128@@B": {
+      "rva": 27720704,
+      "size": null
+    },
+    "??_7DerivedMat_1524950@@6B@": {
+      "rva": 26049448,
+      "size": null
+    },
+    "?g_cache32309d8@@3PEAUCache_1524950@@EA": {
+      "rva": 52627928,
+      "size": null
+    },
+    "?Create_1563d10@@YAPEAUBaseMat_1524950@@PEAUCache_1524950@@PEAUDerivedMat_1524950@@II@Z": {
+      "rva": 22428944,
+      "size": null
+    },
+    "??1MidMat_1524950@@UEAA@XZ": {
+      "rva": 22165120,
+      "size": null
+    },
+    "??1DerivedMat_1524950@@UEAA@XZ": {
+      "rva": 4934128,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1524950@@YAXXZ",
+        "rva": "0x1524950",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultLightingMaterial@@3PEAUBaseMat_1524950@@EA",
+        "rva": "0x33d4db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BaseMat_1524950@@QEAA@XZ",
+        "rva": "0x15755b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_vec20cee50@@3UVec3_1524950@@B",
+        "rva": "0x20cee50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_vec1a6fc00@@3T__m128@@B",
+        "rva": "0x1a6fc00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7DerivedMat_1524950@@6B@",
+        "rva": "0x18d7ba8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_cache32309d8@@3PEAUCache_1524950@@EA",
+        "rva": "0x32309d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Create_1563d10@@YAPEAUBaseMat_1524950@@PEAUCache_1524950@@PEAUDerivedMat_1524950@@II@Z",
+        "rva": "0x1563d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1MidMat_1524950@@UEAA@XZ",
+        "rva": "0x1523680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1DerivedMat_1524950@@UEAA@XZ",
+        "rva": "0x4b49f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

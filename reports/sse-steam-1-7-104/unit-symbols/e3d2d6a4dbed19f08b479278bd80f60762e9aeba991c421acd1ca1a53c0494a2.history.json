@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e3d2d6a4dbed19f08b479278bd80f60762e9aeba991c421acd1ca1a53c0494a2.json",
+  "versions": [
+    {
+      "sha256": "e3d2d6a4dbed19f08b479278bd80f60762e9aeba991c421acd1ca1a53c0494a2",
+      "base": null,
+      "added": [
+        "?SaveForm@BGSSaveLoadStatsMap@@QEAAXPEAVTESForm@@UBGSChangeFlags@@PEAVBGSSaveFormBuffer@@@Z",
+        "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA",
+        "?GetMinorVersion@BGSSaveLoadManager@@QEAAEXZ",
+        "?SetHeader@BGSSaveFormBuffer@@QEAAXIUBGSChangeFlags@@W4ENUM_FORM_ID@@E@Z",
+        "?SaveInitialData@BGSSaveLoadInitialData@@SA?AW4INITIAL_DATA_TYPE@@PEAVBGSSaveFormBuffer@@PEAVTESForm@@UBGSChangeFlags@@@Z"
+      ]
+    }
+  ]
+}

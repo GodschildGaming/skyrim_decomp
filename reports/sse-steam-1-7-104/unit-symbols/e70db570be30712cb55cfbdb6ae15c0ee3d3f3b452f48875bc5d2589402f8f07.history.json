@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e70db570be30712cb55cfbdb6ae15c0ee3d3f3b452f48875bc5d2589402f8f07.json",
+  "versions": [
+    {
+      "sha256": "e70db570be30712cb55cfbdb6ae15c0ee3d3f3b452f48875bc5d2589402f8f07",
+      "base": null,
+      "added": [
+        "?Slot06@?$FlaggedJob@UResult13952e0@@@@UEAA_NXZ",
+        "?Function1395300@@YA_NPEBVPrimaryBase130a390@@@Z",
+        "?Slot06@?$FlaggedJob@UResult1483dc0@@@@UEAA_NXZ"
+      ]
+    }
+  ]
+}

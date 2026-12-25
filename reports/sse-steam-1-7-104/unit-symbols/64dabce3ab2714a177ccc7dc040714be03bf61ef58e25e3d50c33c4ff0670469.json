@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp__errno": {
+      "rva": 24940448,
+      "size": null
+    },
+    "__imp__invalid_parameter_noinfo": {
+      "rva": 24940464,
+      "size": null
+    },
+    "?SetConstants@ImagespaceShader158aa70@@QEAAXPEBX@Z": {
+      "rva": 22588016,
+      "size": 306
+    },
+    "?SetConstants@ImagespaceShader158aea0@@QEAAXPEBX@Z": {
+      "rva": 22589088,
+      "size": 306
+    },
+    "?Function1579120@ImagespaceShaderBase@@QEAAXHHH@Z": {
+      "rva": 22516000,
+      "size": null
+    },
+    "?g_constantPool@@3VConstantPool@@A": {
+      "rva": 53681984,
+      "size": null
+    },
+    "?Function10104f0@ConstantPool@@QEAAPEAPEAXHPEAPEAXH@Z": {
+      "rva": 16844016,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "?g_renderer@@3PEAVRenderer@@EA": {
+      "rva": 53681968,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp__errno",
+        "rva": "0x17c8fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp__invalid_parameter_noinfo",
+        "rva": "0x17c8fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetConstants@ImagespaceShader158aa70@@QEAAXPEBX@Z",
+        "rva": "0x158aa70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetConstants@ImagespaceShader158aea0@@QEAAXPEBX@Z",
+        "rva": "0x158aea0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1579120@ImagespaceShaderBase@@QEAAXHHH@Z",
+        "rva": "0x1579120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_constantPool@@3VConstantPool@@A",
+        "rva": "0x3331f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function10104f0@ConstantPool@@QEAAPEAPEAXHPEAPEAXH@Z",
+        "rva": "0x10104f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_renderer@@3PEAVRenderer@@EA",
+        "rva": "0x3331f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

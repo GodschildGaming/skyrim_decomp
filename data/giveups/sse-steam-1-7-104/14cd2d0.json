@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14cd2d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the place built from the first element and an index, with and without a destructor of the place type",
+        "the result as a named local, as a conditional expression, with an early return and through an operator+",
+        "elements that hold two counted pointers, or a base class with its own destructor"
+      ],
+      "still_differs": "the whole body agrees, but the saved registers sit one home slot too low",
+      "suspected_cause": "one more argument or an inlined helper claims the first home slot",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

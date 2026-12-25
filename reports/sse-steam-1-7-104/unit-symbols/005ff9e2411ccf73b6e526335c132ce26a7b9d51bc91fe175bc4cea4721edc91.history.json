@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/005ff9e2411ccf73b6e526335c132ce26a7b9d51bc91fe175bc4cea4721edc91.json",
+  "versions": [
+    {
+      "sha256": "005ff9e2411ccf73b6e526335c132ce26a7b9d51bc91fe175bc4cea4721edc91",
+      "base": null,
+      "added": [
+        "?Function100ef50@@YAPEAURes_100ef50@@PEAUSelf_100ef50@@HI@Z",
+        "?g_descs_100ef50@@3PAUDesc_100ef50@@A",
+        "?g_mgr_100ef50@@3UMgr_100ef50@@A",
+        "?CreateRes_100ef50@@YAPEAURes_100ef50@@PEAUMgr_100ef50@@IIIII_N@Z",
+        "?g_dev_100ef50@@3PEAUDev_100ef50@@EA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?FinishSha1_1413650@@YAIPEAUSha1Context1413650@@PEAE@Z": {
+      "rva": 21050960,
+      "size": 428
+    },
+    "?g_text1b110b0@@3QBDB": {
+      "rva": 28381360,
+      "size": null
+    },
+    "?g_text1b0c350@@3QBDB": {
+      "rva": 28361552,
+      "size": null
+    },
+    "?Function1444380@@YAXPEBX0I@Z": {
+      "rva": 21250944,
+      "size": null
+    },
+    "?g_text1b0c370@@3QBDB": {
+      "rva": 28361584,
+      "size": null
+    },
+    "?TransformSha1_1413810@@YAXPEAUSha1Context1413650@@PEBE@Z": {
+      "rva": 21051408,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?FinishSha1_1413650@@YAIPEAUSha1Context1413650@@PEAE@Z",
+        "rva": "0x1413650",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1b110b0@@3QBDB",
+        "rva": "0x1b110b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1b0c350@@3QBDB",
+        "rva": "0x1b0c350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1444380@@YAXPEBX0I@Z",
+        "rva": "0x1444380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1b0c370@@3QBDB",
+        "rva": "0x1b0c370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TransformSha1_1413810@@YAXPEAUSha1Context1413650@@PEBE@Z",
+        "rva": "0x1413810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

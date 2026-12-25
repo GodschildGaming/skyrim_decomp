@@ -26,6 +26,25 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/1220c10.cpp"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the plain destructor: all code bytes agree",
+        "the called per-entry function marked as not throwing",
+        "an empty body for that function in the same unit, not inlined",
+        "the destructor itself allowed to throw, with and without that body"
+      ],
+      "still_differs": "only the exception data differs: ours has one more entry in the table that maps addresses to states; every other form drops the stack slots",
+      "suspected_cause": "the known scatter table wall, see docs/cookbook-notes/155ee00-scatter-dtor-eh-ipmap.md",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

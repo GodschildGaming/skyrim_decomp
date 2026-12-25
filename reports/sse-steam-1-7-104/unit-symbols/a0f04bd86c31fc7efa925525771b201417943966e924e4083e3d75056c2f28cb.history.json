@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a0f04bd86c31fc7efa925525771b201417943966e924e4083e3d75056c2f28cb.json",
+  "versions": [
+    {
+      "sha256": "a0f04bd86c31fc7efa925525771b201417943966e924e4083e3d75056c2f28cb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??$_Emplace_reallocate@AEBG@?$vector@GV?$AcquiringAllocator1302e30@G@@@std@@QEAAPEAGPEAGAEBG@Z",
+        "?_Reallocate_exactly@?$vector@GV?$AcquiringAllocator1302e30@G@@@std@@AEAAX_K@Z",
+        "??0?$vector@GV?$AcquiringAllocator1302e30@G@@@std@@QEAA@AEBV01@@Z",
+        "??4?$vector@GV?$AcquiringAllocator1302e30@G@@@std@@QEAAAEAV01@AEBV01@@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "?_Change_array@?$vector@GV?$AcquiringAllocator1302e30@G@@@std@@AEAAXQEAG_K1@Z",
+        "?_Xlength@?$vector@GV?$AcquiringAllocator1302e30@G@@@std@@CAXXZ",
+        "?deallocate@?$AcquiringAllocator1302e30@G@@QEAAXPEAG_K@Z",
+        "_CxxThrowException",
+        "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@GV?$AcquiringAllocator1302e30@G@@@std@@@std@@QEAAAEAV?$AcquiringAllocator1302e30@G@@XZ",
+        "?_Tidy@?$vector@GV?$AcquiringAllocator1302e30@G@@@std@@AEAAXXZ",
+        "?_Buy@?$vector@GV?$AcquiringAllocator1302e30@G@@@std@@AEAA_N_K@Z",
+        "memmove"
+      ]
+    }
+  ]
+}

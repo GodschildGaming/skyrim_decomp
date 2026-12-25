@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ConvertTree@ControllerConverter_f71bc0@@QEAAXPEAVNiObject@@@Z": {
+      "rva": 16194496,
+      "size": 364
+    },
+    "?g_niAVObjectRTTI@@3VNiRTTI@@B": {
+      "rva": 53593256,
+      "size": null
+    },
+    "?g_niPathControllerRTTI@@3VNiRTTI@@B": {
+      "rva": 53604096,
+      "size": null
+    },
+    "?g_niRollControllerRTTI@@3VNiRTTI@@B": {
+      "rva": 53604144,
+      "size": null
+    },
+    "?g_niLookAtControllerRTTI@@3VNiRTTI@@B": {
+      "rva": 53604048,
+      "size": null
+    },
+    "?Convert@NiRollController@@QEAAXXZ": {
+      "rva": 16196320,
+      "size": null
+    },
+    "?Convert@NiLookAtController@@QEAAXXZ": {
+      "rva": 16194880,
+      "size": null
+    },
+    "?Convert@NiPathController@@QEAAXXZ": {
+      "rva": 16196752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ConvertTree@ControllerConverter_f71bc0@@QEAAXPEAVNiObject@@@Z",
+        "rva": "0xf71bc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_niAVObjectRTTI@@3VNiRTTI@@B",
+        "rva": "0x331c4a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_niPathControllerRTTI@@3VNiRTTI@@B",
+        "rva": "0x331ef00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_niRollControllerRTTI@@3VNiRTTI@@B",
+        "rva": "0x331ef30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_niLookAtControllerRTTI@@3VNiRTTI@@B",
+        "rva": "0x331eed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Convert@NiRollController@@QEAAXXZ",
+        "rva": "0xf722e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Convert@NiLookAtController@@QEAAXXZ",
+        "rva": "0xf71d40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Convert@NiPathController@@QEAAXXZ",
+        "rva": "0xf72490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

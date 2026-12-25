@@ -25,6 +25,20 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/6f71d0/1"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "1 scored form and 4 small experiments on the returned value"
+      ],
+      "still_differs": "the returned value goes through a temporary in memory in both arms; ours merges the arms or drops the temporary",
+      "suspected_cause": "an inlined helper that returns through a reference",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

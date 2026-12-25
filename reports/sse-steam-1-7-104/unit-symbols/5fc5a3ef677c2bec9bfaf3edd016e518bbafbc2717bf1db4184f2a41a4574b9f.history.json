@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5fc5a3ef677c2bec9bfaf3edd016e518bbafbc2717bf1db4184f2a41a4574b9f.json",
+  "versions": [
+    {
+      "sha256": "5fc5a3ef677c2bec9bfaf3edd016e518bbafbc2717bf1db4184f2a41a4574b9f",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?ReleaseSlot@SlotOwnerdf1ac0@@QEAAXPEAUSlotUserdf1ac0@@@Z"
+      ]
+    }
+  ]
+}

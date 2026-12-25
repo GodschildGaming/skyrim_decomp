@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9a8094f9bbe4e582e71ed669c99fcde9d11ff91ef14dc9a1644f528680ae95ab.json",
+  "versions": [
+    {
+      "sha256": "9a8094f9bbe4e582e71ed669c99fcde9d11ff91ef14dc9a1644f528680ae95ab",
+      "base": null,
+      "added": [
+        "?Unk11@hkpConvexTransformShape@@UEBAXAEAUhkVector4@@@Z"
+      ]
+    }
+  ]
+}

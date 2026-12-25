@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7f095792226ea8e8738615a0bc7674619b43f946388569dea3e610f112f3e7cd.json",
+  "versions": [
+    {
+      "sha256": "7f095792226ea8e8738615a0bc7674619b43f946388569dea3e610f112f3e7cd",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?GetBodyDistanceSquared@@YAMPEAVActor86a7b0@@AEBUNiPoint3_86a7b0@@01@Z",
+        "?GetHeight@Actor86a7b0@@QEAAMXZ"
+      ]
+    }
+  ]
+}

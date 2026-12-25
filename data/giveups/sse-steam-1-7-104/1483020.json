@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1483020",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "helper with destination, source and size",
+        "helper that removes bytes from the front of a range"
+      ],
+      "still_differs": "both helpers agree, but their test for an empty rest can never fail after the test before the call",
+      "suspected_cause": "a shared helper for moving bytes that skips an empty move; its other users are not known yet",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

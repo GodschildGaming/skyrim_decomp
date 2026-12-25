@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/86cd90898f8b0db5e6b8982f62e9ac96b0aaa27d3e9465882eb1cab2e5b11116.json",
+  "versions": [
+    {
+      "sha256": "86cd90898f8b0db5e6b8982f62e9ac96b0aaa27d3e9465882eb1cab2e5b11116",
+      "base": null,
+      "added": [
+        "?CalcContentStatistics@hkpListShape@@UEBAXPEAVhkStatisticsCollector@@PEBVhkClass@@@Z",
+        "?GetAllocatedSize@@YAHPEBXH@Z",
+        "?g_childPointersName@@3QBDB",
+        "?g_childName@@3QBDB",
+        "?g_class3261aa0@@3VhkClass@@B",
+        "?CalcContentStatistics@hkpShapeCollection@@QEBAXPEAVhkStatisticsCollector@@PEBVhkClass@@@Z"
+      ]
+    }
+  ]
+}

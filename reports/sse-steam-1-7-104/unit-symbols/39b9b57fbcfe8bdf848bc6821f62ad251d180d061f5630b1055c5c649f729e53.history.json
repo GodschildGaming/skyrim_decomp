@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/39b9b57fbcfe8bdf848bc6821f62ad251d180d061f5630b1055c5c649f729e53.json",
+  "versions": [
+    {
+      "sha256": "39b9b57fbcfe8bdf848bc6821f62ad251d180d061f5630b1055c5c649f729e53",
+      "base": null,
+      "added": [
+        "?FindMovingContactf225a0@@YAHMPEAVNiAVObject@@0_NPEAUCollisionPair@@PEA_N@Z",
+        "?TestMovingBoundsf248b0@@YA_NMPEAVNiAVObject@@0AEAMAEAVNiPoint3@@_N22@Z",
+        "?RunCallbacks@NiCollisionData@@QEAAHPEAUCollisionPair@@II@Z"
+      ]
+    }
+  ]
+}

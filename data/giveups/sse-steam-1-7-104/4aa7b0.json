@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4aa7b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "FNV sibling Update shape adaptation, bind-hints for 2 of 4 references, compiled candidate extent 96 bytes vs 162-byte target"
+      ],
+      "still_differs": "2 unbound references (GetTime, ActorPackage_GetPackageStartTime), candidate extent 96 bytes vs target 162 bytes, instruction schedule differs",
+      "suspected_cause": "MSVC inlining/scheduling differences and missing bind targets for helper functions",
+      "best_similarity": 12.96,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "qwen4-35b-a3b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

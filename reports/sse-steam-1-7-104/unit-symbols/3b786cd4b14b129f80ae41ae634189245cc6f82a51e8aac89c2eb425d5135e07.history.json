@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3b786cd4b14b129f80ae41ae634189245cc6f82a51e8aac89c2eb425d5135e07.json",
+  "versions": [
+    {
+      "sha256": "3b786cd4b14b129f80ae41ae634189245cc6f82a51e8aac89c2eb425d5135e07",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function7898e0@@YAXI@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VObj_7898e0@@@@SA_NAEBV?$BSPointerHandle@VObj_7898e0@@@@AEAV?$NiPointer@VObj_7898e0@@@@@Z",
+        "?g_scale_7898e0@@3MA",
+        "?g_mgr_7898e0@@3PEAXEA",
+        "?GetDelta_7898e0@@YAMPEAX@Z",
+        "?Step1_7898e0@@YAXPEAVObj_7898e0@@@Z",
+        "?Step2_7898e0@@YAXPEAVObj_7898e0@@@Z",
+        "?Step3_7898e0@@YAXPEAVObj_7898e0@@@Z",
+        "?Step4_7898e0@@YAXPEAVObj_7898e0@@M@Z",
+        "?Step5_7898e0@@YAXPEAXPEAVObj_7898e0@@@Z",
+        "?Step6_7898e0@@YAXPEAVObj_7898e0@@M@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VObj_7898e0@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VObj_7898e0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

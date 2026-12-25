@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CanUse@AccessData@@QEAA_NPEAVActor2679c0@@PEAX_N@Z": {
+      "rva": 2521536,
+      "size": 315
+    },
+    "?gPlayerCharacter@@3PEAVPlayerCharacter2679c0@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?IsOwnedBy@AccessData@@QEAA_NPEAVActor2679c0@@_N@Z": {
+      "rva": 2522096,
+      "size": null
+    },
+    "?IsAlarmed@Actor2679c0@@QEAA_NXZ": {
+      "rva": 6823264,
+      "size": null
+    },
+    "?g_lockLevelRequiresKey2077400@@3HA": {
+      "rva": 34042880,
+      "size": null
+    },
+    "?GetOwner@TESObjectCELL2679c0@@QEAAPEAXXZ": {
+      "rva": 2876720,
+      "size": null
+    },
+    "?IsOwner@TESObjectCELL2679c0@@QEAA_NPEAVActor2679c0@@@Z": {
+      "rva": 2864688,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CanUse@AccessData@@QEAA_NPEAVActor2679c0@@PEAX_N@Z",
+        "rva": "0x2679c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gPlayerCharacter@@3PEAVPlayerCharacter2679c0@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsOwnedBy@AccessData@@QEAA_NPEAVActor2679c0@@_N@Z",
+        "rva": "0x267bf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsAlarmed@Actor2679c0@@QEAA_NXZ",
+        "rva": "0x681d60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_lockLevelRequiresKey2077400@@3HA",
+        "rva": "0x2077400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetOwner@TESObjectCELL2679c0@@QEAAPEAXXZ",
+        "rva": "0x2be530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsOwner@TESObjectCELL2679c0@@QEAA_NPEAVActor2679c0@@@Z",
+        "rva": "0x2bb630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

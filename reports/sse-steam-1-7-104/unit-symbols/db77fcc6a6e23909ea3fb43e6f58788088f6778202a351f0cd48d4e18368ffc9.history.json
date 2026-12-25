@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/db77fcc6a6e23909ea3fb43e6f58788088f6778202a351f0cd48d4e18368ffc9.json",
+  "versions": [
+    {
+      "sha256": "db77fcc6a6e23909ea3fb43e6f58788088f6778202a351f0cd48d4e18368ffc9",
+      "base": null,
+      "added": [
+        "?GetCollisionSpheres@hkpConvexTranslateShape@@UEBAPEBUhkVector4@@PEAU2@@Z"
+      ]
+    }
+  ]
+}

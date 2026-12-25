@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1092fe0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one draft after the other wrappers in this folder"
+      ],
+      "still_differs": "the reads of the settings differ",
+      "suspected_cause": "bhkConstraint in bhkRigidBody.h also needs an override of Unk_2E for the call to bind to the base function",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

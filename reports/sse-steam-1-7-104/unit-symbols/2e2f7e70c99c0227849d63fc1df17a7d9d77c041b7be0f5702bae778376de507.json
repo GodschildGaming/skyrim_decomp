@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function242d90@LipAudioInterface@LipSynchAnimDB@@UEAAHPEAUHandle242a60@@PEAPEAVLipStream242d90@@@Z": {
+      "rva": 2370960,
+      "size": 234
+    },
+    "?Function242910@@YAHPEAUHandle242a60@@PEAVEntryHandle242d90@@@Z": {
+      "rva": 2369808,
+      "size": null
+    },
+    "?unk@Global31a4300@@2PEAXEA": {
+      "rva": 52052736,
+      "size": null
+    },
+    "?Function246e80@ReleaseQueue242d90@@QEAAXPEAVEntry246fe0@@H@Z": {
+      "rva": 2387584,
+      "size": null
+    },
+    "??1EntryHandle242d90@@QEAA@XZ": {
+      "rva": 2379568,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function242d90@LipAudioInterface@LipSynchAnimDB@@UEAAHPEAUHandle242a60@@PEAPEAVLipStream242d90@@@Z",
+        "rva": "0x242d90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function242910@@YAHPEAUHandle242a60@@PEAVEntryHandle242d90@@@Z",
+        "rva": "0x242910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?unk@Global31a4300@@2PEAXEA",
+        "rva": "0x31a4300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function246e80@ReleaseQueue242d90@@QEAAXPEAVEntry246fe0@@H@Z",
+        "rva": "0x246e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1EntryHandle242d90@@QEAA@XZ",
+        "rva": "0x244f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/78e5b0288beef8e4622bdcf152f24e5b8a0ca94090037e7ad67d8ee4095a6cd2.json",
+  "versions": [
+    {
+      "sha256": "78e5b0288beef8e4622bdcf152f24e5b8a0ca94090037e7ad67d8ee4095a6cd2",
+      "base": null,
+      "added": [
+        "__imp_strcpy_s",
+        "__imp_strcat_s",
+        "?Function276140@@YAXPEAUForm276140@@PEAURef276140@@PEAD@Z",
+        "?GetRefName276140@@YAPEBDPEAURef276140@@@Z",
+        "?GetFormNameWithRef276140@@YAPEBDPEAUForm276140@@PEAURef276140@@@Z",
+        "?GetFallbackName276140@@YAPEBDPEAUForm276140@@@Z",
+        "?g_prefix276140@@3QBDB",
+        "?g_suffix276140@@3QBDB"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5f0ad0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "null initialised result assigned under the type test for both actor selections",
+        "comparison operand order in the same topic test",
+        "response timer call guarded on its own before the actor block, which stopped a tail merge",
+        "handle type with user written copy constructor and copy assignment",
+        "body wrapped in an if on the reference, which removed an extra EH state",
+        "a flag against nested ifs, inverted condition, else if chain with two calls",
+        "static, Dialogue member and manager member helpers returning bool or the node",
+        "a node local, a reference to the cursor member, a getter for the selection",
+        "declaration and argument orders, a const selection, explicit nullptr comparisons",
+        "recipe sweep: default is best"
+      ],
+      "still_differs": "size, calls, control flow and EH agree; the response cursor advance block assigns the two dialogue pointers and the response node to other scratch registers",
+      "suspected_cause": "scratch register rotation among short lived values; types, widths, helper boundaries and local census checked; permuter case",
+      "best_similarity": 95.37,
+      "similarity_basis": "matched bytes of the best compare of the draft",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/5f0ad0.cpp"
+      }
+    }
+  ]
+}

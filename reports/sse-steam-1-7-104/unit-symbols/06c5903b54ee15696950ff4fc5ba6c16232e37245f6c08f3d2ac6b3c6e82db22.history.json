@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/06c5903b54ee15696950ff4fc5ba6c16232e37245f6c08f3d2ac6b3c6e82db22.json",
+  "versions": [
+    {
+      "sha256": "06c5903b54ee15696950ff4fc5ba6c16232e37245f6c08f3d2ac6b3c6e82db22",
+      "base": null,
+      "added": [
+        "?Write@hkBufferedStreamWriter@@UEAAHPEBXH@Z",
+        "?MemCpy@@YAXPEAXPEBXH@Z",
+        "?FlushBuffer@hkBufferedStreamWriter@@QEAAHXZ"
+      ]
+    }
+  ]
+}

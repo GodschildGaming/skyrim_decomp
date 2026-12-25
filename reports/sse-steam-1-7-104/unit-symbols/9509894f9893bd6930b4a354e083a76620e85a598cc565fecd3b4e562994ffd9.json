@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiond6bf70@@YAXPEAUSelf_d6bf70@@@Z": {
+      "rva": 14073712,
+      "size": 206
+    },
+    "?g_mem_d6bf70@@3PEAUMem_d6bf70@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "?DestroyElem_d6bf70@@YAXPEAUElem_d6bf70@@@Z": {
+      "rva": 13684544,
+      "size": null
+    },
+    "?DestroyBase_d6bf70@@YAXPEAUSelf_d6bf70@@@Z": {
+      "rva": 13706688,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiond6bf70@@YAXPEAUSelf_d6bf70@@@Z",
+        "rva": "0xd6bf70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_mem_d6bf70@@3PEAUMem_d6bf70@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyElem_d6bf70@@YAXPEAUElem_d6bf70@@@Z",
+        "rva": "0xd0cf40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyBase_d6bf70@@YAXPEAUSelf_d6bf70@@@Z",
+        "rva": "0xd125c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

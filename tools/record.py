@@ -22,13 +22,13 @@ import copy
 from datetime import datetime, timezone
 import hashlib
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bounded_run  # noqa: E402
 import build_index  # noqa: E402
 import claimable  # noqa: E402
 import giveup  # noqa: E402
@@ -36,6 +36,7 @@ import progress_io  # noqa: E402
 from claims import ClaimIntervals  # noqa: E402
 import record_store  # noqa: E402
 from scoped_memo import memo_scope  # noqa: E402
+from check_source_digest import source_digest_cache  # noqa: E402
 import symbol_map  # noqa: E402
 from check import _json_or_none  # noqa: E402
 from digest_v2 import review_binds  # noqa: E402
@@ -128,7 +129,7 @@ def build_match_record(root, task_dir, ci_run, out):
     inventory = {f['rva']: f for f in _load(root, PROGRESS)['functions'] if f['build_id'] == task['build_id']}
     if fn['rva'] not in inventory:
         # A function claimed without an inventory entry is validated as the entry record.apply will add.
-        fresh = claimable.resolve(root, task['build_id'], fn['rva'], set(inventory), private_table(root, [fn['rva']]))
+        fresh = claimable.resolve(root, task['build_id'], fn['rva'], set(inventory))
         ci_confirmation.require(fresh is not None, 'function is in neither the inventory nor the published target list')
         inventory[fn['rva']] = fresh
     dest = Path(out) / task['build_id'] / f'0x{fn["rva"]:x}.json'
@@ -148,7 +149,6 @@ def build_match_records(root, jobs, out):
     """`build_match_record` for each [task directory, CI row] of `jobs` in one process, which loads the tools and the
     target manifest and lists each source folder once. A refused one is reported and left without a record; the others
     go on."""
-    from check_source_digest import source_digest_cache
     with memo_scope(), source_digest_cache():
         for task_dir, ci_run in jobs:
             try:
@@ -194,12 +194,6 @@ def build_carried_record(root, build_id, rva, out, note):
     return dest
 
 
-def private_table(root, rvas):
-    """The private function table's rows of `rvas` when this host has one; None means the published bounds alone."""
-    import claimable
-    return claimable.load_table(os.environ.get('SR_FUNCTION_TABLE') or Path(root) / '.local/analysis/functions.jsonl', rvas)
-
-
 def _write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
@@ -221,12 +215,46 @@ def _patch_index(root, fns):
     return True
 
 
+def credit_rows(record):
+    """The matchers a record credits: its list, or its submitter as the only one, or none."""
+    from build_leaderboard import handle
+    name = handle(record.get('submitter'))
+    return list(record.get('matchers') or ([{'handle': name}] if name else []))
+
+
+def keep_credit(record, held, untouched):
+    """Carry the credit of `held`, the record on main of an accepted function, into the record that replaces it.
+
+    A change to a shared header outdates the records of functions its author never edited, and each is written
+    again. Whoever was credited stays credited; the new author joins them only if the function's own code changed.
+    """
+    from build_leaderboard import handle
+    if untouched and held:  # a record that cannot be read says nothing about credit
+        for key in ('submitter', 'matchers', 'drafter_model'):
+            record.pop(key, None)
+            if key in held:
+                record[key] = held[key]
+        return
+    rows, seen = [], set()
+    for row in credit_rows(record) + credit_rows(held):
+        name = handle(row.get('handle')) or json.dumps(row, sort_keys=True)
+        if name not in seen:
+            seen.add(name)
+            rows.append(row)
+    if len(rows) > 1 or (rows and not record.get('submitter')):
+        record['matchers'] = rows
+    if not record.get('submitter') and held.get('submitter'):
+        record['submitter'] = held['submitter']
+
+
+@source_digest_cache()  # one tree for all functions: the target hashes and the source folders are read once
 def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, records=None, when=None, drafter=None,
-          credits=None):
+          credits=None, untouched=()):
     """Record what the validator accepts. Returns {'recorded': [rva], 'refused': {rva: reason}, 'files': [...]}.
 
     `credits` maps an RVA to the handles that wrote the function before `author` offered it again; the record then
-    lists all of them as matchers, and each gets the credit (tools/build_leaderboard.py)."""
+    lists all of them as matchers, and each gets the credit (tools/build_leaderboard.py). An accepted function that is
+    recorded again keeps the credit it has; `author` gets none for those in `untouched`, whose code the PR left alone."""
     root = Path(root)
     when = when or datetime.now(timezone.utc).replace(microsecond=0)
     data = _load(root, PROGRESS)
@@ -235,7 +263,7 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
     out = {'recorded': [], 'refused': {}, 'files': []}
     expected = []  # what the recorded functions must resolve to once folded
     changed, created = [], set()
-    table = []
+    published = None
     inventory_ranges = None
     last_created_end = 0
     for rva in sorted(set(rvas)):
@@ -245,9 +273,9 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
         else:
             # Published bounds make a function claimable without bulk mapping; its entry is made here,
             # and only if the validator then accepts the match.
-            if not table:
-                table.append(private_table(root, rvas))
-            fn = claimable.resolve(root, build_id, rva, set(by_rva), table[0])
+            if published is None:
+                published = claimable.resolve_many(root, build_id, set(rvas) - set(by_rva))
+            fn = published.get(rva)
             if fn is None:
                 out['refused'][rva] = 'not in inventory'
                 continue
@@ -277,6 +305,8 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
             # attribution chart never has to go back to the PR; an existing field is not overwritten.
             if drafter and not record.get('drafter_model'):
                 record['drafter_model'] = drafter
+            if fn['status'] == 'matched' and (records is not None or author):
+                keep_credit(record, _json_or_none(root / report) or {}, rva in untouched)
             # A stacked PR re-confirms functions of a unit that grew; only the identical source is a repeat.
             previous = _json_or_none(review_path) if fn['status'] == 'matched' else None
             if previous and review_binds(previous.get('source_digest_method'), previous.get('source_digest'), record['source']):
@@ -338,7 +368,7 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
                 if (root / 'data/scope.json').is_file():
                     (root / name).write_text(render(root), encoding='utf-8', newline='\n')
                     out['files'].append(name)
-    # Records are committed as shards; the loose files written above were only the working copy.
+    # Records stay loose until enough have piled up, then all go into the shards at once.
     out['files'] = record_store.fold(root, out['files'])
     # Untracked files can vanish under a shared tree (a reset and clean by another run); folding then packs nothing
     # while progress.json still says matched. Refuse to hand such a result to a commit.
@@ -363,6 +393,12 @@ def git_failure(action, done):
     return f'git {action} exited {done.returncode}: {detail}'
 
 
+def add(root, files):
+    """`git add` in batches: a fold lists more paths than one command line holds."""
+    for batch in bounded_run.batches(files):
+        git(root, 'add', '--', *batch)
+
+
 def record_and_push(root, build_id, rvas, review_blob, message, push=True, **kwargs):
     """Apply, commit and push; each retry after a lost race starts from the fetched main."""
     last = None
@@ -376,7 +412,7 @@ def record_and_push(root, build_id, rvas, review_blob, message, push=True, **kwa
                 last = apply(root, build_id, rvas, review_blob, **kwargs)
                 if not last['recorded']:
                     return last
-                git(root, 'add', '--', *last['files'])
+                add(root, last['files'])
                 git(root, 'commit', '-q', '-m', message)
             else:
                 retired = [name for rva in last['recorded'] for name in giveup.retire(root, build_id, rva)]
@@ -388,7 +424,7 @@ def record_and_push(root, build_id, rvas, review_blob, message, push=True, **kwa
             last = apply(root, build_id, rvas, review_blob, **kwargs)
             if not last['recorded']:
                 return last
-            git(root, 'add', '--', *last['files'])
+            add(root, last['files'])
             git(root, 'commit', '-q', '-m', message)
         if not push:
             return last
@@ -411,6 +447,8 @@ def main(argv=None):
     p.add_argument('--author')
     p.add_argument('--drafter', help="the PR summary's drafter claim, stored in each record")
     p.add_argument('--credits', type=Path, help='JSON file {rva: [handle]}: who wrote a function --author offers again')
+    p.add_argument('--untouched', type=Path,
+                   help='JSON list of RVAs whose own code --author did not change; an accepted one keeps its credit as it is')
     p.add_argument('--records', type=Path)
     p.add_argument('--root', type=Path, default=ROOT)
     p.add_argument('--message')
@@ -418,7 +456,9 @@ def main(argv=None):
     a = p.parse_args(argv)
     kwargs = dict(model=a.model, task_id=a.task_id, author=a.author, records=a.records,
                   drafter=a.drafter, credits=a.credits and {
-                      int(rva, 16): names for rva, names in json.loads(a.credits.read_text(encoding='utf-8')).items()})
+                      int(rva, 16): names for rva, names in json.loads(a.credits.read_text(encoding='utf-8')).items()},
+                  untouched={int(rva, 16) for rva in json.loads(a.untouched.read_text(encoding='utf-8'))}
+                  if a.untouched else ())
     blob = a.review.read_bytes()
     if a.push:
         message = a.message or ('Record ' + ', '.join(f'0x{r:x}' for r in a.rva) +

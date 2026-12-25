@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x156570",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft from the listing; kept the first entry's type in a local before asking the second for its type",
+        "one guard for a missing or different-typed second entry, then the comparison",
+        "size-optimised recipe; older compiler recipe; missing second entry returned first, then the types in two locals",
+        "type difference tested first inside the null guard",
+        "types compared with the second entry on the left; single conditional expression",
+        "type test moved to an inline helper taking both entries",
+        "type test helper taking references; type helper called once for each entry",
+        "difference helper returning true for unlike types; difference helper, called when the second entry exists",
+        "difference helper with the equal case first; result local set by the comparison",
+        "types in locals inside the guard; result set in both branches",
+        "result from a conditional expression kept in a local",
+        "nested tests with a result local; one logical expression; equality result kept and negated"
+      ],
+      "still_differs": "same steps and length; the draft prepares the returned value and restores the stack in the other order",
+      "suspected_cause": "how the comparison of the two entries is returned",
+      "best_similarity": 93.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/156570/2"
+      }
+    }
+  ]
+}

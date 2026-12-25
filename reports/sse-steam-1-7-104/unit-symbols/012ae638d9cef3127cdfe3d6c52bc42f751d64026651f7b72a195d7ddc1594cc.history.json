@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/012ae638d9cef3127cdfe3d6c52bc42f751d64026651f7b72a195d7ddc1594cc.json",
+  "versions": [
+    {
+      "sha256": "012ae638d9cef3127cdfe3d6c52bc42f751d64026651f7b72a195d7ddc1594cc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Slot09@ObjectBindPolicy@SkyrimScript@@UEAAXPEAX0PEBUBitPair@ValueChecksData@@@Z",
+        "?CountBytes_1498f90@ValueChecks@@SAIPEBUBitPair@ValueChecksData@@@Z",
+        "??0BindRecord9bd300@SkyrimScript@@QEAA@I@Z",
+        "??1RecordTail9bd300@SkyrimScript@@QEAA@XZ",
+        "??1BindRecord9bd300@SkyrimScript@@QEAA@XZ"
+      ]
+    }
+  ]
+}

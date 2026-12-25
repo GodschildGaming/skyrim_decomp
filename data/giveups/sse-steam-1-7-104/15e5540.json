@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15e5540",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the button looked up by its number, then removed from its group; false when it is not found"
+      ],
+      "still_differs": "the original keeps more storage and calls the removal as its last act",
+      "suspected_cause": "guess: the look-up helper is written into the function with its own locals",
+      "model": "claude-opus-5-6",
+      "harness": "private compare",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

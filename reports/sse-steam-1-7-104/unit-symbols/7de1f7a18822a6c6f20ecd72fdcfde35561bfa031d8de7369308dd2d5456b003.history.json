@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7de1f7a18822a6c6f20ecd72fdcfde35561bfa031d8de7369308dd2d5456b003.json",
+  "versions": [
+    {
+      "sha256": "7de1f7a18822a6c6f20ecd72fdcfde35561bfa031d8de7369308dd2d5456b003",
+      "base": null,
+      "added": [
+        "__imp_FileTimeToLocalFileTime",
+        "__imp_FileTimeToSystemTime",
+        "?GetSaveDate@UISaveLoadManager990c60@@QEAA_NPEAVSaveFileEntry990c60@@AEAVSaveText990c60@@@Z",
+        "?PopulateFileEntryData@SaveFileEntry990c60@@QEAAXXZ",
+        "?g_text19852e8@@3QBDB",
+        "?Format@SaveText990c60@@QEAAHPEBDZZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/59b664deaf1c740b9686bfb7264c50a8dc17e8573d3e116995d2c2d2cd55c7a5.json",
+  "versions": [
+    {
+      "sha256": "59b664deaf1c740b9686bfb7264c50a8dc17e8573d3e116995d2c2d2cd55c7a5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?LoadElements@Array@BSScript@@SA_NPEAV12@PEBVBSStorage@@PEAVIVMSaveLoadInterface@2@PEAVIVirtualMachine@2@PEA_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Load@Variable@BSScript@@QEAA_NPEBVBSStorage@@PEAVIVMSaveLoadInterface@2@PEAVIVirtualMachine@2@PEA_N@Z",
+        "?Assign@Variable@BSScript@@QEAAXAEBV12@@Z",
+        "?elementLoadMessage@@3QBDB",
+        "?FormatString@@YAHPEAD_KPEBDZZ",
+        "?Cleanup@Variable@BSScript@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1Variable@BSScript@@QEAA@XZ"
+      ]
+    }
+  ]
+}

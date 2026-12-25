@@ -82,6 +82,48 @@ class CommentOnlyTests(unittest.TestCase):
         changed = self.prepare(reconstruction__misc__Widget_cpp=SOURCE.replace('#include', '// more prose\n#include'))
         self.assertEqual(changed, [CPP])
 
+    def test_prose_only_change_to_the_header_alone_reads_the_claims_beside_it(self):
+        # The .cpp names the function, so the header by itself claims nothing (80 functions of one PR got no row).
+        self.with_inventory('mapped', {0x1000})
+        changed = self.prepare(reconstruction__misc__Widget_h=HEADER.replace('#pragma', '// more prose\n#pragma'))
+        self.assertEqual(changed, [HDR])
+        tree = next(Path(self.tmp.name).glob('work-*')) / 'source'
+        asked = ci.requests(tree, changed, {})
+        self.assertEqual([(r['unit'], r['rva']) for r in asked], [(CPP, 0x1000)])
+
+    def test_prose_only_change_to_a_header_beside_a_deleted_source_does_not_ask_for_that_source(self):
+        self.with_inventory('mapped', {0x1000})
+        (self.root / CPP).unlink()
+        with patch.object(ci.unit_deletion, 'problems', return_value=[]):
+            changed = self.prepare(reconstruction__misc__Widget_h=HEADER.replace('#pragma', '// more prose\n#pragma'))
+        self.assertEqual(changed, [])
+
+    def test_prose_only_change_to_a_header_with_its_own_claims_and_no_source_still_asks(self):
+        alone = HEADER.replace('Widget', 'Alone').replace('#pragma', '// 0x1000 Alone::Get\n#pragma')
+        (self.root / 'reconstruction/misc/Alone.h').write_text(alone, newline='\n')
+        self.with_inventory('mapped', {0x1000})
+        with patch.object(ci.lint, 'lint_file', return_value=[]):
+            changed = self.prepare(reconstruction__misc__Alone_h=alone.replace('#pragma', '// more prose\n#pragma'))
+        self.assertEqual(changed, ['reconstruction/misc/Alone.h'])
+
+    def test_prose_only_change_to_both_files_asks_for_both(self):
+        self.with_inventory('mapped', {0x1000})
+        changed = self.prepare(reconstruction__misc__Widget_h=HEADER.replace('#pragma', '// more prose\n#pragma'),
+                               reconstruction__misc__Widget_cpp=SOURCE.replace('#include', '// more prose\n#include'))
+        self.assertEqual(changed, [CPP, HDR])
+
+    def test_prose_only_change_to_the_header_of_a_matched_function_asks_for_nothing(self):
+        self.with_inventory('matched', {0x1000})
+        changed = self.prepare(reconstruction__misc__Widget_h=HEADER.replace('#pragma', '// more prose\n#pragma'))
+        self.assertEqual(changed, [])
+
+    def test_prose_only_change_to_a_header_with_no_claims_and_no_source_asks_for_nothing(self):
+        alone = HEADER.replace('Widget', 'Alone')
+        (self.root / 'reconstruction/misc/Alone.h').write_text(alone, newline='\n')
+        self.with_inventory('mapped', {0x1000})
+        changed = self.prepare(reconstruction__misc__Alone_h=alone.replace('#pragma', '// more prose\n#pragma'))
+        self.assertEqual(changed, [])
+
     def test_prose_only_change_to_a_matched_function_asks_for_nothing(self):
         self.with_inventory('matched', {0x1000})
         changed = self.prepare(reconstruction__misc__Widget_cpp=SOURCE.replace('#include', '// more prose\n#include'))

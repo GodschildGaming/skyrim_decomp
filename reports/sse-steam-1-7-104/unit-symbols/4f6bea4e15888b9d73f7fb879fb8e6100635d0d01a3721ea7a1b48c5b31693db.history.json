@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4f6bea4e15888b9d73f7fb879fb8e6100635d0d01a3721ea7a1b48c5b31693db.json",
+  "versions": [
+    {
+      "sha256": "4f6bea4e15888b9d73f7fb879fb8e6100635d0d01a3721ea7a1b48c5b31693db",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1Object1481a20@@UEAA@XZ",
+        "??1Object1481ab0@@UEAA@XZ",
+        "??1Object1481fb0@@UEAA@XZ",
+        "??_GObject1481fb0@@UEAAPEAXI@Z",
+        "??_7Object1481a20@@6BDeletingLeaf13826f0@@@",
+        "??_7Object1481a20@@6BNode130a390@@@",
+        "?Function130a840@@YAXPEAUOuterNode130a840@@@Z",
+        "?Function1284e80@@YAXPEAUOwner1284e80@@@Z",
+        "??_7Node130a390@@6B@",
+        "??_7DeletingLeaf13826f0@@6B@",
+        "??_7Object1481ab0@@6B?$Operation1390830@UTarget1481630@@@@@",
+        "??_7Object1481ab0@@6BNode130a390@@@",
+        "??1Buffer1461830@@QEAA@XZ",
+        "??_7?$Operation1390830@UTarget1481630@@@@6B@",
+        "??_7Object1481fb0@@6BDeletingLeaf13826f0@@@",
+        "??_7Object1481fb0@@6BNode130a390@@@",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

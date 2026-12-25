@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetGoldAmount@Gold@P2061@@QEAAH_N@Z": {
+      "rva": 6864464,
+      "size": 35
+    },
+    "?Inventory@GoldExtraList@P2061@@QEAAPEAUGoldInventory@2@XZ": {
+      "rva": 1461280,
+      "size": null
+    },
+    "?GoldAmount@GoldInventory@P2061@@QEAAHXZ": {
+      "rva": 2333552,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetGoldAmount@Gold@P2061@@QEAAH_N@Z",
+        "rva": "0x68be50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Inventory@GoldExtraList@P2061@@QEAAPEAUGoldInventory@2@XZ",
+        "rva": "0x164c20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GoldAmount@GoldInventory@P2061@@QEAAHXZ",
+        "rva": "0x239b70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

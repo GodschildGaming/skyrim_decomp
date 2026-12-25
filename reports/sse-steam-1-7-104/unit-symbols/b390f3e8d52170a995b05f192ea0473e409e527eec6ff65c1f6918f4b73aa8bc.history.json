@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b390f3e8d52170a995b05f192ea0473e409e527eec6ff65c1f6918f4b73aa8bc.json",
+  "versions": [
+    {
+      "sha256": "b390f3e8d52170a995b05f192ea0473e409e527eec6ff65c1f6918f4b73aa8bc",
+      "base": null,
+      "added": [
+        "?MoveTop@DownloadProgressBar@@QEAAXM@Z"
+      ]
+    }
+  ]
+}

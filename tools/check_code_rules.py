@@ -32,12 +32,14 @@ It changes no gate. `matched` stays the two-host comparison plus one review
       `extraout_`, `unaff_` are advisory);
 - R40 clean comments: no model, tool or pipeline name, checkpoint id, host path or e-mail address in
       a comment (the label lines `COMMUNITY(`, `SIBLING(`, `SYMBOLS(`, `CRASHLOGGER_PDB(`, the SPDX
-      line, `Sibling source:` and `CI hash:` are exempt).
+      line, `Sibling source:` and `CI hash:` are exempt);
+- R41 no null test of a loop's own iterator: `for (; it != end; ++it) if (it) ...`. An iterator that
+      is stepped through a range is never null, so the test is copied from the listing.
 
-R38-R40 are also refused for the files a PR changes (`refusals`, called from
+R38-R41, and a virtual in another slot than the CrashLogger vtable type records (R13), are also refused for the files a PR changes (`refusals`, called from
 tools/contrib_validation.py and tools/pr_bot.py), so new code cannot add to the count while the
-existing units stay as debt in the totals. A comment the file already had at the PR's base is not
-refused (R40).
+existing units stay as debt in the totals. A comment (R40) or an iterator test (R41) the file already
+had at the PR's base is not refused.
 
 Advisory rows never make a function pending: R7 placeholder and address-derived names, R25
 prototypes declared in a .cpp, R33 function definitions with no comment above them, R35 bodies
@@ -61,6 +63,7 @@ declaration.
 import argparse
 import bisect
 import collections
+import functools
 import hashlib
 import json
 import os
@@ -69,13 +72,14 @@ import re
 import sys
 from pathlib import Path
 
+from placeholder_names import PLACEHOLDERS
 import progress_io
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = 'reconstruction'
 # Machine-generated declarations (reconstruction/generated/crashlogger_pdb/README.md) are not reconstructed units.
 SKIPPED_ROOTS = ('reconstruction/generated/',)
-MATCH_RULES = ('R1', 'R2', 'R4', 'R13', 'R17', 'R18', 'R38', 'R39', 'R40')
+MATCH_RULES = ('R1', 'R2', 'R4', 'R13', 'R17', 'R18', 'R38', 'R39', 'R40', 'R41')
 ADVISORY_RULES = ('R7', 'R25', 'R33', 'R35', 'R37', 'F')
 # Finding codes of a [match] rule that are only advisory.
 ADVISORY_CODES = frozenset((('R1', 'type-duplicated'), ('R39', 'decompiler-name')))
@@ -87,15 +91,6 @@ def is_match(rule, code):
 COMPARED_LINE = re.compile(r'^//[ \t]*0x([0-9a-fA-F]+)[ \t]+(\S+)', re.M)
 INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*"([^"\n]+)"', re.M)
 
-# Project profile (docs/code-rules.md): names that are open naming work (R7).
-PLACEHOLDERS = (
-    re.compile(r'\b(?:FUN|DAT|LAB|sub|loc|off|unk|field|local|param)_[0-9A-Fa-f]+\b'),
-    re.compile(r'\b(?:Unk|Func|Function|Slot|Sub)_?[0-9A-Fa-f]+\b'),
-    re.compile(r'\bunk(?:nown)?[0-9A-Fa-f]{2,}\b'),
-    re.compile(r'\b[iupcbl]Var\d+\b|\b(?:temp|ptr|result|var|v)\d+\b'),
-    # An address-derived name: an identifier that ends in six to eight hex characters, one a digit.
-    re.compile(r'\b[A-Za-z_][A-Za-z_]*?_?(?=[0-9a-fA-F]*[0-9])[0-9a-fA-F]{6,8}\b'),
-)
 PAD_NAME = re.compile(r'^_?pad(?:ding)?[0-9A-Fa-f_]*$', re.I)
 
 BYTE_TYPE = (r'(?:const\s+)?(?:(?:unsigned|signed)\s+)?(?:char|BYTE|byte|std::byte|(?:std::)?u?int8_t|u8|s8|UInt8|SInt8)'
@@ -487,6 +482,185 @@ def refusal_rows(unit, comments=None):
                     unit.findings.append((line, 'R40', 'comment', f'{what} `{hit.group()}` in a comment; {fix}', None))
 
 
+FOR = re.compile(r'\bfor\s*\(')
+STEP = re.compile(r'(?:\+\+\s*(\w+)|(\w+)\s*(?:\+\+|\+=))')
+INTEGER = r'(?:int|unsigned|short|long|char|size_t|ptrdiff_t|u?int\d+_t|DWORD|WORD|BYTE)'
+
+
+QUALIFIER = r'(?:const|volatile|static|register|unsigned|signed|struct|class|typename)'
+
+
+def in_lambda_parameters(code, pos):
+    """Whether `pos`, a `(` or a `,`, belongs to the parameter list of a lambda."""
+    depth = 0
+    for i in range(pos, -1, -1):
+        if code[i] == ')':
+            depth += 1
+        elif code[i] == '(':
+            if not depth:
+                closed = closing_paren(code, i)
+                return code[:i].rstrip().endswith(']') and closed > 0 and bool(
+                    re.match(r'\s*(?:mutable\b\s*|noexcept\b\s*)*(?:->[^;{}()]*)?\{', code[closed:]))
+            depth -= 1
+        elif code[i] in ';{}':
+            return False
+    return False
+
+
+def first_declarator(text):
+    """`text` up to its first comma outside brackets: `= first` of `= first, last = end`."""
+    # The comma of `static_cast<Pair<int, int>*>(p)` separates template arguments.
+    text = re.sub(r'_cast\s*<[^;(){}]*>\s*\(', lambda m: m.group().replace(',', ' '), text)
+    depth = 0
+    for i, c in enumerate(text):
+        if c in '([{':
+            depth += 1
+        elif c in ')]}':
+            depth -= 1
+        if depth < 0 or c == ',' and not depth:
+            return text[:i]
+    return text
+
+
+def declared_type(code, start, body, end, name):
+    """(type, whether it is a pointer, initialiser) of the nearest declaration of `name` in code[start:end], or None.
+    A function's parameters lie before `body`, the offset of its `{`."""
+    found = None
+    for m in re.finditer(rf'(for\s*\(|[;{{}}(,])\s*(?:{QUALIFIER}\s+)*([\w:]+(?:\s*<[^;{{}}()]*>(?:::\w+)*)?)'
+                         rf'(\s*(?:\*\s*|const\b\s*|&\s*)+|\s+){name}\b\s*(?==(?!=)|[;,){{:])(?=([^;]*))'
+                         rf'|\bauto\b[^;{{}}]*?,\s*{name}\s*(?==(?!=))(?=([^;]*))'
+                         rf'|,\s*\*\s*{name}\s*=(?!=)', code[start:end]):
+        opener, kind, pointer, value, later = m.groups()
+        if later is not None:  # `auto last = end, it = first`
+            found = 'auto', False, first_declarator(later)
+            continue
+        if opener is None:  # `Item* last = end, *it = first`
+            found = '', True, ''
+            continue
+        # `Use(count * i)` inside a body is an argument, not a declaration.
+        if kind not in ('return', 'delete', 'new', 'else', 'case', 'goto', 'throw') and (
+                opener not in '(,' or start + m.start() < body or in_lambda_parameters(code, start + m.start())):
+            found = kind, '*' in pointer, first_declarator(value)
+    return found
+
+
+def pointer_value(value):
+    """Whether an `auto` initialiser is a pointer or iterator by its own text."""
+    cast = re.match(r'(?:static|reinterpret|const|dynamic)_cast\s*<[^()]*\*\s*(?:const\s*)?>\s*\(', value)
+    if cast:
+        return closing_paren(value, cast.end() - 1) == len(value)
+    while value.startswith('&'):  # `&items[n - 1]` is judged as `&items`
+        outer = re.sub(r'\[[^\[\]]*\]|(?<=\w)\([^()]*\)', lambda m: '()' if m.group()[0] == '(' else '', value)
+        if outer == value:
+            break
+        value = outer
+    if re.fullmatch(r'\([\w:\s<>,*]*\*\s*(?:const\s*)?\)\s*&?(?:[\w:.()]|->)+', value):  # `(Item*)memory`
+        return True
+    # The type of `range->first` is in a header, but the member's name says it starts a range.
+    return bool(re.fullmatch(r'&(?:[^-]|->)*|(?:.*(?:->|\.))\s*(?:m_)?(?:begin|first)\d*'
+                             r'|(?:.*(?:->|\.|::))?\s*(?:begin|data)\s*\([^()]*\)', value, re.S))
+
+
+def loop_body(code, start):
+    """The statement at `start`: a braced block, or the text up to its first `;` or balanced `}`."""
+    depth = 0
+    for i in range(start, len(code)):
+        if code[i] == '{':
+            depth += 1
+        elif code[i] == '}':
+            depth -= 1
+        if depth <= 0 and code[i] in ';}':
+            return code[start:i + 1]
+    return code[start:]
+
+
+def steps_a_pointer(unit, pos, end, name):
+    """Whether the source shows that `name`, stepped by the `for` at `pos` with its header closed at `end`, is a pointer or an
+    iterator. A counter can have any type name (an enum, a typedef), so an unknown type alone is no evidence."""
+    code = unit.code
+    function = unit.function_at(pos)
+    start, body = (function.head_start, function.start) if function is not None else (0, 0)
+    seen = set()
+    while name not in seen:
+        seen.add(name)
+        declared = declared_type(code, start, body, end, name)
+        if declared is not None:
+            kind, pointer, value = declared
+            if pointer or re.search(r'iterator', kind, re.I):
+                return True
+            if re.fullmatch(rf'(?:std::)?{INTEGER}', kind):
+                return False
+        used = re.escape(name)
+        # `mesh->index[n]` and `entry.index->next` say nothing about a local `index`. After a `)` or a `]`, `* x` may be a
+        # product, unless it is assigned to.
+        if re.search(rf'(?<!\.)(?<!->)(?<!::)\b{used}\s*(?:->|\[)'
+                     rf'|(?:^|[=(\[,;{{}}!&|?:<>+\-*/%^~]|\b(?:return|else|delete(?:\s*\[\s*\])?|throw|sizeof))\s*\*\s*{used}\b'
+                     rf'|\)\s*\*\s*{used}\s*(?:\+\+\s*)?(?:[+\-*/%&|^]|<<|>>)?=(?!=)'
+                     rf'|\bnew\s*\(\s*(?:(?:static|reinterpret)_cast\s*<\s*void\s*\*\s*>\s*\(\s*|\(\s*void\s*\*\s*\)\s*)?{used}\s*\)',
+                     loop_body(code, end)):
+            return True
+        if declared is None or kind != 'auto':
+            return False
+        braced = re.fullmatch(r'\{(.*)\}\s*', value, re.S)
+        value = (braced.group(1) if braced else value.lstrip('=')).strip()
+        value = re.sub(r'\s*\+\s*\w+$', '', value)  # `first + 1` is what `first` is
+        if pointer_value(value):
+            return True
+        # `auto it = first` is what `first` is.
+        source = re.fullmatch(r'(\w+)', value)
+        if source is None:
+            return False
+        name = source.group(1)
+    return False
+
+
+def iterator_rows(unit):
+    """R41: a `for` whose body starts by testing the pointer its own header steps."""
+    code = unit.code
+    for m in FOR.finditer(code):
+        end = closing_paren(code, m.end() - 1)
+        header = code[m.end():end - 1].split(';')
+        step = STEP.search(header[2]) if end > 0 and len(header) == 3 else None
+        if step is None:
+            continue
+        name = step.group(1) or step.group(2)
+        null = r'(?:nullptr|NULL|0)'
+        test = re.match(rf'\s*\{{?\s*if\s*\(\s*(?:!\s*{name}\b|{name}\b(?:\s*[!=]=\s*{null}\b)?|{null}\s*[!=]=\s*{name}\b)'
+                        r'\s*(?:\)|&&|\|\|)', code[end:end + 400])
+        # An index may well be zero, so `if (i)` on a counter is an ordinary test.
+        if test and steps_a_pointer(unit, m.start(), end, name):
+            function = unit.function_at(m.start())
+            where = f' in `{function.name}`' if function is not None else ''
+            unit.add(m.start(), 'R41', 'iterator-null-test', f'the loop{where} null-tests its own iterator `{name}`, which '
+                     'is never null; move the test into the inline helper that owns it (the class\'s placement new, or a '
+                     '`Destroy(T* item)` that destroys one element) and call that from the loop')
+
+
+def beyond_base(found, inherited):
+    """The (line, message) rows of `found` without those `inherited` already has, counted by message."""
+    old = collections.Counter(message for _line, message in inherited)
+    out = []
+    for line, message in found:
+        if old[message]:
+            old[message] -= 1
+        else:
+            out.append((line, message))
+    return out
+
+
+def iterator_refusals(name, text, base_text):
+    """R41 diagnostics for the loops the file has beyond those in `base_text`. The message names the function and the
+    iterator, so a loop whose message is new may be an old one renamed: each base loop whose own message is gone
+    excuses one of them."""
+    def found(source):
+        unit = Unit(name, source)
+        iterator_rows(unit)
+        return sorted((line, message) for line, _rule, _code, message, _function in unit.findings)
+    now, base = found(text), found(base_text) if base_text is not None else []
+    rows = beyond_base(now, base)[len(beyond_base(base, now)):]
+    return [f'{name}:{line}: R41 iterator-null-test: {message}' for line, message in rows]
+
+
 def added_comments(unit, base_text):
     """The unit's comments by line without those `base_text` already has; all of them when it is None."""
     if base_text is None:
@@ -503,18 +677,92 @@ def added_comments(unit, base_text):
     return added
 
 
-def refusals(name, text, base_text=None):
-    """Diagnostics for the [match] rows R38-R40 in one file, for the PR gate. Each names the rule,
+VTABLE_TYPES = 'reconstruction/generated/crashlogger_pdb/types'
+VTABLE_STRUCT = re.compile(r'struct (\w+?)_vtbl\w* \{(.*?)\n\};', re.S)
+VTABLE_SLOT = re.compile(r'\(\*(\w+)\)\s*\(')
+BASELESS_CLASS = re.compile(r'^(?:class|struct)\s+(\w+)\s*(?:final\s*)?\{', re.M)
+VIRTUAL = re.compile(r'\bvirtual\b')
+VIRTUAL_NAME = re.compile(r'virtual\b[^;{}()]*?(~?\w+)\s*\(')
+# Classes whose recorded order is itself in doubt (#3547): GMemoryHeap's matched callers sit one slot later.
+UNSETTLED_VTABLES = frozenset(('GMemoryHeap',))
+
+
+@functools.lru_cache(maxsize=4)
+def vtable_types(root):
+    """Method names in slot order by class, from the committed CrashLogger `<Class>_vtbl` types.
+    Every member is a slot; one that is not a function pointer has the name ''."""
+    found = {}
+    for path in Path(root, VTABLE_TYPES).glob('*_vtbl*.h'):
+        match = VTABLE_STRUCT.search(path.read_text(encoding='utf-8', errors='replace'))
+        if match:
+            members = (VTABLE_SLOT.search(d) for d in match[2].split(';') if d.strip())
+            names = [m[1] if m else '' for m in members]
+            found.setdefault(match[1], []).append(['~' + match[1] if s.startswith('_dtor') else s for s in names])
+    return found
+
+
+def own_declarations(code, start):
+    """The body of the class opened just before `start`, without nested classes and inline bodies."""
+    depth, out = 1, []
+    for c in code[start:]:
+        if c == '}':
+            depth -= 1
+            if not depth:
+                break
+            if depth == 1:
+                c = ';'
+        if depth == 1:
+            out.append(c)
+        if c == '{':
+            depth += 1
+    return ''.join(out)
+
+
+def slot_rows(code, root):
+    """(offset, message) for each virtual of a class without a base that sits in another slot than the
+    CrashLogger type records. Judged only where the method name occurs once on each side."""
+    if 'virtual' not in code:
+        return
+    for m in BASELESS_CLASS.finditer(code):
+        options = None if m[1] in UNSETTLED_VTABLES else vtable_types(str(root)).get(m[1])
+        if not options:
+            continue
+        body = own_declarations(code, m.end())
+        # Every virtual is a slot, also one whose name is not read (`operator==`).
+        ours = [name[1] if (name := VIRTUAL_NAME.match(body, v.start())) else '' for v in VIRTUAL.finditer(body)]
+        wrong = min(([(n, ours.index(n), theirs.index(n)) for n in ours
+                      if n and ours.count(n) == 1 and theirs.count(n) == 1 and ours.index(n) != theirs.index(n)]
+                     for theirs in options), key=len)  # one name can have several tables; the closest counts
+        for method, have, want in wrong:
+            yield m.start(), (f'`{m[1]}::{method}` is in vtable slot {have}, CrashLogger records slot {want}; '
+                              'declare every virtual before it, in the recorded order')
+
+
+def slot_refusals(name, text, base_text, root):
+    """R13 diagnostics for slots that `base_text` does not already get wrong."""
+    def found(source):
+        unit = Unit(name, source)
+        return [(unit.line(offset), message) for offset, message in slot_rows(unit.code, root)]
+    rows = beyond_base(found(text), found(base_text) if base_text is not None else ())
+    return [f'{name}:{line}: R13 vtable-slot: {message}' for line, message in rows]
+
+
+def refusals(name, text, base_text=None, root=None):
+    """Diagnostics for the [match] rows R38-R41 in one file, for the PR gate. Each names the rule,
     file, line, offending text and the fix. Generated trees are not reconstructed units.
 
     `base_text` is the file at the PR's base, or None for a new file. A comment that is already there
-    is not the PR's, so R40 leaves it out, as many times as the base has it; another copy is refused."""
+    is not the PR's, so R40 leaves it out, as many times as the base has it; another copy is refused.
+    An iterator test (R41) is treated the same way.
+
+    With `root`, the checkout holding the CrashLogger vtable types, wrong vtable slots (R13) are refused too."""
     if name.startswith(SKIPPED_ROOTS) or not name.endswith(('.h', '.cpp')):
         return []
     unit = Unit(name, text)
     refusal_rows(unit, added_comments(unit, base_text))
+    slots = slot_refusals(name, text, base_text, root) if root is not None else []
     return [f'{name}:{line}: {rule} {code}: {message}' for line, rule, code, message, _f in sorted(
-        unit.findings, key=lambda f: f[:3]) if rule in ('R38', 'R39', 'R40') and is_match(rule, code)]
+        unit.findings, key=lambda f: f[:3]) if rule in ('R38', 'R39', 'R40') and is_match(rule, code)] + iterator_refusals(name, text, base_text) + slots
 
 
 def members_of(unit, scope):
@@ -643,6 +891,7 @@ def analyse(root=ROOT, names=None):
         offset_cast_rows(unit)
         fake_code_rows(unit)
         refusal_rows(unit)
+        iterator_rows(unit)
         types, forwards, externs = declaration_rows(unit)
         readability_rows(unit)
         for qualified, keyword, digest, position, anonymous in types:

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/77cc603fd1bd8e115d67da43d87175de88af254c7df8fc1a8bda18549500dd21.json",
+  "versions": [
+    {
+      "sha256": "77cc603fd1bd8e115d67da43d87175de88af254c7df8fc1a8bda18549500dd21",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText14252e0@@@bnet@@@Z@detail@bnet_std@@UConnectReplyHandler13aa670@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText14252e0@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText14252e0@@@bnet@@@Z",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USystems13aa8c0@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z@detail@bnet_std@@USystemsReplyHandler13aa8c0@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USystems13aa8c0@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@V?$UniquePtr@USystems13aa8c0@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText14252e0@@@bnet@@@Z@detail@bnet_std@@UConnectReplyHandler14334c0@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText14252e0@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText14252e0@@@bnet@@@Z",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USystems13aa8c0@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z@detail@bnet_std@@USystemsReplyHandler1433750@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USystems13aa8c0@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@V?$UniquePtr@USystems13aa8c0@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USession1433850@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z@detail@bnet_std@@USessionReplyHandler1433850@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USession1433850@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@V?$UniquePtr@USession1433850@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z",
+        "??0ReplyText14252e0@@QEAA@$$QEAV0@@Z",
+        "?AcquireSRWLockExclusive@@YAXPEAUSRWLock1308e90@@@Z",
+        "?SetText@LoginSteps13abc50@@QEAAXW4Step@1@_KAEBV?$InlineText@D$0CAA@@@@Z",
+        "?ReleaseSRWLockExclusive@@YAXPEAUSRWLock1308e90@@@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "??1?$CallbackParams@Uvoid_t@bnet_std@@VReplyText14252e0@@@bnet@@QEAA@XZ",
+        "??1ExclusiveLockGuard13abc50@@QEAA@XZ",
+        "??0ReplyRecord12eea70@@QEAA@$$QEAV0@@Z",
+        "?SetRecord@LoginSteps13abc50@@QEAAXW4Step@1@_KAEBUStepRecord13abc50@@@Z",
+        "??1?$CallbackParams@V?$UniquePtr@USystems13aa8c0@@@bnet@@VReplyRecord12eea70@@@bnet@@QEAA@XZ",
+        "??4?$UniquePtr@USession1433850@@@bnet@@QEAAAEAV01@$$QEAV01@@Z",
+        "??1?$CallbackParams@V?$UniquePtr@USession1433850@@@bnet@@VReplyRecord12eea70@@@bnet@@QEAA@XZ"
+      ]
+    }
+  ]
+}

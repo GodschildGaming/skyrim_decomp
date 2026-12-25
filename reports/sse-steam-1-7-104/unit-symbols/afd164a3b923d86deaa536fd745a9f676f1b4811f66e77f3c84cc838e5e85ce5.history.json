@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/afd164a3b923d86deaa536fd745a9f676f1b4811f66e77f3c84cc838e5e85ce5.json",
+  "versions": [
+    {
+      "sha256": "afd164a3b923d86deaa536fd745a9f676f1b4811f66e77f3c84cc838e5e85ce5",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "__real@3f800000",
+        "__real@43b40000",
+        "__real@358637bd",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__real@3f000000",
+        "__real@40800000",
+        "__xmm@80000000800000008000000080000000",
+        "?GetInnerAngle@BSNavmeshMath@@SAMAEBVNiPoint3@@00@Z",
+        "?GetFullXYAngle@BSNavmeshMath@@SAMAEBVNiPoint3@@00_N@Z",
+        "?Get2DBaryCentricCoord@BSNavmeshMath@@SA_NAEBVNiPoint3@@000AEAV2@@Z",
+        "?Get2DBaryCentricCoord@BSNavmeshMath@@SA_NAEBVNiPoint2@@000AEAVNiPoint3@@@Z",
+        "?LineToLineSegment2DIntersection@BSNavmeshMath@@SA_NAEBVNiPoint3@@000PEAV2@@Z",
+        "?ComputeTriangleNormalAndXYArea@BSNavmeshMath@@SAXAEBVNiPoint3@@00PEAV2@PEAM@Z",
+        "?RaySphereIntersection@BSNavmeshMath@@SAIAEBVNiPoint3@@00MAEAM1@Z",
+        "acosf",
+        "?g_degreesPerRadian182480c@@3MB"
+      ]
+    }
+  ]
+}

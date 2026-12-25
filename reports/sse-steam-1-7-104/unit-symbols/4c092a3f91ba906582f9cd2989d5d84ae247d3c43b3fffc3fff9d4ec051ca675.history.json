@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4c092a3f91ba906582f9cd2989d5d84ae247d3c43b3fffc3fff9d4ec051ca675.json",
+  "versions": [
+    {
+      "sha256": "4c092a3f91ba906582f9cd2989d5d84ae247d3c43b3fffc3fff9d4ec051ca675",
+      "base": null,
+      "added": [
+        "__xmm@80000000800000008000000080000000",
+        "?CastSphere@hkpSampledHeightFieldShape@@UEBAXAEBUSphereCastInput@@AEBVhkpCdBody@@AEAVhkpRayHitCollector@@@Z",
+        "?Functionb47110@hkpSampledHeightFieldShape@@QEBAXAEBURayCastInput@@AEBVhkpCdBody@@_NMAEAVhkpRayHitCollector@@@Z"
+      ]
+    }
+  ]
+}

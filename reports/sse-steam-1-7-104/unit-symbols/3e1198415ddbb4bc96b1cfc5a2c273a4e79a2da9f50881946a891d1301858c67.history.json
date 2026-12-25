@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3e1198415ddbb4bc96b1cfc5a2c273a4e79a2da9f50881946a891d1301858c67.json",
+  "versions": [
+    {
+      "sha256": "3e1198415ddbb4bc96b1cfc5a2c273a4e79a2da9f50881946a891d1301858c67",
+      "base": null,
+      "added": [
+        "?WaitForCompletion@hkCpuJobThreadPool@@UEAAXXZ",
+        "?Acquire@hkSemaphore@@QEAAXXZ"
+      ]
+    }
+  ]
+}

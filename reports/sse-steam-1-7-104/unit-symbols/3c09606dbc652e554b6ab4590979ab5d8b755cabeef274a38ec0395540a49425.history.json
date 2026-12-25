@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3c09606dbc652e554b6ab4590979ab5d8b755cabeef274a38ec0395540a49425.json",
+  "versions": [
+    {
+      "sha256": "3c09606dbc652e554b6ab4590979ab5d8b755cabeef274a38ec0395540a49425",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1HavokLink@@UEAA@XZ",
+        "??_7HavokLink@@6B@",
+        "?Function1047f70@LinkedObject2f81a0@@QEAAXPEAVNiAVObject@@_N@Z",
+        "??_7BSExtraData@@6B@"
+      ]
+    }
+  ]
+}

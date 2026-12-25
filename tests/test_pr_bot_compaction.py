@@ -5,6 +5,7 @@ import sys
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -44,6 +45,12 @@ class CompactionTests(unittest.TestCase):
             return subprocess.run([str(a) for a in argv], cwd=cwd, capture_output=True, check=check)
         self.bot = types.SimpleNamespace(tree=self.tree, run=run)
 
+    def test_loose_records_below_the_limit_stay_as_they_are(self):
+        head = git(self.tree, 'rev-parse', 'origin/main')
+        pr_bot.Bot.compact_records(self.bot, 7)
+        self.assertEqual(git(self.tree, 'rev-parse', 'origin/main'), head)
+
+    @mock.patch.object(record_store, 'FOLD_AT', 1)
     def test_loose_records_on_main_are_folded_and_pushed(self):
         pr_bot.Bot.compact_records(self.bot, 7)
         git(self.work, 'pull', '-q', 'origin', 'main')

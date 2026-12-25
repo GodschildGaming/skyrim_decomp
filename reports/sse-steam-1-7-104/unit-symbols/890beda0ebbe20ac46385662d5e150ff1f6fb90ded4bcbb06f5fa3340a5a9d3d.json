@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CollisionAddedCallback@hkpTriggerVolume@@UEAAXAEBUhkpCollisionEvent@@@Z": {
+      "rva": 12205696,
+      "size": 78
+    },
+    "?Functionb87470@hkpConstraintInstance@@QEAAXPEAX@Z": {
+      "rva": 12088432,
+      "size": null
+    },
+    "?QueueEvent@hkpTriggerVolume@@QEAAXPEAVhkpRigidBody@@H@Z": {
+      "rva": 12208384,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CollisionAddedCallback@hkpTriggerVolume@@UEAAXAEBUhkpCollisionEvent@@@Z",
+        "rva": "0xba3e80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb87470@hkpConstraintInstance@@QEAAXPEAX@Z",
+        "rva": "0xb87470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueEvent@hkpTriggerVolume@@QEAAXPEAVhkpRigidBody@@H@Z",
+        "rva": "0xba4900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

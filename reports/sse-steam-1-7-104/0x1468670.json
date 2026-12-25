@@ -1,0 +1,232 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "local-native": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "59762cf42c18eeafdab34589795ef72807ce7b56f641ddeab7dcea1dbe5d1006",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bssystem/EventCall1468070.h",
+          "reconstruction/bssystem/MemoryHooks.h",
+          "reconstruction/bssystem/SocketSendResult1468470.cpp",
+          "reconstruction/bssystem/SocketSendResult1468470.h",
+          "reconstruction/unmapped/support/Obj12f8170.h",
+          "reconstruction/unmapped/support/Obj12f81e0.h",
+          "reconstruction/unmapped/wrappers/GuardedLogEmitters1.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "19412b441e19008e0ed4a97e23f712a92bf4c984",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "local-native",
+      "loader": "native",
+      "machine": "operator-workstation",
+      "os": "windows"
+    },
+    "head_sha": "b86c29e8dfd53be048db29a51d37de3c11e6176c",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "885a2e0d45064cc4b0daf5ed527b0ba490a0416d61281e8eaaeaef89c49a0b3b",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "af123d188d9b3deb960c49d9a717d62680d30ee6c4761f84c3e5c3b61c69bb12",
+    "os": "windows",
+    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51809645901,
+    "rva": "0x1468670",
+    "schema": 2,
+    "source_sha256": "c6c779e57c4d94bbd419ab8791b9916e13cb48c318b5b9730f48c915994b1eed",
+    "status": "pass",
+    "symbols": [
+      "?Invoke@?$SocketSendResult1468470@$1?g_pingSendFormat1b1da48@@3QBDB@@QEAAX$$QEAUEvent1468070@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "885a2e0d45064cc4b0daf5ed527b0ba490a0416d61281e8eaaeaef89c49a0b3b",
+      "normalized_sha256": "af123d188d9b3deb960c49d9a717d62680d30ee6c4761f84c3e5c3b61c69bb12",
+      "rva": 21399152,
+      "size": 284
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bssystem/SocketSendResult1468470.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x1468670",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
+    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "local-native",
+      "compiled_on": "local-native",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "be9659d23eef7817a9d3521863fdf2ccb59199dd50a7f08696e6af7aa9dc60bd",
+          "code_sections": 2,
+          "object_sha256": "59762cf42c18eeafdab34589795ef72807ce7b56f641ddeab7dcea1dbe5d1006"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 64,
+          "code_bytes_exact": 220,
+          "code_bytes_total": 284,
+          "eh": {
+            "bytes": 108,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 11,
+            "ref_fields": 11,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 3,
+              "unwind_map_entry": 2
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 4,
+          "funclet_bytes_exact": 8,
+          "funclet_bytes_total": 12,
+          "funclet_end_evidence": {
+            "int3-padding": 1
+          },
+          "funclet_ranges": [
+            [
+              24255376,
+              12
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 16,
+            "REL32_1": 1
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 21399152,
+          "size": 284,
+          "symbol": "?Invoke@?$SocketSendResult1468470@$1?g_pingSendFormat1b1da48@@3QBDB@@QEAAX$$QEAUEvent1468070@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bssystem/SocketSendResult1468470.cpp",
+          "source_revision": "c6c779e57c4d94bbd419ab8791b9916e13cb48c318b5b9730f48c915994b1eed"
+        },
+        "symbol_map_sha256": "e458b4448db81066073937aaadad07e8e2a2de08d7b4d57f14cd74f247dcbc1c",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x1468670"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bssystem/SocketSendResult1468470.cpp",
+    "digest": "c6c779e57c4d94bbd419ab8791b9916e13cb48c318b5b9730f48c915994b1eed",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bssystem/EventCall1468070.h",
+      "reconstruction/bssystem/MemoryHooks.h",
+      "reconstruction/bssystem/SocketSendResult1468470.cpp",
+      "reconstruction/bssystem/SocketSendResult1468470.h",
+      "reconstruction/unmapped/support/Obj12f8170.h",
+      "reconstruction/unmapped/support/Obj12f81e0.h",
+      "reconstruction/unmapped/wrappers/GuardedLogEmitters1.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/e458b4448db81066073937aaadad07e8e2a2de08d7b4d57f14cd74f247dcbc1c.json",
+    "sha256": "e458b4448db81066073937aaadad07e8e2a2de08d7b4d57f14cd74f247dcbc1c"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e458b4448db81066073937aaadad07e8e2a2de08d7b4d57f14cd74f247dcbc1c.json",
+  "versions": [
+    {
+      "sha256": "e458b4448db81066073937aaadad07e8e2a2de08d7b4d57f14cd74f247dcbc1c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Invoke@?$SocketSendResult1468470@$1?g_pongSendFormat1b1da08@@3QBDB@@QEAAX$$QEAUEvent1468070@@@Z",
+        "?Invoke@?$SocketSendResult1468470@$1?g_pingSendFormat1b1da48@@3QBDB@@QEAAX$$QEAUEvent1468070@@@Z",
+        "??0EventBody1460320@@QEAA@$$QEAU0@@Z",
+        "gLogChannel_20d5020",
+        "?LogFilter1468470@@YA_NIH@Z",
+        "LogConsoleEn_128c380",
+        "?g_successText1b1da00@@3QBDB",
+        "?g_failedText1b0f2cc@@3QBDB",
+        "LogVerbosity_128c340",
+        "?g_pongSendFormat1b1da08@@3QBDB",
+        "?Function12f8170@Obj12f8170@@SAXIPEBDZZ",
+        "LogSinkEn_128c1a0",
+        "?Function12f81e0@Obj12f81e0@@SAXIPEBDZZ",
+        "?g_memoryHooks3356368@@3UMemoryHooks@@A",
+        "??1Event1468070@@QEAA@XZ",
+        "?g_pingSendFormat1b1da48@@3QBDB"
+      ]
+    }
+  ]
+}

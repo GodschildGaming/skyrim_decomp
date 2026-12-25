@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/037fd05c978c689f76a5cf877b2eac42d8c81ec543196757a2b4391bf5b4b66d.json",
+  "versions": [
+    {
+      "sha256": "037fd05c978c689f76a5cf877b2eac42d8c81ec543196757a2b4391bf5b4b66d",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Functionb6b0a0@hkpWorld_b6b0a0@@QEAAXAEBUhkpContactPointEvent@@@Z",
+        "?Functionb6c6b0@hkpWorld_b6b0a0@@QEAAXPEAUhkpContactImpulseLimitBreachedListenerInfo@@H@Z",
+        "?Functionb6c830@hkpWorld_b6b0a0@@QEAAXAEAUhkpContactPointAddedEvent@@@Z",
+        "?Functionb6c9a0@hkpWorld_b6b0a0@@QEAAXAEAUhkpContactPointRemovedEvent@@@Z",
+        "?Functionb6cb10@hkpWorld_b6b0a0@@QEAAXAEAUhkpContactProcessEvent@@@Z",
+        "?g_timerEndList@@3QBDB",
+        "?g_timer19f56d4@@3QBDB",
+        "?g_hkMonitorStreamTlsIndex@@3IA",
+        "?g_timer19f5858@@3QBDB",
+        "?g_timer19f5700@@3QBDB",
+        "?g_timer19f5710@@3QBDB",
+        "?g_timer19f5878@@3QBDB"
+      ]
+    }
+  ]
+}

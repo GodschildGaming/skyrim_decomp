@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??$_Insert_nohint@AEAU?$pair@$$CB_KPEAX@std@@PEAU?$_Tree_node@U?$pair@$$CB_KPEAX@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@_KPEAXU?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPEAX@std@@@2@$0A@@std@@@std@@IEAA?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KPEAX@std@@@std@@@std@@@std@@_N@1@_NAEAU?$pair@$$CB_KPEAX@1@PEAU?$_Tree_node@U?$pair@$$CB_KPEAX@std@@PEAX@1@@Z": {
+      "rva": 19608240,
+      "size": 385
+    },
+    "??$_Insert_at@AEAU?$pair@$$CB_KPEAX@std@@PEAU?$_Tree_node@U?$pair@$$CB_KPEAX@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@_KPEAXU?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPEAX@std@@@2@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KPEAX@std@@@std@@@std@@@1@_NPEAU?$_Tree_node@U?$pair@$$CB_KPEAX@std@@PEAX@1@AEAU?$pair@$$CB_KPEAX@1@1@Z": {
+      "rva": 19607600,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "?_Destroy_if_node@?$_Tree@V?$_Tmap_traits@_KPEAXU?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPEAX@std@@@2@$0A@@std@@@std@@IEAAXPEAU?$_Tree_node@U?$pair@$$CB_KPEAX@std@@PEAX@2@@Z": {
+      "rva": 19610560,
+      "size": null
+    },
+    "_CxxThrowException": {
+      "rva": 22714396,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Insert_nohint@AEAU?$pair@$$CB_KPEAX@std@@PEAU?$_Tree_node@U?$pair@$$CB_KPEAX@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@_KPEAXU?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPEAX@std@@@2@$0A@@std@@@std@@IEAA?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KPEAX@std@@@std@@@std@@@std@@_N@1@_NAEAU?$pair@$$CB_KPEAX@1@PEAU?$_Tree_node@U?$pair@$$CB_KPEAX@std@@PEAX@1@@Z",
+        "rva": "0x12b32b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Insert_at@AEAU?$pair@$$CB_KPEAX@std@@PEAU?$_Tree_node@U?$pair@$$CB_KPEAX@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@_KPEAXU?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPEAX@std@@@2@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KPEAX@std@@@std@@@std@@@1@_NPEAU?$_Tree_node@U?$pair@$$CB_KPEAX@std@@PEAX@1@AEAU?$pair@$$CB_KPEAX@1@1@Z",
+        "rva": "0x12b3030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Destroy_if_node@?$_Tree@V?$_Tmap_traits@_KPEAXU?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPEAX@std@@@2@$0A@@std@@@std@@IEAAXPEAU?$_Tree_node@U?$pair@$$CB_KPEAX@std@@PEAX@2@@Z",
+        "rva": "0x12b3bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_CxxThrowException",
+        "rva": "0x15a981c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12cc340",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a find helper that returns the node",
+        "a while loop with one condition",
+        "a loop with an early return",
+        "a separate test for the empty list"
+      ],
+      "still_differs": "the target tests the node once more after the loop and answers an empty list on its own path",
+      "suspected_cause": "a find helper whose result is tested again; only a loop shaped like decompiler output gives the same code",
+      "best_similarity": 87.78,
+      "similarity_basis": "code bytes equal at the same place, 79 of 90",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

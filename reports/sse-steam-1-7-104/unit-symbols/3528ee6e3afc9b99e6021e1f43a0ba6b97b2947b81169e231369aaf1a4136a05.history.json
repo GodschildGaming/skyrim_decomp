@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3528ee6e3afc9b99e6021e1f43a0ba6b97b2947b81169e231369aaf1a4136a05.json",
+  "versions": [
+    {
+      "sha256": "3528ee6e3afc9b99e6021e1f43a0ba6b97b2947b81169e231369aaf1a4136a05",
+      "base": null,
+      "added": [
+        "?RemoveEntry@OwnedObjectArray@@QEAAX_K@Z",
+        "?Resize@?$ObjectArray@VGObjectd657b0@@UAutoHeapAllocator146@@@@QEAAXPEBX_K@Z",
+        "?Release@CountedNTS@@QEAAXXZ",
+        "memmove"
+      ]
+    }
+  ]
+}

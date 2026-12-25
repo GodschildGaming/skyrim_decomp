@@ -1,0 +1,198 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "47b82e76dad76c95c1f51e06369c9d809dc3a5f545ba5649e1e77eac0aad7c15",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/hkBool.h",
+          "reconstruction/bshavok/hkpCdBody_b3fce0.h",
+          "reconstruction/bshavok/hkpTriSampledHeightFieldBvTreeShape_b4a1e0.cpp",
+          "reconstruction/bshavok/hkpTriSampledHeightFieldBvTreeShape_b4a1e0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "21f38f5b1fce86e4746b62bfb4cc344bfc2b92d3",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "732330eb9cd36fbf2459f4b262e6b504393a911f",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "a956ba62bc569e286b7db445214ef51f2f9c9f02dfcc15219b9243ea3e9e5e59",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "d806c6ff4008ba7edd1fea03d2fa97cc64a1330524e344d306a5fa0cce90080b",
+    "os": "windows",
+    "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51811225625,
+    "rva": "0xb4a1e0",
+    "schema": 2,
+    "source_sha256": "f302ccd3b0b8093f700b75f4f20f80982e3cfaf71dad7a23f7d2b609cdb131f5",
+    "status": "pass",
+    "symbols": [
+      "?CalcSizeForSpu@hkpTriSampledHeightFieldBvTreeShape@@UEBAHAEBUCalcSizeForSpuInput@@H@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "a956ba62bc569e286b7db445214ef51f2f9c9f02dfcc15219b9243ea3e9e5e59",
+      "normalized_sha256": "d806c6ff4008ba7edd1fea03d2fa97cc64a1330524e344d306a5fa0cce90080b",
+      "rva": 11837920,
+      "size": 55
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/hkpTriSampledHeightFieldBvTreeShape_b4a1e0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0xb4a1e0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json",
+    "sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "d69818026b4fc0741dba814b8281808fff18d9d1bb77af0b3de2bd0178ab6312",
+          "code_sections": 1,
+          "object_sha256": "47b82e76dad76c95c1f51e06369c9d809dc3a5f545ba5649e1e77eac0aad7c15"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 0,
+          "code_bytes_exact": 55,
+          "code_bytes_total": 55,
+          "eh": {
+            "bytes": 8,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {},
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 8,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 11837920,
+          "size": 55,
+          "symbol": "?CalcSizeForSpu@hkpTriSampledHeightFieldBvTreeShape@@UEBAHAEBUCalcSizeForSpuInput@@H@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "6eb5a82907d122084c992c75c3f5700da764aebee8fa5371fb816a9bff770902",
+          "compiler_version": "19.00.23918 for x64 (toolset dir 14.00.23918, VS 2015 Update 2 packages of Microsoft's vs2015.2.com_enu image)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/hkpTriSampledHeightFieldBvTreeShape_b4a1e0.cpp",
+          "source_revision": "f302ccd3b0b8093f700b75f4f20f80982e3cfaf71dad7a23f7d2b609cdb131f5"
+        },
+        "symbol_map_sha256": "ff42d51559236f9486b070849ae235753982f40b51ff78651d623f0831f69aaa",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xb4a1e0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/hkpTriSampledHeightFieldBvTreeShape_b4a1e0.cpp",
+    "digest": "f302ccd3b0b8093f700b75f4f20f80982e3cfaf71dad7a23f7d2b609cdb131f5",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/hkBool.h",
+      "reconstruction/bshavok/hkpCdBody_b3fce0.h",
+      "reconstruction/bshavok/hkpTriSampledHeightFieldBvTreeShape_b4a1e0.cpp",
+      "reconstruction/bshavok/hkpTriSampledHeightFieldBvTreeShape_b4a1e0.h"
+    ]
+  },
+  "submitter": "nathanhikarov",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/ff42d51559236f9486b070849ae235753982f40b51ff78651d623f0831f69aaa.json",
+    "sha256": "ff42d51559236f9486b070849ae235753982f40b51ff78651d623f0831f69aaa"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned/19.00.23918.sha256",
+    "sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/45e987b49cd6580b6ff77db86c4f03f97dd1a889857e7c5ec0a263013704f2e6.json",
+  "versions": [
+    {
+      "sha256": "45e987b49cd6580b6ff77db86c4f03f97dd1a889857e7c5ec0a263013704f2e6",
+      "base": null,
+      "added": [
+        "__real@41a00000",
+        "?SetScale9Grid@Char_d5d8c0@@QEAAXMMMM@Z",
+        "?ConstructRect_e06900@@YAPEAURectObj_d5d8c0@@PEAX@Z",
+        "?Release@RectObj_d5d8c0@@QEAAXXZ",
+        "?SetBounds@RectObj_d5d8c0@@QEAAXMMMM@Z",
+        "?OnChanged@Char_d5d8c0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

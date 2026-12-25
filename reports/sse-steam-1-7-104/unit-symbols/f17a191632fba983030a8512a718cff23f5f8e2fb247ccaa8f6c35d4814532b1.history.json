@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f17a191632fba983030a8512a718cff23f5f8e2fb247ccaa8f6c35d4814532b1.json",
+  "versions": [
+    {
+      "sha256": "f17a191632fba983030a8512a718cff23f5f8e2fb247ccaa8f6c35d4814532b1",
+      "base": null,
+      "added": [
+        "?Function1521960@@YAPEAUBlock1521960@@PEAU1@@Z"
+      ]
+    }
+  ]
+}

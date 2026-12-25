@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x452d60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "binary search with an ordering functor; signed and unsigned midpoint; key test written the other way round",
+        "fast floating point recipe, with the less-than case first and last",
+        "order test written as not greater-or-equal; key equality written right-hand first",
+        "comparator with one result local, also starting false; comparator as one conditional expression",
+        "bounds declared after the empty test in the orders L R H, R L H and H R L, with the result after the bounds",
+        "result declared first or before clearing the flag, with the size held in a signed or unsigned local",
+        "bounds, or bounds and result, declared before the empty test; the work inside a non-empty block",
+        "low bound alone or with the result declared before the empty test, with a ternary return",
+        "high bound that holds the size and is then decremented; empty test on the high bound",
+        "for loop with the bounds; unsigned low bound; unsigned high bound; signed result",
+        "search loop moved into an inline helper",
+        "result variable reused for the insert position; all locals declared first with the high bound assigned after the test"
+      ],
+      "still_differs": "same size; the draft sets the not-found value later than it should",
+      "suspected_cause": "the order of the declarations before the search loop",
+      "best_similarity": 94.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/452d60/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5cddd4223cc48d588e81c24bb35c9d1efd8e2967479484e5ae08a1774fc656ce.json",
+  "versions": [
+    {
+      "sha256": "5cddd4223cc48d588e81c24bb35c9d1efd8e2967479484e5ae08a1774fc656ce",
+      "base": null,
+      "added": [
+        "?GetTreeBlockForPoint@BGSTerrainNode@@QEAAPEAVBGSDistantTreeBlock@@AEBVNiPoint3@@@Z",
+        "?GetPointIsInNode@BGSTerrainNode@@QEAA_NAEBVNiPoint3@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "local-native": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "e83dc47e674caf515dd9d3dbd01182f0c6a4d2b3a8bef1071d57d47ef540a3ba",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/skyrim/interface/CursorMenu_92a300.cpp",
+          "reconstruction/skyrim/interface/CursorMenu_92a300.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "e4b7a2d885cb85e668c328d9a2bee926e5d1c2ab",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "local-native",
+      "loader": "native",
+      "machine": "operator-workstation",
+      "os": "windows"
+    },
+    "head_sha": "ba18474b9a724f9bceac00628be09789a65a4a03",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "77252f138c2ffce5cdcdbf1ef98037f80522506db9d9767e0db4cded82e3be81",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "aa006adb4b70bdc478ccc60cf8e97bb5e19a3d46c72bd7ff52ec95aab7627c9b",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51459665895,
+    "rva": "0x92a300",
+    "schema": 2,
+    "source_sha256": "8302a83f80c3b7e9837ebf45692181b5a702dcbdb5a87f1eac14f9f4a5c7ed8e",
+    "status": "pass",
+    "symbols": [
+      "?CreateMenu@CursorMenu@@SAPEAVIMenu@@XZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "77252f138c2ffce5cdcdbf1ef98037f80522506db9d9767e0db4cded82e3be81",
+      "normalized_sha256": "aa006adb4b70bdc478ccc60cf8e97bb5e19a3d46c72bd7ff52ec95aab7627c9b",
+      "rva": 9609984,
+      "size": 327
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/interface/CursorMenu_92a300.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x92a300",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "local-native",
+      "compiled_on": "local-native",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "c4e1469314afdf41dd82d0e1d0b723677361239837aaf25802b9a93af229e673",
+          "code_sections": 5,
+          "object_sha256": "e83dc47e674caf515dd9d3dbd01182f0c6a4d2b3a8bef1071d57d47ef540a3ba"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 64,
+          "code_bytes_exact": 263,
+          "code_bytes_total": 327,
+          "eh": {
+            "bytes": 132,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 14,
+            "ref_fields": 14,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 4,
+              "unwind_map_entry": 4
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 16,
+          "funclet_bytes_exact": 36,
+          "funclet_bytes_total": 52,
+          "funclet_end_evidence": {
+            "funclet-entry": 1,
+            "int3-padding": 3
+          },
+          "funclet_ranges": [
+            [
+              23844944,
+              12
+            ],
+            [
+              23844960,
+              12
+            ],
+            [
+              23844976,
+              12
+            ],
+            [
+              23844992,
+              16
+            ]
+          ],
+          "funclet_sections": 4,
+          "relocations_by_type": {
+            "REL32": 19,
+            "SECREL": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 9609984,
+          "size": 327,
+          "symbol": "?CreateMenu@CursorMenu@@SAPEAVIMenu@@XZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/interface/CursorMenu_92a300.cpp",
+          "source_revision": "8302a83f80c3b7e9837ebf45692181b5a702dcbdb5a87f1eac14f9f4a5c7ed8e"
+        },
+        "symbol_map_sha256": "2f497deed77d05b93eed04154dc28c39ac3bcedd61815b6f57d7f9b90d1263c1",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x92a300"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/interface/CursorMenu_92a300.cpp",
+    "digest": "8302a83f80c3b7e9837ebf45692181b5a702dcbdb5a87f1eac14f9f4a5c7ed8e",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/skyrim/interface/CursorMenu_92a300.cpp",
+      "reconstruction/skyrim/interface/CursorMenu_92a300.h"
+    ]
+  },
+  "submitter": "computergiraffics",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/2f497deed77d05b93eed04154dc28c39ac3bcedd61815b6f57d7f9b90d1263c1.json",
+    "sha256": "2f497deed77d05b93eed04154dc28c39ac3bcedd61815b6f57d7f9b90d1263c1"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

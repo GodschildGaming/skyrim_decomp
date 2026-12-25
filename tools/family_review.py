@@ -90,8 +90,9 @@ def in_ranges(parameters, ranges):
     if isinstance(ranges, dict) and set(ranges) == {'rows'} and isinstance(ranges['rows'], list):
         if not isinstance(parameters, dict):
             return False
-        return any(set(parameters) == set(row) and all(type(parameters[k]) is type(row[k])
-                   and parameters[k] == row[k] for k in row) for row in ranges['rows'] if isinstance(row, dict))
+        # Plain equality rules out nearly every row of a long list; the loop then tells True from 1.
+        return any(all(type(parameters[k]) is type(row[k]) and parameters[k] == row[k] for k in row)
+                   for row in ranges['rows'] if isinstance(row, dict) and row == parameters)
     if not isinstance(parameters, dict) or not isinstance(ranges, dict) or set(parameters) != set(ranges):
         return False
     for key, value in parameters.items():

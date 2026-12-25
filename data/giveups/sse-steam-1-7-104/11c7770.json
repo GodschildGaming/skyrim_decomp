@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11c7770",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the members of reconstruction/bscore/BSTArray_ce0a20.h, which match 80 other functions",
+        "five forms of the element"
+      ],
+      "still_differs": "the original returns early when the size does not change; the draft goes to the common end",
+      "suspected_cause": "another version of SetSize",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

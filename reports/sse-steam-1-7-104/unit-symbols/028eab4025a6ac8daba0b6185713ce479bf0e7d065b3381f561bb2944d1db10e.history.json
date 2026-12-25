@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/028eab4025a6ac8daba0b6185713ce479bf0e7d065b3381f561bb2944d1db10e.json",
+  "versions": [
+    {
+      "sha256": "028eab4025a6ac8daba0b6185713ce479bf0e7d065b3381f561bb2944d1db10e",
+      "base": null,
+      "added": [
+        "?Function6f6cd0@@YAXPEAUObj_6f6cd0@@PEAUVObj_6f6cd0@@@Z",
+        "?g_invalidSoundID20cc2f0@@3IA",
+        "?IsPlaying_cc9730@@YA_NPEAUSoundHandle_6f6cd0@@@Z",
+        "?GetAudioMgr_cca610@@YAPEAUAudioMgr_6f6cd0@@XZ",
+        "?BuildSound_ccb320@@YAXPEAUAudioMgr_6f6cd0@@PEAUSoundHandle_6f6cd0@@PEAUSoundDef_6f6cd0@@I@Z",
+        "?SetNode_cc9bb0@@YAXPEAUSoundHandle_6f6cd0@@PEAX@Z",
+        "?Play_cc95d0@@YAXPEAUSoundHandle_6f6cd0@@@Z"
+      ]
+    }
+  ]
+}

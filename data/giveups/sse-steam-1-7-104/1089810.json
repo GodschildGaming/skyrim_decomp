@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1089810",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four float copies, float locals, one vector copy, a number class that fills all lanes"
+      ],
+      "still_differs": "four floats go through two registers in turn; only the number class gives that, and nothing in the image supports it",
+      "suspected_cause": "the scalar type of the physics library",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -12,12 +12,5 @@
 // 0xf99a0 InstanceCounted<Counted3351408>::live (initializer)
 // CI hash: 0xf99a0 ??__E?live@?$InstanceCounted@UCounted3351408@@@@2VInstanceCounter@@A@@YAXXZ
 // Adapted bodies: none.
-// Copies: GUESS(medium); each translation unit that uses a family has its own copy of the initializer, which stores to the same counter.
+// Copies: GUESS(medium); each translation unit that uses a counted class has its own copy of the initializer, which stores to the same counter.
 #include "InstanceCounted_f9960.h"
-
-// The counters this translation unit uses.
-template InstanceCounter InstanceCounted<Counted3351410>::live;
-template InstanceCounter InstanceCounted<Counted3351400>::live;
-template InstanceCounter InstanceCounted<Counted33513f8>::live;
-template InstanceCounter InstanceCounted<Counted33513f0>::live;
-template InstanceCounter InstanceCounted<Counted3351408>::live;

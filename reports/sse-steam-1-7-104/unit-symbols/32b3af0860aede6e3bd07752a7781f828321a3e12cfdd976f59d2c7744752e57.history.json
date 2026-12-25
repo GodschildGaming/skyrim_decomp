@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/32b3af0860aede6e3bd07752a7781f828321a3e12cfdd976f59d2c7744752e57.json",
+  "versions": [
+    {
+      "sha256": "32b3af0860aede6e3bd07752a7781f828321a3e12cfdd976f59d2c7744752e57",
+      "base": null,
+      "added": [
+        "?CheckParents@TESIdleForm@@QEAA_NPEAVNiFormArray@@@Z",
+        "?GetIndexForForm@NiFormArray@@QEBAIPEBVTESForm@@@Z",
+        "?Compact@NiFormArray@@QEAAXXZ",
+        "??_R0?AVTESIdleForm@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast"
+      ]
+    }
+  ]
+}

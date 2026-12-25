@@ -115,6 +115,15 @@ class IntegrityTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 inspect_payload(name, payload)
 
+    def test_publication_guard_rejects_personal_agent_config(self):
+        for name in ('.claude/settings.json', '.claude/settings.local.json', '.claude/hooks/guard.py', '.claude/rules/mine.md',
+                     '.claude/CLAUDE.md', 'CLAUDE.local.md', 'docs/MEMORY.md', '.codex/config.toml', '.agents/skills/x/SKILL.md'):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "one person's agent config"):
+                inspect_payload(name, b'text')
+        for name in ('AGENTS.md', 'CLAUDE.md', '.claude/agents/reviewer.md', '.claude/skills/matcher/SKILL.md'):
+            with self.subTest(name=name):
+                inspect_payload(name, b'text')
+
     def test_large_inventory_size_exceptions_keep_other_guards(self):
         allowed = ('data/progress.json', 'reconstruction/INDEX.md',
                    'reports/build-1/symbol-map.json', 'reports/build-1/symbol-map.history.json',

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e565a1b27bc0182aa355f53280e454dd7fe2d393ccc5e14731855caa191fd515.json",
+  "versions": [
+    {
+      "sha256": "e565a1b27bc0182aa355f53280e454dd7fe2d393ccc5e14731855caa191fd515",
+      "base": null,
+      "added": [
+        "?Functione50340@@YAPEAXPEAUParente50340@@PEAX@Z",
+        "?ForwardChilde50340@@YAPEAXPEAX0@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/116c318c69312848c06027bc8b5aee7bc6620542075a79cd4175adf4ce3d4207.json",
+  "versions": [
+    {
+      "sha256": "116c318c69312848c06027bc8b5aee7bc6620542075a79cd4175adf4ce3d4207",
+      "base": null,
+      "added": [
+        "??_GObje69340@@UEAAPEAXI@Z",
+        "?Functione86b10@Obje86b10@@QEAAXXZ",
+        "?Forward@LeafForwarde96860@@QEAAPEAXXZ",
+        "?Functione69420@Obje69420@@QEAAXXZ",
+        "?Functione694b0@Obje694b0@@QEAAXXZ",
+        "?Functione26fc0@Obje26fc0@@QEAAXXZ",
+        "??1Obje69130@@QEAA@XZ",
+        "?Functione25250@Obje25250@@QEAAXXZ",
+        "?Functione251c0@Obje251c0@@QEAAXXZ",
+        "??1GRefCountImplCore@@UEAA@XZ",
+        "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA",
+        "?__global_delete@@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

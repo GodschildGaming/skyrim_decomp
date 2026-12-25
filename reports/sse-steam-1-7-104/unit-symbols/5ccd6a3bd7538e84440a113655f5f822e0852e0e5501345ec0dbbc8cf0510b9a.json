@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetWaterCurrentLinearVelocity@ExtraDataList@@QEAAXAEBVNiPoint3@@@Z": {
+      "rva": 1523824,
+      "size": 199
+    },
+    "?SetWaterCurrentAngularVelocity@ExtraDataList@@QEAAXAEBVNiPoint3@@@Z": {
+      "rva": 1524032,
+      "size": 200
+    },
+    "?g_pointOrigin331c458@@3VNiPoint3@@B": {
+      "rva": 53593176,
+      "size": null
+    },
+    "?GetWaterCurrentActionArray@ExtraDataList@@AEAAPEAVActionArray@BSCurrent@@_NI@Z": {
+      "rva": 1524528,
+      "size": null
+    },
+    "?GetFirstActionOfType@ActionArray@BSCurrent@@QEBAPEAVAction@2@W4TYPE@32@PEAV32@@Z": {
+      "rva": 16566432,
+      "size": null
+    },
+    "?Add@ActionArray@BSCurrent@@QEAAPEAVAction@2@AEBT__m128@@0@Z": {
+      "rva": 16565664,
+      "size": null
+    },
+    "?SetVel@Velocities@BSCurrent@@KAXAEBT__m128@@AEAT3@@Z": {
+      "rva": 16562112,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetWaterCurrentLinearVelocity@ExtraDataList@@QEAAXAEBVNiPoint3@@@Z",
+        "rva": "0x174070",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetWaterCurrentAngularVelocity@ExtraDataList@@QEAAXAEBVNiPoint3@@@Z",
+        "rva": "0x174140",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWaterCurrentActionArray@ExtraDataList@@AEAAPEAVActionArray@BSCurrent@@_NI@Z",
+        "rva": "0x174330",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFirstActionOfType@ActionArray@BSCurrent@@QEBAPEAVAction@2@W4TYPE@32@PEAV32@@Z",
+        "rva": "0xfcc8a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@ActionArray@BSCurrent@@QEAAPEAVAction@2@AEBT__m128@@0@Z",
+        "rva": "0xfcc5a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetVel@Velocities@BSCurrent@@KAXAEBT__m128@@AEAT3@@Z",
+        "rva": "0xfcb7c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

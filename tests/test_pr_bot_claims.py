@@ -134,6 +134,55 @@ class PrClaimTests(unittest.TestCase):
         self.second.release(1)
         self.assertEqual(self.api.assignees[1], set())
 
+    def remove_idle(self, api=None):
+        with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(out):
+            code = pr_claims.remove_idle(api or self.api, 'test/repo', clock=lambda: self.api.now)
+        return code, out.getvalue()
+
+    def test_an_idle_assignment_is_removed_whoever_holds_it_and_an_active_one_stays(self):
+        self.api.assign(1, 'first')
+        self.api.assign(1, 'visitor')
+        self.api.assign(2, 'second')
+        self.api.now += pr_claims.IDLE_LIMIT - timedelta(minutes=1)
+        self.assertEqual(self.remove_idle(), (0, ''))
+        self.api.activity(2, 'second', 'commented')
+        self.api.activity(1, 'visitor', 'commented')
+        self.api.now += timedelta(minutes=1)
+        code, said = self.remove_idle()
+        self.assertEqual((code, self.api.writes), (0, [(1, 'DELETE', 'first')]))
+        self.assertIn('PR #1: removed the assignment of first', said)
+        self.assertEqual(self.api.assignees, {1: {'visitor'}, 2: {'second'}})
+
+    def test_a_push_or_activity_during_the_check_keeps_the_assignment(self):
+        self.api.assign(1, 'first')
+        self.api.now += pr_claims.IDLE_LIMIT
+        self.api.pushes = [dict(type='PushEvent', actor={'login': 'first'}, created_at=self.api.now.isoformat(),
+                                payload={'ref': 'refs/heads/work'})]
+        self.remove_idle()
+        self.api.pushes, reads = [], []
+
+        def comes_back(*args):
+            if args[-1].endswith('/timeline?per_page=100'):
+                reads.append(1)
+                if len(reads) == 2:
+                    self.api.activity(1, 'first', 'commented')
+            return self.api(*args)
+        self.remove_idle(comes_back)
+        self.assertEqual((len(reads), self.api.writes), (2, []))
+
+    def test_a_pr_that_cannot_be_read_does_not_keep_the_others(self):
+        self.api.assign(1, 'first')
+        self.api.assign(2, 'second')
+        self.api.now += pr_claims.IDLE_LIMIT
+
+        def broken(*args):
+            if '/issues/1/timeline' in args[-1]:
+                raise RuntimeError('HTTP 502')
+            return self.api(*args)
+        code, said = self.remove_idle(broken)
+        self.assertEqual((code, self.api.writes), (1, [(2, 'DELETE', 'second')]))
+        self.assertIn('PR #1: could not be checked: HTTP 502', said)
+
     def test_release_mine_unassigns_only_this_login_and_reports_each_handover_once(self):
         self.first.take(1)
         self.first.take(2)
@@ -472,10 +521,10 @@ class OperatorTests(unittest.TestCase):
             if argv[1:3] == ['auth', 'status']:
                 self.assertNotIn('GH_TOKEN', kwargs['env'])
                 return subprocess.CompletedProcess(argv, 0, str(accounts).encode(), b'')
-            if argv[-1] == f'repos/{pr_bot.REPOSITORY}/collaborators?per_page=100':
+            if f'repos/{pr_bot.REPOSITORY}/collaborators?per_page=100' in argv:
                 return subprocess.CompletedProcess(argv, 1, b'', b'not allowed to list collaborators')
             endpoint = f'repos/{pr_bot.REPOSITORY}/collaborators/second-maintainer/permission'
-            self.assertEqual(argv, ['gh', 'api', endpoint])
+            self.assertEqual(argv, ['gh', 'api', endpoint, '-i'])
             return subprocess.CompletedProcess(argv, 0, json.dumps(access).encode(), b'')
 
         with (patch.dict(os.environ, {'GH_TOKEN': 'fake', 'SR_MAINTAINERS': maintainers}, clear=True),

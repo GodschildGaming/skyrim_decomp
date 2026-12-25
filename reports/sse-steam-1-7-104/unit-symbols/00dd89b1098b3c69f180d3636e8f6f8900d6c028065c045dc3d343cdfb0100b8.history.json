@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/00dd89b1098b3c69f180d3636e8f6f8900d6c028065c045dc3d343cdfb0100b8.json",
+  "versions": [
+    {
+      "sha256": "00dd89b1098b3c69f180d3636e8f6f8900d6c028065c045dc3d343cdfb0100b8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function126f130@@YAPEAUContainer_126f130@@PEAU1@PEBU1@@Z",
+        "?ClearStorage_126f130@@YAXPEAUContainer_126f130@@@Z",
+        "??$_Assign_range@PEAUInlineText_126f130@@@?$vector@UInlineText_126f130@@U?$Allocator_126f130@UInlineText_126f130@@@@@std@@AEAAXPEAUInlineText_126f130@@0Uforward_iterator_tag@1@@Z",
+        "?Append@InlineText_126f130@@QEAAXPEBD_K@Z",
+        "??1?$vector@DU?$Allocator_126f130@D@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import json
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -44,7 +45,8 @@ class RecordStoreTests(unittest.TestCase):
         rs._cache.clear()
         self.assertIn('0x1000.json has Windows line ends', ' '.join(rs.verify_build(self.build)))
         (self.build / '0x1004.json').write_bytes(b'{"new": 1}\n')
-        rs.fold(self.root, ['reports/b1/0x1004.json'])  # writing the pack for another record repairs it
+        with mock.patch.object(rs, 'FOLD_AT', 1):
+            rs.fold(self.root, ['reports/b1/0x1004.json'])  # writing the pack for another record repairs it
         self.assertEqual(rs.read_bytes(self.build / '0x1000.json'), b'{}\n')
         self.assertEqual(rs.verify_build(self.build), [])
 
@@ -89,6 +91,33 @@ class RecordStoreTests(unittest.TestCase):
         self.assertEqual(len(calls), 2)
         self.assertEqual(dict(rs.read_many(self.root, paths)), expected)
 
+    def test_folding_many_shards_equals_packing_them_one_by_one(self):
+        for n in range(40):
+            (self.build / f'0x{n << 16 | 0x30:x}.json').write_text(f'{{"n": {n}}}\n', newline='\n')
+        names = [f'reports/b1/{name}' for name in rs.names(self.build)]
+        texts = {name: rs.read_text(self.root / name) for name in names}
+        expected = {}
+        for name, text in texts.items():
+            expected.setdefault(rs.pack_path(self.build, name[len('reports/b1/'):]), {})[name[len('reports/b1/'):]] = text
+        with mock.patch.object(rs, 'FOLD_AT', 1):
+            packs = rs.fold(self.root, names)
+        self.assertEqual({self.root / p for p in packs}, set(expected))
+        for pack, entries in expected.items():
+            self.assertEqual(pack.read_bytes(), rs.encode(entries))
+        self.assertEqual({name: rs.read_text(self.root / name) for name in names}, texts)
+
+    def test_a_shard_that_cannot_be_written_raises_and_keeps_its_loose_files(self):
+        real = rs._write_file
+        def write(pack, entries):
+            if pack.name == 'match-002.xz':
+                raise OSError('disk full')
+            real(pack, entries)
+        with mock.patch.object(rs, '_write_file', write), mock.patch.object(rs, 'FOLD_AT', 1), \
+                self.assertRaisesRegex(OSError, 'disk full'):
+            rs.fold(self.root, ['reports/b1/0x1000.json', 'reports/b1/0x20000.json'])
+        self.assertTrue((self.build / '0x20000.json').is_file())
+        self.assertEqual(rs.read_text(self.build / '0x1000.json'), self.files['0x1000.json'])
+
     def test_rewriting_a_pack_drops_it_from_either_cache(self):
         rs.pack_build(self.build)
         for name in ('0x1000.json', f'unit-symbols/{DIGEST}.json'):
@@ -120,10 +149,50 @@ class RecordStoreTests(unittest.TestCase):
         rs.pack_build(self.build)
         (self.build / '0x1000.json').write_text('{"a": 2}\n', newline='\n')
         self.assertEqual(json.loads(rs.read_text(self.build / '0x1000.json')), {'a': 2})
-        out = rs.fold(self.root, ['reports/b1/0x1000.json', 'data/progress.json'])
+        with mock.patch.object(rs, 'FOLD_AT', 1):
+            out = rs.fold(self.root, ['reports/b1/0x1000.json', 'data/progress.json', 'reports/b1/0x1000.json'])
         self.assertEqual(sorted(out), ['data/progress.json', 'reports/b1/packs/match-000.xz'])
         self.assertFalse((self.build / '0x1000.json').exists())
         self.assertEqual(json.loads(rs.read_text(self.build / '0x1000.json')), {'a': 2})
+
+    def test_fold_keeps_records_loose_until_enough_have_piled_up(self):
+        rs.pack_build(self.build)
+        pack = self.build / 'packs/match-000.xz'
+        before = pack.read_bytes()
+        (self.build / '0x1000.json').write_bytes(b'{"a": 2}\r\n')
+        (self.build / '0x1001.json').write_text('{"a": 3}\n', newline='\n')
+        names = ['reports/b1/0x1000.json', 'reports/b1/0x1001.json']
+        with mock.patch.object(rs, 'FOLD_AT', 3):
+            self.assertEqual(rs.fold(self.root, names), names)
+        self.assertEqual(pack.read_bytes(), before)
+        self.assertEqual((self.build / '0x1000.json').read_bytes(), b'{"a": 2}\n')
+        self.assertEqual(rs.verify_build(self.build), [])
+
+    def test_a_full_fold_takes_every_loose_record_and_lists_the_tracked_ones(self):
+        subprocess.run(['git', 'init', '-q', str(self.root)], check=True)
+        rs.pack_build(self.build)
+        (self.build / '0x1001.json').write_text('{"a": 3}\n', newline='\n')
+        subprocess.run(['git', '-C', str(self.root), 'add', 'reports'], check=True, capture_output=True)
+        (self.build / '0x1002.json').write_text('{"a": 4}\n', newline='\n')
+        with mock.patch.object(rs, 'FOLD_AT', 2):
+            out = rs.fold(self.root, ['reports/b1/0x1002.json'])
+        self.assertEqual(sorted(out), ['reports/b1/0x1001.json', 'reports/b1/packs/match-000.xz'])
+        self.assertEqual(rs.loose_records(self.build), {})
+        subprocess.run(['git', '-C', str(self.root), 'add', '--', *out], check=True, capture_output=True)
+
+    def test_a_full_fold_leaves_an_untracked_record_that_was_not_named(self):
+        subprocess.run(['git', 'init', '-q', str(self.root)], check=True)
+        rs.pack_build(self.build)
+        subprocess.run(['git', '-C', str(self.root), 'add', 'reports'], check=True, capture_output=True)
+        (self.build / '0x1000.json').write_text('{"a": "stray"}\n', newline='\n')
+        (self.build / '0x1001.json').write_text('{"a": 3}\n', newline='\n')
+        names = ['reports/b1/0x1001.json']
+        with mock.patch.object(rs, 'FOLD_AT', 2):
+            self.assertEqual(rs.fold(self.root, names), names)  # the stray does not count towards FOLD_AT
+        with mock.patch.object(rs, 'FOLD_AT', 1):
+            self.assertEqual(rs.fold(self.root, names), ['reports/b1/packs/match-000.xz'])
+        self.assertEqual(list(rs.loose_records(self.build)), ['0x1000.json'])
+        self.assertEqual(rs.load_shard(self.build / 'packs/match-000.xz')['0x1000.json'], self.files['0x1000.json'])
 
     def test_fold_of_identical_text_leaves_the_shard_untouched(self):
         rs.pack_build(self.build)

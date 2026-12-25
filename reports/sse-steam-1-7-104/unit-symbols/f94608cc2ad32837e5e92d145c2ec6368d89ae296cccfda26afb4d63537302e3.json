@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@7f7fffff": {
+      "rva": 25089704,
+      "size": null
+    },
+    "?ComputeVirtualPathLength@BSPathingSolution@@QEBAMII@Z": {
+      "rva": 18709520,
+      "size": 182
+    },
+    "?ProjectOnPath11da000@BSPathingSolution@@QEBA_NAEBVBSPathingLocation@@AEAUPathProjection11da000@@@Z": {
+      "rva": 18718720,
+      "size": 322
+    },
+    "?IsVirtualTeleportDoorNode@BSVirtualPathingNode@@QEBA_NXZ": {
+      "rva": 18889664,
+      "size": null
+    },
+    "?GetPathingCell@BSPathingLocation@@QEBAAEBV?$BSTSmartPointer@VBSPathingCell@@@@XZ": {
+      "rva": 18575472,
+      "size": null
+    },
+    "?FindClosestPoint11da200@@YA_NAEBVNiPoint3@@00AEAV1@AEAM2@Z": {
+      "rva": 18719232,
+      "size": null
+    },
+    "?ProjectOnPath11da7e0@BSPathingSolution@@QEBAXP6A_NAEBVNiPoint3@@00AEAV2@AEAM2@Z0M21@Z": {
+      "rva": 18720736,
+      "size": null
+    },
+    "?ComputePathLength11d8460@BSPathingSolution@@QEBAMMM@Z": {
+      "rva": 18711648,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@7f7fffff",
+        "rva": "0x17ed6a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeVirtualPathLength@BSPathingSolution@@QEBAMII@Z",
+        "rva": "0x11d7c10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProjectOnPath11da000@BSPathingSolution@@QEBA_NAEBVBSPathingLocation@@AEAUPathProjection11da000@@@Z",
+        "rva": "0x11da000",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsVirtualTeleportDoorNode@BSVirtualPathingNode@@QEBA_NXZ",
+        "rva": "0x1203bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPathingCell@BSPathingLocation@@QEBAAEBV?$BSTSmartPointer@VBSPathingCell@@@@XZ",
+        "rva": "0x11b7070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindClosestPoint11da200@@YA_NAEBVNiPoint3@@00AEAV1@AEAM2@Z",
+        "rva": "0x11da200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProjectOnPath11da7e0@BSPathingSolution@@QEBAXP6A_NAEBVNiPoint3@@00AEAV2@AEAM2@Z0M21@Z",
+        "rva": "0x11da7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputePathLength11d8460@BSPathingSolution@@QEBAMMM@Z",
+        "rva": "0x11d8460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

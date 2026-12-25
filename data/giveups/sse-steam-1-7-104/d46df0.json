@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd46df0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a bit field",
+        "a bool getter",
+        "a shift of a wider copy",
+        "a volatile byte"
+      ],
+      "still_differs": "the bit test keeps its shift in the target and folds in the candidate",
+      "suspected_cause": "the original getter for one bit of a byte; 0x467860 shows the same",
+      "best_similarity": 87.83,
+      "similarity_basis": "best matching code bytes over the task compares",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/05b4900cccb35141c0d83d1d2cb2d02bfc61193cf6ba5935e431d98e9adc5038.json",
+  "versions": [
+    {
+      "sha256": "05b4900cccb35141c0d83d1d2cb2d02bfc61193cf6ba5935e431d98e9adc5038",
+      "base": null,
+      "added": [
+        "__real@3b808081",
+        "?GetTexturePercent@TESObjectLAND@@QEBAMEGG@Z"
+      ]
+    }
+  ]
+}

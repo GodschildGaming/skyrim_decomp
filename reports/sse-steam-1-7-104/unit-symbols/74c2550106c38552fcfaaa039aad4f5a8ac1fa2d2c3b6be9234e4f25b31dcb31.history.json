@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/74c2550106c38552fcfaaa039aad4f5a8ac1fa2d2c3b6be9234e4f25b31dcb31.json",
+  "versions": [
+    {
+      "sha256": "74c2550106c38552fcfaaa039aad4f5a8ac1fa2d2c3b6be9234e4f25b31dcb31",
+      "base": null,
+      "added": [
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "?DeleteItemList_113a10@@YAPEAU?$OwnedItemList_113a10@UItem_113a10@@@@PEAU1@@Z",
+        "?DeleteItemList_1281d0@@YAPEAU?$OwnedItemList_113a10@UItem_1281d0@@@@PEAU1@@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

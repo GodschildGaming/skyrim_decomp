@@ -1,0 +1,240 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "local-native": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "fc3984d203aee35c2795e8f6ab452a58d1be65fcc7cf7532ff719e7aabb6f43b",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bsscript/BSTHashMap_14b0e40.h",
+          "reconstruction/bsscript/ErrorLogger_149a140.h",
+          "reconstruction/bsscript/ObjectTypeInfo_1492e00.h",
+          "reconstruction/bsscript/PropertyTypeInfo_14d6740.cpp",
+          "reconstruction/bsscript/PropertyTypeInfo_14d6740.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "7df9f24a65a242b9aaec554a97d71379006bc65d",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "local-native",
+      "loader": "native",
+      "machine": "operator-workstation",
+      "os": "windows"
+    },
+    "head_sha": "01abbcc9bcc66d6d6664787d06f7a9f76a17bc8e",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "d6e69be8b7819ddc4bd095e72bb4e81fc09d30b0dda77f1361c1df0d8bb31fee",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "f21a963d5d1e891de0d0a9e9cc85fef23abbb2a7b5dfd4b563010a632276aa0a",
+    "os": "windows",
+    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51820807288,
+    "rva": "0x14d68c0",
+    "schema": 2,
+    "source_sha256": "14e8dafd5d8addb54b0ab837e322ce48f442ab17d737403bd42d6e3541fb0bc8",
+    "status": "pass",
+    "symbols": [
+      "?GetSetFunction@PropertyTypeInfo@BSScript@@QEBAXAEAV?$BSTSmartPointer@VIFunction@BSScript@@@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "d6e69be8b7819ddc4bd095e72bb4e81fc09d30b0dda77f1361c1df0d8bb31fee",
+      "normalized_sha256": "f21a963d5d1e891de0d0a9e9cc85fef23abbb2a7b5dfd4b563010a632276aa0a",
+      "rva": 21850304,
+      "size": 375
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bsscript/PropertyTypeInfo_14d6740.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x14d68c0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
+    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "local-native",
+      "compiled_on": "local-native",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "db98cadf5b603796ee4598feb0871fa5324caf471199712a88e13b261540be7f",
+          "code_sections": 5,
+          "object_sha256": "fc3984d203aee35c2795e8f6ab452a58d1be65fcc7cf7532ff719e7aabb6f43b"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 44,
+          "code_bytes_exact": 331,
+          "code_bytes_total": 375,
+          "eh": {
+            "bytes": 140,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 14,
+            "ref_fields": 14,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 4,
+              "unwind_map_entry": 4
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 16,
+          "funclet_bytes_exact": 53,
+          "funclet_bytes_total": 69,
+          "funclet_end_evidence": {
+            "compared-code": 1,
+            "funclet-entry": 1,
+            "pdata-end": 1,
+            "pdata-start": 1
+          },
+          "funclet_ranges": [
+            [
+              24281573,
+              12
+            ],
+            [
+              24281585,
+              29
+            ],
+            [
+              24281614,
+              12
+            ],
+            [
+              24281626,
+              16
+            ]
+          ],
+          "funclet_sections": 4,
+          "relocations_by_type": {
+            "REL32": 13,
+            "REL32_1": 1,
+            "SECREL": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 28,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 2
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 21850304,
+          "size": 375,
+          "symbol": "?GetSetFunction@PropertyTypeInfo@BSScript@@QEBAXAEAV?$BSTSmartPointer@VIFunction@BSScript@@@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bsscript/PropertyTypeInfo_14d6740.cpp",
+          "source_revision": "14e8dafd5d8addb54b0ab837e322ce48f442ab17d737403bd42d6e3541fb0bc8"
+        },
+        "symbol_map_sha256": "b4114ceefe178d58a0e3ac8b920fbf7d13ece2282359e645b4d4858e8442648a",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x14d68c0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bsscript/PropertyTypeInfo_14d6740.cpp",
+    "digest": "14e8dafd5d8addb54b0ab837e322ce48f442ab17d737403bd42d6e3541fb0bc8",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bsscript/BSTHashMap_14b0e40.h",
+      "reconstruction/bsscript/ErrorLogger_149a140.h",
+      "reconstruction/bsscript/ObjectTypeInfo_1492e00.h",
+      "reconstruction/bsscript/PropertyTypeInfo_14d6740.cpp",
+      "reconstruction/bsscript/PropertyTypeInfo_14d6740.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/b4114ceefe178d58a0e3ac8b920fbf7d13ece2282359e645b4d4858e8442648a.json",
+    "sha256": "b4114ceefe178d58a0e3ac8b920fbf7d13ece2282359e645b4d4858e8442648a"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

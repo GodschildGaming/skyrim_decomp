@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1e678ac3ebfda6bc27800cfb6102c0422d1e15d41d4730d26b622c5fe76cb0d4.json",
+  "versions": [
+    {
+      "sha256": "1e678ac3ebfda6bc27800cfb6102c0422d1e15d41d4730d26b622c5fe76cb0d4",
+      "base": null,
+      "added": [
+        "?Function6a1ef0@@YAXI_N@Z",
+        "?LookupByID_1e5860@@YAPEAUForm_6a1ef0@@I@Z",
+        "?GetRunningPkg_6e9a80@@YAPEAUPackage_6a1ef0@@PEAUProcess_6a1ef0@@@Z"
+      ]
+    }
+  ]
+}

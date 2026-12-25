@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d7a402ec8b04ea326e6767eeb47852ec6cd0fdbbdc933f81691f1d6f26425fd6.json",
+  "versions": [
+    {
+      "sha256": "d7a402ec8b04ea326e6767eeb47852ec6cd0fdbbdc933f81691f1d6f26425fd6",
+      "base": null,
+      "added": [
+        "?Cleanup@hkpMultiRayConvexAgent@@UEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

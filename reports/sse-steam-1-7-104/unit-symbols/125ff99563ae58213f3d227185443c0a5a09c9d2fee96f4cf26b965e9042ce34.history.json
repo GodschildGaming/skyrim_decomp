@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/125ff99563ae58213f3d227185443c0a5a09c9d2fee96f4cf26b965e9042ce34.json",
+  "versions": [
+    {
+      "sha256": "125ff99563ae58213f3d227185443c0a5a09c9d2fee96f4cf26b965e9042ce34",
+      "base": null,
+      "added": [
+        "?AreSameElementsca3710@@YA_NAEBU?$hkArray@UVertexElementca3710@@@@0@Z"
+      ]
+    }
+  ]
+}

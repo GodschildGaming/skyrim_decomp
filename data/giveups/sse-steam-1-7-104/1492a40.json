@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1492a40",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the found function assigned to the output and tested there",
+        "a local counted pointer assigned at the end"
+      ],
+      "still_differs": "how the found function is shared with the output and then tested",
+      "suspected_cause": "guess: a return by value through a small helper",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

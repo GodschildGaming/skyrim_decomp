@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/01573cb4c8c88db84cf0cb2394231fb2baede1d5153d7f3a63431969a5035a8b.json",
+  "versions": [
+    {
+      "sha256": "01573cb4c8c88db84cf0cb2394231fb2baede1d5153d7f3a63431969a5035a8b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetString@Variable@BSScript@@QEBAAEBVBSFixedString@@XZ",
+        "?GetObject@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VObject@BSScript@@@@XZ",
+        "?GetArray@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VArray@BSScript@@@@XZ",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??GetString@Variable@BSScript@@QEBAAEBVBSFixedString@@XZ@4HA",
+        "?empty@?1??GetString@Variable@BSScript@@QEBAAEBVBSFixedString@@XZ@4VNonNullString@@B",
+        "_Init_thread_header",
+        "?QClassType@ClassTypeLeaf17eed0@@SAAEBVBSFixedString@@XZ",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "??__Fempty@?1??GetString@Variable@BSScript@@QEBAAEBVBSFixedString@@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort",
+        "?$TSS0@?1??GetObject@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VObject@BSScript@@@@XZ@4HA",
+        "?none@?1??GetObject@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VObject@BSScript@@@@XZ@4V4@B",
+        "??__Fnone@?1??GetObject@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VObject@BSScript@@@@XZ@YAXXZ",
+        "?$TSS0@?1??GetArray@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VArray@BSScript@@@@XZ@4HA",
+        "?none@?1??GetArray@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VArray@BSScript@@@@XZ@4V4@B",
+        "??__Fnone@?1??GetArray@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VArray@BSScript@@@@XZ@YAXXZ"
+      ]
+    }
+  ]
+}

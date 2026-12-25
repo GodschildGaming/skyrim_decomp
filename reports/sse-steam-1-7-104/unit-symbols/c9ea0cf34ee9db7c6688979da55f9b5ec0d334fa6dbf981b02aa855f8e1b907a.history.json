@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c9ea0cf34ee9db7c6688979da55f9b5ec0d334fa6dbf981b02aa855f8e1b907a.json",
+  "versions": [
+    {
+      "sha256": "c9ea0cf34ee9db7c6688979da55f9b5ec0d334fa6dbf981b02aa855f8e1b907a",
+      "base": null,
+      "added": [
+        "__imp__stricmp",
+        "?Function12b4d00@@YAHXZ",
+        "?g_currentLanguage_12b4d00@@3PEBDEB",
+        "?g_langCodeA_12b4d00@@3QBDB",
+        "?g_localeTagA_12b4d00@@3QBDB",
+        "?ForwardLocaleTag_12b4d00@@YAHPEBD@Z",
+        "?g_langCodeB_12b4d00@@3QBDB",
+        "?g_localeTagB_12b4d00@@3QBDB",
+        "?g_langCodeC_12b4d00@@3QBDB",
+        "?g_langCodeD_12b4d00@@3QBDB",
+        "?g_langCodeE_12b4d00@@3QBDB",
+        "?g_localeTagE_12b4d00@@3QBDB",
+        "?g_localeTagCD_12b4d00@@3QBDB"
+      ]
+    }
+  ]
+}

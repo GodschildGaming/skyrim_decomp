@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dc46675534f3835798a7097df7103fb6a42891ced6670dfe48ba256c231d21db.json",
+  "versions": [
+    {
+      "sha256": "dc46675534f3835798a7097df7103fb6a42891ced6670dfe48ba256c231d21db",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?MakeCopy@?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@SA?AV?$UniquePtr@V?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@@bnet@@AEBV1@@Z",
+        "?NewCopy@?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@QEBAPEAV1@XZ",
+        "?Clone@?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@UEBA?AV?$UniquePtr@V?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@@bnet@@XZ",
+        "?MakeCopy@?$CopyableCallback1299450@_N@@SA?AV?$UniquePtr@V?$CopyableCallback1299450@_N@@@bnet@@AEBV1@@Z",
+        "?NewCopy@?$CopyableCallback1299450@_N@@QEBAPEAV1@XZ",
+        "?Clone@?$CopyableCallback1299450@_N@@UEBA?AV?$UniquePtr@V?$CopyableCallback1299450@_N@@@bnet@@XZ",
+        "?NewCopy@?$CopyableCallback1299450@UCreatorCheck12bb630@@@@QEBAPEAV1@XZ",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "??_7?$CallbackState1299450@Uvoid_t@bnet_std@@@@6B@",
+        "??_7?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@6B@",
+        "?Release@?$CopyableCallback1299450@Uvoid_t@bnet_std@@@@SAXPEAV1@@Z",
+        "??_7?$CallbackState1299450@_N@@6B@",
+        "??_7?$CopyableCallback1299450@_N@@6B@",
+        "?Release@?$CopyableCallback1299450@_N@@SAXPEAV1@@Z",
+        "??_7?$CallbackState1299450@UCreatorCheck12bb630@@@@6B@",
+        "??_7?$CopyableCallback1299450@UCreatorCheck12bb630@@@@6B@"
+      ]
+    }
+  ]
+}

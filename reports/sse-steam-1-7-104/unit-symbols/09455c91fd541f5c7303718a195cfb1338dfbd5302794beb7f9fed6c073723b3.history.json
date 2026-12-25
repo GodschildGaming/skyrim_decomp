@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/09455c91fd541f5c7303718a195cfb1338dfbd5302794beb7f9fed6c073723b3.json",
+  "versions": [
+    {
+      "sha256": "09455c91fd541f5c7303718a195cfb1338dfbd5302794beb7f9fed6c073723b3",
+      "base": null,
+      "added": [
+        "?EnableControl@hkbBehaviorClient@@QEAAX_K@Z",
+        "?DisableControl@hkbBehaviorClient@@QEAAX_K@Z",
+        "??_7hkbCharacterControlCommand@@6B@",
+        "?Send@CommandSink_11050d0@@QEAAXAEAVhkReferencedObjectInlineView@@@Z"
+      ]
+    }
+  ]
+}

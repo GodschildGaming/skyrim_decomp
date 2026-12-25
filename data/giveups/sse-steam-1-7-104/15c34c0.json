@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c34c0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a string started from the label, the formatted number added with +="
+      ],
+      "still_differs": "the append is a call in the original and written out in the draft",
+      "suspected_cause": "guess: another overload of append",
+      "model": "claude-opus-5-6",
+      "harness": "private compare",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -6,7 +6,6 @@ import collections
 import json
 from pathlib import Path
 import re
-import subprocess
 
 import progress_io
 import twin_shapes as shapes
@@ -74,48 +73,22 @@ def coverage(index, progress, table, level, supported_only=False):
     return {'mixed_groups': mixed, 'unmatched_covered': covered}
 
 
-def open_pr_rvas(repo_slug=None, cwd=None):
-    """RVAs named by the files or added header lines of open pull requests."""
-    out = set()
-    try:
-        listing = json.loads(subprocess.run(['gh', 'pr', 'list', '--state', 'open', '--limit', '200', '--json', 'number,files'],
-                                            capture_output=True, text=True, cwd=cwd, check=True).stdout)
-    except (subprocess.CalledProcessError, ValueError, OSError):
-        return out
-    for pr in listing:
-        for f in pr.get('files') or []:
-            name = f['path'].rsplit('/', 1)[-1]
-            out.update(int(h, 16) for h in re.findall(r'(?<![0-9a-zA-Z])([0-9a-f]{4,8})(?![0-9a-zA-Z])', name))
-            out.update(int(h, 16) for h in re.findall(r'[A-Za-z_]([0-9a-f]{4,8})(?![0-9a-zA-Z])', name))
-        try:
-            patch = subprocess.run(['gh', 'pr', 'diff', str(pr['number']), '--patch'], capture_output=True, text=True,
-                                   cwd=cwd, check=True).stdout
-        except (subprocess.CalledProcessError, OSError):
-            continue
-        out.update(int(h, 16) for h in re.findall(r'^\+//[ \t]*0x([0-9a-fA-F]+)\b', patch, re.M))
-    return out
-
-
-def claim_rvas(issue_numbers, cwd=None):
-    """RVAs listed in the bodies of the given claim issues."""
-    out = set()
-    for number in issue_numbers:
-        try:
-            body = json.loads(subprocess.run(['gh', 'issue', 'view', str(number), '--json', 'body'], capture_output=True,
-                                             text=True, cwd=cwd, check=True).stdout)['body']
-        except (subprocess.CalledProcessError, ValueError, OSError):
-            continue
-        out.update(int(h, 16) for h in re.findall(r'^0x([0-9a-fA-F]+)\s*$', body, re.M))
-    return out
+def held_by_others():
+    """Addresses other people hold: the live claims and open pull requests `./sr next` and `./sr claim` read."""
+    import claims
+    import contrib
+    github = contrib.Ctx(interactive=False, as_json=True).github()
+    return claims.held_by_others(github.open_items(), github.user())
 
 
 class Planner:
-    def __init__(self, root, index, table, skip=(), skip_names=None, level='strict', names=None):
+    def __init__(self, root, index, table, held, skip=(), skip_names=None, level='strict', names=None):
         self.root = Path(root)
         self.index = index
         self.table = table
         self.progress = load_progress(root)
         self.units = load_units(root)
+        self.held = held
         self.skip = set(skip)
         self.skip_names = re.compile(skip_names) if skip_names else None
         self.level = level
@@ -145,8 +118,10 @@ class Planner:
             return 'contract-unsupported'
         if strong_name(row['names']) and self.community_name(rva) is None:
             return 'community-named'
+        if rva in self.held:
+            return 'held-by-another-contributor'
         if rva in self.skip:
-            return 'skipped-claim-or-open-pr'
+            return 'skip-file'
         entry = self.progress.get(rva)
         if entry and entry['status'] == 'matched':
             return 'matched'

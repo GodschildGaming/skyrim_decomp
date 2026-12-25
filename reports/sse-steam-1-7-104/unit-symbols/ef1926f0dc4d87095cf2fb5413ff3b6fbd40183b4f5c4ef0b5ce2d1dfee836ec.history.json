@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ef1926f0dc4d87095cf2fb5413ff3b6fbd40183b4f5c4ef0b5ce2d1dfee836ec.json",
+  "versions": [
+    {
+      "sha256": "ef1926f0dc4d87095cf2fb5413ff3b6fbd40183b4f5c4ef0b5ce2d1dfee836ec",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?Add@PendingItems1187fa0@@QEAAXPEAX@Z",
+        "?Reserve@PointerArray1187fa0@@QEAAXPEBX_K@Z"
+      ]
+    }
+  ]
+}

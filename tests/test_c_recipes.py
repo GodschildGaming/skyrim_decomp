@@ -14,7 +14,8 @@ from source_digest import logical_lines, recipe_flag_problem
 
 RECIPES = ROOT / 'reconstruction/recipes'
 # C recipe -> the C++ recipe it repeats; the hashes are checked by tests/test_recipe_approval.py.
-TWINS = {f'msvc-19.16.27054-o2-gs-c{suffix}.json': f'msvc-19.16.27054-o2-gs{suffix}.json'
+TWINS = {f'msvc-{toolset}-o2-gs-c{suffix}.json': f'msvc-{toolset}-o2-gs{suffix}.json'
+         for toolset in ('19.16.27054', '19.00.23506', '19.00.23918')
          for suffix in ('', '-reconstruction', '-root-includes')}
 # C only warns about these mistakes, C++ refuses them, and no other check of the project looks for them. C stays the
 # more permissive language: this is not a complete list, and `#pragma warning` in a unit can switch them off.

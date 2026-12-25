@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "toolset": "19.00.23506",
+  "image_url": "https://download.microsoft.com/download/5/7/A/57A99666-126E-42FA-8E70-862EDBADD215/vs2015.1.com_enu.iso",
+  "image_size": 6193018880,
+  "packages": [
+    {
+      "path": "packages/VisualC_D14/VC_CRT.Headers/VC_CRT.Headers.msi",
+      "size": 180224,
+      "sha256": "6fa000bd5b386208e934a83e33e265de8249f3a890769850149da048e9dfb6fb"
+    },
+    {
+      "path": "packages/VisualC_D14/VC_CRT.Headers/cab1.cab",
+      "size": 2484805,
+      "sha256": "2592727094a2eb0077a0b6cec4d1acd593c258a535fabadeb0bd5c17d9857ecb"
+    },
+    {
+      "path": "packages/VisualC_D14/VC_Tools.Core.Res/enu/VC_Tools.Core.Res.msi",
+      "size": 122880,
+      "sha256": "4975487cc7c290dbef368a582307506c98db8254b9d7a858175de83ff94f0bbc"
+    },
+    {
+      "path": "packages/VisualC_D14/VC_Tools.Core.Res/enu/cab1.cab",
+      "size": 34169,
+      "sha256": "4f1206c24633fc23471978b65693b6c6c0a66ce28ed34e28fe05117f25c4e87f"
+    },
+    {
+      "path": "packages/VisualC_D14/VC_Tools.Core/VC_Tools.Core.msi",
+      "size": 131072,
+      "sha256": "b4cda6a6001ff7caf702811887a2605d1dc28812b254dd5bb76c8a082647eeae"
+    },
+    {
+      "path": "packages/VisualC_D14/VC_Tools.Core/cab1.cab",
+      "size": 188076,
+      "sha256": "ac3901f5286f4f7478369afc8179927ca6459a150c080c4c3305f5b3acde29ff"
+    },
+    {
+      "path": "packages/VisualC_D14/VC_Tools.X64.Base.Res/enu/VC_Tools.X64.Base.Res.msi",
+      "size": 122880,
+      "sha256": "95f325ea99abedaa1cfdd1e7c1a445d904e70de932d8123b6a8df631be76b4d5"
+    },
+    {
+      "path": "packages/VisualC_D14/VC_Tools.X64.Base.Res/enu/cab1.cab",
+      "size": 71439,
+      "sha256": "0a2b1cbcd9adcb7c6ed2df1056ae21484a649145cdb6bdf924285225010f9464"
+    },
+    {
+      "path": "packages/VisualC_D14/VC_Tools.X64.Base/VC_Tools.X64.Base.msi",
+      "size": 172032,
+      "sha256": "2336880cb6b3df1b5f23b67535630a8cb4f7bdf6dabd6c38396e9db4ee73a60b"
+    },
+    {
+      "path": "packages/VisualC_D14/VC_Tools.X64.Base/cab1.cab",
+      "size": 4397229,
+      "sha256": "c7fa64e568dc613169a4e47540ca4dbeb9494843ea588aba3eebb7a901305404"
+    },
+    {
+      "path": "packages/VisualC_D14/VC_Tools.X64.Nat.Res/enu/VC_Tools.X64.Nat.Res.msi",
+      "size": 131072,
+      "sha256": "acfeb0887b3071e0c33809dd0a429e7d30b18be6077ae1002c4430f06172d16a"
+    },
+    {
+      "path": "packages/VisualC_D14/VC_Tools.X64.Nat.Res/enu/cab1.cab",
+      "size": 136456,
+      "sha256": "ce090c0300ea39a2159f723c05bfffe461884551675db6d8f7b7f3f07dd64355"
+    },
+    {
+      "path": "packages/VisualC_D14/VC_Tools.X64.Nat/VC_Tools.X64.Nat.msi",
+      "size": 126976,
+      "sha256": "7fd17e5aab16251203eb01e0da08d1d87d2917b8c9be9e2df54b531591450b0c"
+    },
+    {
+      "path": "packages/VisualC_D14/VC_Tools.X64.Nat/cab1.cab",
+      "size": 7393488,
+      "sha256": "d73deb7ffd0c81e77ffb9f7cb45090350abb2b3c5b7b565d7b50d06bbbe20806"
+    }
+  ]
+}

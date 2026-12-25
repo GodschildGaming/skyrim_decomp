@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1298940",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a loop over the source with Reserve before it and Add in it",
+        "iterators, item pointers and indexes, about 30 forms of the loop",
+        "element with a generated and with a written copy constructor"
+      ],
+      "still_differs": "same steps, but the copied value goes through another scratch register in the append loop",
+      "suspected_cause": "the append of the original names its item or its index differently",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

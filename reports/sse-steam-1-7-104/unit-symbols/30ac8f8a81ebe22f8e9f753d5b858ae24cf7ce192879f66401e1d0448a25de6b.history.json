@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/30ac8f8a81ebe22f8e9f753d5b858ae24cf7ce192879f66401e1d0448a25de6b.json",
+  "versions": [
+    {
+      "sha256": "30ac8f8a81ebe22f8e9f753d5b858ae24cf7ce192879f66401e1d0448a25de6b",
+      "base": null,
+      "added": [
+        "?Load@hkXmlTagfileReader@@UEAA?AVhkDataObject@@PEAVhkStreamReader@@PEAVhkDataWorld@@@Z",
+        "??0XmlTagfileParser@@QEAA@PEAVhkStreamReader@@PEAVhkDataWorld@@@Z",
+        "??0hkDataObject@@QEAA@XZ",
+        "?Parse@XmlTagfileParser@@QEAAHAEAVhkDataObject@@@Z",
+        "??0hkDataObject@@QEAA@PEAVhkDataObjectImpl@@@Z",
+        "??0hkDataObject@@QEAA@AEBV0@@Z",
+        "??1hkDataObject@@QEAA@XZ",
+        "??1XmlTagfileParser@@UEAA@XZ"
+      ]
+    }
+  ]
+}

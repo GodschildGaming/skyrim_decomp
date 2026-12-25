@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/da702bfdcd087109ca6de340fd303b2e6fe10aec48966574bf0f4140bc67afbf.json",
+  "versions": [
+    {
+      "sha256": "da702bfdcd087109ca6de340fd303b2e6fe10aec48966574bf0f4140bc67afbf",
+      "base": null,
+      "added": [
+        "?AdjustActiveEffect@ActorMagicCaster@@UEAAXPEAVActiveEffect5c1a70@@M_N@Z",
+        "?AdjustActiveEffect@MagicCaster@@UEAAXPEAVActiveEffect5c1a70@@M_N@Z",
+        "?CalculateCost@MagicItem5c1a70@@QEAAMPEAVActor5c1a70@@@Z",
+        "?GetDualCastPower@ActorValueOwner5c1a70@@QEAAMM@Z"
+      ]
+    }
+  ]
+}

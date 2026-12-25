@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9f5815e5231f0c35c77634463b9a6f4594f50c5b43d2f5e9263a477043dda0fb.json",
+  "versions": [
+    {
+      "sha256": "9f5815e5231f0c35c77634463b9a6f4594f50c5b43d2f5e9263a477043dda0fb",
+      "base": null,
+      "added": [
+        "?GetAabb@hkpTriSampledHeightFieldCollection@@UEBAXAEBUhkTransform@@MAEAUhkAabb@@@Z",
+        "?Functionb4a980@hkpTriSampledHeightFieldCollection@@QEBAPEBVSampledHeightField@@XZ"
+      ]
+    }
+  ]
+}

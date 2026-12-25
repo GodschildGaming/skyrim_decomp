@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6be1999bc6002d9d402d71de2e3b68d82f7754f9f6e7392f4a6870720ec752f4.json",
+  "versions": [
+    {
+      "sha256": "6be1999bc6002d9d402d71de2e3b68d82f7754f9f6e7392f4a6870720ec752f4",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "__CxxFrameHandler3",
+        "??1hkLocalBuffer_107ab30@@QEAA@XZ",
+        "?g_routerSlot325a844@@3KA",
+        "?BlockFreeSlow@hkLifoAllocator_107aab0@@QEAAXPEAXH@Z"
+      ]
+    }
+  ]
+}

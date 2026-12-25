@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14b0b10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the trace written through a counted pointer and through a plain one",
+        "the lookup inline and as a call"
+      ],
+      "still_differs": "the original keeps the stack pointer over the calls but reads it again before the delete",
+      "suspected_cause": "guess: the release is written over another inline helper",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

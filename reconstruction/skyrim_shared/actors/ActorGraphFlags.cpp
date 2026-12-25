@@ -4,7 +4,9 @@
 // ActorGraphFlags, GraphHolder, KeyTable, GraphKey, GetKeyTable, SetBool, Function673cc0, Function6aec10: STANDIN GUESS(low); inferred from receiver offsets and target calls.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x673cc0 P2062::ActorGraphFlags::Function673cc0
+// CI hash: 0x673cc0 ?Function673cc0@ActorGraphFlags@P2062@@QEAAX_N@Z
 // 0x6aec10 P2062::ActorGraphFlags::Function6aec10
+// CI hash: 0x6aec10 ?Function6aec10@ActorGraphFlags@P2062@@QEAAX_N@Z
 
 #include "ActorGraphFlags.h"
 namespace P2062 {

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5ac640",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the members of reconstruction/bscore/BSTArray_ce0a20.h, which match 80 other functions",
+        "the member bodies defined outside the class, and other orders of the instantiations"
+      ],
+      "still_differs": "the original calls Add as a function of its own; the draft expands it in place",
+      "suspected_cause": "a guess: the unit of the original has another caller of the same Add",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

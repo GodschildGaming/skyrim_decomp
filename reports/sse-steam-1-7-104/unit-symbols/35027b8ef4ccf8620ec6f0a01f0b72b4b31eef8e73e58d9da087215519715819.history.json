@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/35027b8ef4ccf8620ec6f0a01f0b72b4b31eef8e73e58d9da087215519715819.json",
+  "versions": [
+    {
+      "sha256": "35027b8ef4ccf8620ec6f0a01f0b72b4b31eef8e73e58d9da087215519715819",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1InventoryMenu@@UEAA@XZ",
+        "??_7InventoryMenu@@6B@",
+        "?g_global3230018@@3PEAVUIBlurManager@@EA",
+        "?DecrementBlurCount@UIBlurManager@@QEAAXXZ",
+        "?kModeName196f478@@3QBDB",
+        "?PopHUDMode@SendHUDMessage@@YAXPEBD@Z",
+        "?g_controlMap31a5690@@3PEAVControlMap@@EA",
+        "?PopInputContext@ControlMap@@QEAA_NI@Z",
+        "?g_219e5e8@@3PEAVManager676030@@EA",
+        "?Function197870@Manager676030@@QEAAX_N@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "??1IMenu@@UEAA@XZ"
+      ]
+    }
+  ]
+}

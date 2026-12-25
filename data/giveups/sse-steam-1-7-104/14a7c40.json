@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14a7c40",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "key as a class that holds one string; that gives the right clean-up call",
+        "SetAtImpl of reconstruction/bscore/BSTScatterTable.h (one loop)",
+        "ConditionalSetAt of the same header with ReplaceValueFunctor (two steps)",
+        "search moved into a helper that returns the found entry"
+      ],
+      "still_differs": "the key is read before the search starts from the first entry; the drafts do it the other way round",
+      "suspected_cause": "same cause as 0x891550 and 0x9bf8f0",
+      "best_distance": 19.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

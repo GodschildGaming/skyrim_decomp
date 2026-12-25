@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Reset@ActorValueReset@P206Sol@@QEAAX_N@Z": {
+      "rva": 7100400,
+      "size": 61
+    },
+    "?ResetCache@AIProcessTargetPrefix@P206Target@@QEAAXXZ": {
+      "rva": 7253824,
+      "size": null
+    },
+    "?Clear@ActorValueStorage@P206Target@@QEAAXXZ": {
+      "rva": 7222320,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Reset@ActorValueReset@P206Sol@@QEAAX_N@Z",
+        "rva": "0x6c57f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResetCache@AIProcessTargetPrefix@P206Target@@QEAAXXZ",
+        "rva": "0x6eaf40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Clear@ActorValueStorage@P206Target@@QEAAXXZ",
+        "rva": "0x6e3430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

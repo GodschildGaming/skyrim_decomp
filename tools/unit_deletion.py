@@ -106,10 +106,12 @@ def release(root, rvas, when=None):
         key = f'| `{fn["build_id"]}` / `0x{rva:x}` / {fn["size"]} |'
         if lines is not None and sum(key in line for line in lines) != 1:
             raise ValueError(f'{record.build_index.INDEX} has no single line for 0x{rva:x}; nothing was changed')
-    changed = []
+    changed, records = [], []
+    tracked = record_store.tracked_reports(root) or set()
     for rva, fn in entries.items():
         record_store.remove(root / fn['report'])
-        changed.append(record_store.pack_path(*record_store.split(root / fn['report'])).relative_to(root).as_posix())
+        pack = record_store.pack_path(*record_store.split(root / fn['report']))
+        records += [fn['report'], pack.relative_to(root).as_posix()]
         new = claimable.entry(fn['build_id'], rva, fn['size'])
         data['functions'][index[rva]] = new
         entries[rva] = new
@@ -123,6 +125,8 @@ def release(root, rvas, when=None):
                              ('docs/progress-map.svg', build_progress_svg.render_map)):
             (root / name).write_text(render(root), encoding='utf-8', newline='\n')
             changed.append(name)
+    # A loose record is listed only when its deletion is one git can stage, and so is a shard that is now gone.
+    changed += [name for name in records if name in tracked or (root / name).is_file()]
     return sorted(set(changed))
 
 

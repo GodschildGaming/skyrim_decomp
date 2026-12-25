@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c1ff678dc668728005eb2198bbd0a161cf38d55954f8337e9f3e591a2491902e.json",
+  "versions": [
+    {
+      "sha256": "c1ff678dc668728005eb2198bbd0a161cf38d55954f8337e9f3e591a2491902e",
+      "base": null,
+      "added": [
+        "?Function438910@@YAXPEAUSelf_438910@@@Z",
+        "?g_initState_438910@@3IA",
+        "?g_pool_438910@@3UPool_438910@@A",
+        "?InitPool_438910@@YAXPEAUPool_438910@@PEAI@Z",
+        "?Acquire_438910@@YAPEAXPEAUPool_438910@@_KII@Z"
+      ]
+    }
+  ]
+}

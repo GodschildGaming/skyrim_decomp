@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x51a6e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft from the listing",
+        "tried recipe o2-fpfast",
+        "tried recipe o2-os",
+        "tried recipe msvc-19.00.23918-o2",
+        "point coordinates and cell size read into locals",
+        "tried recipe default",
+        "probe: extra helper functions to see which conversion form is produced"
+      ],
+      "still_differs": "the draft does not reproduce how the original turns the cell numbers into floats",
+      "suspected_cause": "the compiler flags or the point type of this file",
+      "best_similarity": 27.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/51a6e0/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SaveTempEffects78bf40@@YAXPEAVBGSSaveGameBuffer78bf40@@AEAV?$BSTArrayRange@V?$NiPointer@VBSTempEffect@@@@@@@Z": {
+      "rva": 7913280,
+      "size": 231
+    },
+    "?SaveVariableSizedValue@BGSSaveGameBuffer78bf40@@QEAAXI@Z": {
+      "rva": 6528208,
+      "size": null
+    },
+    "?SaveDataEndian@BGSSaveGameBuffer78bf40@@QEAAXPEBXIII@Z": {
+      "rva": 6528768,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SaveTempEffects78bf40@@YAXPEAVBGSSaveGameBuffer78bf40@@AEAV?$BSTArrayRange@V?$NiPointer@VBSTempEffect@@@@@@@Z",
+        "rva": "0x78bf40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveVariableSizedValue@BGSSaveGameBuffer78bf40@@QEAAXI@Z",
+        "rva": "0x639cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveDataEndian@BGSSaveGameBuffer78bf40@@QEAAXPEBXIII@Z",
+        "rva": "0x639f00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "local-native": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "8d28a8de1db4b5add6fba8112ee8be14d26e1e64c3ff09edf3e3fc457b403495",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/gamebryo/nimain/NiAVObject_f23b90.h",
+          "reconstruction/gamebryo/nimain/NiBound_efeca0.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/skyrim/ai/ActorProcess_6e84a0.h",
+          "reconstruction/skyrim_shared/actors/Actor_694720.h",
+          "reconstruction/skyrim_shared/forms/TESForm_532c50.h",
+          "reconstruction/skyrim_shared/refs/RagDollData_24b4e0.cpp",
+          "reconstruction/skyrim_shared/refs/RagDollData_24b4e0.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_532c50.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "f816c2b298a81ee718c51b22ae74c57a712e8c50",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "local-native",
+      "loader": "native",
+      "machine": "operator-workstation",
+      "os": "windows"
+    },
+    "head_sha": "3e21bcd3983162c662cf0f2d20d5c7700bc0110b",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "c9b125e4dc481b4cabb25fe1ff6b3d263354f6dcf26ca36f446c303a4fbff063",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "9e7fac7789d9d7dd58fdf5afda89dea60f58ecab63d909092294794b13fecff8",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51806014001,
+    "rva": "0x24b4e0",
+    "schema": 2,
+    "source_sha256": "f8d344c70247f80499c53b57e63d790d41f5dc9c7d7a0849c380879d01a3f178",
+    "status": "pass",
+    "symbols": [
+      "?UpdateDataFromReference@RagDollData@@QEAA_NPEAVTESObjectREFR@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "c9b125e4dc481b4cabb25fe1ff6b3d263354f6dcf26ca36f446c303a4fbff063",
+      "normalized_sha256": "9e7fac7789d9d7dd58fdf5afda89dea60f58ecab63d909092294794b13fecff8",
+      "rva": 2405600,
+      "size": 307
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/refs/RagDollData_24b4e0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x24b4e0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "local-native",
+      "compiled_on": "local-native",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "a9aebe650d5b3fdcc2db4f4be5c598795e0f3e2f111e6802df28b9f7646be03f",
+          "code_sections": 1,
+          "object_sha256": "8d28a8de1db4b5add6fba8112ee8be14d26e1e64c3ff09edf3e3fc457b403495"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 16,
+          "code_bytes_exact": 291,
+          "code_bytes_total": 307,
+          "eh": {
+            "bytes": 88,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 12,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 4
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 40,
+          "unwind_chained_entries": 4,
+          "unwind_entries": 5
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 2405600,
+          "size": 307,
+          "symbol": "?UpdateDataFromReference@RagDollData@@QEAA_NPEAVTESObjectREFR@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/refs/RagDollData_24b4e0.cpp",
+          "source_revision": "f8d344c70247f80499c53b57e63d790d41f5dc9c7d7a0849c380879d01a3f178"
+        },
+        "symbol_map_sha256": "5db5ecc12448b3fb354c61217e7db83f17cd84f386d6f708627b2b745eaa5615",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x24b4e0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/refs/RagDollData_24b4e0.cpp",
+    "digest": "f8d344c70247f80499c53b57e63d790d41f5dc9c7d7a0849c380879d01a3f178",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/gamebryo/nimain/NiAVObject_f23b90.h",
+      "reconstruction/gamebryo/nimain/NiBound_efeca0.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/skyrim/ai/ActorProcess_6e84a0.h",
+      "reconstruction/skyrim_shared/actors/Actor_694720.h",
+      "reconstruction/skyrim_shared/forms/TESForm_532c50.h",
+      "reconstruction/skyrim_shared/refs/RagDollData_24b4e0.cpp",
+      "reconstruction/skyrim_shared/refs/RagDollData_24b4e0.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_532c50.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/5db5ecc12448b3fb354c61217e7db83f17cd84f386d6f708627b2b745eaa5615.json",
+    "sha256": "5db5ecc12448b3fb354c61217e7db83f17cd84f386d6f708627b2b745eaa5615"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

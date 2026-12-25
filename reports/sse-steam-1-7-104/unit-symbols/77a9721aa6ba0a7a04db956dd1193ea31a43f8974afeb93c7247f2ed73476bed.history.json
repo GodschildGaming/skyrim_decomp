@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/77a9721aa6ba0a7a04db956dd1193ea31a43f8974afeb93c7247f2ed73476bed.json",
+  "versions": [
+    {
+      "sha256": "77a9721aa6ba0a7a04db956dd1193ea31a43f8974afeb93c7247f2ed73476bed",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1GiftMenu@@UEAA@XZ",
+        "??_7GiftMenu@@6B@",
+        "?kModeName196f478@@3QBDB",
+        "?PopHUDMode@SendHUDMessage@@YAXPEBD@Z",
+        "?g_global3230018@@3PEAVUIBlurManager@@EA",
+        "?DecrementBlurCount@UIBlurManager@@QEAAXXZ",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "??1IMenu@@UEAA@XZ"
+      ]
+    }
+  ]
+}

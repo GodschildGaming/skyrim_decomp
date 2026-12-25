@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x55b610",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first shape: standard swap of the two smart pointers, then flag changes and two virtual calls",
+        "swap written out with an empty temporary that is assigned afterwards",
+        "local smart pointer view whose copy constructor takes the reference before storing, standard swap",
+        "swap written out with a named previous pointer",
+        "standard swap moved into an inline member",
+        "swap written as a member of the smart pointer",
+        "member swap called on the active pointer"
+      ],
+      "still_differs": "the draft stores the temporary copy before taking its reference",
+      "suspected_cause": "the copy constructor of the shared smart pointer header",
+      "best_similarity": 97.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/55b610/1"
+      }
+    }
+  ]
+}

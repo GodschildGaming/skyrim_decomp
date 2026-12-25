@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/606409a668937d90c9a182b9edb6f666939e1d87b88996550c7db60139f5b479.json",
+  "versions": [
+    {
+      "sha256": "606409a668937d90c9a182b9edb6f666939e1d87b88996550c7db60139f5b479",
+      "base": null,
+      "added": [
+        "?SetNumThreads@hkCpuJobThreadPool@@UEAAXH@Z",
+        "?AddThread@hkCpuJobThreadPool@@QEAAXXZ",
+        "?RemoveThread@hkCpuJobThreadPool@@QEAAXXZ"
+      ]
+    }
+  ]
+}

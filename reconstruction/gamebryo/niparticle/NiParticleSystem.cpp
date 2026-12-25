@@ -1,14 +1,20 @@
 // Code origin: bodies written for this unit from the listings of the pinned image; names and
 // declarations from CommonLibSSE-NG. No community or sibling body is adapted.
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
-// image).
+// image; one Fallout 3 and one Fallout 4 sibling helper named by the origin check only).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp resembles TestBit (found by the origin check on the merged unit; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp resembles TestBit (found by the origin check on the merged unit; not opened; nothing was adapted from it; CC0-1.0)
 // 0xf98f50 NiParticleSystem::LoadBinary
+// CI hash: 0xf98f50 ?LoadBinary@NiParticleSystem@@UEAAXAEAVNiStream@@@Z
 // 0xf99260 NiParticleSystem::RegisterStreamables
+// CI hash: 0xf99260 ?RegisterStreamables@NiParticleSystem@@UEAA_NAEAVNiStream@@@Z
 // 0xf992c0 NiParticleSystem::SaveBinary
+// CI hash: 0xf992c0 ?SaveBinary@NiParticleSystem@@UEAAXAEAVNiStream@@@Z
 // 0xf99390 NiParticleSystem::IsEqual
+// CI hash: 0xf99390 ?IsEqual@NiParticleSystem@@UEAA_NPEAVNiObject@@@Z
 // 0xf99a30 NiParticleSystem::UpdateDownwardPass
 // 0xf99aa0 NiParticleSystem::UpdateSelectedDownwardPass
 // 0xf99ba0 NiParticleSystem::SetSelectiveUpdateFlags

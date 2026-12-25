@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?FindMovingContactf225a0@@YAHMPEAVNiAVObject@@0_NPEAUCollisionPair@@PEA_N@Z": {
+      "rva": 15869344,
+      "size": 137
+    },
+    "?TestMovingBoundsf248b0@@YA_NMPEAVNiAVObject@@0AEAMAEAVNiPoint3@@_N22@Z": {
+      "rva": 15878320,
+      "size": null
+    },
+    "?RunCallbacks@NiCollisionData@@QEAAHPEAUCollisionPair@@II@Z": {
+      "rva": 15874960,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?FindMovingContactf225a0@@YAHMPEAVNiAVObject@@0_NPEAUCollisionPair@@PEA_N@Z",
+        "rva": "0xf225a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TestMovingBoundsf248b0@@YA_NMPEAVNiAVObject@@0AEAMAEAVNiPoint3@@_N22@Z",
+        "rva": "0xf248b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RunCallbacks@NiCollisionData@@QEAAHPEAUCollisionPair@@II@Z",
+        "rva": "0xf23b90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

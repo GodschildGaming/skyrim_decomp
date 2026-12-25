@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6e7dc50ffd0d60cb3a696abf418c3b8f2b3d537ac4f4f356e7c5e7b6e347ba6a.json",
+  "versions": [
+    {
+      "sha256": "6e7dc50ffd0d60cb3a696abf418c3b8f2b3d537ac4f4f356e7c5e7b6e347ba6a",
+      "base": null,
+      "added": [
+        "?Function68be20@ActorPass@P2061@@QEAAPEAXXZ",
+        "?GetEquippedWeapon@ActorPass@P2061@@QEAAPEAX_N@Z",
+        "?Function690b20@ActorPass@P2061@@QEAA_NXZ",
+        "?unk_IsInDialogue@ActorPass@P2061@@QEAA_NXZ",
+        "?Inventory@ExtraDataList@P2061@@QEAAPEAUInventoryData@2@XZ",
+        "?UnknownValue@InventoryData@P2061@@QEAAPEAXXZ",
+        "?EquippedWeapon@AIProcess@P2061@@QEAAPEAUEquippedEntry@2@_N@Z",
+        "?RunningPackage@AIProcess@P2061@@QEAAPEAUPackageData@2@XZ"
+      ]
+    }
+  ]
+}

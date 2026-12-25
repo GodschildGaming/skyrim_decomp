@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x812070",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "constructor copying a settings base and default-building a two-part array; slot search written as a plain loop",
+        "settings copy constructor written member by member",
+        "two uncopied words added to the settings layout; fast float recipe for the unit",
+        "distance to a slot moved into a method of the slot",
+        "slot times read into two locals",
+        "distance written as one conditional expression",
+        "loop over element pointers"
+      ],
+      "still_differs": "same length; the values of the loop are not kept as in the original",
+      "suspected_cause": "the accessor of the slot array",
+      "best_similarity": 52.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/812070/1"
+      }
+    }
+  ]
+}

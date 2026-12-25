@@ -7,6 +7,6 @@
 class Obj9a3110
 {
 public:
-    Obj9a3110& operator++();
-    std::uint8_t* unk00;  // 00
+    Obj9a3110& operator--();
+    std::uint8_t* unk00;  // 00, the current position
 };

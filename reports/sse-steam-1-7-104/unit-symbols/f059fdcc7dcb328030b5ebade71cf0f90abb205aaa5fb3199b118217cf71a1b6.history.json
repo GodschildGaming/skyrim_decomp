@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f059fdcc7dcb328030b5ebade71cf0f90abb205aaa5fb3199b118217cf71a1b6.json",
+  "versions": [
+    {
+      "sha256": "f059fdcc7dcb328030b5ebade71cf0f90abb205aaa5fb3199b118217cf71a1b6",
+      "base": null,
+      "added": [
+        "__imp__stricmp",
+        "?Function226790@@YA?AW4BSVisitControl@@PEAVNiAVObject@@PEAX@Z",
+        "?g_string1803838@@3QBDB",
+        "?g_idleShowMarkers@@3_NA",
+        "?g_furnitureCloneFlag@@3_NA"
+      ]
+    }
+  ]
+}

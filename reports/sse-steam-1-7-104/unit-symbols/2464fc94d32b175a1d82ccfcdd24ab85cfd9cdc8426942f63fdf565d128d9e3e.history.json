@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2464fc94d32b175a1d82ccfcdd24ab85cfd9cdc8426942f63fdf565d128d9e3e.json",
+  "versions": [
+    {
+      "sha256": "2464fc94d32b175a1d82ccfcdd24ab85cfd9cdc8426942f63fdf565d128d9e3e",
+      "base": null,
+      "added": [
+        "?ProcessJobQueue@hkCpuJobThreadPool@@UEAAXPEAX@Z",
+        "?Release@hkSemaphore@@QEAAXH@Z"
+      ]
+    }
+  ]
+}

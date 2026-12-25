@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/924756a4c02122198cba0a5feb23c3971066b7cf98e4915da1bc2c9df8208f55.json",
+  "versions": [
+    {
+      "sha256": "924756a4c02122198cba0a5feb23c3971066b7cf98e4915da1bc2c9df8208f55",
+      "base": null,
+      "added": [
+        "?IsPointInBox@@YA_NAEBVNiPoint3@@AEBV?$NiPointer@VBSNavmeshObstacleData11f27c0@@@@MM@Z"
+      ]
+    }
+  ]
+}

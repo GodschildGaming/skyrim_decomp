@@ -3,6 +3,7 @@ import contextlib
 import io
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -36,7 +37,7 @@ class WatcherTests(unittest.TestCase):
         git(self.dir, 'clone', '-q', str(self.origin), str(self.source))
         self.pin = self.dir / 'approved-revision'
         self.pin.write_text(self.first + '\n')
-        self.deployed, self.logged, self.timeouts, self.allow_stale = [], [], [], []
+        self.deployed, self.logged, self.allow_stale = [], [], []
 
     def commit(self, name, relpath=None):
         target = self.origin / (relpath or name)
@@ -47,22 +48,21 @@ class WatcherTests(unittest.TestCase):
         return git(self.origin, 'rev-parse', 'HEAD')
 
     def watcher(self, fail=False, **options):
-        def deploy(revision, root, source, python, pin, sample_limit, allow_stale=False, dry_run_timeout=None):
+        def deploy(revision, source, python, pin, allow_stale=False):
             self.deployed.append(revision)
-            self.timeouts.append(dry_run_timeout)
             self.allow_stale.append(allow_stale)
             if fail:
-                raise ValueError('dry run failed; candidate was not deployed')
+                raise ValueError('it does not start')
             pr_bot_deploy.write_pin(pin, revision)
-        return pr_bot_deploy.MainWatcher(self.dir, self.source, sys.executable, self.pin, 10, deploy_fn=deploy,
+        return pr_bot_deploy.MainWatcher(self.source, sys.executable, self.pin, deploy_fn=deploy,
                                          log=lambda *a, **k: self.logged.append(a[0]), **options)
 
-    def test_an_unchanged_origin_costs_no_replay(self):
+    def test_an_unchanged_origin_starts_no_check(self):
         watcher = self.watcher()
         self.assertEqual(watcher.check(), 'current')
         self.assertEqual(self.deployed, [])
 
-    def test_a_new_origin_head_is_replayed_and_pinned_once(self):
+    def test_a_new_origin_head_is_checked_and_pinned_once(self):
         watcher = self.watcher()
         second = self.commit('second')
         self.assertEqual(watcher.check(), 'pinned')
@@ -72,44 +72,32 @@ class WatcherTests(unittest.TestCase):
         self.assertEqual(self.allow_stale, [True])
         self.assertIn(second[:10], self.logged[0])
 
-    def test_the_replay_gets_the_watchers_time_limit(self):
-        for options, expected in (({}, pr_bot_deploy.DRY_RUN_TIMEOUT), ({'dry_run_timeout': 7200}, 7200)):
-            with self.subTest(options=options):
-                watcher = self.watcher(**options)
-                self.commit(f'next-{expected}')
-                self.assertEqual(watcher.check(), 'pinned')
-                self.assertEqual(self.timeouts[-1], expected)
-
-    def test_the_replay_time_limit_comes_from_the_environment(self):
-        read = pr_bot_deploy.dry_run_timeout_from_env
-        self.assertEqual(read({}), pr_bot_deploy.DRY_RUN_TIMEOUT)
-        self.assertEqual(read({'SR_BOT_DRY_RUN_TIMEOUT': '7200'}), 7200)
-        with self.assertRaisesRegex(ValueError, 'must be positive'):
-            read({'SR_BOT_DRY_RUN_TIMEOUT': '0'})
-
-    def test_the_poll_command_hands_that_limit_to_its_watcher(self):
-        env = {'SR_BOT_SRC': str(self.source), 'SR_BOT_DRY_RUN_TIMEOUT': '7200'}
+    def test_the_poll_command_watches_the_service_checkout(self):
+        env = {'SR_BOT_SRC': str(self.source), 'SR_BOT_PYTHON': 'python-x'}
         with patch.dict(os.environ, env), patch.object(pr_bot, 'Bot') as bot, \
                 patch.object(pr_bot, 'poll', return_value=0), patch.object(pr_bot.signal, 'signal'), \
                 patch.object(pr_bot.bot_sources, 'refresh') as refresh, \
+                patch.object(pr_bot.bot_awake, 'keep_awake', return_value='x') as awake, \
                 patch.object(pr_bot_deploy, 'MainWatcher') as watcher:
             bot.return_value.work = self.dir / 'work'
             bot.return_value.root = self.dir
             self.assertEqual(pr_bot.main(['--poll', '--dry-run']), 0)
             refresh.assert_not_called()  # a dry run writes nothing, clones included
+            awake.assert_not_called()
             self.assertEqual(pr_bot.main(['--poll', '--restart-on', str(self.pin)]), 0)
             refresh.assert_called_once_with(self.dir, runner=pr_bot.run_git_in_group)
-        self.assertEqual(watcher.call_args.kwargs['dry_run_timeout'], 7200)
+            awake.assert_called_once()
+        self.assertEqual(watcher.call_args.args, (self.source, 'python-x', self.pin.resolve()))
 
-    def test_a_failed_replay_retries_after_backoff_or_when_origin_moves(self):
+    def test_a_failed_check_retries_after_backoff_or_when_origin_moves(self):
         now, attempts = [1000.0], []
 
-        def deploy(revision, root, source, python, pin, sample_limit, allow_stale=False, dry_run_timeout=None):
+        def deploy(revision, source, python, pin, allow_stale=False):
             attempts.append(revision)
             if len(attempts) < 2:
-                raise ValueError('dry run failed; candidate was not deployed')
+                raise ValueError('it does not start')
             pr_bot_deploy.write_pin(pin, revision)
-        watcher = pr_bot_deploy.MainWatcher(self.dir, self.source, sys.executable, self.pin, 10, deploy_fn=deploy,
+        watcher = pr_bot_deploy.MainWatcher(self.source, sys.executable, self.pin, deploy_fn=deploy,
                                             clock=lambda: now[0], log=lambda *a, **k: self.logged.append(a[0]))
         second = self.commit('second')
         self.assertEqual([watcher.check() for _ in range(2)], ['failed', 'failed'])
@@ -132,44 +120,6 @@ class WatcherTests(unittest.TestCase):
         fourth = self.commit('fourth')
         self.assertEqual(watcher_move.check(), 'failed')
         self.assertEqual(self.deployed, [third, fourth])
-
-    def test_a_replay_that_ran_no_pr_is_tried_again_after_a_pause(self):
-        now, replayed = [1000.0], []
-
-        def deploy(revision, root, source, python, pin, sample_limit, allow_stale=False, dry_run_timeout=None):
-            replayed.append(revision)
-            if len(replayed) < 3:
-                raise pr_bot_deploy.ReplaySkipped('dry run ran no PR; candidate was not deployed')
-            pr_bot_deploy.write_pin(pin, revision)
-        watcher = pr_bot_deploy.MainWatcher(self.dir, self.source, sys.executable, self.pin, 10, deploy_fn=deploy,
-                                            clock=lambda: now[0], log=lambda *a, **k: self.logged.append(a[0]))
-        second = self.commit('second')
-        self.assertEqual(watcher.check(), 'failed')
-        self.assertIsNone(watcher.refused)
-        now[0] += pr_bot_deploy.REPLAY_RETRY_AFTER - 1
-        self.assertEqual(watcher.check(), 'failed')
-        self.assertEqual(replayed, [second])
-        now[0] += 1
-        self.assertEqual(watcher.check(), 'failed')
-        now[0] += pr_bot_deploy.REPLAY_RETRY_AFTER
-        self.assertEqual(watcher.check(), 'pinned')
-        self.assertEqual(replayed, [second] * 3)
-        self.assertEqual(self.pin.read_text().strip(), second)
-        self.assertIn('trying again in 10 min', self.logged[0])
-
-    def test_a_newer_head_does_not_wait_for_the_pause(self):
-        replayed = []
-
-        def deploy(revision, *args, **kwargs):
-            replayed.append(revision)
-            raise pr_bot_deploy.ReplaySkipped('dry run ran no PR')
-        watcher = pr_bot_deploy.MainWatcher(self.dir, self.source, sys.executable, self.pin, 10, deploy_fn=deploy,
-                                            clock=lambda: 1000.0, log=lambda *a, **k: None)
-        second = self.commit('second')
-        watcher.check()
-        third = self.commit('third')
-        watcher.check()
-        self.assertEqual(replayed, [second, third])
 
     def test_the_dry_run_command_exits_with_its_own_status_when_no_pr_ran(self):
         for failures, ran_nothing, expected in ((0, False, 0), (1, False, 1), (1, True,
@@ -207,7 +157,7 @@ class WatcherTests(unittest.TestCase):
         self.assertEqual(watcher.check(), 'pinned')
         self.assertEqual(self.pin.read_text().strip(), self.first)
 
-    def test_content_only_commits_keep_the_pin_without_replaying(self):
+    def test_content_only_commits_keep_the_pin_without_a_check(self):
         watcher = self.watcher()
         content = self.commit('unit', 'reconstruction/skyrim/Example.cpp')
         self.assertEqual(watcher.check(), 'current')
@@ -230,7 +180,7 @@ class WatcherTests(unittest.TestCase):
         self.assertEqual(self.deployed, [])
         self.assertEqual(self.pin.read_text().strip(), self.first)
 
-    def test_bot_or_policy_change_after_content_commits_triggers_replay(self):
+    def test_bot_or_policy_change_after_content_commits_triggers_a_check(self):
         watcher = self.watcher()
         self.commit('unit', 'reconstruction/skyrim/Example.cpp')
         self.assertEqual(watcher.check(), 'current')
@@ -248,7 +198,7 @@ class WatcherTests(unittest.TestCase):
 
 
 class ScratchTests(unittest.TestCase):
-    """The replay's folder, with a real repository whose `pr_bot.py` only exits."""
+    """The start check, with a real repository whose `pr_bot.py` only exits."""
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -263,49 +213,46 @@ class ScratchTests(unittest.TestCase):
         self.git('-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'x')
         self.sha = self.git('rev-parse', 'HEAD').strip()
         self.enterContext(patch.object(tempfile, 'tempdir', str(self.temp)))
-        self.enterContext(contextlib.redirect_stdout(io.StringIO()))
+        self.out = self.enterContext(contextlib.redirect_stdout(io.StringIO()))
         self.err = self.enterContext(contextlib.redirect_stderr(io.StringIO()))
 
     def git(self, *args, cwd=None):
         return subprocess.run(['git', *args], cwd=cwd or self.source, check=True, capture_output=True, text=True).stdout
 
     def deploy(self):
-        pr_bot_deploy.deploy(self.sha, self.root, self.source, sys.executable, self.pin, allow_stale=True)
+        pr_bot_deploy.deploy(self.sha, self.source, sys.executable, self.pin, allow_stale=True)
 
-    def test_a_replay_leaves_no_folder_and_no_worktree(self):
+    def candidate(self, source):
+        (self.source / 'tools/pr_bot.py').write_text(source, encoding='utf-8')
+        self.git('-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', 'commit', '-qam', 'y')
+        self.sha = self.git('rev-parse', 'HEAD').strip()
+
+    def test_a_check_leaves_no_folder_and_no_worktree(self):
         self.deploy()
         self.assertEqual(self.pin.read_text(encoding='utf-8').strip(), self.sha)
         self.assertEqual(list(self.temp.iterdir()), [])
         self.assertEqual(self.git('worktree', 'list', '--porcelain').count('worktree '), 1)
 
-    def test_an_error_while_deleting_does_not_undo_the_update(self):
-        real = subprocess.Popen
-
-        def popen(argv, *args, **kwargs):
-            if 'remove' in argv:  # what a slow `git worktree remove` did to a tested update
-                raise OSError(145, 'The directory is not empty')
-            return real(argv, *args, **kwargs)
-        with patch.object(subprocess, 'Popen', popen):
+    def test_a_version_that_does_not_start_is_not_pinned_and_says_why(self):
+        self.candidate('import no_such_module_x\n')
+        with self.assertRaisesRegex(ValueError, "does not start .*No module named 'no_such_module_x'"):
             self.deploy()
-        self.assertEqual(self.pin.read_text(encoding='utf-8').strip(), self.sha)
+        self.assertFalse(self.pin.exists())
+        self.assertEqual(list(self.temp.iterdir()), [])
 
-    def test_files_that_stay_do_not_undo_the_update(self):
-        with patch.object(pr_bot_deploy.tempfile.TemporaryDirectory, '_rmtree'):
+    def test_a_version_that_hangs_at_its_start_is_not_pinned(self):
+        self.candidate('import time\ntime.sleep(60)\n')
+        with patch.object(pr_bot_deploy, 'START_TIMEOUT', 1), self.assertRaisesRegex(ValueError, 'did not start within 1s'):
             self.deploy()
-        self.assertEqual(self.pin.read_text(encoding='utf-8').strip(), self.sha)
-        self.assertIn('could not delete all of', self.err.getvalue())
+        self.assertFalse(self.pin.exists())
 
-    def test_the_folder_is_gone_before_the_pin_moves(self):
-        left = []
-        real = pr_bot_deploy.write_pin
-
-        def write_pin(pin, sha):
-            left.extend(self.temp.iterdir())
-            real(pin, sha)
-        with patch.object(pr_bot_deploy, 'write_pin', write_pin):
-            self.deploy()
-        self.assertEqual(left, [])
-        self.assertEqual(self.pin.read_text(encoding='utf-8').strip(), self.sha)
+    def test_this_bot_starts_from_its_tools_folder_alone(self):
+        """The check writes nothing else, so an import that reads another folder would hold back every update."""
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            shutil.copytree(ROOT / 'tools', Path(tmp) / 'tools', ignore=shutil.ignore_patterns('__pycache__'))
+            done = subprocess.run([sys.executable, str(Path(tmp) / 'tools/pr_bot.py'), '--help'], cwd=tmp,
+                                  capture_output=True, text=True, timeout=120)
+        self.assertEqual(done.returncode, 0, done.stderr[-2000:])
 
 
 class WatchHoldTests(unittest.TestCase):
@@ -352,7 +299,7 @@ class ServiceArgumentsTests(unittest.TestCase):
                     stub = self.root / 'bin'
                     stub.mkdir(exist_ok=True)
                     (stub / 'pr_bot_deploy.py').write_text(f'open({str(ran)!r}, "w").close()\n')
-                    # The restart-time check finds origin/main already pinned: no synchronous replay.
+                    # The restart-time check finds origin/main already pinned: no deploy.
                     with patch.object(service, 'SCRIPT', stub / 'pr_bot_service.py'):
                         argv = service.start_command(config, dict(os.environ))
                     self.assertFalse(ran.exists())

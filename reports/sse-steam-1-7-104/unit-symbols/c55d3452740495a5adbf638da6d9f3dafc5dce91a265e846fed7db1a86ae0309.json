@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function12b7e80@Obj12b7e80@@QEAAHV?$function@$$A6AXAEAUEntries12b7e80@@@Z@std@@@Z": {
+      "rva": 19627648,
+      "size": 371
+    },
+    "?_Reset_move@?$_Func_class@XAEAUEntries12b7e80@@@std@@IEAAX$$QEAV12@@Z": {
+      "rva": 19632736,
+      "size": null
+    },
+    "??1?$function@$$A6AXAEAUEntries12b7e80@@@Z@std@@QEAA@XZ": {
+      "rva": 19240208,
+      "size": null
+    },
+    "??1?$_Func_class@XAEAUEntries12b7e80@@@std@@QEAA@XZ": {
+      "rva": 19239680,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function12b7e80@Obj12b7e80@@QEAAHV?$function@$$A6AXAEAUEntries12b7e80@@@Z@std@@@Z",
+        "rva": "0x12b7e80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Reset_move@?$_Func_class@XAEAUEntries12b7e80@@@std@@IEAAX$$QEAV12@@Z",
+        "rva": "0x12b9260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$function@$$A6AXAEAUEntries12b7e80@@@Z@std@@QEAA@XZ",
+        "rva": "0x1259510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$_Func_class@XAEAUEntries12b7e80@@@std@@QEAA@XZ",
+        "rva": "0x1259300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

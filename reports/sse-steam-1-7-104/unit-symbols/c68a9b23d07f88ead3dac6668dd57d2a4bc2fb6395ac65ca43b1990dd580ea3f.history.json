@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c68a9b23d07f88ead3dac6668dd57d2a4bc2fb6395ac65ca43b1990dd580ea3f.json",
+  "versions": [
+    {
+      "sha256": "c68a9b23d07f88ead3dac6668dd57d2a4bc2fb6395ac65ca43b1990dd580ea3f",
+      "base": null,
+      "added": [
+        "??1hkgpMesh@@UEAA@XZ",
+        "??_7hkgpMesh@@6B@",
+        "?Function1140120@hkgpMesh@@UEAAXXZ",
+        "?unk@Global20bce08@@2VHeapAllocator20bce08@@A",
+        "??_7AabbTree_113ffc0@@6B@",
+        "?Function1134eb0@AabbTree_113ffc0@@QEAAXXZ",
+        "??1Part1123d50@@QEAA@XZ",
+        "??_7?$hkgpAbstractMesh@UEdge@hkgpMeshBase@@UVertex@2@UTriangle@2@UhkContainerHeapAllocator@@@@6B@",
+        "?Release@Pool1150d10@@QEAAXXZ",
+        "?Clear@Obj1150b20@@QEAAXXZ",
+        "?Release@Pool1150d10Small@@QEAAXXZ",
+        "?Clear@Obj1150c00@@QEAAXXZ",
+        "??_7hkBaseObject@@6B@"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7cefa372acfe58551a23108d816f2392134b236c4c8593bb1d18ff216fe7b3f2.json",
+  "versions": [
+    {
+      "sha256": "7cefa372acfe58551a23108d816f2392134b236c4c8593bb1d18ff216fe7b3f2",
+      "base": null,
+      "added": [
+        "__real@38d1b717",
+        "__xmm@80000000800000008000000080000000",
+        "__real@3f800000",
+        "__real@358637bd",
+        "?CalculateIntersection@CombatMathUtilities@@YA_NAEBV?$SweptShape@VSphere@CombatMathUtilities@@@1@0AEAM@Z",
+        "??$CalculateSupport@VCapsule@CombatMathUtilities@@V?$SweptShape@VSphere@CombatMathUtilities@@@2@@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCapsule@0@AEBV?$SweptShape@VSphere@CombatMathUtilities@@@0@AEBV1@@Z",
+        "??$CalculateSupport@VCapsule@CombatMathUtilities@@VSphere@2@@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCapsule@0@AEBVSphere@0@AEBV1@@Z",
+        "??$CalculateSupport@VCone@CombatMathUtilities@@VSphere@2@@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCone@0@AEBVSphere@0@AEBV1@@Z",
+        "?CalculateSupport@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCapsule@1@AEBV2@@Z",
+        "?CalculateSupport@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCone@1@AEBV2@@Z"
+      ]
+    }
+  ]
+}

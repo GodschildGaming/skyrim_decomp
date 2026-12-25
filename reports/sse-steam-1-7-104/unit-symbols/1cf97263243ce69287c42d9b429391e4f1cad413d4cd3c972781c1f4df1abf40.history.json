@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1cf97263243ce69287c42d9b429391e4f1cad413d4cd3c972781c1f4df1abf40.json",
+  "versions": [
+    {
+      "sha256": "1cf97263243ce69287c42d9b429391e4f1cad413d4cd3c972781c1f4df1abf40",
+      "base": null,
+      "added": [
+        "?Seek@hkBufferedStreamWriter@@UEAAHHH@Z",
+        "?FlushBuffer@hkBufferedStreamWriter@@QEAAHXZ"
+      ]
+    }
+  ]
+}

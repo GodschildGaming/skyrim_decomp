@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1252f0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Method returning the node pointer of lower_bound on the same global map",
+        "Same comparator on the shared global map"
+      ],
+      "still_differs": "the draft is longer; it builds the result of the map search in another way",
+      "suspected_cause": "the string comparison used by the map",
+      "best_similarity": 61.8,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/1252f0/1"
+      }
+    }
+  ]
+}

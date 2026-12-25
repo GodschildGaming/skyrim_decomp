@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function4c20b0@@YAXPEAURefArray_4c20b0@@@Z": {
+      "rva": 4989104,
+      "size": 200
+    },
+    "?g_rwLock_31ecc68@@3URWLock_4c20b0@@A": {
+      "rva": 52350056,
+      "size": null
+    },
+    "?LockForWrite@RWLock_4c20b0@@QEAAXXZ": {
+      "rva": 13513424,
+      "size": null
+    },
+    "?g_manager_219e5d0@@3PEAUManager_4c20b0@@EA": {
+      "rva": 35251664,
+      "size": null
+    },
+    "?Unregister_64e550@Manager_4c20b0@@QEAAXAEBURefPtr_4c20b0@@@Z": {
+      "rva": 6612304,
+      "size": null
+    },
+    "?FreeArray_ce0ed0@@YAXPEAURefArray_4c20b0@@@Z": {
+      "rva": 13504208,
+      "size": null
+    },
+    "?UnlockForWrite@RWLock_4c20b0@@QEAAXXZ": {
+      "rva": 13514016,
+      "size": null
+    },
+    "??1WriteLockGuard_4c20b0@@QEAA@XZ": {
+      "rva": 1553840,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function4c20b0@@YAXPEAURefArray_4c20b0@@@Z",
+        "rva": "0x4c20b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_rwLock_31ecc68@@3URWLock_4c20b0@@A",
+        "rva": "0x31ecc68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockForWrite@RWLock_4c20b0@@QEAAXXZ",
+        "rva": "0xce32d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_manager_219e5d0@@3PEAUManager_4c20b0@@EA",
+        "rva": "0x219e5d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unregister_64e550@Manager_4c20b0@@QEAAXAEBURefPtr_4c20b0@@@Z",
+        "rva": "0x64e550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FreeArray_ce0ed0@@YAXPEAURefArray_4c20b0@@@Z",
+        "rva": "0xce0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockForWrite@RWLock_4c20b0@@QEAAXXZ",
+        "rva": "0xce3520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1WriteLockGuard_4c20b0@@QEAA@XZ",
+        "rva": "0x17b5b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

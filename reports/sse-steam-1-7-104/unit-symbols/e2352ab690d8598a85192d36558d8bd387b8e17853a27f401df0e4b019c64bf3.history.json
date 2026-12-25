@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e2352ab690d8598a85192d36558d8bd387b8e17853a27f401df0e4b019c64bf3.json",
+  "versions": [
+    {
+      "sha256": "e2352ab690d8598a85192d36558d8bd387b8e17853a27f401df0e4b019c64bf3",
+      "base": null,
+      "added": [
+        "??$SetBit@$01@PadMotionFilter@@SA?AW4PadResult@@H_N@Z",
+        "??$SetBit@$03@PadMotionFilter@@SA?AW4PadResult@@H_N@Z",
+        "?g_isStarted32768f6@@3_NA",
+        "?Lockea4a00@@YAHXZ",
+        "?CheckHandleea3c80@@YAHH@Z",
+        "?Unlockea4a30@@YAXXZ",
+        "?GetMotionFilterea4b80@@YAHHPEAI@Z",
+        "?SetMotionFilterea4be0@@YAHHI@Z"
+      ]
+    }
+  ]
+}

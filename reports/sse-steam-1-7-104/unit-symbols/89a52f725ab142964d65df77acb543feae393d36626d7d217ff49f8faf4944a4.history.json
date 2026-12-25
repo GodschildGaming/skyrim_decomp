@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/89a52f725ab142964d65df77acb543feae393d36626d7d217ff49f8faf4944a4.json",
+  "versions": [
+    {
+      "sha256": "89a52f725ab142964d65df77acb543feae393d36626d7d217ff49f8faf4944a4",
+      "base": null,
+      "added": [
+        "?Function3b1890@TESAnimGroup@@SA_NG@Z",
+        "?Function3b1910@TESAnimGroup@@SA_NG@Z",
+        "?Function3b1990@TESAnimGroup@@SA_NG@Z",
+        "?Function3b1b70@TESAnimGroup@@SA_NG@Z",
+        "?Function3b1b90@TESAnimGroup@@QEBA_NXZ",
+        "?Function3b1f70@TESAnimGroup@@QEBA_NXZ",
+        "?g_animGroupTable209a6c0@@3PAUAnimGroupTableEntry@@A"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; types from MagicCaster.h and the
 // bscore headers it includes; tools/check_origin.py finds no body above its 0.75 threshold.
 // Recipe: reconstruction/recipes/o2-fpfast.json

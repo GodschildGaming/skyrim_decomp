@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a03472da7b568a5cfc3c1227abce49e8a5e77d41bebab942dbe966665626e3a4.json",
+  "versions": [
+    {
+      "sha256": "a03472da7b568a5cfc3c1227abce49e8a5e77d41bebab942dbe966665626e3a4",
+      "base": null,
+      "added": [
+        "local-2owsyivj-5hm6tqkq-chj65tvd-f3j5cxwk-r6xclj32-aggbb7a4-6mqa",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??GetSingleton@?$BSTFactoryManager@VBSFixedString@@VBSAnimationGraphLoadScrapper@@$01VBSTSingletonImplicit@@@@SAAEAV2@XZ@4HA",
+        "local-p3spuerw-qwiagu45-zbgm35yu-ibvlemzh-ngnxntct-sa4lghis-p57a",
+        "?g_unk326fb50@Obj17b0700@@2VBSFixedString@@A",
+        "?instance@?1??GetSingleton@?$BSTFactoryManager@VBSFixedString@@VBSAnimationGraphLoadScrapper@@$01VBSTSingletonImplicit@@@@SAAEAV2@XZ@4V2@A",
+        "?SetAtImpl@?$CreatorTable88820@VBSFixedString@@VBSAnimationGraphLoadScrapper@@$07@@QEAA_NAEBVBSFixedString@@AEBQEAVBSAnimationGraphLoadScrapper@@AEAUNoOpPreviousValueFunctor@@@Z",
+        "local-zehj5rtb-y73ytgrf-fsdpqtls-65suyb75-q4vl7ntr-pun65boj-alrq",
+        "atexit",
+        "_Init_thread_header",
+        "memset",
+        "?sentinel@?$CreatorTable88820@VBSFixedString@@VBSAnimationGraphLoadScrapper@@$07@@2IA",
+        "??__Finstance@?1??GetSingleton@?$BSTFactoryManager@VBSFixedString@@VBSAnimationGraphLoadScrapper@@$01VBSTSingletonImplicit@@@@SAAEAV1@XZ@YAXXZ",
+        "_Init_thread_footer",
+        "local-fmhtolfm-cxyd2sxm-hfwbso7h-t6ylq3q4-pa22vqzw-o253zxd6-g3xq",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

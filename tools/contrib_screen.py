@@ -129,7 +129,10 @@ def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tr
         elif re.match(r'\s*#\s*endif\b', line):
             level -= 1
     # Remove literals and comments only for resource accounting; dangerous spelling above sees all.
-    code = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|/\*.*?\*/|//[^\n]*', '', spliced, flags=re.S)
+    code = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|/\*.*?\*/|//[^\n]*', ' ', spliced, flags=re.S)
+    # `<<`, `<<=`, `<=` and `<=>` are single tokens that never open a template, unlike the two halves of `>>`.
+    # A space stands in for what was removed, above and here, so that it cannot join two `<` into a shift.
+    code = re.sub(r'<<=?|<=>?', ' ', code)
     for left, right in (('(', ')'), ('{', '}'), ('[', ']'), ('<', '>')):
         depth = 0
         for ch in code:
@@ -204,7 +207,7 @@ def screen_tree(root, compiled, *, headers=STANDARD_HEADERS, changed=None):
     """Screen the whole compiler input closure, not just files changed by the PR.
 
     `changed` names the files the change touches; without it every file counts as changed."""
-    from source_digest import include_closure
+    from check_source_digest import fresh_closure as include_closure
     closure = include_closure(root, compiled)
     problems = []
     for name in closure:

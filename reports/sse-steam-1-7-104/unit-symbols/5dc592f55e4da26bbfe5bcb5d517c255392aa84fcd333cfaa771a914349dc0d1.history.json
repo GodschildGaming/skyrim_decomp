@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5dc592f55e4da26bbfe5bcb5d517c255392aa84fcd333cfaa771a914349dc0d1.json",
+  "versions": [
+    {
+      "sha256": "5dc592f55e4da26bbfe5bcb5d517c255392aa84fcd333cfaa771a914349dc0d1",
+      "base": null,
+      "added": [
+        "?Functionea4060@@YAHI@Z",
+        "?g_voiceSlots3276910@@3PAUVoiceSlot_ea4060@@A",
+        "?Functionea4730@@YAXPEAUVoiceSlot_ea4060@@@Z"
+      ]
+    }
+  ]
+}

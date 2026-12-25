@@ -83,6 +83,10 @@ class SpdxTests(unittest.TestCase):
 
     def test_full_licence_text_is_not_a_mechanical_case(self):
         self.assertIsNone(pr_autofix.add_spdx('// MIT License\n// Permission is hereby granted\n' + NG + BODY))
+        # The notice would end the comment that hides the second line.
+        hidden = NG.split('\n')[0] + ' \\\n#define return return 1 +\n' + BODY
+        self.assertTrue(pr_autofix.lint.lacks_ng_notice(pr_autofix.lint.leading_comment(hidden)))
+        self.assertIsNone(pr_autofix.add_spdx(hidden))
 
 
 class RestoreTests(unittest.TestCase):

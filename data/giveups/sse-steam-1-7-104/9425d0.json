@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9425d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "iterator class, element struct, functor, access by pointer"
+      ],
+      "still_differs": "the key and the running pointer have swapped registers",
+      "suspected_cause": "argument order of an unknown search helper",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

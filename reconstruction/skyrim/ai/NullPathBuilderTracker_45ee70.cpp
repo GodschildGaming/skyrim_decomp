@@ -16,8 +16,12 @@
 // CI hash: 0xd75f80 ??$GetSharedInstance@VObject0xd75f80@@@@YAPEAVObject0xd75f80@@XZ
 // 0x11cc020 GetSharedInstance<NullPathBuilderTracker>
 // CI hash: 0x11cc020 ??$GetSharedInstance@VNullPathBuilderTracker@@@@YAPEAVNullPathBuilderTracker@@XZ
+// 0x17b5d40 instance
+// CI hash: 0x17b5d40 ??__Finstance@?1???$GetSharedInstance@VNullPathBuilderTracker@@@@YAPEAVNullPathBuilderTracker@@XZ@YAXXZ
 // 0x1236cd0 GetSharedInstance<MovementSelectIdleUtils::SelectFirstIdleFilter>
 // CI hash: 0x1236cd0 ??$GetSharedInstance@USelectFirstIdleFilter@MovementSelectIdleUtils@@@@YAPEAUSelectFirstIdleFilter@MovementSelectIdleUtils@@XZ
+// 0x17b60a0 instance
+// CI hash: 0x17b60a0 ??__Finstance@?1???$GetSharedInstance@USelectFirstIdleFilter@MovementSelectIdleUtils@@@@YAPEAUSelectFirstIdleFilter@MovementSelectIdleUtils@@XZ@YAXXZ
 // Adapted bodies: none.
 #include "NullPathBuilderTracker_45ee70.h"
 

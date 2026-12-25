@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; the Fallout 3 sibling, named by the origin check only).
+// Source exposure: mixed (community headers; the Fallout 3 sibling, named by the origin check only; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1534220 Function1534220

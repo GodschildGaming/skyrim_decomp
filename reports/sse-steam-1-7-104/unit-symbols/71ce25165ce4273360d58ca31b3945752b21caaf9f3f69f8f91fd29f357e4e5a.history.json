@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/71ce25165ce4273360d58ca31b3945752b21caaf9f3f69f8f91fd29f357e4e5a.json",
+  "versions": [
+    {
+      "sha256": "71ce25165ce4273360d58ca31b3945752b21caaf9f3f69f8f91fd29f357e4e5a",
+      "base": null,
+      "added": [
+        "__real@3c6a161e",
+        "?Function10c9a00@bhkCollisionBox@@QEAAXAEBVNiPoint3@@@Z",
+        "?sub_140A58C50@hkpBoxShape@@QEAAXAEBUhkVector4@@@Z"
+      ]
+    }
+  ]
+}

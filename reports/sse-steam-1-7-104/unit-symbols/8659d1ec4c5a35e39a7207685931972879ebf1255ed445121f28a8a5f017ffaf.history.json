@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8659d1ec4c5a35e39a7207685931972879ebf1255ed445121f28a8a5f017ffaf.json",
+  "versions": [
+    {
+      "sha256": "8659d1ec4c5a35e39a7207685931972879ebf1255ed445121f28a8a5f017ffaf",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__real@3f000000",
+        "__real@3e2aa8eb",
+        "__real@3eaaa64c",
+        "?Function108e7c0@@YAPEAUVec4_108e7c0@@PEBUSource_108e7c0@@PEAU1@II@Z",
+        "?g_lutA_108e7c0@@3QBEB",
+        "?g_lutB_108e7c0@@3QBMB"
+      ]
+    }
+  ]
+}

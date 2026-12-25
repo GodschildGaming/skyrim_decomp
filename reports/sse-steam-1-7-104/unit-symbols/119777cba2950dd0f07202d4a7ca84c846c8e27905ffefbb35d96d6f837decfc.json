@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "?GetLocationRadius@TESPackage@@QEAAIPEAVActor@@@Z": {
+      "rva": 4826288,
+      "size": 209
+    },
+    "?GetRunningPackageLocReference@PackageLocation@@QEAAPEAVTESObjectREFR@@PEAVActor@@@Z": {
+      "rva": 4869168,
+      "size": null
+    },
+    "?GetRadius@PackageLocation@@QEAAIXZ": {
+      "rva": 4871648,
+      "size": null
+    },
+    "?GetBoundMaximum@TESBoundObject@@QEBA?AVNiPoint3@@XZ": {
+      "rva": 2587200,
+      "size": null
+    },
+    "?GetBoundMinimum@TESBoundObject@@QEBA?AVNiPoint3@@XZ": {
+      "rva": 2587136,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLocationRadius@TESPackage@@QEAAIPEAVActor@@@Z",
+        "rva": "0x49a4b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRunningPackageLocReference@PackageLocation@@QEAAPEAVTESObjectREFR@@PEAVActor@@@Z",
+        "rva": "0x4a4c30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRadius@PackageLocation@@QEAAIXZ",
+        "rva": "0x4a55e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBoundMaximum@TESBoundObject@@QEBA?AVNiPoint3@@XZ",
+        "rva": "0x277a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBoundMinimum@TESBoundObject@@QEBA?AVNiPoint3@@XZ",
+        "rva": "0x277a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

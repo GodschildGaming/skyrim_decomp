@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x39d790",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft: fast floating point recipe, name test then field tests; name test as an inline predicate in one condition with the field tests",
+        "equality form: name predicate and all field equalities return false, otherwise true",
+        "name test as nested ifs returning true, then all field equalities return false",
+        "values compared in a helper, called from each branch of the name test",
+        "name test written as a conditional expression inside the if; conditional name equality as the first term of the equality chain",
+        "name test in an inline helper with nested ifs and early returns",
+        "difference helper with a conditional, one chain; difference helper with a conditional, tested first",
+        "difference helper with a conditional, chain returned",
+        "difference helper with two returns, one chain; difference helper with two returns, chain returned",
+        "nested difference helper negated in the equality chain",
+        "nested equality helper in the equality chain; nested equality helper, chain returned negated",
+        "nested difference helper, one chain of differences"
+      ],
+      "still_differs": "the draft is five bytes longer; it keeps the result of the name test in a register before testing it",
+      "suspected_cause": "the string comparison used for the name",
+      "best_similarity": 96.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/39d790/2"
+      }
+    }
+  ]
+}

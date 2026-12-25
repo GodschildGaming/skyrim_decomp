@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/90df39e0e2b68eef6849acd8beaeaa30aa73adf437198c305a198a3c2416c80d.json",
+  "versions": [
+    {
+      "sha256": "90df39e0e2b68eef6849acd8beaeaa30aa73adf437198c305a198a3c2416c80d",
+      "base": null,
+      "added": [
+        "__xmm@40000000400000004000000040000000",
+        "__xmm@3f0000003f0000003f0000003f000000",
+        "?SetOffsetDoubled@bhkAvoidBox@@QEAAX_N@Z"
+      ]
+    }
+  ]
+}

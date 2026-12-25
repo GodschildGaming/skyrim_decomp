@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1316180",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "1 scored form and 18 variants"
+      ],
+      "still_differs": "the end pointer is computed twice in the original and once in ours; the empty comparator sits in another argument slot",
+      "suspected_cause": "std::sort called through one more helper with the comparator by value",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

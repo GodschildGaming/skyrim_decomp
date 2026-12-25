@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Read@BSPathingLocation@@QEAAXAEAVBSPathingStreamRead@@@Z": {
+      "rva": 18579936,
+      "size": 305
+    },
+    "?ReadPathingCell11b8ac0@@YA_NAEAVBSPathingStreamRead@@AEAV?$BSTSmartPointer@VBSPathingCell@@@@@Z": {
+      "rva": 18582208,
+      "size": null
+    },
+    "bsNavmeshInfoMapInstance": {
+      "rva": 52350040,
+      "size": null
+    },
+    "?g_navmeshInfoSource31ec8d8@@3PEAVBSPathing@@EA": {
+      "rva": 52349144,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Read@BSPathingLocation@@QEAAXAEAVBSPathingStreamRead@@@Z",
+        "rva": "0x11b81e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadPathingCell11b8ac0@@YA_NAEAVBSPathingStreamRead@@AEAV?$BSTSmartPointer@VBSPathingCell@@@@@Z",
+        "rva": "0x11b8ac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "bsNavmeshInfoMapInstance",
+        "rva": "0x31ecc58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_navmeshInfoSource31ec8d8@@3PEAVBSPathing@@EA",
+        "rva": "0x31ec8d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

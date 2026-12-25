@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?UpdateCombatControllerSettings@ComplexPass@P2061@@QEAAXXZ": {
+      "rva": 7017968,
+      "size": 41
+    },
+    "?DestroyActorMover@ComplexPass@P2061@@QEAAXXZ": {
+      "rva": 7033344,
+      "size": 48
+    },
+    "?Func261@ComplexPass@P2061@@QEAAXPEAUItem@2@@Z": {
+      "rva": 7128160,
+      "size": 41
+    },
+    "?IsCombatTarget@ComplexPass@P2061@@QEAA_NPEAV12@@Z": {
+      "rva": 7118688,
+      "size": 45
+    },
+    "?UpdateSettings@ComplexPass@P2061@@QEAAXXZ": {
+      "rva": 7120064,
+      "size": null
+    },
+    "?Contains@CombatGroup@P2061@@QEAA_NPEAVComplexPass@2@@Z": {
+      "rva": 8490064,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?UpdateCombatControllerSettings@ComplexPass@P2061@@QEAAXXZ",
+        "rva": "0x6b15f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyActorMover@ComplexPass@P2061@@QEAAXXZ",
+        "rva": "0x6b5200",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Func261@ComplexPass@P2061@@QEAAXPEAUItem@2@@Z",
+        "rva": "0x6cc460",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsCombatTarget@ComplexPass@P2061@@QEAA_NPEAV12@@Z",
+        "rva": "0x6c9f60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateSettings@ComplexPass@P2061@@QEAAXXZ",
+        "rva": "0x6ca4c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Contains@CombatGroup@P2061@@QEAA_NPEAVComplexPass@2@@Z",
+        "rva": "0x818c50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

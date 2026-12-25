@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0cf7050b31f004b6ea70b9d4ab9f5434574dac188fc015e626ee31e3e2a90358.json",
+  "versions": [
+    {
+      "sha256": "0cf7050b31f004b6ea70b9d4ab9f5434574dac188fc015e626ee31e3e2a90358",
+      "base": null,
+      "added": [
+        "??0VolumetricLightingDescriptor@@QEAA@XZ",
+        "?g_vlParam0@@3MA",
+        "?g_vlParam1@@3MA",
+        "?g_vlParam2@@3MA",
+        "?g_vlParam3@@3MA",
+        "?g_vlParam4@@3MA",
+        "?g_vlParam5@@3MA",
+        "?g_vlParam6@@3MA",
+        "?g_vlParam7@@3MA",
+        "?g_vlParam8@@3MA",
+        "?g_table1530d90@@3QBUVec1530d90@@B",
+        "?Function1532820@@YAMMM@Z",
+        "?Function1532830@@YAMMM@Z"
+      ]
+    }
+  ]
+}

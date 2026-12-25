@@ -183,6 +183,11 @@ jobs:
     if: github.event_name == 'pull_request' && needs.changes.outputs.code == 'true'
     runs-on: windows-2022
     timeout-minutes: 25
+    strategy:
+      # Two runners with four processes each: the longest test class then sets the time, so a third gains little.
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -192,4 +197,5 @@ jobs:
           python-version: '3.13'
       - run: >-
           python tools/test_suite.py --jobs 4
+          --shard-index ${{ matrix.shard }} --shard-count ${{ strategy.job-total }}
           --only test_pr_bot --only test_bot_ --only test_bounded_run --only test_record

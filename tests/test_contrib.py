@@ -1168,6 +1168,43 @@ class TaskRoutingTests(Base):
         self.assertEqual(json.loads(selected.read_text())['compiled'], self.large)
         self.assertEqual(json.loads((task / 'task.json').read_text())['compiled'], self.small)
 
+    def test_start_compare_only_makes_the_task_without_the_drafting_hints(self):
+        fn = {'id': 'toy-fn', 'build_id': 'toy', 'rva': 0x33, 'size': 1, 'name': 'Owner::Large', 'status': 'mapped'}
+        args = contrib.parser().parse_args(['start', '0x33', '--unit', self.large, '--compare-only'])
+        from unit_skeleton import BODY_MARKER
+        with open(self.repo / self.large, 'a') as source:  # a skeleton, which a plain start would extend
+            source.write(f'// {BODY_MARKER}\n')
+        report = self.repo / 'reports/toy/symbol-map.json'
+        report.parent.mkdir(parents=True)
+        report.write_text('{"symbols": {}}')
+        before = (self.repo / self.large).read_bytes()
+        unused = AssertionError('compare-only looked up a drafting hint')
+        with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': [fn]}), \
+                unittest.mock.patch.object(contrib, 'target_manifest', return_value={'build_id': 'toy'}), \
+                unittest.mock.patch.object(contrib, 'require_exe', return_value={'path': self.tmp / 'image'}), \
+                unittest.mock.patch.object(contrib, 'write_pack', return_value=(self.tmp / 'pack', {})) as pack, \
+                unittest.mock.patch.object(contrib, 'start_claim_conflicts', side_effect=unused), \
+                unittest.mock.patch.object(contrib, 'prefetch_overlap_inputs', side_effect=unused), \
+                unittest.mock.patch.object(contrib, 'pdb_fact_lines', side_effect=unused), \
+                unittest.mock.patch.object(contrib, 'pdb_names', side_effect=unused), \
+                unittest.mock.patch('x64_lookup.hints', side_effect=unused):
+            code, result, _ = contrib.start(self.ctx_, args)
+        self.assertEqual(code, contrib.OK)
+        self.assertIs(pack.call_args.kwargs['decompile'], False)
+        self.assertIsNone(result['branch'])
+        self.assertEqual((self.repo / self.large).read_bytes(), before)
+        task = json.loads((self.private / 'tasks' / result['task'] / 'task.json').read_text())
+        self.assertEqual((task['compiled'], [f['rva'] for f in task['functions']]), (self.large, ['0x33']))
+
+    def test_start_compare_only_refuses_a_unit_that_is_not_written(self):
+        fn = {'id': 'toy-new', 'build_id': 'toy', 'rva': 0x44, 'size': 1, 'name': 'Widget::Spin', 'status': 'mapped'}
+        args = contrib.parser().parse_args(['start', '0x44', '--no-branch', '--compare-only', '--area', 'skyrim/ai'])
+        with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': [fn]}), \
+                unittest.mock.patch.object(contrib, 'target_manifest', return_value={'build_id': 'toy'}), \
+                self.assertRaises(contrib.Stop) as stopped:
+            contrib.start(self.ctx_, args)
+        self.assertIn('--compare-only needs a written unit', stopped.exception.message)
+
     def test_start_lists_units_for_an_unclaimed_function(self):
         args = contrib.parser().parse_args(['start', '0x33'])
         with self.assertRaises(contrib.Stop) as stopped:
@@ -1242,7 +1279,7 @@ class TaskRoutingTests(Base):
 
         def run(argv, **_kw):
             calls.append(argv[1:3])
-            return subprocess.CompletedProcess(argv, 0, stdout='octocat\n' if argv[1] == 'api' else '', stderr='')
+            return subprocess.CompletedProcess(argv, 0, stdout='{"login": "octocat"}' if argv[1] == 'api' else '', stderr='')
 
         with unittest.mock.patch.object(self.ctx_, 'run', side_effect=run), \
                 unittest.mock.patch.object(self.ctx_, 'which', return_value='/bin/gh'):
@@ -2106,7 +2143,10 @@ class FollowUpTests(Base):
     def test_planner_skips_open_claims_and_warns_offline(self):
         sys.path.insert(0, str(ROOT / 'tools' / 'ghidra'))
         import export_pack
-        gh = FakeGitHub({MAPPED: [item('someone', 0)], 0x2000: [item('someone', 4)]})
+        import claims
+        gh = FakeGitHub(claims.ClaimIndex([
+            dict(item(who, days, number), entries=[(rva, rva + 1)])
+            for number, (who, days, rva) in enumerate([('someone', 0, MAPPED), ('someone', 4, 0x2000), ('me', 0, 0x3000)])]))
         with unittest.mock.patch.object(contrib.Ctx, 'github', return_value=gh):
             self.assertEqual(export_pack.open_claim_rvas(), {MAPPED})
         err = io.StringIO()

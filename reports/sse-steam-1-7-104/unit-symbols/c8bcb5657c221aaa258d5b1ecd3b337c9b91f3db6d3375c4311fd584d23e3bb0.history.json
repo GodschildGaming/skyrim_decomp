@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c8bcb5657c221aaa258d5b1ecd3b337c9b91f3db6d3375c4311fd584d23e3bb0.json",
+  "versions": [
+    {
+      "sha256": "c8bcb5657c221aaa258d5b1ecd3b337c9b91f3db6d3375c4311fd584d23e3bb0",
+      "base": null,
+      "added": [
+        "?GetGoldAmount@Gold@P2061@@QEAAH_N@Z",
+        "?Inventory@GoldExtraList@P2061@@QEAAPEAUGoldInventory@2@XZ",
+        "?GoldAmount@GoldInventory@P2061@@QEAAHXZ"
+      ]
+    }
+  ]
+}

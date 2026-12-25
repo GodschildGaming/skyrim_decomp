@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2e2f7e70c99c0227849d63fc1df17a7d9d77c041b7be0f5702bae778376de507.json",
+  "versions": [
+    {
+      "sha256": "2e2f7e70c99c0227849d63fc1df17a7d9d77c041b7be0f5702bae778376de507",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function242d90@LipAudioInterface@LipSynchAnimDB@@UEAAHPEAUHandle242a60@@PEAPEAVLipStream242d90@@@Z",
+        "?Function242910@@YAHPEAUHandle242a60@@PEAVEntryHandle242d90@@@Z",
+        "?unk@Global31a4300@@2PEAXEA",
+        "?Function246e80@ReleaseQueue242d90@@QEAAXPEAVEntry246fe0@@H@Z",
+        "??1EntryHandle242d90@@QEAA@XZ"
+      ]
+    }
+  ]
+}

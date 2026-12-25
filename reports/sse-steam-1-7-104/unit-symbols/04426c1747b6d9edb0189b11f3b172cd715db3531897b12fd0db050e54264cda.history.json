@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/04426c1747b6d9edb0189b11f3b172cd715db3531897b12fd0db050e54264cda.json",
+  "versions": [
+    {
+      "sha256": "04426c1747b6d9edb0189b11f3b172cd715db3531897b12fd0db050e54264cda",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateImpl@?$ConcreteFormFactory@VTESObjectCONT@@$0BM@@@UEAAPEAVTESForm@@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0TESBoundAnimObject@@QEAA@XZ",
+        "??0TESContainer@@QEAA@XZ",
+        "??_7TESFullName@@6B@",
+        "??0BSFixedString@@QEAA@XZ",
+        "??0TESModelTextureSwap@@QEAA@XZ",
+        "??0TESWeightForm@@QEAA@XZ",
+        "??0BGSDestructibleObjectForm@@QEAA@XZ",
+        "??_7TESObjectCONT@@6BTESBoundAnimObject@@@",
+        "??_7TESObjectCONT@@6BTESContainer@@@",
+        "??_7TESObjectCONT@@6BTESFullName@@@",
+        "??_7TESObjectCONT@@6BTESModelTextureSwap@@@",
+        "??_7TESObjectCONT@@6BTESWeightForm@@@",
+        "??_7TESObjectCONT@@6BBGSDestructibleObjectForm@@@",
+        "??_7TESObjectCONT@@6BBGSOpenCloseForm@@@",
+        "??3@YAXPEAX_K@Z",
+        "??1TESBoundAnimObject@@UEAA@XZ",
+        "??1TESContainer@@UEAA@XZ",
+        "??1TESFullName@@UEAA@XZ",
+        "??1TESModelTextureSwap@@UEAA@XZ",
+        "??1TESWeightForm@@UEAA@XZ",
+        "??1BaseFormComponent@@UEAA@XZ"
+      ]
+    }
+  ]
+}

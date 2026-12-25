@@ -9,5 +9,5 @@
 // Builds the empty event tables and records this object as the one story event manager.
 BGSStoryEventManager::BGSStoryEventManager()
 {
-    g_storyEventManager = this;
+    RegisterAsCurrent();
 }

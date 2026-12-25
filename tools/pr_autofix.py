@@ -89,7 +89,9 @@ def add_spdx(text):
     while at < len(lines) and lines[at].startswith('//') and compact_headers.wraps_into(lines[at - 1], lines[at]):
         at += 1
     lines.insert(at, '// ' + lint.SPDX_MIT)
-    return '\n'.join(lines)
+    new = '\n'.join(lines)
+    # A comment line ending in a backslash hides the next line; a notice between them would make it code.
+    return new if digest_v2.same_code(text.encode(), new.encode(), 'unit.cpp') else None
 
 
 def _mask(text):

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/af6805f66af57c0e9aabc3294879d9961347bf7f28714a1ecdecee256be19403.json",
+  "versions": [
+    {
+      "sha256": "af6805f66af57c0e9aabc3294879d9961347bf7f28714a1ecdecee256be19403",
+      "base": null,
+      "added": [
+        "?Set@ConditionalNotify@P206Sol@@QEAAX_N@Z",
+        "?Notify@P206Sol@@YAXPEAVBGSScene@P206Target@@PEAVConditionalNotify@1@II@Z"
+      ]
+    }
+  ]
+}

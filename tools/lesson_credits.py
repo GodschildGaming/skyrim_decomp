@@ -7,7 +7,8 @@
 A lesson note is a file added under docs/cookbook-notes/ in a commit on the current branch. A family note is a
 file added under findings/ the same way, or one the generator index (docs/generators.md) links from a credited row.
 The author credited is the `Co-authored-by` trailer's GitHub login (the bot's squash message names the PR author
-there); a commit without one is credited to nobody, so nothing here is invented. Generator authors are the logins
+there); a maintainer the message names as `Small fix by` is left
+out, and a commit without one is credited to nobody, so nothing here is invented. Generator authors are the logins
 in the Credit column of docs/generators.md, one count per tools/*_generate*.py row. Notes are deleted once folded
 into the cookbook, so history is the only complete record. It prints counts and logins, never note text.
 """
@@ -20,6 +21,7 @@ import sys
 from pathlib import Path
 
 import cookbook_notes
+import original_authors
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORD = '\x1e'
@@ -45,7 +47,8 @@ def parse(log, wanted=None):
             continue
         body, _sep, names = record.partition(FIELD)[2].partition(FIELD)
         notes = [n.strip() for n in names.splitlines() if wanted(n.strip())]
-        logins = list(dict.fromkeys(m.group(1).lower() for m in TRAILER.finditer(body)))
+        fixers = {login.lower() for login in original_authors.SMALL_FIX.findall(body)}
+        logins = [login for login in dict.fromkeys(m.group(1).lower() for m in TRAILER.finditer(body)) if login not in fixers]
         for login in logins:
             found[login] += notes
     return {login: list(dict.fromkeys(paths)) for login, paths in found.items() if paths}

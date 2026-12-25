@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/29d1a10a83e46861f6c8b6823c8eef4f4f5f997a04210ef7379de2a98a097055.json",
+  "versions": [
+    {
+      "sha256": "29d1a10a83e46861f6c8b6823c8eef4f4f5f997a04210ef7379de2a98a097055",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText1468590@@@bnet@@@Z@detail@bnet_std@@UReplyHandler1468590@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText1468590@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText1468590@@@bnet@@@Z",
+        "??0ReplyText1468590@@QEAA@$$QEAV0@@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "??1?$CallbackParams@Uvoid_t@bnet_std@@VReplyText1468590@@@bnet@@QEAA@XZ"
+      ]
+    }
+  ]
+}

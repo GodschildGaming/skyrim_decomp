@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?FinishLoadGame@ActorPackage@@QEAAXPEAVBGSLoadFormBuffer@@@Z": {
+      "rva": 7212176,
+      "size": 263
+    },
+    "?singleton@TESDataHandler@@2PEAV1@EA": {
+      "rva": 35249880,
+      "size": null
+    },
+    "?IsTemporaryFormID@TESDataHandler@@QEAA_NI@Z": {
+      "rva": 1848960,
+      "size": null
+    },
+    "?g_packageTypeNames20b2a50@@3PAPEBDA": {
+      "rva": 34286160,
+      "size": null
+    },
+    "?g_text191e3b0@@3QBDB": {
+      "rva": 26338224,
+      "size": null
+    },
+    "?LogLoadGameError@@YAXPEBDZZ": {
+      "rva": 6373632,
+      "size": null
+    },
+    "?CreateData@ActorPackageData@@SAPEAV1@PEAVTESPackage@@@Z": {
+      "rva": 7213056,
+      "size": null
+    },
+    "?SetData@ActorPackage@@AEAAXPEAVActorPackageData@@@Z": {
+      "rva": 7212880,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?FinishLoadGame@ActorPackage@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "rva": "0x6e0c90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?singleton@TESDataHandler@@2PEAV1@EA",
+        "rva": "0x219ded8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsTemporaryFormID@TESDataHandler@@QEAA_NI@Z",
+        "rva": "0x1c3680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_packageTypeNames20b2a50@@3PAPEBDA",
+        "rva": "0x20b2a50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text191e3b0@@3QBDB",
+        "rva": "0x191e3b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogLoadGameError@@YAXPEBDZZ",
+        "rva": "0x614100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateData@ActorPackageData@@SAPEAV1@PEAVTESPackage@@@Z",
+        "rva": "0x6e1000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetData@ActorPackage@@AEAAXPEAVActorPackageData@@@Z",
+        "rva": "0x6e0f50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

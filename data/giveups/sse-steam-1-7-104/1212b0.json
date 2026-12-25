@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1212b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "delete this with an inline destructor releasing the shared pointer; return this",
+        "destructor call followed by sized operator delete, no null test",
+        "deletion goes through a small inline helper with a null test",
+        "shared object releases itself with delete this",
+        "holder assigned an empty value; the next member is an integer",
+        "members cleared in the function itself, implicit destructor"
+      ],
+      "still_differs": "same length; the draft writes zero as a constant each time instead of keeping it in a register",
+      "suspected_cause": "the types of the cleared members",
+      "best_similarity": 56.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/1212b0/1"
+      }
+    }
+  ]
+}

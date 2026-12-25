@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d7458b3430d25000bcfbc34fd235a956a390e5ba8b3e67bf778ab0b9de2d9c08.json",
+  "versions": [
+    {
+      "sha256": "d7458b3430d25000bcfbc34fd235a956a390e5ba8b3e67bf778ab0b9de2d9c08",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Slot03@?$CallbackJob@VReplyText1395340@@@@UEAAXXZ",
+        "?Slot03@?$CallbackJob@VReplyText1460320@bnet@@@@UEAAXXZ",
+        "?Slot03@ResultJob1484080@@UEAAXXZ",
+        "?AcquireSRWLockExclusive_13821f0@@YAXPEAULock13821d0@@@Z",
+        "?Add@CallbackQueues@@QEAAX$$QEAV?$UniquePtr@VBaseCallback@bnet@@@bnet@@@Z",
+        "?ReleaseSRWLockExclusive_1382250@@YAXPEAULock13821d0@@@Z",
+        "??1LockGuard_12f9b10@@QEAA@XZ",
+        "??1?$UniquePtr@VBaseCallback@bnet@@@bnet@@QEAA@XZ"
+      ]
+    }
+  ]
+}

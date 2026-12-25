@@ -64,6 +64,13 @@ class PrBotRerecordChecks(unittest.TestCase):
         self.assertEqual(len(probs), 1)
         self.assertEqual(probs[0]['kind'], 'non-mangling-change')
 
+    def test_return_type_correction_needs_naming_and_a_plain_type(self):
+        void, flag, pointer = '?f@@YAXXZ', '?f@@YA_NXZ', '?f@@YAPEAXXZ'
+        self.assertEqual(pr_bot.symbol_rerecord_problems([(0x100, void, flag)], 'Corrects 0x100'), [])
+        for new, body, kind in [(flag, '', 'unnamed-rerecord'), (pointer, 'Corrects 0x100', 'non-mangling-change')]:
+            probs = pr_bot.symbol_rerecord_problems([(0x100, void, new)], body)
+            self.assertEqual([p['kind'] for p in probs], [kind])
+
     def test_companion_symbol_changes_reads_old_and_new_records(self):
         import json
         import tempfile
@@ -111,7 +118,7 @@ class PrBotRerecordChecks(unittest.TestCase):
         self.assertIn('0x1000', text)
         self.assertIn('not named in the PR description', text)
         self.assertIn('0x2000', text)
-        self.assertIn('non-mangling-only symbol change', text)
+        self.assertIn('symbol change that is not allowed', text)
         self.assertIn('push a new commit', text)
 
 

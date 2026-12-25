@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3b816d300b1940e8e36cc3ba7fd1e239e70432747ca566c896e1ba44a17db710.json",
+  "versions": [
+    {
+      "sha256": "3b816d300b1940e8e36cc3ba7fd1e239e70432747ca566c896e1ba44a17db710",
+      "base": null,
+      "added": [
+        "??$Bind@VMovedCallableBase1332ca0@@VMovedCallable1332ca0@@$1?Cleanup_133b7d0@@YAXPEAV1@@Z$1?Cleanup_1332070@@YAX0@ZUContentHandler1332ca0@@@MovedPayloadBinders1332ca0@@SA?AV?$UniquePtr@VMovedCallableBase1332ca0@@@bnet@@$$QEAUContentHandler1332ca0@@PEAX_K@Z",
+        "??_7MovedCallableBase1332ca0@@6B@",
+        "?g_emptyText1b58020@@3QBDB",
+        "?Set@String1332ca0@@QEAA_NPEBDI@Z",
+        "??_7MovedCallable1332ca0@@6B@",
+        "?Cleanup_133b7d0@@YAXPEAVMovedCallableBase1332ca0@@@Z",
+        "gLogChannel_20d5024",
+        "LogFilter_128c360",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "Text_1acd8d0",
+        "LogConsole_12586a0",
+        "LogSinkEn_128c1a0",
+        "LogSink_12586e0",
+        "gAllocFn_3356368",
+        "?Cleanup_1332070@@YAXPEAVMovedCallableBase1332ca0@@@Z"
+      ]
+    }
+  ]
+}

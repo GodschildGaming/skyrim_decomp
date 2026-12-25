@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@7fffffff7fffffff7fffffff7fffffff": {
+      "rva": 25089728,
+      "size": null
+    },
+    "?Functiona31a50@Obja31a50@@SAMPEAVNativeVMa31a50@@IPEAUStaticFunctionTag@@M@Z": {
+      "rva": 10689104,
+      "size": 11
+    },
+    "?Functiona31a60@Obja31a50@@SAMPEAVNativeVMa31a50@@IPEAUStaticFunctionTag@@M@Z": {
+      "rva": 10689120,
+      "size": 8
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "rva": "0x17ed6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona31a50@Obja31a50@@SAMPEAVNativeVMa31a50@@IPEAUStaticFunctionTag@@M@Z",
+        "rva": "0xa31a50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona31a60@Obja31a50@@SAMPEAVNativeVMa31a50@@IPEAUStaticFunctionTag@@M@Z",
+        "rva": "0xa31a60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

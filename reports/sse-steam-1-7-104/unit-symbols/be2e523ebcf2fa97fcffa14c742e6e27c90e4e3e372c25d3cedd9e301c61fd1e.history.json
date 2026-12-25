@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/be2e523ebcf2fa97fcffa14c742e6e27c90e4e3e372c25d3cedd9e301c61fd1e.json",
+  "versions": [
+    {
+      "sha256": "be2e523ebcf2fa97fcffa14c742e6e27c90e4e3e372c25d3cedd9e301c61fd1e",
+      "base": null,
+      "added": [
+        "?Function11d83f0@BSPathingSolution@@QEBAMH@Z"
+      ]
+    }
+  ]
+}

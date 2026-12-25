@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/87553a523656d8e39392a79d085e21abfa6b145a9465c4b872163becc8788325.json",
+  "versions": [
+    {
+      "sha256": "87553a523656d8e39392a79d085e21abfa6b145a9465c4b872163becc8788325",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__xmm@00000010000000000000000000000000",
+        "__real@4b800000",
+        "__real@40000000",
+        "?Functionb8e250@@YAXPEBUMoppCode_b8e250@@AEBUhkVector4f_b8e250@@PEAX2@Z",
+        "?Functionb8e300@@YAXPEBUMoppCode_b8e250@@AEBUhkVector4f_b8e250@@PEAX2@Z",
+        "?Functionb8fb70@MoppSphereMachine_b8fb70@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z",
+        "?Functionb905e0@MoppSphereMachine_b8fb70@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z"
+      ]
+    }
+  ]
+}

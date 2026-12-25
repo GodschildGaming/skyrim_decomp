@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x124460",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Method that calls lower_bound on a global std::map with a string key",
+        "Gave the global map a string-order comparator built on the three-argument compare so the comparison is inlined",
+        "Read the key through a local reference before the search"
+      ],
+      "still_differs": "the draft is one byte shorter; the lengths of the two strings are not kept as in the original",
+      "suspected_cause": "the string comparison used by the map",
+      "best_similarity": 67.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/124460/1"
+      }
+    }
+  ]
+}

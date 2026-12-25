@@ -146,6 +146,19 @@ class PackedRecordTests(unittest.TestCase):
         self.assertEqual(record_store.names(self.root / 'reports' / BUILD, 'match'), ['0x200.json'])
         self.assertEqual(self.problems(OLD), [])
 
+    def test_release_lists_a_committed_loose_record_and_no_shard_that_never_was(self):
+        self.tree({0x100: ('mapped', OLD)})
+        build = self.root / 'reports' / BUILD
+        record_store.unpack_build(build)
+
+        def git(*args):
+            subprocess.run(['git', '-C', str(self.root), *args], check=True, capture_output=True)
+        git('init', '-q')
+        git('add', '-A')
+        changed = unit_deletion.release(self.root, [0x100])
+        self.assertEqual(changed, ['data/progress.json', f'reports/{BUILD}/0x100.json'])
+        git('add', '--', *changed)
+
     def test_release_checks_the_index_before_it_changes_anything(self):
         self.tree({0x100: ('mapped', OLD)})
         (self.root / 'reconstruction').mkdir()

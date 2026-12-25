@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??MObjectListItem@@QEBA_NAEBV0@@Z": {
+      "rva": 4526624,
+      "size": 28
+    },
+    "??NObjectListItem@@QEBA_NAEBV0@@Z": {
+      "rva": 4526672,
+      "size": 28
+    },
+    "??OObjectListItem@@QEBA_NAEBV0@@Z": {
+      "rva": 4526720,
+      "size": 32
+    },
+    "??PObjectListItem@@QEBA_NAEBV0@@Z": {
+      "rva": 4526768,
+      "size": 32
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??MObjectListItem@@QEBA_NAEBV0@@Z",
+        "rva": "0x451220",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??NObjectListItem@@QEBA_NAEBV0@@Z",
+        "rva": "0x451250",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??OObjectListItem@@QEBA_NAEBV0@@Z",
+        "rva": "0x451280",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??PObjectListItem@@QEBA_NAEBV0@@Z",
+        "rva": "0x4512b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

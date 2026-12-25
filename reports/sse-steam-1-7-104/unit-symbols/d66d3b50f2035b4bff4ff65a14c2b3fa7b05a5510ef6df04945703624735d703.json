@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetValues@BhkConvexTransformShape_10ad330@@QEAAXPEAUConvexTransformShapeValues_10ad330@@@Z": {
+      "rva": 17486640,
+      "size": 102
+    },
+    "?sub_140DDD770@BhkConvexShape@@QEAAXPEAUShapeValues@@@Z": {
+      "rva": 17317120,
+      "size": null
+    },
+    "?g_identityTransform325a850@@3UChildTransform10ad330@@B": {
+      "rva": 52799568,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetValues@BhkConvexTransformShape_10ad330@@QEAAXPEAUConvexTransformShapeValues_10ad330@@@Z",
+        "rva": "0x10ad330",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sub_140DDD770@BhkConvexShape@@QEAAXPEAUShapeValues@@@Z",
+        "rva": "0x1083d00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_identityTransform325a850@@3UChildTransform10ad330@@B",
+        "rva": "0x325a850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

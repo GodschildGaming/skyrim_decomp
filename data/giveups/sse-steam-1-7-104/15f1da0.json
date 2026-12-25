@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15f1da0",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "a switch over the sound, then an index loop over the actions"
+      ],
+      "still_differs": "the call that an empty action makes goes to an import in the original",
+      "suspected_cause": "guess: the library version keeps that function in a DLL",
+      "model": "claude-opus-5-6",
+      "harness": "private compare",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x934e20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 20 forms of the loop with a temporary string and its clean-up flag"
+      ],
+      "still_differs": "the clean-up flag of the temporary is stored before the first argument is loaded, the drafts load first",
+      "suspected_cause": "the function is an inlined callback body",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

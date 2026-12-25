@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9511254d3e9909b3d67f79edc72938555d4652c9b64264b5e306e32c66edcff9.json",
+  "versions": [
+    {
+      "sha256": "9511254d3e9909b3d67f79edc72938555d4652c9b64264b5e306e32c66edcff9",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?Functionde8510@@YAXPEAUOwner_de8510@@@Z",
+        "memset"
+      ]
+    }
+  ]
+}

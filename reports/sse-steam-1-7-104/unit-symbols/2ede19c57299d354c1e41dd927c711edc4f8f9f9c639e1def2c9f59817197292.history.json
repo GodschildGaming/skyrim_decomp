@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2ede19c57299d354c1e41dd927c711edc4f8f9f9c639e1def2c9f59817197292.json",
+  "versions": [
+    {
+      "sha256": "2ede19c57299d354c1e41dd927c711edc4f8f9f9c639e1def2c9f59817197292",
+      "base": null,
+      "added": [
+        "?Functione6980@@YAXXZ",
+        "?g_init_331f051@@3_NA",
+        "?g_state_331f04c@@3IA",
+        "?Fn_f8fca0@@YAXXZ",
+        "?g_slot_331def0@@3P6AXXZEA",
+        "?Fn_f8fd50@@YAXXZ",
+        "?g_slot_331ea30@@3P6AXXZEA",
+        "?Fn_f90030@@YAXXZ",
+        "?g_slot_331e5b0@@3P6AXXZEA",
+        "?Fn_f90040@@YAXXZ",
+        "?g_slot_331e6d0@@3P6AXXZEA",
+        "?Fn_f90050@@YAXXZ",
+        "?g_slot_331e7f0@@3P6AXXZEA",
+        "?Fn_f90020@@YAXXZ",
+        "?g_slot_331e010@@3P6AXXZEA",
+        "?Fn_f90070@@YAXXZ",
+        "?g_slot_331e130@@3P6AXXZEA",
+        "?Fn_f90080@@YAXXZ",
+        "?g_slot_331e250@@3P6AXXZEA",
+        "?Fn_f90090@@YAXXZ",
+        "?g_slot_331e370@@3P6AXXZEA",
+        "?Fn_f8fdc0@@YAXXZ",
+        "?g_slot_331e490@@3P6AXXZEA",
+        "?Fn_f90060@@YAXXZ",
+        "?g_slot_331eb50@@3P6AXXZEA",
+        "?g_flag_331eb9e@@3EA",
+        "?g_slot_331e910@@3P6AXXZEA"
+      ]
+    }
+  ]
+}

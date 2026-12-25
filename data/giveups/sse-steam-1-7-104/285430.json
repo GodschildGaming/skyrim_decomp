@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x285430",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "recursive walk with nested tests and a small filter-word helper",
+        "body wrapped in a test of the argument; children read through the array accessor",
+        "early return on a missing argument; collidable lookup in its own helper",
+        "body wrapped in a test of the argument, with the collidable helper",
+        "early return, two lookup helpers, layer test as a switch",
+        "same source under the default 19.16 compiler",
+        "body wrapped in a test of the argument; children read from the array storage; layer switch",
+        "layer test, collidable lookup and child access as small inline helpers",
+        "collidable part as a second base of the body, reached by conversion"
+      ],
+      "still_differs": "the draft does not reproduce how the original looks up the collidable part of the body and leaves early",
+      "suspected_cause": "the inline lookup of the collidable part",
+      "best_similarity": 54.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/285430/1"
+      }
+    }
+  ]
+}

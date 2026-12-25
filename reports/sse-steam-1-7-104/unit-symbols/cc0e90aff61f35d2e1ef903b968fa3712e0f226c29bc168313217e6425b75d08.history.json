@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cc0e90aff61f35d2e1ef903b968fa3712e0f226c29bc168313217e6425b75d08.json",
+  "versions": [
+    {
+      "sha256": "cc0e90aff61f35d2e1ef903b968fa3712e0f226c29bc168313217e6425b75d08",
+      "base": null,
+      "added": [
+        "?UpdateDeferredKill@AIProcess_72b890@@QEAAXPEAVActor_72b890@@M@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Kill_impl2@Actor_72b890@@QEAAXPEAV1@M_N1@Z"
+      ]
+    }
+  ]
+}

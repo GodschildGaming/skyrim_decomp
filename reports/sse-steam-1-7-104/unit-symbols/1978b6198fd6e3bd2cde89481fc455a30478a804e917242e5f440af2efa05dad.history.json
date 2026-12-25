@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1978b6198fd6e3bd2cde89481fc455a30478a804e917242e5f440af2efa05dad.json",
+  "versions": [
+    {
+      "sha256": "1978b6198fd6e3bd2cde89481fc455a30478a804e917242e5f440af2efa05dad",
+      "base": null,
+      "added": [
+        "?Function1374c20@Host_1374c20@@QEAA?AV?$unique_ptr@UTarget_1374c20@@U?$default_delete@UTarget_1374c20@@@std@@@std@@PEAV?$shared_ptr@UValue_1374c20@@@3@@Z"
+      ]
+    }
+  ]
+}

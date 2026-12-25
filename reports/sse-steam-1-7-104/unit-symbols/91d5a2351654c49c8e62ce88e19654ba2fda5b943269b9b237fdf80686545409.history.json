@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/91d5a2351654c49c8e62ce88e19654ba2fda5b943269b9b237fdf80686545409.json",
+  "versions": [
+    {
+      "sha256": "91d5a2351654c49c8e62ce88e19654ba2fda5b943269b9b237fdf80686545409",
+      "base": null,
+      "added": [
+        "?GetDescendants@hkSimpleLocalFrame@@UEBAXAEAU?$hkArray@PEBVhkLocalFrame@@@@AEAVhkMemoryAllocator@@@Z",
+        "?ReserveOneMore@@YAXAEAVhkMemoryAllocator@@PEAXH@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function6a1ef0@@YAXI_N@Z": {
+      "rva": 6954736,
+      "size": 199
+    },
+    "?LookupByID_1e5860@@YAPEAUForm_6a1ef0@@I@Z": {
+      "rva": 1988704,
+      "size": null
+    },
+    "?GetRunningPkg_6e9a80@@YAPEAUPackage_6a1ef0@@PEAUProcess_6a1ef0@@@Z": {
+      "rva": 7248512,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function6a1ef0@@YAXI_N@Z",
+        "rva": "0x6a1ef0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LookupByID_1e5860@@YAPEAUForm_6a1ef0@@I@Z",
+        "rva": "0x1e5860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRunningPkg_6e9a80@@YAPEAUPackage_6a1ef0@@PEAUProcess_6a1ef0@@@Z",
+        "rva": "0x6e9a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

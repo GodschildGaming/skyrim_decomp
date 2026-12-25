@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/181753482217f5d340a68e5c8953d974fd356183673afab9d52a5ffef86b0d27.json",
+  "versions": [
+    {
+      "sha256": "181753482217f5d340a68e5c8953d974fd356183673afab9d52a5ffef86b0d27",
+      "base": null,
+      "added": [
+        "?UpdateCombatControllerSettings@ComplexPass@P2061@@QEAAXXZ",
+        "?DestroyActorMover@ComplexPass@P2061@@QEAAXXZ",
+        "?Func261@ComplexPass@P2061@@QEAAXPEAUItem@2@@Z",
+        "?IsCombatTarget@ComplexPass@P2061@@QEAA_NPEAV12@@Z",
+        "?UpdateSettings@ComplexPass@P2061@@QEAAXXZ",
+        "?Contains@CombatGroup@P2061@@QEAA_NPEAVComplexPass@2@@Z"
+      ]
+    }
+  ]
+}

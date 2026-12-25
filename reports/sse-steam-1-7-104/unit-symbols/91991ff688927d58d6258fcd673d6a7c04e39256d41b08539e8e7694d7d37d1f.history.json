@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/91991ff688927d58d6258fcd673d6a7c04e39256d41b08539e8e7694d7d37d1f.json",
+  "versions": [
+    {
+      "sha256": "91991ff688927d58d6258fcd673d6a7c04e39256d41b08539e8e7694d7d37d1f",
+      "base": null,
+      "added": [
+        "?VisitAndClear@SharedEntryTable@@QEAAXP6AXPEAUKey@1@PEAPEAVSharedValue199a40@@@Z_N@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z"
+      ]
+    }
+  ]
+}

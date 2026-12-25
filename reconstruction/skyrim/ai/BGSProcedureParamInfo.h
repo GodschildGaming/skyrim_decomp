@@ -2,8 +2,9 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BGSProcedureParamInfo, QInstanceS, Instance: SYMBOLS(tesv-2013-map)
-// IPackageDataAIWorldLocationHandle, IAITarget, BGSPackageDataLocation, BGSPackageDataRef, BGSPackageDataBool, BGSPackageDataTopic: EXE_RTTI
+// IPackageDataAIWorldLocationHandle, IAITarget, BGSPackageDataLocation, BGSPackageDataRef, BGSPackageDataBool, BGSPackageDataTopic, BGSPackageDataObjectList, BGSPackageDataTargetSelector: EXE_RTTI
 // name, type, required, Value, Data: GUESS(low)
+// targetName, topicName, finishSpeakingName, lookAtTargetName, forceSubtitleName, rideHorseIfPossibleName, locationName, holdWhenBlockedName: GUESS(low); the texts are named after what they say
 #pragma once
 #include <cstddef>
 #include "BGSPackageDataTypeCheck.h"
@@ -14,6 +15,8 @@ class BGSPackageDataLocation;
 class BGSPackageDataRef;
 class BGSPackageDataBool;
 class BGSPackageDataTopic;
+class BGSPackageDataObjectList;
+class BGSPackageDataTargetSelector;
 
 // One parameter of a package procedure.
 struct BGSProcedureParamInfo
@@ -38,3 +41,13 @@ inline const BGSPackageDataTypeCheck<Value, Data>* QInstanceS()
 const BGSPackageDataTypeCheck<IPackageDataAIWorldLocationHandle, BGSPackageDataLocation>* QInstanceS_4732d0();
 const BGSPackageDataTypeCheck<IAITarget, BGSPackageDataRef>* QInstanceS_472ad0();
 const BGSPackageDataTypeCheck<BGSPackageDataBool, BGSPackageDataBool>* QInstanceS_45ee70();
+
+// The names of the parameters that several procedures have.
+extern const char targetName[];
+extern const char topicName[];
+extern const char finishSpeakingName[];
+extern const char lookAtTargetName[];
+extern const char forceSubtitleName[];
+extern const char rideHorseIfPossibleName[];
+extern const char locationName[];
+extern const char holdWhenBlockedName[];

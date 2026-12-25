@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/913bdde690cd86cc031cd3bafb5633e01b6c38c9a9c9963ea65e78c5c9f5eb80.json",
+  "versions": [
+    {
+      "sha256": "913bdde690cd86cc031cd3bafb5633e01b6c38c9a9c9963ea65e78c5c9f5eb80",
+      "base": null,
+      "added": [
+        "?SetSize@?$NiTPrimitiveArray@I@@QEAAXI@Z",
+        "?Functioneac790@Unlockeac790@@SAPEAX_K@Z",
+        "?Functioneaca30@Unlockeaca30@@SAXPEAX@Z"
+      ]
+    }
+  ]
+}

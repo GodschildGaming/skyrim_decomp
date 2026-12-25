@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x649b50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "copy, clear, then call the stored callback; singleton wrapper calls the method; cancel then clear three callbacks",
+        "completion step moved into an inline helper taking the result and the count",
+        "clear and call moved into an inline helper taking the callback",
+        "early return when no callback is set; named zero count; singleton function writes the steps itself",
+        "completion step as a private inline member; singleton function calls the method",
+        "second callback parameter a pointer; second callback parameter a signed number",
+        "result handed on as a signed number; completion step takes its arguments by reference; steps written out in the function, literal zero"
+      ],
+      "still_differs": "same steps and length; the draft gives the two call arguments and the saved registers other stack slots",
+      "suspected_cause": "how the result and the zero count are passed to the callback",
+      "best_similarity": 81.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/649b50/1"
+      }
+    }
+  ]
+}

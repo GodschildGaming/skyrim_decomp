@@ -1,0 +1,22 @@
+// Source exposure: mixed (type names of the executable and CrashLogger PDB names of the lock functions, through the included headers; the pinned image listing).
+// Code origin: adapted from the merged LoginFlow1433f70 and CallableBase_1468790 in unmapped/support (CC0-1.0); ReplyText14252e0 is also declared in MovedCallback14252e0.h of the open pull request 4108 at 37670cbba4 (same contributor, CC0-1.0). Offsets, sizes and callees are checked against the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// 0x13aa670 ConnectFunction::CallableBase<ConnectFunction::ICopyableCallable, ConnectReplyHandler13aa670>::Invoke
+// CI hash: 0x13aa670 ?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText14252e0@@@bnet@@@Z@detail@bnet_std@@UConnectReplyHandler13aa670@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText14252e0@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText14252e0@@@bnet@@@Z
+// 0x13aa8c0 SystemsFunction::CallableBase<SystemsFunction::ICopyableCallable, SystemsReplyHandler13aa8c0>::Invoke
+// CI hash: 0x13aa8c0 ?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USystems13aa8c0@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z@detail@bnet_std@@USystemsReplyHandler13aa8c0@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USystems13aa8c0@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@V?$UniquePtr@USystems13aa8c0@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z
+// 0x14334c0 ConnectFunction::CallableBase<ConnectFunction::ICopyableCallable, ConnectReplyHandler14334c0>::Invoke
+// CI hash: 0x14334c0 ?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText14252e0@@@bnet@@@Z@detail@bnet_std@@UConnectReplyHandler14334c0@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText14252e0@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText14252e0@@@bnet@@@Z
+// 0x1433750 SystemsFunction::CallableBase<SystemsFunction::ICopyableCallable, SystemsReplyHandler1433750>::Invoke
+// CI hash: 0x1433750 ?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USystems13aa8c0@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z@detail@bnet_std@@USystemsReplyHandler1433750@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USystems13aa8c0@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@V?$UniquePtr@USystems13aa8c0@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z
+// 0x1433850 SessionFunction::CallableBase<SessionFunction::ICopyableCallable, SessionReplyHandler1433850>::Invoke
+// CI hash: 0x1433850 ?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USession1433850@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z@detail@bnet_std@@USessionReplyHandler1433850@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USession1433850@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@V?$UniquePtr@USession1433850@@@bnet@@VReplyRecord12eea70@@@bnet@@@Z
+// Adapted bodies: RecordConnectReply, RecordSystemsReply and LoginFlow1433850::RecordSessionReply, from LoginFlow13abc50::OnConnectReply in unmapped/support/FreeFunction_13abc50.cpp
+#include "CallableBase_13aa670.h"
+
+// Each calls the stored callable, which takes the parameters by value.
+template void ConnectFunction::CallableBase<ConnectFunction::ICopyableCallable, ConnectReplyHandler13aa670>::Invoke(ConnectParams&&);
+template void SystemsFunction::CallableBase<SystemsFunction::ICopyableCallable, SystemsReplyHandler13aa8c0>::Invoke(SystemsParams&&);
+template void ConnectFunction::CallableBase<ConnectFunction::ICopyableCallable, ConnectReplyHandler14334c0>::Invoke(ConnectParams&&);
+template void SystemsFunction::CallableBase<SystemsFunction::ICopyableCallable, SystemsReplyHandler1433750>::Invoke(SystemsParams&&);
+template void SessionFunction::CallableBase<SessionFunction::ICopyableCallable, SessionReplyHandler1433850>::Invoke(SessionParams&&);

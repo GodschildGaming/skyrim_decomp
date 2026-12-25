@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0c390a9c384d9ea1c5827e13733eaa21127c59e3a736440d2e9016e21613b813.json",
+  "versions": [
+    {
+      "sha256": "0c390a9c384d9ea1c5827e13733eaa21127c59e3a736440d2e9016e21613b813",
+      "base": null,
+      "added": [
+        "__real@3b808081",
+        "__real@3f800000",
+        "?SetIconColour@UI_Label15f1470@@QEAAXI@Z",
+        "?SetIconColour@UI_Label16091b0@@QEAAXI@Z"
+      ]
+    }
+  ]
+}

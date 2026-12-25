@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x87a240",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a setter method on the context that takes the new path",
+        "a raw pointer kept in a local before the assignment",
+        "an accessor and a reference to the list element"
+      ],
+      "still_differs": "The context's old path is read before the new one; every source tried reads the new one first",
+      "suspected_cause": "The original assigns the path through a helper or pointer type whose parameter form is not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

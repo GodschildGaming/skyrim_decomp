@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x168b30",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "nullable deleter in the list helpers and an if block on the child, which made the EH table exact",
+        "remove loop declaring the walking node before the trailing node",
+        "early return against an if block, extra block scopes around the guard and the walks",
+        "declaration order of the found flag, handle and nodes; while against for loops; both polarities",
+        "smart pointer as a plain NiPointer plus a call, with explicit destructor, with a by value handle",
+        "named decremented count variants and a local pointer copy in the destructor",
+        "by value against by reference helper parameters, guard by pointer, memory context variants",
+        "non throwing operator new, the found walk moved into a helper, address taken probe locals",
+        "an unused third parameter as a diagnostic only: moves the slots to the target order, not kept",
+        "recipe sweep: default best, fast floating point ties"
+      ],
+      "still_differs": "calls and the EH table agree; three values (the thread data spill, the write lock guard, a temporary and smart pointer pair) get other stack slots",
+      "suspected_cause": "frame slot assignment: something in the original reserves a home slot during layout; same kind of wall as cookbook note 1538430; size gap follows",
+      "best_similarity": 76.44,
+      "similarity_basis": "matched bytes of the best compare of the draft",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/168b30.cpp"
+      }
+    }
+  ]
+}

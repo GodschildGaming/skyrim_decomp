@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/19dd59e0c7d70d1486c5f9089c71e71e57b6bb2a72780c19d34e8fbf11923eb2.json",
+  "versions": [
+    {
+      "sha256": "19dd59e0c7d70d1486c5f9089c71e71e57b6bb2a72780c19d34e8fbf11923eb2",
+      "base": null,
+      "added": [
+        "?RemoveAll@ScriptedMusicState@TESAudio@@QEAAXXZ",
+        "?g_musicEventSink31a57a0@@3PEAV?$BSTEventSink@UBSMusicEvent5ea2e0@@@@EA",
+        "?Free@MusicTypeArray5ea2e0@@AEAAXXZ"
+      ]
+    }
+  ]
+}

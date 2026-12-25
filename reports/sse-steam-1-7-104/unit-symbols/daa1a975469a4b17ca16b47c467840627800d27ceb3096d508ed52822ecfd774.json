@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiona75970@@YA_JPEAUFileBuf_a75970@@PEBD_J@Z": {
+      "rva": 10967408,
+      "size": 204
+    },
+    "__imp_?BaseXsputn_17c86b8@@YA_JPEAUFileBuf_a75970@@PEBD_J@Z": {
+      "rva": 24938168,
+      "size": null
+    },
+    "__imp_?GetAvail_17c8768@@YA_JPEAUFileBuf_a75970@@@Z": {
+      "rva": 24938344,
+      "size": null
+    },
+    "__imp_?GetWritePtr_17c85e0@@YAPEADPEAUFileBuf_a75970@@@Z": {
+      "rva": 24937952,
+      "size": null
+    },
+    "memcpy": {
+      "rva": 22714348,
+      "size": null
+    },
+    "__imp_?AdvanceWrite_17c8760@@YAXPEAUFileBuf_a75970@@H@Z": {
+      "rva": 24938336,
+      "size": null
+    },
+    "__imp_?WriteFile_17c90a0@@YA_KPEBX_K1PEAX@Z": {
+      "rva": 24940704,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiona75970@@YA_JPEAUFileBuf_a75970@@PEBD_J@Z",
+        "rva": "0xa75970",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_?BaseXsputn_17c86b8@@YA_JPEAUFileBuf_a75970@@PEBD_J@Z",
+        "rva": "0x17c86b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_?GetAvail_17c8768@@YA_JPEAUFileBuf_a75970@@@Z",
+        "rva": "0x17c8768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_?GetWritePtr_17c85e0@@YAPEADPEAUFileBuf_a75970@@@Z",
+        "rva": "0x17c85e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memcpy",
+        "rva": "0x15a97ec",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_?AdvanceWrite_17c8760@@YAXPEAUFileBuf_a75970@@H@Z",
+        "rva": "0x17c8760",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_?WriteFile_17c90a0@@YA_KPEBX_K1PEAX@Z",
+        "rva": "0x17c90a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

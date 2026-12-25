@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/57d440ef70cef2113be616f183775456290549d9f006668030978561798eef4d.json",
+  "versions": [
+    {
+      "sha256": "57d440ef70cef2113be616f183775456290549d9f006668030978561798eef4d",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?Function14caf90@VirtualMachine@Internal@BSScript@@QEAAXPEAVCodeTasklet@23@@Z",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3af8f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "shared split with an empty-first key order",
+        "pivot taken by pointer addition; pivot address written index first",
+        "pivot taken at the moving low index",
+        "diagnostic: order answering minus one or one, unchanged shared split",
+        "order object passed by reference to the split",
+        "pivot declared before the two indices",
+        "three-way style order on references, unchanged shared split"
+      ],
+      "still_differs": "same size; one address is added up in the other order",
+      "suspected_cause": "the way the element address is written",
+      "best_similarity": 96.8,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/3af8f0/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12f9da0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the buffer as a member",
+        "the buffer freed by a local object",
+        "callees that cannot throw"
+      ],
+      "still_differs": "the code agrees; the exception data differs: the target has one more state without an action",
+      "suspected_cause": "a scope inside the table destructor; 0x17b8780 is the same class",
+      "best_similarity": 99.99,
+      "similarity_basis": "all code bytes agree; the number is only a cap, since the exception data differs",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

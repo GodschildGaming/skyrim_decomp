@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bb4e41de8c561e288b0cd266a962a500c9df9078c7e7f12477073eed996c3465.json",
+  "versions": [
+    {
+      "sha256": "bb4e41de8c561e288b0cd266a962a500c9df9078c7e7f12477073eed996c3465",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?BindTESGlobalToScript@@YAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?g_className19a57c8@@3QBDB",
+        "?g_getValueName18e7280@@3QBDB",
+        "??0NativeFunctionBase_14aa0f0@@QEAA@PEBD0_NI@Z",
+        "??_7?$NativeFunction0@VTESGlobal@@M@@6B@",
+        "?Functiona3a270@@YAMPEAVNativeVMa3a270@@IPEBUNativeTargeta3a270@@@Z",
+        "?g_setValueName19a5958@@3QBDB",
+        "??_7?$NativeFunction1@VTESGlobal@@XM@@6B@",
+        "?SetValuea39ec0@@YAXPEAVIVirtualMachine@BSScript@@IPEAVTESGlobal@@M@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

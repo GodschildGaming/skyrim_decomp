@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c50402f944213d5613d04da1abf5f44acca4eecbc4d1ac14baf908f782700e9e.json",
+  "versions": [
+    {
+      "sha256": "c50402f944213d5613d04da1abf5f44acca4eecbc4d1ac14baf908f782700e9e",
+      "base": null,
+      "added": [
+        "?CopyCinfo@bhkWorldObject@@QEAAXPEAUbhkWorldObjectCinfo@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA"
+      ]
+    }
+  ]
+}

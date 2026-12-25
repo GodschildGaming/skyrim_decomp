@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10d9990",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "0xab96a0 and its six siblings measured with one template: quicksort of pointers with an hkBool comparison function, lower part by a call, upper part in the loop",
+        "about 50 spellings of the loops, the swap and the pivot",
+        "several compiler recipes; msvc-19.00.23918 is the closest"
+      ],
+      "still_differs": "only stack placement: the two saved loop values sit one slot lower, because the original leaves an unused slot next to the pivot",
+      "suspected_cause": "the original keeps one more named or inlined value beside the pivot, for example through a small helper that takes the pivot by reference",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

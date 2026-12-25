@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dcc7316e76e5cb69eac5f6cdab30d026beff90d941ca076ce21551e726fff1a0.json",
+  "versions": [
+    {
+      "sha256": "dcc7316e76e5cb69eac5f6cdab30d026beff90d941ca076ce21551e726fff1a0",
+      "base": null,
+      "added": [
+        "??0GFxStaticTextCharacterDef@@QEAA@XZ",
+        "??_7Resourcee07f10@@6B@",
+        "??_7GFxStaticTextCharacterDef@@6B@",
+        "?SetIdentity@GMatrix2D@@QEAAXXZ"
+      ]
+    }
+  ]
+}

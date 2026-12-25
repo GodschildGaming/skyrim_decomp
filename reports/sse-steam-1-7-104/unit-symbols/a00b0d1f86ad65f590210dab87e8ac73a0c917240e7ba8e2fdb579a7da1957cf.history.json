@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a00b0d1f86ad65f590210dab87e8ac73a0c917240e7ba8e2fdb579a7da1957cf.json",
+  "versions": [
+    {
+      "sha256": "a00b0d1f86ad65f590210dab87e8ac73a0c917240e7ba8e2fdb579a7da1957cf",
+      "base": null,
+      "added": [
+        "?Functiondd11c0@@YAXPEAUSelf_dd11c0@@@Z",
+        "?GetHolder_dd11c0@@YAPEAUHolder_dd11c0@@PEAUObj_dd11c0@@@Z",
+        "?GetCtx_dd11c0@@YAPEAUCtx_dd11c0@@PEAUSelf_dd11c0@@I@Z",
+        "?LookupStr@Ctx_dd11c0@@QEAAXPEAUStrHandle_dd11c0@@PEAUObj_dd11c0@@H_N@Z",
+        "?FreeStr_dd11c0@@YAXPEAUStr_dd11c0@@@Z",
+        "?ResetRes_dd11c0@@YAXPEAURes_dd11c0@@@Z",
+        "?ReleaseTarget_dd11c0@@YAXPEAUTarget_dd11c0@@@Z"
+      ]
+    }
+  ]
+}

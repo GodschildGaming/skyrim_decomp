@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e5f1ad0ba14191aa1f5252a9b7af344b4ef204eb74f1d71c6388dc03de46bbd9.json",
+  "versions": [
+    {
+      "sha256": "e5f1ad0ba14191aa1f5252a9b7af344b4ef204eb74f1d71c6388dc03de46bbd9",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateNoZone@BGSEncounterZone@@SAXXZ",
+        "?gDefaultEncounterZone@@3PEAVBGSEncounterZone@@EA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0TESForm@@QEAA@XZ",
+        "??_7BGSEncounterZone@@6B@",
+        "?g_noZoneEditorID181bac0@@3QBDB",
+        "?singleton@TESDataHandler@@2PEAV1@EA",
+        "?AddFormToDataHandler@TESDataHandler@@QEAA_NPEAVTESForm@@@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

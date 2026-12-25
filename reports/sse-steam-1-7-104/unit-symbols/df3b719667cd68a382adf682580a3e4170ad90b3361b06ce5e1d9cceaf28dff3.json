@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__GSHandlerCheck": {
+      "rva": 22710484,
+      "size": null
+    },
+    "?png_do_pack@@YAXPEAUpng_row_info_struct@@PEAEK@Z": {
+      "rva": 18546592,
+      "size": 359
+    },
+    "?png_do_shift@@YAXPEAUpng_row_info_struct@@PEAEPEAUpng_color_8_struct@@@Z": {
+      "rva": 18546960,
+      "size": 694
+    },
+    "?png_do_write_intrapixel@@YAXPEAUpng_row_info_struct@@PEAE@Z": {
+      "rva": 18547664,
+      "size": 234
+    },
+    "?png_do_write_invert_alpha@@YAXPEAUpng_row_info_struct@@PEAE@Z": {
+      "rva": 18547904,
+      "size": 209
+    },
+    "?png_do_write_swap_alpha@@YAXPEAUpng_row_info_struct@@PEAE@Z": {
+      "rva": 18548128,
+      "size": 303
+    },
+    "__security_cookie": {
+      "rva": 34448520,
+      "size": null
+    },
+    "__security_check_cookie": {
+      "rva": 22710752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__GSHandlerCheck",
+        "rva": "0x15a88d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_do_pack@@YAXPEAUpng_row_info_struct@@PEAEK@Z",
+        "rva": "0x11affa0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_do_shift@@YAXPEAUpng_row_info_struct@@PEAEPEAUpng_color_8_struct@@@Z",
+        "rva": "0x11b0110",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_do_write_intrapixel@@YAXPEAUpng_row_info_struct@@PEAE@Z",
+        "rva": "0x11b03d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_do_write_invert_alpha@@YAXPEAUpng_row_info_struct@@PEAE@Z",
+        "rva": "0x11b04c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_do_write_swap_alpha@@YAXPEAUpng_row_info_struct@@PEAE@Z",
+        "rva": "0x11b05a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_cookie",
+        "rva": "0x20da488",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_check_cookie",
+        "rva": "0x15a89e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

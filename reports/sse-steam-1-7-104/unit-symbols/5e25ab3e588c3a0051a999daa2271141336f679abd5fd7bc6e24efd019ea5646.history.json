@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5e25ab3e588c3a0051a999daa2271141336f679abd5fd7bc6e24efd019ea5646.json",
+  "versions": [
+    {
+      "sha256": "5e25ab3e588c3a0051a999daa2271141336f679abd5fd7bc6e24efd019ea5646",
+      "base": null,
+      "added": [
+        "__real@ff7fffff",
+        "?ComputeBounds@BSPathingSearchRayCast1240f30@@QEAAXAEBV?$BSTArray@UBSNavmeshEdgeLocation@@@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3267fadd2741fca9e2f93f172638d81e5c9161489c2d6549903f8c2005915948.json",
+  "versions": [
+    {
+      "sha256": "3267fadd2741fca9e2f93f172638d81e5c9161489c2d6549903f8c2005915948",
+      "base": null,
+      "added": [
+        "?IntersectNavSegmentWithLine2D@@YAXAEBVNiPoint3@@000AEAV1@@Z"
+      ]
+    }
+  ]
+}

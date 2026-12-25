@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b30cd3115dd9b65e4cc42e776c6ac911d5172f7dcdf24f4291ba1d992a035384.json",
+  "versions": [
+    {
+      "sha256": "b30cd3115dd9b65e4cc42e776c6ac911d5172f7dcdf24f4291ba1d992a035384",
+      "base": null,
+      "added": [
+        "?ContainsSlot@BGSEquipSlot@@QEBA_NPEBV1@@Z",
+        "?sub_140331580@BGSEquipSlot@@QEBA_NPEBV1@@Z"
+      ]
+    }
+  ]
+}

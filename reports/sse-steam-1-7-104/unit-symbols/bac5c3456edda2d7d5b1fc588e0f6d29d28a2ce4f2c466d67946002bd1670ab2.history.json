@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bac5c3456edda2d7d5b1fc588e0f6d29d28a2ce4f2c466d67946002bd1670ab2.json",
+  "versions": [
+    {
+      "sha256": "bac5c3456edda2d7d5b1fc588e0f6d29d28a2ce4f2c466d67946002bd1670ab2",
+      "base": null,
+      "added": [
+        "?Function1073830@@YAXPEAUOwner_1073830@@@Z",
+        "?ActivateItem_1073830@@YAXPEAUItem_1073830@@@Z",
+        "?DeactivateItem_1073830@@YAXPEAUItem_1073830@@@Z"
+      ]
+    }
+  ]
+}

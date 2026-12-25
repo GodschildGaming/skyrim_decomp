@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function582c40@@YAXAEBVNameArray582c40@@@Z": {
+      "rva": 5778496,
+      "size": 141
+    },
+    "?Function582b10@@YAXXZ": {
+      "rva": 5778192,
+      "size": null
+    },
+    "??_C@_00CNPNBAHC@@": {
+      "rva": 28672032,
+      "size": null
+    },
+    "?Function583c20@@YAPEAVItem582c40@@PEBD@Z": {
+      "rva": 5782560,
+      "size": null
+    },
+    "?g_items3210e40@@3V?$vector@PEAVItem582c40@@V?$allocator@PEAVItem582c40@@@std@@@std@@A": {
+      "rva": 52497984,
+      "size": null
+    },
+    "??$_Emplace_reallocate@PEAVItem582c40@@@?$vector@PEAVItem582c40@@V?$allocator@PEAVItem582c40@@@std@@@std@@QEAAPEAPEAVItem582c40@@QEAPEAV2@$$QEAPEAV2@@Z": {
+      "rva": 5779984,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function582c40@@YAXAEBVNameArray582c40@@@Z",
+        "rva": "0x582c40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function582b10@@YAXXZ",
+        "rva": "0x582b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_C@_00CNPNBAHC@@",
+        "rva": "0x1b58020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function583c20@@YAPEAVItem582c40@@PEBD@Z",
+        "rva": "0x583c20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_items3210e40@@3V?$vector@PEAVItem582c40@@V?$allocator@PEAVItem582c40@@@std@@@std@@A",
+        "rva": "0x3210e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Emplace_reallocate@PEAVItem582c40@@@?$vector@PEAVItem582c40@@V?$allocator@PEAVItem582c40@@@std@@@std@@QEAAPEAPEAVItem582c40@@QEAPEAV2@$$QEAPEAV2@@Z",
+        "rva": "0x583210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

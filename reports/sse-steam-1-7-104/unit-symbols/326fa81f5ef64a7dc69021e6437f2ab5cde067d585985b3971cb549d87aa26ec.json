@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@3f733333": {
+      "rva": 25599468,
+      "size": null
+    },
+    "?AsyncSlot01@ProgressJob13a52b0@@UEAAMXZ": {
+      "rva": 20599472,
+      "size": 67
+    },
+    "?AsyncSlot01@ProgressJob13aa580@@UEAAMXZ": {
+      "rva": 20620672,
+      "size": 67
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f733333",
+        "rva": "0x1869dec",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AsyncSlot01@ProgressJob13a52b0@@UEAAMXZ",
+        "rva": "0x13a52b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AsyncSlot01@ProgressJob13aa580@@UEAAMXZ",
+        "rva": "0x13aa580",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

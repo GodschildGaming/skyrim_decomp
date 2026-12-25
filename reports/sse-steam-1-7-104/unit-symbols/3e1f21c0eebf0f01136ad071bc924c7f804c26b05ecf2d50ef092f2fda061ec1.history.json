@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3e1f21c0eebf0f01136ad071bc924c7f804c26b05ecf2d50ef092f2fda061ec1.json",
+  "versions": [
+    {
+      "sha256": "3e1f21c0eebf0f01136ad071bc924c7f804c26b05ecf2d50ef092f2fda061ec1",
+      "base": null,
+      "added": [
+        "?Function7a67b0@MovementHandlerAgentStairsHelper@@UEAAXPEAPEAUStairsMovement7a67b0@@@Z",
+        "?GetCharController@Actor@@QEBAPEAVbhkCharacterController@@XZ",
+        "?Function10542b0@@YA_NI@Z",
+        "?g_flagKey3350b10@@3DB",
+        "?g_stairsMinimum20b81d0@@3MB",
+        "?g_minThreshold_793eb0@@3MB",
+        "?g_queryKey3350b18@@3DB"
+      ]
+    }
+  ]
+}

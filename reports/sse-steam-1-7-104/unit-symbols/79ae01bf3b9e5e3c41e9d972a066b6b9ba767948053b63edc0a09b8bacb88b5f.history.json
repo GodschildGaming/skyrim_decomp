@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/79ae01bf3b9e5e3c41e9d972a066b6b9ba767948053b63edc0a09b8bacb88b5f.json",
+  "versions": [
+    {
+      "sha256": "79ae01bf3b9e5e3c41e9d972a066b6b9ba767948053b63edc0a09b8bacb88b5f",
+      "base": null,
+      "added": [
+        "__real@34000000",
+        "?Find@NiIntersector@@UEAAXAEBVNiPoint3@@0@Z",
+        "__xmm@80000000800000008000000080000000"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0eb83e05f00f738c070aa85fcf0fb2fe15329c7d70338cff7e120432cdd27939.json",
+  "versions": [
+    {
+      "sha256": "0eb83e05f00f738c070aa85fcf0fb2fe15329c7d70338cff7e120432cdd27939",
+      "base": null,
+      "added": [
+        "?UpdateSkyStaticRefs@Sky@@QEAAXXZ",
+        "?Function419150@Sky@@QEAA_NAEAUSkyStaticRefData@@@Z",
+        "?RemoveElements@BSTArrayBase@@QEAAXPEAXIIII@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function226630@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEBUColorRequest226630@@@Z": {
+      "rva": 2254384,
+      "size": 352
+    },
+    "?rtti@BSLightingShaderProperty@@2VNiRTTI@@B": {
+      "rva": 54348248,
+      "size": null
+    },
+    "?rtti@BSGrassShaderProperty@@2VNiRTTI@@B": {
+      "rva": 54348304,
+      "size": null
+    },
+    "?rtti@BSEffectShaderProperty@@2VNiRTTI@@B": {
+      "rva": 54349248,
+      "size": null
+    },
+    "?LinkMaterial@BSShaderProperty@@QEAAXPEAVBSShaderMaterial@@_N@Z": {
+      "rva": 21921792,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function226630@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEBUColorRequest226630@@@Z",
+        "rva": "0x226630",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?rtti@BSLightingShaderProperty@@2VNiRTTI@@B",
+        "rva": "0x33d49d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?rtti@BSGrassShaderProperty@@2VNiRTTI@@B",
+        "rva": "0x33d4a10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?rtti@BSEffectShaderProperty@@2VNiRTTI@@B",
+        "rva": "0x33d4dc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LinkMaterial@BSShaderProperty@@QEAAXPEAVBSShaderMaterial@@_N@Z",
+        "rva": "0x14e8000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

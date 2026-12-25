@@ -12,6 +12,15 @@ ACCEPTED = re.compile(r'Reconstruct \d+ functions? \((0x[0-9a-f]+(?:, 0x[0-9a-f]
 # Only GitHub's own form with the account ID: a co-author line for a tool or a private address is not a contributor.
 CO_AUTHOR = re.compile(r'^Co-authored-by: ([A-Za-z0-9-]+) <\d+\+\1@users\.noreply\.github\.com>\s*$', re.M)
 
+# The maintainer who corrected a small review finding is a co-author of the commit, not the author of its functions.
+SMALL_FIX = re.compile(r'^Small fix by ([A-Za-z0-9-]+): ', re.M)
+
+
+def authors(body):
+    """The logins a commit body credits, without those who only made a small fix."""
+    fixers = set(SMALL_FIX.findall(body))
+    return [login for login in CO_AUTHOR.findall(body) if login not in fixers]
+
 
 def find(run, revision, units):
     """{rva: [login]} for the RVAs in `units` ({rva: unit file or None}), oldest first; unknown ones are left out.
@@ -22,7 +31,7 @@ def find(run, revision, units):
     for entry in run(['git', 'log', '--first-parent', '--reverse', '--format=%s%x00%b%x01', revision]).split('\x01'):
         subject, _, body = entry.strip('\n').partition('\0')
         if named := ACCEPTED.fullmatch(subject):
-            names = CO_AUTHOR.findall(body)
+            names = authors(body)
             for address in named[1].split(', '):
                 rva = int(address, 16)
                 if rva in units:
@@ -44,5 +53,5 @@ def find(run, revision, units):
                 elif wanted and line.startswith('+') and '0x' in line:
                     for rva in wanted & rva_headers.claimed_rvas([line[1:]]):
                         wanted.remove(rva)  # later commits only edit the line
-                        out[rva] = list(dict.fromkeys(CO_AUTHOR.findall(body)))
+                        out[rva] = list(dict.fromkeys(authors(body)))
     return {rva: names for rva, names in out.items() if names}

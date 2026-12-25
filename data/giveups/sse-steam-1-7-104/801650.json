@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x801650",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "store the direction, unitize it, optionally add the old length to the distance",
+        "compare with the fast floating point recipe the source declares; unitize once, then add the length when asked",
+        "unitize written with length and divide helpers, called in each branch",
+        "diagnostic: same unitize helper forced inline",
+        "diagnostic: forced inline with the three zeroes set one by one",
+        "no unitize helper; the length test and scaling written out in both branches",
+        "written out in both branches with explicit per-float scaling"
+      ],
+      "still_differs": "without a forced inline the draft keeps the normalising step as a call, or scales the vector in another order",
+      "suspected_cause": "how the vector class of the original normalises a vector",
+      "best_similarity": 58.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/801650/1"
+      }
+    }
+  ]
+}

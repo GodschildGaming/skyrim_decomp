@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/238585ad9d29b348832fa6eedd114036c532791214522d85bd336a43522d7bb6.json",
+  "versions": [
+    {
+      "sha256": "238585ad9d29b348832fa6eedd114036c532791214522d85bd336a43522d7bb6",
+      "base": null,
+      "added": [
+        "?Function112dae0@hkpMoppDefaultAssembler@@QEBA?AUhkBool@@PEBUMoppNode112dae0@@AEBUMoppState112dae0@@@Z"
+      ]
+    }
+  ]
+}

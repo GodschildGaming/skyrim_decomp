@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f1a5cd4a5a841ea4a035c9ede5abacaba1c738b036ab4d22d7d5902d4ceba023.json",
+  "versions": [
+    {
+      "sha256": "f1a5cd4a5a841ea4a035c9ede5abacaba1c738b036ab4d22d7d5902d4ceba023",
+      "base": null,
+      "added": [
+        "__imp_CoCreateGuid",
+        "__GSHandlerCheck_EH",
+        "??0GuidString13db6e0@@QEAA@XZ",
+        "__security_cookie",
+        "?g_text1b0c440@@3QBDB",
+        "?Function13db880@Obj13db880@@QEAAAEAV1@PEBDZZ",
+        "__security_check_cookie",
+        "??1InlineText13db6e0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

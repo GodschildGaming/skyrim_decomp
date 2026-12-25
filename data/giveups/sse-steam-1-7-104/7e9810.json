@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7e9810",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "partition with signed indices, lower part by recursion",
+        "exchange written out with a temporary",
+        "twelve-byte point members"
+      ],
+      "still_differs": "the draft keeps the key of the middle element in another kind of register and copies elements another way",
+      "suspected_cause": "the copy of the element",
+      "best_similarity": 11.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/7e9810/1"
+      }
+    }
+  ]
+}

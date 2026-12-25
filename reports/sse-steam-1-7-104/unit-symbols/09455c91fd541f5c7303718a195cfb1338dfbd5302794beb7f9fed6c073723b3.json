@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?EnableControl@hkbBehaviorClient@@QEAAX_K@Z": {
+      "rva": 17846480,
+      "size": 53
+    },
+    "?DisableControl@hkbBehaviorClient@@QEAAX_K@Z": {
+      "rva": 17846544,
+      "size": 53
+    },
+    "??_7hkbCharacterControlCommand@@6B@": {
+      "rva": 27875504,
+      "size": null
+    },
+    "?Send@CommandSink_11050d0@@QEAAXAEAVhkReferencedObjectInlineView@@@Z": {
+      "rva": 17973216,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?EnableControl@hkbBehaviorClient@@QEAAX_K@Z",
+        "rva": "0x11050d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DisableControl@hkbBehaviorClient@@QEAAX_K@Z",
+        "rva": "0x1105110",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkbCharacterControlCommand@@6B@",
+        "rva": "0x1a958b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Send@CommandSink_11050d0@@QEAAXAEAVhkReferencedObjectInlineView@@@Z",
+        "rva": "0x1123fe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

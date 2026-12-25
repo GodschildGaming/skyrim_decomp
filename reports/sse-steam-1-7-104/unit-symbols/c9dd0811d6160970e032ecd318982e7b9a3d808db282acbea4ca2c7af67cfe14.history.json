@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c9dd0811d6160970e032ecd318982e7b9a3d808db282acbea4ca2c7af67cfe14.json",
+  "versions": [
+    {
+      "sha256": "c9dd0811d6160970e032ecd318982e7b9a3d808db282acbea4ca2c7af67cfe14",
+      "base": null,
+      "added": [
+        "??A?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAD_K@Z",
+        "?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/df123e55dc0a316965007e1fb524572cef94456b251d19e09918206cc2a4e0cb.json",
+  "versions": [
+    {
+      "sha256": "df123e55dc0a316965007e1fb524572cef94456b251d19e09918206cc2a4e0cb",
+      "base": null,
+      "added": [
+        "__real@43340000",
+        "?FindClosestXYPointFunctor@@YA_NAEBVNiPoint3@@00AEAV1@AEAM2@Z",
+        "?g_unitZ20ced68@@3VNiPoint3@@B",
+        "?ClosestPointBetweenSegments@BSNavmeshMath@@SAXAEBVNiPoint3@@000AEAMAEAV2@12@Z"
+      ]
+    }
+  ]
+}

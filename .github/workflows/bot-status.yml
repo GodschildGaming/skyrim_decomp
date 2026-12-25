@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   issues: write
+  pull-requests: write  # remove idle assignments
 concurrency:
   group: bot-status
   cancel-in-progress: false
@@ -23,3 +24,6 @@ jobs:
           sparse-checkout: tools
           persist-credentials: false
       - run: python3 tools/bot_status.py check --post
+      # A stopped bot cannot give its PRs back either (tools/pr_claims.py, IDLE_LIMIT).
+      - if: always()
+        run: python3 tools/pr_claims.py remove-idle

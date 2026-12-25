@@ -239,8 +239,9 @@ explaining it away in a comment.
   terminate state in the target's exception data.
 - A constructor or helper that exists only to change code generation (one taking its owner to reach
   a member). Try defaulted special members (`= default`) first.
-- A loop that null-tests its own iterator, or a one-element byte array indexed by a variable. Use
-  the class's own placement new, or type the storage by element.
+- A loop that null-tests its own iterator (R41, refused at intake), or a one-element byte array
+  indexed by a variable. Use the class's own placement new or an inline helper that destroys one
+  element, or type the storage by element.
 
 **Values**
 

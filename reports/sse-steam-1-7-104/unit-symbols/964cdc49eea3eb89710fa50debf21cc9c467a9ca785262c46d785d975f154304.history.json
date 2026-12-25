@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/964cdc49eea3eb89710fa50debf21cc9c467a9ca785262c46d785d975f154304.json",
+  "versions": [
+    {
+      "sha256": "964cdc49eea3eb89710fa50debf21cc9c467a9ca785262c46d785d975f154304",
+      "base": null,
+      "added": [
+        "?Function10b990@Obj10b990@@SAPEAXPEAVMemoryManager@@_K@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z"
+      ]
+    }
+  ]
+}

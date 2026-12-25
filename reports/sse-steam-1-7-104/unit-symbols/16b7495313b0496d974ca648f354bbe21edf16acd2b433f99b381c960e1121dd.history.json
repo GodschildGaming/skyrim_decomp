@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/16b7495313b0496d974ca648f354bbe21edf16acd2b433f99b381c960e1121dd.json",
+  "versions": [
+    {
+      "sha256": "16b7495313b0496d974ca648f354bbe21edf16acd2b433f99b381c960e1121dd",
+      "base": null,
+      "added": [
+        "?Functioneae570@@YAXPEAX@Z",
+        "?g_holder3281328@@3PEAUHolderEae570@@EA"
+      ]
+    }
+  ]
+}

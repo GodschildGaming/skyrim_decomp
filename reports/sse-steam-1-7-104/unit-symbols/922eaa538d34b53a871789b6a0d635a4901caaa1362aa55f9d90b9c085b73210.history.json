@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/922eaa538d34b53a871789b6a0d635a4901caaa1362aa55f9d90b9c085b73210.json",
+  "versions": [
+    {
+      "sha256": "922eaa538d34b53a871789b6a0d635a4901caaa1362aa55f9d90b9c085b73210",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function1524950@@YAXXZ",
+        "?g_defaultLightingMaterial@@3PEAUBaseMat_1524950@@EA",
+        "??0BaseMat_1524950@@QEAA@XZ",
+        "?g_vec20cee50@@3UVec3_1524950@@B",
+        "?g_vec1a6fc00@@3T__m128@@B",
+        "??_7DerivedMat_1524950@@6B@",
+        "?g_cache32309d8@@3PEAUCache_1524950@@EA",
+        "?Create_1563d10@@YAPEAUBaseMat_1524950@@PEAUCache_1524950@@PEAUDerivedMat_1524950@@II@Z",
+        "??1MidMat_1524950@@UEAA@XZ",
+        "??1DerivedMat_1524950@@UEAA@XZ"
+      ]
+    }
+  ]
+}

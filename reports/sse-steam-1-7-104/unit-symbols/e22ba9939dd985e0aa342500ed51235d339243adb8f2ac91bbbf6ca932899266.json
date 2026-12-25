@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetLocalPose@hkaPose_a9f120@@QEAAXAEBU?$hkArray@UhkQsTransform@@@@@Z": {
+      "rva": 11137312,
+      "size": 84
+    },
+    "?SetModelPose@hkaPose_a9f120@@QEAAXAEBU?$hkArray@UhkQsTransform@@@@@Z": {
+      "rva": 11137408,
+      "size": 84
+    },
+    "?Functionaa5f70@Owneraa5f70@@SAXPEAXPEBXI@Z": {
+      "rva": 11165552,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetLocalPose@hkaPose_a9f120@@QEAAXAEBU?$hkArray@UhkQsTransform@@@@@Z",
+        "rva": "0xa9f120",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetModelPose@hkaPose_a9f120@@QEAAXAEBU?$hkArray@UhkQsTransform@@@@@Z",
+        "rva": "0xa9f180",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionaa5f70@Owneraa5f70@@SAXPEAXPEBXI@Z",
+        "rva": "0xaa5f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

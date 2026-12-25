@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f94608cc2ad32837e5e92d145c2ec6368d89ae296cccfda26afb4d63537302e3.json",
+  "versions": [
+    {
+      "sha256": "f94608cc2ad32837e5e92d145c2ec6368d89ae296cccfda26afb4d63537302e3",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "?ComputeVirtualPathLength@BSPathingSolution@@QEBAMII@Z",
+        "?ProjectOnPath11da000@BSPathingSolution@@QEBA_NAEBVBSPathingLocation@@AEAUPathProjection11da000@@@Z",
+        "?IsVirtualTeleportDoorNode@BSVirtualPathingNode@@QEBA_NXZ",
+        "?GetPathingCell@BSPathingLocation@@QEBAAEBV?$BSTSmartPointer@VBSPathingCell@@@@XZ",
+        "?FindClosestPoint11da200@@YA_NAEBVNiPoint3@@00AEAV1@AEAM2@Z",
+        "?ProjectOnPath11da7e0@BSPathingSolution@@QEBAXP6A_NAEBVNiPoint3@@00AEAV2@AEAM2@Z0M21@Z",
+        "?ComputePathLength11d8460@BSPathingSolution@@QEBAMMM@Z"
+      ]
+    }
+  ]
+}

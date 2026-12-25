@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0f7a3fa705e81a980d91defe8797854fbdfb3cec63917480bd8b55da85375392.json",
+  "versions": [
+    {
+      "sha256": "0f7a3fa705e81a980d91defe8797854fbdfb3cec63917480bd8b55da85375392",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "?GetItemScore@CombatInventory824850@@QEAAMPEAVCombatInventoryItem824850@@@Z",
+        "?UpdateItemCount@CombatInventory824850@@QEAAXPEAVItemEntry824850@@@Z",
+        "?IsItemInRange@CombatInventory824850@@QEAA_NPEAVCombatInventoryItem824850@@@Z",
+        "?IsEquipped@CombatInventory824850@@QEBA_NPEAVCombatInventoryItem824850@@@Z",
+        "?g_equippedScoreBonus20a34c0@@3MA",
+        "?GetCountDelta@ItemEntry824850@@QEAAHXZ",
+        "?CalculateCost@EnchantmentForm824850@@QEAAMPEAX@Z",
+        "?GetCharge@ItemExtraList824850@@QEAAMXZ",
+        "?GetCount@ItemExtraList824850@@QEBAFXZ",
+        "?SetAt@ItemCountMap824850@@QEAA_NAEBQEAVWeaponForm824850@@AEBHPEA_N@Z"
+      ]
+    }
+  ]
+}

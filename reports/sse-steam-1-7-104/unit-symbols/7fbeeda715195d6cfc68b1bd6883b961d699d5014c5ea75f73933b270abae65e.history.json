@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7fbeeda715195d6cfc68b1bd6883b961d699d5014c5ea75f73933b270abae65e.json",
+  "versions": [
+    {
+      "sha256": "7fbeeda715195d6cfc68b1bd6883b961d699d5014c5ea75f73933b270abae65e",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?png_do_write_interlace@@YAXPEAUpng_row_info_struct@@PEAEH@Z",
+        "?png_save_int_32@@YAXPEAEJ@Z",
+        "?png_save_uint_32@@YAXPEAEK@Z",
+        "?png_write_IDAT@@YAXPEAUpng_struct_def@@PEAE_K@Z",
+        "?png_write_filtered_row@@YAXPEAUpng_struct_def@@PEAE@Z",
+        "?png_write_finish_row@@YAXPEAUpng_struct_def@@@Z",
+        "?png_pass_start@@3QBHB",
+        "memcpy",
+        "?png_pass_inc@@3QBHB",
+        "??_C@_0DB@EIEMKDIH@Invalid?5zlib?5compression?5method?5@",
+        "?png_error@@YAXPEAUpng_struct_def@@PEBD@Z",
+        "?png_IDAT@@3QBEB",
+        "?png_write_chunk@@YAXPEAUpng_struct_def@@PEAE1_K@Z",
+        "?deflate@@YAHPEAUz_stream@@H@Z",
+        "??_C@_0L@KKACNLAH@zlib?5error?$AA@",
+        "?png_write_flush@@YAXPEAUpng_struct_def@@@Z",
+        "?png_pass_yinc@@3QBHB",
+        "?png_pass_ystart@@3QBHB",
+        "memset",
+        "?deflateReset@@YAHPEAUz_stream@@@Z"
+      ]
+    }
+  ]
+}

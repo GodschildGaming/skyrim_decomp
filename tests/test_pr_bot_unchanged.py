@@ -170,6 +170,184 @@ class UnchangedAcceptedTests(unittest.TestCase):
         got = self.unchanged('int A::f() { return 1; }\nint A::g() { return 2; }\nint A::h() { return 3; }\n')
         self.assertEqual(got, set())
 
+    def header_change(self, cpp, before, after, base_cpp=None):
+        self.base = {'reconstruction/a/A.cpp': base_cpp or cpp, 'reconstruction/a/A.h': before}
+        self.write('reconstruction/a/A.cpp', cpp)
+        self.write('reconstruction/a/A.h', after)
+        files = [{'filename': n, 'status': 'modified'} for n in ('reconstruction/a/A.h', *(
+            ['reconstruction/a/A.cpp'] if base_cpp else []))]
+        units = {'reconstruction/a/A.cpp': [0x10, 0x20]}
+        return [self.bot.unchanged_accepted(BASE, files, units, credit_beyond=c) for c in (None, {0x20})]
+
+    def test_for_credit_a_function_under_another_name_is_unchanged_when_only_a_header_changed(self):
+        cpp = '#include "A.h"\nint Other() { return 1; }\nint A::g() { return 2; }\n'
+        self.assertEqual(self.header_change(cpp, 'struct A;\n', 'struct A;\nstruct B;\n'), [{0x20}, {0x10}])
+
+    def test_for_credit_a_header_that_names_the_function_or_a_changed_cpp_cannot_tell(self):
+        cpp = '#include "A.h"\nint Other() { return 1; }\nint A::g() { return 2; }\n'
+        self.assertEqual(self.header_change(cpp, '// 0x10 body\n', '// 0x10 body\nstruct B;\n'), [{0x20}, set()])
+        self.assertEqual(self.header_change(cpp, 'struct A;\n', 'struct A;\nstruct B;\n', cpp.replace('1', '7')),
+                         [{0x20}, set()])
+
+    def test_for_credit_a_body_that_changed_in_the_header_is_a_change(self):
+        cpp = '#include "A.h"\nint A::g() { return 2; }\n'
+        self.assertEqual(self.header_change(cpp, 'inline int A::f() { return 1; }\n', 'inline int A::f() { return 3; }\n'),
+                         [{0x20}, set()])
+
+    def test_for_credit_the_name_on_the_units_own_line_locates_the_function(self):
+        cpp = '// 0x10 int Other()\n#include "A.h"\nint A::g() { return 2; }\n'
+        self.assertEqual(self.header_change(cpp, 'inline int Other() { return 1; }\n', 'inline int Other() { return 3; }\n'),
+                         [{0x20}, set()])
+        self.assertEqual(self.header_change(cpp, 'inline int Other() { return 1; }\n',
+                                            'struct B;\ninline int Other() { return 1; }\n'), [{0x20}, {0x10}])
+
+    def test_for_credit_a_template_body_that_changed_in_a_shared_header_is_a_change(self):
+        cpp = '// 0x10 n::Unpack<A>\n#include "A.h"\ntemplate A *n::Unpack<A>(int);\n'
+        body = 'namespace n {\ntemplate <class T> T *Unpack(int v) { return f(v); }\n}\n'
+        for name in ('n::Unpack<A>', 'n::Other<A>'):  # located, and not located in a .cpp that has no body
+            with self.subTest(name):
+                unit = cpp.replace('// 0x10 n::Unpack<A>', f'// 0x10 {name}')
+                self.assertEqual(self.header_change(unit, body, body.replace('f(v)', 'g(v)'))[1], set())
+        self.assertEqual(self.header_change(cpp, body, 'struct B;\n' + body)[1], {0x10})
+        for opened in ('namespace n {', 'namespace a::b\n{', 'namespace {', 'extern "C" {', 'struct S {',
+                       'int v[] = {1};\nnamespace n {'):  # its brace is no body
+            with self.subTest(opened):
+                unit = f'// 0x10 n::Other<A>\n#include "A.h"\n{opened}\ntemplate A *Unpack<A>(int);\n}}\n'
+                self.assertEqual(self.header_change(unit, body, body.replace('f(v)', 'g(v)'))[1], set())
+
+    def test_for_credit_includes_and_a_function_added_above_do_not_change_the_first_one(self):
+        old = '#include "A.h"\nint A::f() { return 1; }\nint A::g() { return 2; }\n'
+        new = old.replace('int A::f', 'int A::e() { return 0; }\nint A::f').replace('"A.h"\n', '"A.h"\n#include <x>\n')
+        self.assertEqual(self.header_change(new, '', '', old), [{0x20}, {0x10}])
+
+    def test_for_credit_a_function_inside_a_namespace_is_located(self):
+        cpp = '// 0x10 n::B::Add\n#include "A.h"\nnamespace n {\nvoid B::Add() { x(); }\n}\nint A::g() { return 2; }\n'
+        more = cpp.replace('x(); }\n', 'x(); }\nvoid B::Remove() { y(); }\n')
+        self.assertEqual(self.header_change(more, '', 'struct B;\n', cpp), [{0x20}, {0x10}])
+        self.assertEqual(self.header_change(cpp.replace('x()', 'z()'), '', 'struct B;\n', cpp), [{0x20}, set()])
+
+
+class TemplateMemberTests(unittest.TestCase):
+    """A template instance is found by its symbol, so a change elsewhere in the shared header costs no review."""
+
+    setUp = UnchangedAcceptedTests.setUp
+    write = UnchangedAcceptedTests.write
+    fake_run = UnchangedAcceptedTests.fake_run
+
+    CPP = ('// CI hash: 0x10 ?Enter@?$Node@VCover@@@@UEAAXXZ\n// CI hash: 0x20 ?Exit@?$Node@VCover@@@@UEAAXXZ\n'
+           '#include "A.h"\ntemplate class Node<Cover>;\n')
+    HEADER = ('template <class T>\nclass Node : public Base\n{\npublic:\n'
+              '    void Enter() override { if (x) { Log("}"); } T::Enter(); }\n'
+              '    void Exit() override;\n};\n'
+              'template <class T>\nvoid Node<T>::Exit() { Enter(); Leave(\'{\'); }\n')
+
+    def unchanged(self, after, cpp=None, before=None):
+        self.base = {'reconstruction/a/A.cpp': self.CPP, 'reconstruction/a/A.h': before or self.HEADER}
+        self.write('reconstruction/a/A.cpp', cpp or self.CPP)
+        self.write('reconstruction/a/A.h', after)
+        files = [{'filename': n, 'status': 'modified'} for n in ('reconstruction/a/A.h', 'reconstruction/a/A.cpp')]
+        return self.bot.unchanged_accepted(BASE, files, {'reconstruction/a/A.cpp': [0x10, 0x20]})
+
+    def test_a_change_elsewhere_in_the_header_leaves_both_members_unchanged(self):
+        more = self.HEADER.replace('public:\n', 'public:\n    int Other() { return Enter(), 1; }\n')
+        self.assertEqual(self.unchanged('// note\n#include <x>\nclass Cover;\n' + more), {0x10, 0x20})
+
+    def test_only_the_member_whose_own_body_changed_is_reviewed(self):
+        self.assertEqual(self.unchanged(self.HEADER.replace('T::Enter();', 'T::Enter(); y();')), {0x20})
+        self.assertEqual(self.unchanged(self.HEADER.replace('Enter(); Leave', 'Leave')), {0x10})
+
+    def test_a_change_after_a_brace_in_a_literal_is_seen(self):
+        self.assertEqual(self.unchanged(self.HEADER.replace("Leave('{')", "Leave('{', 1)")), {0x10})
+        self.assertEqual(self.unchanged(self.HEADER.replace('Log("}")', 'Log("{")')), {0x20})
+
+    def test_a_new_specialisation_or_a_changed_class_head_is_a_change(self):
+        special = 'template <>\nclass Node<Cover>\n{\n    void Enter() { z(); }\n    void Exit() { z(); }\n};\n'
+        self.assertEqual(self.unchanged(self.HEADER + special), set())
+        self.assertEqual(self.unchanged(self.HEADER.replace('public Base', 'public Other')), {0x20})
+
+    def test_another_symbol_or_a_member_that_is_not_defined_is_reviewed(self):
+        self.assertEqual(self.unchanged(self.HEADER, self.CPP.replace('0x10 ?Enter', '0x10 ?Exit')), {0x20})
+        self.assertEqual(self.unchanged(self.HEADER, self.CPP.replace('// CI hash: 0x10', '//')), {0x20})
+        gone = self.HEADER.split('template <class T>\nvoid')[0]
+        self.assertEqual(self.unchanged(gone, before=gone), {0x10})
+
+    def test_symbols_that_name_no_plain_member_are_not_located(self):
+        blobs = [('a.h', self.HEADER.encode())]
+        for symbol in ('??1?$Node@VCover@@@@UEAA@XZ', '??0Node@@QEAA@XZ', '?Free@@YAXXZ', '??$Make@H@@YAXXZ', None):
+            with self.subTest(symbol):
+                self.assertIsNone(pr_bot.member_text(blobs, symbol))
+
+    def test_a_changed_preprocessor_line_is_a_change(self):
+        body = self.HEADER.replace('T::Enter(); }', 'T::Enter();\n#if 0\n y();\n#endif\n }')
+        self.assertEqual(self.unchanged(body, before=body), {0x10, 0x20})
+        for before, after in ((body, body.replace('#if 0', '#if 1')),
+                              ('#define LIMIT 1\n' + self.HEADER, '#define LIMIT 2\n' + self.HEADER),
+                              ('#define LIMIT \\\n 1\n' + self.HEADER, '#define LIMIT \\\n 2\n' + self.HEADER),
+                              ('#if 0\n#endif\n' + self.HEADER, '#if 0\n' + self.HEADER + '#endif\n')):
+            with self.subTest(after):
+                self.assertEqual(self.unchanged(after, before=before), set())
+        moved = body.replace('#if 0\n y();\n', ' y();\n#if 0\n')
+        self.assertEqual(self.unchanged(moved, before=body), {0x20})
+
+    def test_a_macro_that_can_write_a_class_or_member_leaves_all_to_review(self):
+        for macro in ('#define SPECIAL(C) template <> class C<Cover>', '#define OF(C) void C<Cover>::Enter()',
+                      '#define ENTER \\\n  Node'):
+            with self.subTest(macro):
+                header = macro + '\n' + self.HEADER
+                self.assertEqual(self.unchanged(header, before=header), set())
+
+    def test_every_spelling_of_a_new_specialisation_is_a_change(self):
+        body = '\n{\n    void Enter() { z(); }\n    void Exit() { z(); }\n};\n'
+        for head in ('class __declspec(novtable) Node<Cover>', 'class alignas(16) Node<Cover>', 'class API Node<Cover>',
+                     'class [[nodiscard]] Node<Cover>', 'struct Node<Cover> final : B<sizeof(int)>',
+                     'class Node<Cover> : public B<T{}>', 'class ns::Node<Cover>', 'class Node<(1 > 0)>',
+                     'class Node<1 << 2>', 'class Node<Cover> : public ns::B<int>::Type'):
+            with self.subTest(head):
+                self.assertEqual(self.unchanged(self.HEADER + 'template <>\n' + head + body), set())
+        for member in ('Node<Cover>::Enter()', 'Node<decltype(g)>::Enter()', 'Node<Cover>::Enter() noexcept(sizeof(T{}))',
+                       'ns::Node<Cover>::Enter()', 'Node<(1 > 0)>::Enter()', 'Node<1 << 2>::Enter()',
+                       'Node<Cover>::Enter() API'):
+            with self.subTest(member):
+                self.assertNotIn(0x10, self.unchanged(self.HEADER + f'template <>\nvoid {member} {{ z(); }}\n'))
+
+    def test_a_call_is_not_a_definition(self):
+        calls = 'void f() { if (ns::Free(), true) { h(); } }\n'
+        self.assertIsNone(pr_bot.member_text([('a.h', calls.encode())], '?Free@ns@@YAXXZ'))
+        self.assertIsNone(pr_bot.member_text([('a.h', calls.encode())], '?Free@ns@@QEAAXXZ'))
+        only = ('class Node;\nvoid f() { if (Node::Enter(), true) { h(); } }\nclass alignas(16) Node { void Enter(); };\n')
+        self.assertIsNone(pr_bot.member_text([('a.h', only.encode())], '?Enter@Node@@QEAAXXZ'))
+        self.assertEqual(self.unchanged(self.HEADER + 'void f() { if (Node<int>::Enter(), true) { h(); } }\n'),
+                         {0x10, 0x20})
+
+    def test_a_brace_in_a_prefixed_literal_does_not_end_the_body(self):
+        for literal in ("L'}'", "u'}'", "U'}'", "u8'}'", 'L"}"', "'\\''", "1'000"):
+            with self.subTest(literal):
+                before = self.HEADER.replace('Log("}");', f'Log({literal}); a();')
+                self.assertEqual(self.unchanged(before, before=before), {0x10, 0x20})
+                self.assertEqual(self.unchanged(before.replace('a();', 'b();'), before=before), {0x20})
+        raw = self.HEADER.replace('"}"', 'R"(})"')
+        self.assertIsNone(pr_bot.member_text([('a.h', raw.encode())], '?Enter@?$Node@VCover@@@@UEAAXXZ'))
+
+    def test_a_noexcept_with_braces_does_not_cut_the_body_off(self):
+        before = self.HEADER.replace('Enter() override {', 'Enter() noexcept(noexcept(T{})) override {')
+        self.assertEqual(self.unchanged(before, before=before), {0x10, 0x20})
+        self.assertEqual(self.unchanged(before.replace('T::Enter();', 'y();'), before=before), {0x20})
+
+    def test_a_dropped_include_is_a_change(self):
+        self.assertEqual(self.unchanged(self.HEADER, before='#include "Special.h"\n' + self.HEADER), set())
+
+    def test_an_added_include_of_an_existing_file_counts_only_for_what_it_brings(self):
+        special = 'template <>\nvoid Node<Cover>::Enter() { z(); }\n'
+        for text, expected in ((special, {0x20}), ('#define Log(x)\n', set()), ('#pragma once\nclass Cover;\n', {0x10, 0x20})):
+            for line in ('#include "Extra.h"\n', '#include <a/Extra.h>\n'):
+                with self.subTest(text=text, line=line):
+                    self.write('reconstruction/a/Extra.h', text)
+                    self.assertEqual(self.unchanged(line + self.HEADER), expected)
+                    self.assertEqual(self.unchanged(self.HEADER, self.CPP + line), expected)
+        self.write('reconstruction/a/Extra.h', special)
+        self.write('reconstruction/a/Middle.h', '#include "Extra.h"\n')
+        self.assertEqual(self.unchanged('#include "Middle.h"\n' + self.HEADER), {0x20})
+
 
 class CommentSizeTests(unittest.TestCase):
     def decision(self, lines):

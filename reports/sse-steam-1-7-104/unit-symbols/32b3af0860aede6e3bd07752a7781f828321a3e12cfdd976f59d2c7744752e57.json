@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CheckParents@TESIdleForm@@QEAA_NPEAVNiFormArray@@@Z": {
+      "rva": 3896912,
+      "size": 376
+    },
+    "?GetIndexForForm@NiFormArray@@QEBAIPEBVTESForm@@@Z": {
+      "rva": 2404000,
+      "size": null
+    },
+    "?Compact@NiFormArray@@QEAAXXZ": {
+      "rva": 2404096,
+      "size": null
+    },
+    "??_R0?AVTESIdleForm@@@8": {
+      "rva": 34471264,
+      "size": null
+    },
+    "??_R0?AVTESForm@@@8": {
+      "rva": 34454008,
+      "size": null
+    },
+    "__RTDynamicCast": {
+      "rva": 22714330,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CheckParents@TESIdleForm@@QEAA_NPEAVNiFormArray@@@Z",
+        "rva": "0x3b7650",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetIndexForForm@NiFormArray@@QEBAIPEBVTESForm@@@Z",
+        "rva": "0x24aea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Compact@NiFormArray@@QEAAXXZ",
+        "rva": "0x24af00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVTESIdleForm@@@8",
+        "rva": "0x20dfd60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVTESForm@@@8",
+        "rva": "0x20db9f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__RTDynamicCast",
+        "rva": "0x15a97da",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

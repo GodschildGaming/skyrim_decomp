@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?HasReference@InventoryChanges@@QEBA_NPEAVTESObjectREFR230bf0@@@Z": {
+      "rva": 2296816,
+      "size": 200
+    },
+    "?CreateRefHandle@TESObjectREFR230bf0@@QEAAPEAUObjectRefHandle@@PEAU2@@Z": {
+      "rva": 3104960,
+      "size": null
+    },
+    "?GetReferenceHandle@ExtraDataList230bf0@@QEBAPEAUObjectRefHandle@@PEAU2@@Z": {
+      "rva": 1461376,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?HasReference@InventoryChanges@@QEBA_NPEAVTESObjectREFR230bf0@@@Z",
+        "rva": "0x230bf0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateRefHandle@TESObjectREFR230bf0@@QEAAPEAUObjectRefHandle@@PEAU2@@Z",
+        "rva": "0x2f60c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetReferenceHandle@ExtraDataList230bf0@@QEBAPEAUObjectRefHandle@@PEAU2@@Z",
+        "rva": "0x164c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

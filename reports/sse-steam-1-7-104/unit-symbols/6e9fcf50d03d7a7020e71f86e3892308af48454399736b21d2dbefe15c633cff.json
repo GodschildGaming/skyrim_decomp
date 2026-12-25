@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RegisterQueryHandlers@JobHandlerSetup_110c6a0@@SAXPEAVJobQueue_bf9680@@@Z": {
+      "rva": 17876640,
+      "size": 186
+    },
+    "?RegisterCastHandlers@JobHandlerSetup_110c6a0@@SAXPEAVJobQueue_bf9680@@@Z": {
+      "rva": 17876832,
+      "size": 200
+    },
+    "?ChooseQueryJob@@YAHPEAX000@Z": {
+      "rva": 17975136,
+      "size": null
+    },
+    "?FinishQueryJob@@YAHPEAX000@Z": {
+      "rva": 17975536,
+      "size": null
+    },
+    "?g_querySteps@@3PAP6AHPEAX0@ZA": {
+      "rva": 53718400,
+      "size": null
+    },
+    "?QueryStep1125670@@YAHPEAX0@Z": {
+      "rva": 17978992,
+      "size": null
+    },
+    "?QueryStep11259e0@@YAHPEAX0@Z": {
+      "rva": 17979872,
+      "size": null
+    },
+    "?QueryStep1125490@@YAHPEAX0@Z": {
+      "rva": 17978512,
+      "size": null
+    },
+    "?QueryStep1124cf0@@YAHPEAX0@Z": {
+      "rva": 17976560,
+      "size": null
+    },
+    "?QueryStep11250b0@@YAHPEAX0@Z": {
+      "rva": 17977520,
+      "size": null
+    },
+    "?QueryStep1126030@@YAHPEAX0@Z": {
+      "rva": 17981488,
+      "size": null
+    },
+    "?QueryStep1126170@@YAHPEAX0@Z": {
+      "rva": 17981808,
+      "size": null
+    },
+    "?SetHandler@JobQueue_bf9680@@QEAAXHUJobHandler_bf9680@@@Z": {
+      "rva": 12555904,
+      "size": null
+    },
+    "?ChooseCastJob@@YAHPEAX000@Z": {
+      "rva": 17975696,
+      "size": null
+    },
+    "?FinishCastJob@@YAHPEAX000@Z": {
+      "rva": 17975920,
+      "size": null
+    },
+    "?g_castSteps@@3PAP6AHPEAX0@ZA": {
+      "rva": 53718464,
+      "size": null
+    },
+    "?CastStep11262c0@@YAHPEAX0@Z": {
+      "rva": 17982144,
+      "size": null
+    },
+    "?CastStep1126b40@@YAHPEAX0@Z": {
+      "rva": 17984320,
+      "size": null
+    },
+    "?CastStep1127860@@YAHPEAX0@Z": {
+      "rva": 17987680,
+      "size": null
+    },
+    "?CastStep1127960@@YAHPEAX0@Z": {
+      "rva": 17987936,
+      "size": null
+    },
+    "?CastStep1127d30@@YAHPEAX0@Z": {
+      "rva": 17988912,
+      "size": null
+    },
+    "?CastStep1127720@@YAHPEAX0@Z": {
+      "rva": 17987360,
+      "size": null
+    },
+    "?CastStep11274f0@@YAHPEAX0@Z": {
+      "rva": 17986800,
+      "size": null
+    },
+    "?CastStep1127f70@@YAHPEAX0@Z": {
+      "rva": 17989488,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RegisterQueryHandlers@JobHandlerSetup_110c6a0@@SAXPEAVJobQueue_bf9680@@@Z",
+        "rva": "0x110c6a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterCastHandlers@JobHandlerSetup_110c6a0@@SAXPEAVJobQueue_bf9680@@@Z",
+        "rva": "0x110c760",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ChooseQueryJob@@YAHPEAX000@Z",
+        "rva": "0x1124760",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FinishQueryJob@@YAHPEAX000@Z",
+        "rva": "0x11248f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_querySteps@@3PAP6AHPEAX0@ZA",
+        "rva": "0x333ad80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueryStep1125670@@YAHPEAX0@Z",
+        "rva": "0x1125670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueryStep11259e0@@YAHPEAX0@Z",
+        "rva": "0x11259e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueryStep1125490@@YAHPEAX0@Z",
+        "rva": "0x1125490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueryStep1124cf0@@YAHPEAX0@Z",
+        "rva": "0x1124cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueryStep11250b0@@YAHPEAX0@Z",
+        "rva": "0x11250b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueryStep1126030@@YAHPEAX0@Z",
+        "rva": "0x1126030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueryStep1126170@@YAHPEAX0@Z",
+        "rva": "0x1126170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetHandler@JobQueue_bf9680@@QEAAXHUJobHandler_bf9680@@@Z",
+        "rva": "0xbf9680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ChooseCastJob@@YAHPEAX000@Z",
+        "rva": "0x1124990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FinishCastJob@@YAHPEAX000@Z",
+        "rva": "0x1124a70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_castSteps@@3PAP6AHPEAX0@ZA",
+        "rva": "0x333adc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CastStep11262c0@@YAHPEAX0@Z",
+        "rva": "0x11262c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CastStep1126b40@@YAHPEAX0@Z",
+        "rva": "0x1126b40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CastStep1127860@@YAHPEAX0@Z",
+        "rva": "0x1127860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CastStep1127960@@YAHPEAX0@Z",
+        "rva": "0x1127960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CastStep1127d30@@YAHPEAX0@Z",
+        "rva": "0x1127d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CastStep1127720@@YAHPEAX0@Z",
+        "rva": "0x1127720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CastStep11274f0@@YAHPEAX0@Z",
+        "rva": "0x11274f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CastStep1127f70@@YAHPEAX0@Z",
+        "rva": "0x1127f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x823370",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "First shape: reject overlapping type masks, append a counted pointer, then update weight total and minima",
+        "Test the item mask first, put the refusal last, and reorder the weight test and sum",
+        "Write the mask update and the weight sum with the item's value first",
+        "Write the weight test with the item weight on the left and add the weight in place",
+        "Keep the slots already taken in a local before testing and updating them",
+        "item mask in a local, combined into the taken slots",
+        "both masks in locals, the item mask first",
+        "item mask in a local, taken slots on the right",
+        "item mask copied and the taken slots merged into the copy"
+      ],
+      "still_differs": "same length; the draft reads the taken slots and the slots of the item in the other order",
+      "suspected_cause": "the test of the two masks",
+      "best_similarity": 98.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/823370/1"
+      }
+    }
+  ]
+}

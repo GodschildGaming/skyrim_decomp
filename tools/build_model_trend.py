@@ -199,6 +199,11 @@ def history(revision, blobs, pending=None, on_gap=None, checkpoint=None):
     shallow = subprocess.check_output(['git', 'rev-parse', '--is-shallow-repository'], cwd=ROOT, text=True).strip()
     if shallow != 'false':
         raise ValueError('A full Git history is required; this checkout is shallow.')
+    promisor = subprocess.run(['git', 'config', '--get-regexp', r'^remote\..*\.promisor$', 'true'], cwd=ROOT,
+                              capture_output=True)
+    if promisor.returncode == 0:  # each old file would be fetched by itself, for hours
+        raise ValueError('Every old file version is required; this clone was made with --filter. '
+                         'Run this in a clone made without it.')
     lines = subprocess.check_output(['git', 'log', '--first-parent', '--reverse', '--format=%H %cI',
                                      revision, '--', 'data/progress.json'], cwd=ROOT, text=True).splitlines()
     if pending:

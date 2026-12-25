@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fc52f578393e46a0879e77e4b2cb603495758455316320370227c463fcd90124.json",
+  "versions": [
+    {
+      "sha256": "fc52f578393e46a0879e77e4b2cb603495758455316320370227c463fcd90124",
+      "base": null,
+      "added": [
+        "?QueueChildren@ASGCQueued15900@@QEAAXPEAUGASRefCountCollector@@@Z",
+        "?QueueBaseChildrend0fbb0@ASGCQueueBased0fbb0@@QEAAXPEAUGASRefCountCollector@@@Z",
+        "?QueueChildren@FunctionReferenced15850@@QEAAXPEAUGASRefCountCollector@@@Z"
+      ]
+    }
+  ]
+}

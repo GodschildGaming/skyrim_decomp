@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x82a250",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first version: straightforward source",
+        "element base read once for the inner swap",
+        "inner swap written out with a temporary and a reference to the high element",
+        "inner swap with std::iter_swap on two element pointers",
+        "inner swap through two element pointers and a temporary",
+        "swap moved into a helper taking the two element pointers",
+        "both swaps through a helper that copies the eight bytes with memcpy"
+      ],
+      "still_differs": "same steps; the exchange inside the loop uses other registers",
+      "suspected_cause": "the swap helper of the original sort",
+      "best_similarity": 94.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/82a250/1"
+      }
+    }
+  ]
+}

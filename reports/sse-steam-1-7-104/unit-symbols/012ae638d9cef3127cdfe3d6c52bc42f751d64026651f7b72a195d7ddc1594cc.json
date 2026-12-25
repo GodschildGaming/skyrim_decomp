@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Slot09@ObjectBindPolicy@SkyrimScript@@UEAAXPEAX0PEBUBitPair@ValueChecksData@@@Z": {
+      "rva": 10212096,
+      "size": 164
+    },
+    "?CountBytes_1498f90@ValueChecks@@SAIPEBUBitPair@ValueChecksData@@@Z": {
+      "rva": 21598096,
+      "size": null
+    },
+    "??0BindRecord9bd300@SkyrimScript@@QEAA@I@Z": {
+      "rva": 10222704,
+      "size": null
+    },
+    "??1RecordTail9bd300@SkyrimScript@@QEAA@XZ": {
+      "rva": 10223552,
+      "size": null
+    },
+    "??1BindRecord9bd300@SkyrimScript@@QEAA@XZ": {
+      "rva": 10223760,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Slot09@ObjectBindPolicy@SkyrimScript@@UEAAXPEAX0PEBUBitPair@ValueChecksData@@@Z",
+        "rva": "0x9bd300",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CountBytes_1498f90@ValueChecks@@SAIPEBUBitPair@ValueChecksData@@@Z",
+        "rva": "0x1498f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BindRecord9bd300@SkyrimScript@@QEAA@I@Z",
+        "rva": "0x9bfc70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1RecordTail9bd300@SkyrimScript@@QEAA@XZ",
+        "rva": "0x9bffc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BindRecord9bd300@SkyrimScript@@QEAA@XZ",
+        "rva": "0x9c0090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

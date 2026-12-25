@@ -11,8 +11,8 @@ sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tools' / 'analysis'))
 import clusters  # noqa: E402
 import lint_reconstruction  # noqa: E402
-import stamp  # noqa: E402
 import x64  # noqa: E402
+from analysis import stamp  # noqa: E402  (by package: tools/stamp.py has the same bare name)
 
 
 def rec(rva, masked, exact, size=11, targets=(), owner=None, name=None, template=False):

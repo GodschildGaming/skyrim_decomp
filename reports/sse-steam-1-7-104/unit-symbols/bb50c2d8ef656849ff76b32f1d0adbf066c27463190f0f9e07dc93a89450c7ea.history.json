@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bb50c2d8ef656849ff76b32f1d0adbf066c27463190f0f9e07dc93a89450c7ea.json",
+  "versions": [
+    {
+      "sha256": "bb50c2d8ef656849ff76b32f1d0adbf066c27463190f0f9e07dc93a89450c7ea",
+      "base": null,
+      "added": [
+        "?Functione6080@@YAXXZ",
+        "?g_initializedE6080@@3_NA",
+        "?g_stateE6080@@3IA",
+        "?Handler01E6080@@YAXXZ",
+        "?g_slot01E6080@@3P6AXXZEA",
+        "?Handler02E6080@@YAXXZ",
+        "?g_slot02E6080@@3P6AXXZEA",
+        "?Handler03E6080@@YAXXZ",
+        "?g_slot03E6080@@3P6AXXZEA",
+        "?Handler04E6080@@YAXXZ",
+        "?g_slot04E6080@@3P6AXXZEA",
+        "?Handler05E6080@@YAXXZ",
+        "?g_slot05E6080@@3P6AXXZEA",
+        "?Handler06E6080@@YAXXZ",
+        "?g_slot06E6080@@3P6AXXZEA",
+        "?Handler07E6080@@YAXXZ",
+        "?g_slot07E6080@@3P6AXXZEA",
+        "?Handler08E6080@@YAXXZ",
+        "?g_slot08E6080@@3P6AXXZEA",
+        "?Handler09E6080@@YAXXZ",
+        "?g_slot09E6080@@3P6AXXZEA",
+        "?Handler10E6080@@YAXXZ",
+        "?g_slot10E6080@@3P6AXXZEA",
+        "?Handler11E6080@@YAXXZ",
+        "?g_slot11E6080@@3P6AXXZEA",
+        "?g_flagsE6080@@3EA",
+        "?g_slot12E6080@@3P6AXXZEA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e78e01ea75a7d00f043c7534f6048c2adb2c21c8c343c69ad7203bf1dd8b1a37.json",
+  "versions": [
+    {
+      "sha256": "e78e01ea75a7d00f043c7534f6048c2adb2c21c8c343c69ad7203bf1dd8b1a37",
+      "base": null,
+      "added": [
+        "?Functioncc6720@Objcc6720@@QEBAHPEBD_NPEA_N@Z",
+        "?Functioncc6850@Objcc6720@@QEBAHPEBD_NPEAH@Z",
+        "?Functioncc69a0@Objcc6720@@QEBAHPEBD_NPEA_K@Z",
+        "?Functioncc6ad0@Objcc6720@@QEBAHPEBD_NPEAM@Z",
+        "?Functioncc6f10@Objcc6720@@QEBAPEBUEntrycc6720@@PEBD@Z",
+        "?Functioncc6f30@Objcc6720@@QEBAPEBUEntrycc6720@@PEBD@Z",
+        "??0hkErrStream@@QEAA@PEAXH@Z",
+        "?g_text1a1efa0@@3QBDB",
+        "??6hkOstream@@QEAAAEAV0@PEBD@Z",
+        "?g_text1a1efb0@@3QBDB",
+        "?Functionaaf270@hkOstream@@QEAAAEAV1@AEBVhkStringPtr@@@Z",
+        "?g_text1a1efc0@@3QBDB",
+        "?g_hkError@@3PEAVhkError@@EA",
+        "?g_text1a1efd8@@3QBDB",
+        "??1hkOstream@@QEAA@XZ",
+        "?Functioncc6f50@Objcc6720@@QEBAPEBUEntrycc6720@@PEBD@Z",
+        "?g_text1a1f000@@3QBDB",
+        "?Functioncc6f70@Objcc6720@@QEBAPEBUEntrycc6720@@PEBD@Z",
+        "?LookupTaggedValue_cc93c0@DataOperations@@SAHPEBUTaggedTable@DataOperationsData@@IPEA_K@Z",
+        "?g_text1a1f018@@3QBDB",
+        "?Functioncc6f90@Objcc6720@@QEBAPEBUEntrycc6720@@PEBD@Z",
+        "?g_text1a1f030@@3QBDB"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bed8a707f8b7dee983f17187a0656820a555227a9f31100f52eb6e7f8ae26b6e.json",
+  "versions": [
+    {
+      "sha256": "bed8a707f8b7dee983f17187a0656820a555227a9f31100f52eb6e7f8ae26b6e",
+      "base": null,
+      "added": [
+        "?LoadFile@hkLoader@@UEAAPEAXPEBDPEAX1@Z",
+        "??0hkIstream@@QEAA@PEBD@Z",
+        "?IsOk@hkIstream@@QEBA?AUhkBool@@XZ",
+        "??1hkIstream@@UEAA@XZ"
+      ]
+    }
+  ]
+}

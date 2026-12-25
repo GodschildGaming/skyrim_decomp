@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e35c96e71259754ff98f61ad83392cb20965db3deb85448c4cd398bb8fb2b3cf.json",
+  "versions": [
+    {
+      "sha256": "e35c96e71259754ff98f61ad83392cb20965db3deb85448c4cd398bb8fb2b3cf",
+      "base": null,
+      "added": [
+        "?CalcContentStatistics@hkpBvTreeAgent@@UEBAXPEAVhkStatisticsCollector@@PEBVhkClass@@@Z",
+        "?GetAllocatedSize@@YAHPEBXH@Z",
+        "?g_agentPointersName@@3QBDB",
+        "?g_agentName@@3QBDB"
+      ]
+    }
+  ]
+}

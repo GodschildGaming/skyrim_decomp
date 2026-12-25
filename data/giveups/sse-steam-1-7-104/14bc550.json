@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14bc550",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a counted pointer to the class filled by assignment",
+        "the class checked before and after the property loop"
+      ],
+      "still_differs": "one saved value and one local trade places; everything else agrees",
+      "suspected_cause": "guess: the order in which the locals of the original are declared",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

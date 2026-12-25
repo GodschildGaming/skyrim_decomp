@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?UpdateSync@hkbBehaviorReferenceGenerator@@UEBAXAEBVhkbContext@@AEAUhkbNodeInfo@@@Z": {
+      "rva": 11432544,
+      "size": 116
+    },
+    "?GetNodeClone@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEAV2@@Z": {
+      "rva": 11331168,
+      "size": null
+    },
+    "?GetWithDefault@hkPointerMapStorage@@QEBA_K_K0@Z": {
+      "rva": 11168096,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?UpdateSync@hkbBehaviorReferenceGenerator@@UEBAXAEBVhkbContext@@AEAUhkbNodeInfo@@@Z",
+        "rva": "0xae7260",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNodeClone@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEAV2@@Z",
+        "rva": "0xace660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWithDefault@hkPointerMapStorage@@QEBA_K_K0@Z",
+        "rva": "0xaa6960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

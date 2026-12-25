@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?EndRemapping@RemapHandler9a8d00@@QEAAXXZ": {
+      "rva": 10128640,
+      "size": 122
+    },
+    "?g_global31dfd78@@3PEAVMenuControls9a8d00@@EA": {
+      "rva": 52297080,
+      "size": null
+    },
+    "?g_playerControls31a5698@@3PEAVPlayerControls9a8d00@@EA": {
+      "rva": 52057752,
+      "size": null
+    },
+    "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z": {
+      "rva": 13592720,
+      "size": null
+    },
+    "?g_inputDeviceManager3204b30@@3PEAVBSInputDeviceManager9a8d00@@EA": {
+      "rva": 52448048,
+      "size": null
+    },
+    "?RemoveEventSink@BSInputDeviceManager9a8d00@@QEAAXPEAVRemapHandler9a8d00@@@Z": {
+      "rva": 6574400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?EndRemapping@RemapHandler9a8d00@@QEAAXXZ",
+        "rva": "0x9a8d00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_global31dfd78@@3PEAVMenuControls9a8d00@@EA",
+        "rva": "0x31dfd78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_playerControls31a5698@@3PEAVPlayerControls9a8d00@@EA",
+        "rva": "0x31a5698",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "rva": "0xcf6890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_inputDeviceManager3204b30@@3PEAVBSInputDeviceManager9a8d00@@EA",
+        "rva": "0x3204b30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveEventSink@BSInputDeviceManager9a8d00@@QEAAXPEAVRemapHandler9a8d00@@@Z",
+        "rva": "0x645140",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

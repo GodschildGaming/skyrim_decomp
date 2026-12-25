@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eb9f2558c750cd8009db642fc5a000ccc4ac3033687c363958cdeba17141a0c4.json",
+  "versions": [
+    {
+      "sha256": "eb9f2558c750cd8009db642fc5a000ccc4ac3033687c363958cdeba17141a0c4",
+      "base": null,
+      "added": [
+        "?Deactivate@hkbCharacterControllerModifier@@UEAAXAEBVhkbContext@@@Z",
+        "?GetPhysicsWorld@hkbContext@@QEBAPEAVhkpWorld@@XZ",
+        "?LockCriticalOperations@hkpWorld@@QEAAXXZ",
+        "?UnlockCriticalOperations@hkpWorld@@QEAAXXZ"
+      ]
+    }
+  ]
+}

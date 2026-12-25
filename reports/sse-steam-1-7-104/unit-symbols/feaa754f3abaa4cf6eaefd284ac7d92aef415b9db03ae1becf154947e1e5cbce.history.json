@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/feaa754f3abaa4cf6eaefd284ac7d92aef415b9db03ae1becf154947e1e5cbce.json",
+  "versions": [
+    {
+      "sha256": "feaa754f3abaa4cf6eaefd284ac7d92aef415b9db03ae1becf154947e1e5cbce",
+      "base": null,
+      "added": [
+        "??0?$CopyableCallable@UFileChunkClosure1280750@moved_callable_1280750@@@moved_callable_1280750@@QEAA@$$QEAUFileChunkClosure1280750@1@@Z",
+        "??_7?$CallableBase@UFileChunkClosure1280750@moved_callable_1280750@@@moved_callable_1280750@@6B@",
+        "??_7?$CopyableCallable@UFileChunkClosure1280750@moved_callable_1280750@@@moved_callable_1280750@@6B@"
+      ]
+    }
+  ]
+}

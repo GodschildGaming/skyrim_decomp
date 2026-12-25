@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Slot03@?$CallbackJob@VReplyText1395340@@@@UEAAXXZ": {
+      "rva": 20534080,
+      "size": 201
+    },
+    "?Slot03@?$CallbackJob@VReplyText1460320@bnet@@@@UEAAXXZ": {
+      "rva": 21511952,
+      "size": 201
+    },
+    "?Slot03@ResultJob1484080@@UEAAXXZ": {
+      "rva": 21512320,
+      "size": 222
+    },
+    "?AcquireSRWLockExclusive_13821f0@@YAXPEAULock13821d0@@@Z": {
+      "rva": 20455920,
+      "size": null
+    },
+    "?Add@CallbackQueues@@QEAAX$$QEAV?$UniquePtr@VBaseCallback@bnet@@@bnet@@@Z": {
+      "rva": 19782112,
+      "size": null
+    },
+    "?ReleaseSRWLockExclusive_1382250@@YAXPEAULock13821d0@@@Z": {
+      "rva": 20456016,
+      "size": null
+    },
+    "??1LockGuard_12f9b10@@QEAA@XZ": {
+      "rva": 19897104,
+      "size": null
+    },
+    "??1?$UniquePtr@VBaseCallback@bnet@@@bnet@@QEAA@XZ": {
+      "rva": 19778112,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Slot03@?$CallbackJob@VReplyText1395340@@@@UEAAXXZ",
+        "rva": "0x1395340",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Slot03@?$CallbackJob@VReplyText1460320@bnet@@@@UEAAXXZ",
+        "rva": "0x1483f10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Slot03@ResultJob1484080@@UEAAXXZ",
+        "rva": "0x1484080",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AcquireSRWLockExclusive_13821f0@@YAXPEAULock13821d0@@@Z",
+        "rva": "0x13821f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@CallbackQueues@@QEAAX$$QEAV?$UniquePtr@VBaseCallback@bnet@@@bnet@@@Z",
+        "rva": "0x12dd9e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseSRWLockExclusive_1382250@@YAXPEAULock13821d0@@@Z",
+        "rva": "0x1382250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1LockGuard_12f9b10@@QEAA@XZ",
+        "rva": "0x12f9b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$UniquePtr@VBaseCallback@bnet@@@bnet@@QEAA@XZ",
+        "rva": "0x12dca40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

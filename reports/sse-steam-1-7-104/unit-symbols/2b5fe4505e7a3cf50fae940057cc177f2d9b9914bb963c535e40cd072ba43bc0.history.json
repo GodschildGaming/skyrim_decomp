@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2b5fe4505e7a3cf50fae940057cc177f2d9b9914bb963c535e40cd072ba43bc0.json",
+  "versions": [
+    {
+      "sha256": "2b5fe4505e7a3cf50fae940057cc177f2d9b9914bb963c535e40cd072ba43bc0",
+      "base": null,
+      "added": [
+        "?CopyMembers@BSStripPSysData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+        "?CopyMembers@NiPSysData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+        "?NiMalloc@@YAPEAX_K@Z",
+        "memcpy"
+      ]
+    }
+  ]
+}

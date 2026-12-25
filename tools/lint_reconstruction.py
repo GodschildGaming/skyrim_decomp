@@ -76,13 +76,18 @@ recorded lookup table of a recorded library (LIBRARY_TABLES).
     python3 tools/lint_reconstruction.py --compact [files...]       # also the compact-header budget
 """
 import bisect
+from concurrent.futures import ProcessPoolExecutor
 import functools
 import hashlib
+from itertools import repeat
 import json
+import multiprocessing
+import os
 from pathlib import Path, PurePosixPath
 import posixpath
 import re
 import sys
+import threading
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -1304,6 +1309,12 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
                        or not (root / recipe.group(1).rstrip('.,;')).is_file()):
             problems.append(f'{name}: "Recipe:" must name an existing reconstruction/recipes/<name>.json; '
                             'leave it out for the default recipe')
+        # The compile takes the first recipe path anywhere in the unit (ci_target_hash_check.unit_recipe).
+        built_with = re.search(r'\breconstruction/recipes/[a-zA-Z0-9_.-]+\.json', text)
+        if (built_with and '/msvc-19.00.23506-' in built_with[0]
+                and not any(f'COMMUNITY({repository}@' in text for repository in LIBRARY_NOTICES)):
+            problems.append(f'{name}: the msvc-19.00.23506 recipes are for units of recorded libraries only; '
+                            'label the library\'s code "COMMUNITY(<repository>@<revision>, <licence>)"')
         if ('"', f'{cls}.h') not in targets:
             problems.append(f'{name}: must include its own header as #include "{cls}.h"')
         if not (root / f'reconstruction/{area}/{cls}.h').is_file():
@@ -1360,19 +1371,50 @@ def declared_by_include(root, name, targets, classes):
     return False
 
 
-def lint_tree(root=ROOT, names=None, skeleton_ok=(), compact=()):
+LINT_CHUNK = 1000
+
+
+def _lint_names(root, names, build_id, skeleton_ok, compact):
+    """(findings, the licences its files name) for one run of names."""
+    problems, spdx_files = [], set()
+    for name in names:
+        problems += lint_file(root, name, build_id, name in skeleton_ok, name in compact, spdx_files)
+    return problems, spdx_files
+
+
+def _end_with_parent():
+    """End this pool worker when the process that started it is gone.
+
+    On Windows stopping that process leaves its workers running, and they hold its output pipe open for whoever
+    reads it. tools/check.py stops the lint this way when the validation beside it fails.
+    """
+    def watch(parent):
+        parent.join()
+        os._exit(1)
+    threading.Thread(target=watch, args=(multiprocessing.parent_process(),), daemon=True).start()
+
+
+def lint_tree(root=ROOT, names=None, skeleton_ok=(), compact=(), jobs=1):
     """Findings for `names` (default: every file under reconstruction/); files in `skeleton_ok`
-    may still hold skeleton placeholders."""
+    may still hold skeleton placeholders. With `jobs` above 1 the files are split over that many processes;
+    the findings and their order are the same."""
     root = Path(root)
     skeleton_ok, compact = set(skeleton_ok), set(compact)
     target = json.loads((root / 'builds/target.json').read_text())
     if names is None:
         base = root / 'reconstruction'
         names = sorted(p.relative_to(root).as_posix() for p in base.rglob('*') if p.is_file()) if base.is_dir() else []
-    problems, spdx_files = [], set()
-    for name in names:
-        problems += lint_file(root, name, target.get('build_id'), name in skeleton_ok, name in compact, spdx_files)
-    for licence_text, copyright_line in sorted(spdx_files):
+    build_id = target.get('build_id')
+    if jobs > 1:
+        chunks = [names[start:start + LINT_CHUNK] for start in range(0, len(names), LINT_CHUNK)]
+        with ProcessPoolExecutor(max_workers=jobs, initializer=_end_with_parent) as pool:
+            parts = list(pool.map(_lint_names, repeat(root), chunks, repeat(build_id),
+                                  [skeleton_ok.intersection(chunk) for chunk in chunks],
+                                  [compact.intersection(chunk) for chunk in chunks]))
+    else:
+        parts = [_lint_names(root, names, build_id, skeleton_ok, compact)]
+    problems = [problem for found, _ in parts for problem in found]
+    for licence_text, copyright_line in sorted(set().union(*(licences for _, licences in parts))):
         problems += licence_text_problems(root, licence_text, copyright_line)
     return problems
 

@@ -168,6 +168,26 @@ class PrefixCreationTests(unittest.TestCase):
         self.assertEqual(sorted(results), [False] * 5 + [True])
         self.assertEqual(len(self.launches(wine)), 1)
 
+    def test_a_kept_server_belongs_to_the_prefix_and_does_not_hold_up_the_caller(self):
+        wine = fake_wine(self.tmp / 'bin')
+        server, log = wine.with_name('wineserver'), self.tmp / 'server.log'
+        # Like the real one, the server goes on in the background with whatever output it was given.
+        server.write_text(f'#!/bin/sh\necho "$1 $WINEPREFIX" >> "{log}"\nsleep 20 &\n')
+        server.chmod(0o755)
+        started = time.monotonic()
+        wine_env.keep_server(wine, dict(self.env, WINEPREFIX=str(self.prefix)))
+        self.assertLess(time.monotonic() - started, 15)
+        self.assertEqual(log.read_text(), f'-p{wine_env.SERVER_IDLE} {self.prefix}\n')
+
+    def test_a_missing_or_failing_server_program_is_no_error(self):
+        wine = fake_wine(self.tmp / 'bin')
+        bare = {'PATH': str(self.tmp / 'nowhere')}
+        wine.with_name('wineserver').unlink(missing_ok=True)
+        wine_env.keep_server(wine, bare)
+        wine.with_name('wineserver').write_text('#!/bin/sh\nexit 2\n')
+        wine.with_name('wineserver').chmod(0o755)
+        wine_env.keep_server(wine, bare)
+
     def test_a_prefix_made_before_the_marker_existed_counts_as_ready(self):
         (self.prefix / 'drive_c').mkdir(parents=True)
         for name in wine_env.LEGACY_FILES:
@@ -291,7 +311,7 @@ class SharedStoreTests(unittest.TestCase):
         ctx = self.ctx()
         ctx.redact = True
         text = f'prefix {self.main / ".local/contrib/wineprefix"} in {self.linked}'
-        self.assertEqual(ctx.scrub(text), 'prefix <local>/contrib/wineprefix in <repo>')
+        self.assertEqual(ctx.scrub(text).replace(os.sep, '/'), 'prefix <local>/contrib/wineprefix in <repo>')
 
     def test_windows_runs_no_wine_setup(self):
         ctx = self.ctx(platform='win32')
@@ -392,6 +412,10 @@ class VerifierHostTests(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp, True)
         self.wine = fake_wine(self.tmp / 'wine/bin')
+        # Stands in for the real one, which a machine with Wine has on its PATH.
+        server, self.servers = self.wine.with_name('wineserver'), self.tmp / 'servers.log'
+        server.write_text(f'#!/bin/sh\necho "$1 $WINEPREFIX" >> "{self.servers}"\n')
+        server.chmod(0o755)
         self.host = {'loader': 'wine', 'wine_bin': str(self.wine.parent), 'wineprefix': str(self.tmp / 'host/wineprefix'),
                      'work': str(self.tmp / 'host/work')}
 
@@ -419,6 +443,13 @@ class VerifierHostTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertTrue(wine_env.prefix_ready(self.host['wineprefix']))
         self.assertEqual(len(self.wine.with_name('launches.log').read_text().splitlines()), 1)
+
+    def test_every_run_asks_for_a_server_that_outlives_the_gap_to_the_next(self):
+        transport = runners.LocalTransport(self.host)
+        transport.prepare()
+        transport.prepare()
+        self.assertEqual(self.servers.read_text().splitlines()[-2:],
+                         [f'-p{wine_env.SERVER_IDLE} {self.host["wineprefix"]}'] * 2)
 
 
 if __name__ == '__main__':

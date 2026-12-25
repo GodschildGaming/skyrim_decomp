@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/edb4d3017558730f166f4e60c6fbda7df7b38e11d6179238dc263499b5e9140a.json",
+  "versions": [
+    {
+      "sha256": "edb4d3017558730f166f4e60c6fbda7df7b38e11d6179238dc263499b5e9140a",
+      "base": null,
+      "added": [
+        "?Function5f4a90@@YA_JPEAUManager5f4a90@@IPEAX@Z",
+        "?GetSystemUtility5f4a90@@YAPEAUSysUtil5f4a90@@XZ",
+        "?ReportError5f4a90@@YAXPEAUManager5f4a90@@IPEAXI@Z",
+        "?g_service5f4a90@@3PEAXEA",
+        "??_7?$_Func_impl_no_alloc@P6AXXZX$$V@std@@6B@",
+        "?Callback5f4a90@@YAXXZ",
+        "?StartRequest5f4a90@@YA_JPEAXV?$function@$$A6AXXZ@std@@@Z",
+        "?TrackHandle5f4a90@@YAXPEAXI0_J@Z"
+      ]
+    }
+  ]
+}

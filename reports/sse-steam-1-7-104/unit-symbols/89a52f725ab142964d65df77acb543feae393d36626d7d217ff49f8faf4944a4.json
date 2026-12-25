@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function3b1890@TESAnimGroup@@SA_NG@Z": {
+      "rva": 3872912,
+      "size": 30
+    },
+    "?Function3b1910@TESAnimGroup@@SA_NG@Z": {
+      "rva": 3873040,
+      "size": 38
+    },
+    "?Function3b1990@TESAnimGroup@@SA_NG@Z": {
+      "rva": 3873168,
+      "size": 32
+    },
+    "?Function3b1b70@TESAnimGroup@@SA_NG@Z": {
+      "rva": 3873648,
+      "size": 25
+    },
+    "?Function3b1b90@TESAnimGroup@@QEBA_NXZ": {
+      "rva": 3873680,
+      "size": 30
+    },
+    "?Function3b1f70@TESAnimGroup@@QEBA_NXZ": {
+      "rva": 3874672,
+      "size": 26
+    },
+    "?g_animGroupTable209a6c0@@3PAUAnimGroupTableEntry@@A": {
+      "rva": 34186944,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function3b1890@TESAnimGroup@@SA_NG@Z",
+        "rva": "0x3b1890",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function3b1910@TESAnimGroup@@SA_NG@Z",
+        "rva": "0x3b1910",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function3b1990@TESAnimGroup@@SA_NG@Z",
+        "rva": "0x3b1990",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function3b1b70@TESAnimGroup@@SA_NG@Z",
+        "rva": "0x3b1b70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function3b1b90@TESAnimGroup@@QEBA_NXZ",
+        "rva": "0x3b1b90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function3b1f70@TESAnimGroup@@QEBA_NXZ",
+        "rva": "0x3b1f70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_animGroupTable209a6c0@@3PAUAnimGroupTableEntry@@A",
+        "rva": "0x209a6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

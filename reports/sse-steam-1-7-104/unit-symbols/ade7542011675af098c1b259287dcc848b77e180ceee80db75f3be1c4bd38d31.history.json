@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ade7542011675af098c1b259287dcc848b77e180ceee80db75f3be1c4bd38d31.json",
+  "versions": [
+    {
+      "sha256": "ade7542011675af098c1b259287dcc848b77e180ceee80db75f3be1c4bd38d31",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BSSceneGraph@@UEAA@XZ",
+        "??_7BSSceneGraph@@6B@",
+        "?Functioneaca30@Unlockeaca30@@SAXPEAX@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1NiNode@@UEAA@XZ"
+      ]
+    }
+  ]
+}

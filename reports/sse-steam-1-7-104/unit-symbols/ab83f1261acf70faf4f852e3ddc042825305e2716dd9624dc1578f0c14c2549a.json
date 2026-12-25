@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?ExecuteNot@CodeTasklet@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z": {
+      "rva": 21829344,
+      "size": 314
+    },
+    "?ExecuteAssign@CodeTasklet@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z": {
+      "rva": 21830688,
+      "size": 267
+    },
+    "?ExecuteCast@CodeTasklet@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z": {
+      "rva": 21830976,
+      "size": 277
+    },
+    "?ExecuteJumpIfTrue@CodeTasklet@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z": {
+      "rva": 21835040,
+      "size": 306
+    },
+    "?ExecuteJumpIfFalse@CodeTasklet@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z": {
+      "rva": 21835360,
+      "size": 306
+    },
+    "?ExecuteReturn@CodeTasklet@Internal@BSScript@@QEAA_NAEAVInstructionReader@23@@Z": {
+      "rva": 21835920,
+      "size": 168
+    },
+    "?Read@Operand@Internal@BSScript@@QEAA_NAEAVInstructionReader@23@EE@Z": {
+      "rva": 21636000,
+      "size": null
+    },
+    "?LoadOperand@CodeTasklet@Internal@BSScript@@QEAA_NAEBVOperand@23@AEAVVariable@3@@Z": {
+      "rva": 21845184,
+      "size": null
+    },
+    "?IsTrue@CodeTasklet@Internal@BSScript@@QEAA_NAEBVVariable@3@@Z": {
+      "rva": 21847360,
+      "size": null
+    },
+    "?StoreValue@CodeTasklet@Internal@BSScript@@QEAAXAEBVOperand@23@AEBVVariable@3@_N2I@Z": {
+      "rva": 21841344,
+      "size": null
+    },
+    "?Cleanup@Variable@BSScript@@QEAAXXZ": {
+      "rva": 21568000,
+      "size": null
+    },
+    "??1BSFixedString@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "??1Operand@Internal@BSScript@@QEAA@XZ": {
+      "rva": 21641824,
+      "size": null
+    },
+    "??1Variable@BSScript@@QEAA@XZ": {
+      "rva": 3409232,
+      "size": null
+    },
+    "?GetNoneVariable@BSScript@@YAAEBVVariable@1@XZ": {
+      "rva": 10427952,
+      "size": null
+    },
+    "?StoreCastValue@CodeTasklet@Internal@BSScript@@QEAAXAEBVOperand@23@AEBVVariable@3@@Z": {
+      "rva": 21843136,
+      "size": null
+    },
+    "?ReturnFromFunction@CodeTasklet@Internal@BSScript@@QEAA_NAEBVVariable@3@AEAVInstructionReader@23@@Z": {
+      "rva": 21822096,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecuteNot@CodeTasklet@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z",
+        "rva": "0x14d16e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecuteAssign@CodeTasklet@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z",
+        "rva": "0x14d1c20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecuteCast@CodeTasklet@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z",
+        "rva": "0x14d1d40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecuteJumpIfTrue@CodeTasklet@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z",
+        "rva": "0x14d2d20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecuteJumpIfFalse@CodeTasklet@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z",
+        "rva": "0x14d2e60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExecuteReturn@CodeTasklet@Internal@BSScript@@QEAA_NAEAVInstructionReader@23@@Z",
+        "rva": "0x14d3090",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Read@Operand@Internal@BSScript@@QEAA_NAEAVInstructionReader@23@EE@Z",
+        "rva": "0x14a23a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadOperand@CodeTasklet@Internal@BSScript@@QEAA_NAEBVOperand@23@AEAVVariable@3@@Z",
+        "rva": "0x14d54c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsTrue@CodeTasklet@Internal@BSScript@@QEAA_NAEBVVariable@3@@Z",
+        "rva": "0x14d5d40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StoreValue@CodeTasklet@Internal@BSScript@@QEAAXAEBVOperand@23@AEBVVariable@3@_N2I@Z",
+        "rva": "0x14d45c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Cleanup@Variable@BSScript@@QEAAXXZ",
+        "rva": "0x1491a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedString@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Operand@Internal@BSScript@@QEAA@XZ",
+        "rva": "0x14a3a60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Variable@BSScript@@QEAA@XZ",
+        "rva": "0x340550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNoneVariable@BSScript@@YAAEBVVariable@1@XZ",
+        "rva": "0x9f1e30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StoreCastValue@CodeTasklet@Internal@BSScript@@QEAAXAEBVOperand@23@AEBVVariable@3@@Z",
+        "rva": "0x14d4cc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReturnFromFunction@CodeTasklet@Internal@BSScript@@QEAA_NAEBVVariable@3@AEAVInstructionReader@23@@Z",
+        "rva": "0x14cfa90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

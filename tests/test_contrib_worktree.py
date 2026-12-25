@@ -108,6 +108,14 @@ class CurrentTaskTests(unittest.TestCase):
         for name in ('contrib-a', 'contrib-b', 'contrib-c'):
             self.assertIn(name, stopped.exception.message)
 
+    def test_selecting_several_tasks_reads_the_store_once(self):
+        # Every checkout shares the store. With thousands of tasks, reading all of them for each name took minutes.
+        args = unittest.mock.Mock(task=['contrib-a', 'contrib-b', 'contrib-a'], named_tasks=(), all_dirty=False)
+        with unittest.mock.patch.object(contrib, 'task_files', wraps=contrib.task_files) as listing:
+            picked = contrib.select_tasks(self.ctx, args)
+        self.assertEqual([tdir.name for tdir, _task in picked], ['contrib-a', 'contrib-b'])
+        self.assertEqual(listing.call_count, 1)
+
     def add_task(self, name, rvas):
         tdir = self.tmp / 'private/tasks' / name
         tdir.mkdir(parents=True)

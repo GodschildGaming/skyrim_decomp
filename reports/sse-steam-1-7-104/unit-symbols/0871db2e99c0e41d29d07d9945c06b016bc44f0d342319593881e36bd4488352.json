@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AddVisibleEdge@NavmeshEdgeStack1241770@@QEAA_NAEBUBSNavmeshEdgeLocation@@@Z": {
+      "rva": 19142512,
+      "size": 186
+    },
+    "?Function11fd240@@YA_NAEBVNiPoint3@@00AEAM@Z": {
+      "rva": 18862656,
+      "size": null
+    },
+    "?GetTriangleHeight@NavmeshHeight11e3a50@@QEAA_NGAEBVNiPoint3@@PEAM@Z": {
+      "rva": 18758224,
+      "size": null
+    },
+    "?Append1241770@NavmeshEdgeStack1241770@@AEAAXAEBUBSNavmeshEdgeLocation@@@Z": {
+      "rva": 19152016,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AddVisibleEdge@NavmeshEdgeStack1241770@@QEAA_NAEBUBSNavmeshEdgeLocation@@@Z",
+        "rva": "0x1241770",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11fd240@@YA_NAEBVNiPoint3@@00AEAM@Z",
+        "rva": "0x11fd240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTriangleHeight@NavmeshHeight11e3a50@@QEAA_NGAEBVNiPoint3@@PEAM@Z",
+        "rva": "0x11e3a50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Append1241770@NavmeshEdgeStack1241770@@AEAAXAEBUBSNavmeshEdgeLocation@@@Z",
+        "rva": "0x1243c90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0?$CopyableCallable@UFileChunkClosure1280750@moved_callable_1280750@@@moved_callable_1280750@@QEAA@$$QEAUFileChunkClosure1280750@1@@Z": {
+      "rva": 19400528,
+      "size": 57
+    },
+    "??_7?$CallableBase@UFileChunkClosure1280750@moved_callable_1280750@@@moved_callable_1280750@@6B@": {
+      "rva": 28122048,
+      "size": null
+    },
+    "??_7?$CopyableCallable@UFileChunkClosure1280750@moved_callable_1280750@@@moved_callable_1280750@@6B@": {
+      "rva": 28122088,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0?$CopyableCallable@UFileChunkClosure1280750@moved_callable_1280750@@@moved_callable_1280750@@QEAA@$$QEAUFileChunkClosure1280750@1@@Z",
+        "rva": "0x1280750",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CallableBase@UFileChunkClosure1280750@moved_callable_1280750@@@moved_callable_1280750@@6B@",
+        "rva": "0x1ad1bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CopyableCallable@UFileChunkClosure1280750@moved_callable_1280750@@@moved_callable_1280750@@6B@",
+        "rva": "0x1ad1be8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

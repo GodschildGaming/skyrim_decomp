@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Deactivate@hkbCharacterControllerModifier@@UEAAXAEBVhkbContext@@@Z": {
+      "rva": 11559040,
+      "size": 98
+    },
+    "?GetPhysicsWorld@hkbContext@@QEBAPEAVhkpWorld@@XZ": {
+      "rva": 11316848,
+      "size": null
+    },
+    "?LockCriticalOperations@hkpWorld@@QEAAXXZ": {
+      "rva": 11897680,
+      "size": null
+    },
+    "?UnlockCriticalOperations@hkpWorld@@QEAAXXZ": {
+      "rva": 11897728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Deactivate@hkbCharacterControllerModifier@@UEAAXAEBVhkbContext@@@Z",
+        "rva": "0xb06080",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPhysicsWorld@hkbContext@@QEBAPEAVhkpWorld@@XZ",
+        "rva": "0xacae70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockCriticalOperations@hkpWorld@@QEAAXXZ",
+        "rva": "0xb58b50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockCriticalOperations@hkpWorld@@QEAAXXZ",
+        "rva": "0xb58b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

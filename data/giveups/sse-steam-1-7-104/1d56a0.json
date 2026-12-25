@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1d56a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "diagnostic scene walk with local views of the collision types",
+        "kind test as a bool helper used by a conditional cast",
+        "filter read guarded by both pointers",
+        "child count read once"
+      ],
+      "still_differs": "the draft differs in the collision test inside the walk",
+      "suspected_cause": "the declarations of the engine classes the walk reads",
+      "best_similarity": 41.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/1d56a0/1"
+      }
+    }
+  ]
+}

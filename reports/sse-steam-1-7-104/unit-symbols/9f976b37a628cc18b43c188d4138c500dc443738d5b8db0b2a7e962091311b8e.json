@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??1hkpListShape@@UEAA@XZ": {
+      "rva": 11796736,
+      "size": 173
+    },
+    "??1hkpConvexListShape@@UEAA@XZ": {
+      "rva": 11817296,
+      "size": 173
+    },
+    "??_7hkpListShape@@6BhkpShape@@@": {
+      "rva": 27177080,
+      "size": null
+    },
+    "??_7hkpListShape@@6BhkpShapeContainer@@@": {
+      "rva": 27177192,
+      "size": null
+    },
+    "?RemoveReference@ListedShape_aa2770@@QEAAXXZ": {
+      "rva": 11151216,
+      "size": null
+    },
+    "?unk@Global20bce08@@2VHeapAllocator20bce08@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "??_7hkpShapeContainer@@6B@": {
+      "rva": 27159416,
+      "size": null
+    },
+    "??_7hkBaseObject@@6B@": {
+      "rva": 25299864,
+      "size": null
+    },
+    "??_7hkpConvexListShape@@6BhkpConvexListBase_b45150@@@": {
+      "rva": 27173456,
+      "size": null
+    },
+    "??_7hkpConvexListShape@@6BhkpShapeContainer@@@": {
+      "rva": 27173608,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??1hkpListShape@@UEAA@XZ",
+        "rva": "0xb40100",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1hkpConvexListShape@@UEAA@XZ",
+        "rva": "0xb45150",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpListShape@@6BhkpShape@@@",
+        "rva": "0x19eb078",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpListShape@@6BhkpShapeContainer@@@",
+        "rva": "0x19eb0e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference@ListedShape_aa2770@@QEAAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?unk@Global20bce08@@2VHeapAllocator20bce08@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpShapeContainer@@6B@",
+        "rva": "0x19e6b78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkBaseObject@@6B@",
+        "rva": "0x1820b98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpConvexListShape@@6BhkpConvexListBase_b45150@@@",
+        "rva": "0x19ea250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpConvexListShape@@6BhkpShapeContainer@@@",
+        "rva": "0x19ea2e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

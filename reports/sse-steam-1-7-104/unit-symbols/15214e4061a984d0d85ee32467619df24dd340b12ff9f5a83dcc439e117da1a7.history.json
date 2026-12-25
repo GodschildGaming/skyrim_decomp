@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/15214e4061a984d0d85ee32467619df24dd340b12ff9f5a83dcc439e117da1a7.json",
+  "versions": [
+    {
+      "sha256": "15214e4061a984d0d85ee32467619df24dd340b12ff9f5a83dcc439e117da1a7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1LoadWaitSpinner@@UEAA@XZ",
+        "??_7LoadWaitSpinner@@6BSpinnerIMenuBase@@@",
+        "??_7LoadWaitSpinner@@6BSpinnerEventSink30@@@",
+        "??_7LoadWaitSpinner@@6BSpinnerEventSink38@@@",
+        "??_7LoadWaitSpinner@@6BSpinnerEventSink40@@@",
+        "?gSpinnerSource40@@3PEAEEA",
+        "?RemoveSpinnerSink40@@YAXPEAXPEAVSpinnerEventSink40@@@Z",
+        "?GetSpinnerSource38@@YAPEAEXZ",
+        "?RemoveSpinnerSink38@@YAXPEAXPEAVSpinnerEventSink38@@@Z",
+        "?GetSpinnerSource30@@YAPEAEXZ",
+        "?RemoveSpinnerSink30@@YAXPEAXPEAVSpinnerEventSink30@@@Z",
+        "?ReleaseSpinnerGFxValue@@YAXPEAXPEAUSpinnerGFxValue@@0@Z",
+        "??_7SpinnerEventSink40@@6B@",
+        "??_7SpinnerEventSink38@@6B@",
+        "??_7SpinnerEventSink30@@6B@",
+        "??1SpinnerIMenuBase@@UEAA@XZ"
+      ]
+    }
+  ]
+}

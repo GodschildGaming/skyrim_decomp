@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x317050",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "conditions then self, then first matching child path",
+        "deleted flag read through a bit helper",
+        "child lookup and cast in a small method",
+        "early return for a deleted or unmet path",
+        "child search in its own inline method",
+        "count declared in the loop header, found path declared in the test"
+      ],
+      "still_differs": "the draft saves its registers in another order and shares other exits",
+      "suspected_cause": "the search over the child paths",
+      "best_similarity": 49.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/317050/1"
+      }
+    }
+  ]
+}

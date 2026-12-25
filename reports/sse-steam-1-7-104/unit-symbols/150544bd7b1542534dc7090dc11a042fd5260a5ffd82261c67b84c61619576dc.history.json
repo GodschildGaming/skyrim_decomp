@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/150544bd7b1542534dc7090dc11a042fd5260a5ffd82261c67b84c61619576dc.json",
+  "versions": [
+    {
+      "sha256": "150544bd7b1542534dc7090dc11a042fd5260a5ffd82261c67b84c61619576dc",
+      "base": null,
+      "added": [
+        "?SendVersion@hkRemoteObjectProcess@@UEAAXXZ",
+        "?Write32@hkOArchive@@QEAAXH@Z",
+        "?Write8u@hkOArchive@@QEAAXE@Z",
+        "?g_remoteProtocolVersion@@3PAEA"
+      ]
+    }
+  ]
+}

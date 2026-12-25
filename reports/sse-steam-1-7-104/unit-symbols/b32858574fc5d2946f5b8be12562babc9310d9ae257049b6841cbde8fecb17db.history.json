@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b32858574fc5d2946f5b8be12562babc9310d9ae257049b6841cbde8fecb17db.json",
+  "versions": [
+    {
+      "sha256": "b32858574fc5d2946f5b8be12562babc9310d9ae257049b6841cbde8fecb17db",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?SiftDown@?$BinaryHeap9f1520@UItem9f1520@@ULowestFirst9f1520@@@@QEAAII@Z",
+        "?SiftDown@?$BinaryHeap9f1520@UItembeb640@@UHighestFirstbeb640@@@@QEAAII@Z",
+        "?SiftDown@?$BinaryHeap9f1520@UItembeb790@@UHighestFirstbeb640@@@@QEAAII@Z"
+      ]
+    }
+  ]
+}

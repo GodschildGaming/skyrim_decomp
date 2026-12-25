@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ddfc6478d29ff438a7c902f8964b1054c666022d71fa9537096fc540a64525b1.json",
+  "versions": [
+    {
+      "sha256": "ddfc6478d29ff438a7c902f8964b1054c666022d71fa9537096fc540a64525b1",
+      "base": null,
+      "added": [
+        "__imp__itow_s",
+        "__imp_GetAddrInfoW",
+        "__imp_FreeAddrInfoW",
+        "?StartListening@?$ListeningSocket@VBSSocketServer@@@@QEAAXH@Z",
+        "?StartListening@?$ListeningSocket@VSocketServer15b9bd0@@@@QEAAXH@Z",
+        "__imp_socket",
+        "__imp_bind",
+        "__imp_listen"
+      ]
+    }
+  ]
+}

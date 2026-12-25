@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-"""Install the VS2015 Update 2 (19.00.23918) x64 compiler from Microsoft's own installer image.
+"""Install a VS2015 x64 compiler from Microsoft's own installer image: Update 2 (19.00.23918, the default) or
+Update 1 (`--toolset 19.00.23506`).
 
-    vs2015_u2.py install --accept-license --root DIR [--sdk-from ROOT [--wrapper]] [--iso FILE] [--work DIR]
-    vs2015_u2.py pins    [--iso FILE]            # print the package table for a new pin
+    vs2015_u2.py install --accept-license --root DIR [--toolset ID] [--sdk-from ROOT [--wrapper]] [--iso FILE]
+                         [--work DIR]
+    vs2015_u2.py pins    [--toolset ID] [--iso FILE]            # print the package table for a new pin
 
-Microsoft still serves the Visual Studio 2015 Update 2 Community image (vs2015.2.com_enu.iso) from
-download.microsoft.com with no sign-in. The compiler is a few MSI packages inside it, about 16 MB
-of a 7.4 GB image, so only those files are read with HTTP range requests (the image is ISO 9660
+Microsoft still serves the Visual Studio 2015 Community images (vs2015.2.com_enu.iso, vs2015.1.com_enu.iso)
+from download.microsoft.com with no sign-in. The compiler is a few MSI packages inside, about 16 MB
+of a 7.4 or 6.2 GB image, so only those files are read with HTTP range requests (the image is ISO 9660
 without extensions; the table is read from its first sectors). Every package is then checked
-against `tools/verifier/vs2015-u2-packages.json` (SHA-256 and size) before it is opened, the
+against `tools/verifier/vs2015-u<update>-packages.json` (SHA-256 and size) before it is opened, the
 MSIs are extracted with `msiexec /a` on Windows or `msiextract` elsewhere, and the four compiler
-binaries are checked against `tools/verifier/pinned/19.00.23918.sha256`. Nothing else from the
+binaries are checked against `tools/verifier/pinned/<toolset>.sha256`. Nothing else from the
 image, and nothing from any other host, is used.
 
-The result is `DIR/VC/Tools/MSVC/14.00.23918/{bin/Hostx64/x64,include,lib/x64}` in the layout of the
+The result is `DIR/VC/Tools/MSVC/14.00.<build>/{bin/Hostx64/x64,include,lib/x64}` in the layout of the
 pinned 2017 install, plus `DIR/Windows Kits` copied from `--sdk-from` (the pinned install's SDK;
 the recipe names SDK 10.0.19041.0 for every toolset) and the two VC runtime DLLs the compiler
 process loads, copied from that install's toolset. Standard library only.
@@ -32,12 +34,7 @@ import time
 import urllib.request
 
 HERE = Path(__file__).resolve().parent
-ISO_URL = 'https://download.microsoft.com/download/f/d/c/fdce5d40-87d3-4bd6-9139-2a7638b96174/vs2015.2.com_enu.iso'
 ISO_HOSTS = ('download.microsoft.com',)
-TOOLSET = '19.00.23918'
-VERSION_DIR = '14.00.23918'
-PACKAGES = HERE / 'vs2015-u2-packages.json'
-PINS = HERE / 'pinned' / f'{TOOLSET}.sha256'
 # The VC 14.0 packages of the x64-hosted, x64-targeting compiler (core, base and native tools, each
 # with its English resources) and the CRT headers, as directories of the image. Each directory's
 # files are fetched whole. The same image also carries the VC 12.0 packages (vc_*), which are not
@@ -53,6 +50,23 @@ BLOCK = 1 << 19
 
 class SetupError(Exception):
     pass
+
+
+class Image:
+    """One Microsoft image, and the package table and pin file its compiler is checked against."""
+
+    def __init__(self, update, toolset, url):
+        self.update, self.toolset, self.url = update, toolset, url
+        self.version_dir = toolset.replace('19.', '14.', 1)
+        self.packages = HERE / f'vs2015-u{update}-packages.json'
+        self.pins = HERE / 'pinned' / f'{toolset}.sha256'
+
+
+UPDATE2 = Image(2, '19.00.23918', 'https://download.microsoft.com/download/f/d/c/'
+                                  'fdce5d40-87d3-4bd6-9139-2a7638b96174/vs2015.2.com_enu.iso')
+UPDATE1 = Image(1, '19.00.23506', 'https://download.microsoft.com/download/5/7/A/'
+                                  '57A99666-126E-42FA-8E70-862EDBADD215/vs2015.1.com_enu.iso')
+IMAGES = {image.toolset: image for image in (UPDATE2, UPDATE1)}
 
 
 def _writable(func, path, exc_info):
@@ -88,12 +102,12 @@ def sha256_file(path):
 class Source:
     """Random access to the image: a local file, or the official URL read in aligned blocks."""
 
-    def __init__(self, iso=None):
-        self.iso, self.cache, self.fetched = iso, {}, 0
+    def __init__(self, iso=None, image=UPDATE2):
+        self.iso, self.image, self.cache, self.fetched = iso, image, {}, 0
         if iso:
             self.size = Path(iso).stat().st_size
         else:
-            head = urllib.request.Request(ISO_URL, method='HEAD')
+            head = urllib.request.Request(self.image.url, method='HEAD')
             with urllib.request.urlopen(head, timeout=60) as response:
                 if response.url.split('/')[2] not in ISO_HOSTS:
                     raise SetupError('image redirected away from download.microsoft.com')
@@ -106,7 +120,7 @@ class Source:
             last = None
             for attempt in range(6):
                 try:
-                    request = urllib.request.Request(ISO_URL, headers={'Range': f'bytes={start}-{end}'})
+                    request = urllib.request.Request(self.image.url, headers={'Range': f'bytes={start}-{end}'})
                     with urllib.request.urlopen(request, timeout=60) as response:
                         data = response.read()
                     if len(data) != end - start + 1:
@@ -146,7 +160,7 @@ class Source:
                 if self.iso:
                     out.write(self.read(offset + done, n))
                 else:
-                    request = urllib.request.Request(ISO_URL, headers={
+                    request = urllib.request.Request(self.image.url, headers={
                         'Range': f'bytes={offset + done}-{offset + done + n - 1}'})
                     for attempt in range(6):
                         try:
@@ -229,7 +243,7 @@ def table(source, work):
 
 def fetch_packages(source, work):
     """Download the pinned packages into `work`, each checked against the checked-in table."""
-    expected = json.loads(PACKAGES.read_text())
+    expected = json.loads(source.image.packages.read_text())
     files = package_files(source)
     if sorted(files) != sorted(row['path'] for row in expected['packages']):
         raise SetupError('the image holds a different set of packages than the pin')
@@ -286,8 +300,8 @@ def copy_tree(src, dest):
     shutil.copytree(src, dest)
 
 
-def assemble(work, root, sdk_from=None, wrapper=False):
-    """Lay the extracted packages out as `root`/VC/Tools/MSVC/14.00.23918 and verify the compiler."""
+def assemble(work, root, sdk_from=None, wrapper=False, image=UPDATE2):
+    """Lay the extracted packages out as `root`/VC/Tools/MSVC/14.00.<build>."""
     unpacked = Path(work) / 'unpacked'
     if unpacked.exists():
         rmtree(unpacked)
@@ -303,7 +317,7 @@ def assemble(work, root, sdk_from=None, wrapper=False):
         if vc is not None:
             shutil.copytree(vc, merged / 'VC', dirs_exist_ok=True, copy_function=merge_copy)
     vc = merged / 'VC'
-    tree = Path(root) / 'VC' / 'Tools' / 'MSVC' / VERSION_DIR
+    tree = Path(root) / 'VC' / 'Tools' / 'MSVC' / image.version_dir
     if tree.exists():
         rmtree(tree)
     bindir = tree / 'bin' / 'Hostx64' / 'x64'
@@ -331,7 +345,7 @@ def assemble(work, root, sdk_from=None, wrapper=False):
             if not (Path(root) / 'bin').exists():
                 copy_tree(wrap, Path(root) / 'bin')
             env = Path(root) / 'bin' / 'x64' / 'msvcenv.sh'
-            env.write_text(''.join(f'MSVCVER={VERSION_DIR}\n' if line.startswith('MSVCVER=') else line
+            env.write_text(''.join(f'MSVCVER={image.version_dir}\n' if line.startswith('MSVCVER=') else line
                                    for line in env.read_text().splitlines(keepends=True)))
             link_wrapper_paths(root)
     return bindir
@@ -357,18 +371,18 @@ def find_vc_or_none(part):
         return None
 
 
-def verify_pins(bindir):
+def verify_pins(bindir, image=UPDATE2):
     pins = {}
-    for line in PINS.read_text().splitlines():
+    for line in image.pins.read_text().splitlines():
         parts = line.split()
         if len(parts) == 2:
             pins[parts[1]] = parts[0]
     if sorted(pins) != ['c1xx.dll', 'c2.dll', 'cl.exe', 'link.exe']:
-        raise SetupError(PINS.name + ' must pin cl.exe, c1xx.dll, c2.dll and link.exe')
+        raise SetupError(image.pins.name + ' must pin cl.exe, c1xx.dll, c2.dll and link.exe')
     bad = [name for name, digest in pins.items()
            if not (bindir / name).is_file() or sha256_file(bindir / name) != digest]
     if bad:
-        raise SetupError('compiler binaries differ from ' + PINS.name + ': ' + ', '.join(bad))
+        raise SetupError('compiler binaries differ from ' + image.pins.name + ': ' + ', '.join(bad))
     return pins
 
 
@@ -376,6 +390,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('command', choices=('install', 'pins'))
     parser.add_argument('--root', type=Path)
+    parser.add_argument('--toolset', choices=tuple(IMAGES), default=UPDATE2.toolset,
+                        help='the compiler to install: 19.00.23918 (Update 2, the default) or 19.00.23506 (Update 1)')
     parser.add_argument('--sdk-from', type=Path, help='an install whose Windows Kits and VC runtime DLLs to reuse')
     parser.add_argument('--iso', help='a local copy of the image (checked per package like the download)')
     parser.add_argument('--work', type=Path)
@@ -384,6 +400,7 @@ def main(argv=None):
     parser.add_argument('--accept-license', action='store_true',
                         help='use the compiler under Microsoft\'s Visual Studio 2015 Community terms (install only)')
     args = parser.parse_args(argv)
+    image = IMAGES[args.toolset]
     work = args.work or Path(tempfile.mkdtemp(prefix='sr-u2-'))
     started = time.time()
     try:
@@ -391,19 +408,19 @@ def main(argv=None):
             print('error: pass --accept-license to use the compiler under the Visual Studio 2015 Community terms',
                   file=sys.stderr)
             return 7
-        source = Source(args.iso)
+        source = Source(args.iso, image)
         if args.command == 'pins':
             rows = table(source, work)
-            print(json.dumps({'schema': 1, 'toolset': TOOLSET, 'image_url': ISO_URL, 'image_size': source.size,
+            print(json.dumps({'schema': 1, 'toolset': image.toolset, 'image_url': image.url, 'image_size': source.size,
                               'packages': rows}, indent=2))
             return 0
         if not args.root:
             parser.error('install needs --root')
         fetch_packages(source, work)
-        bindir = assemble(work, args.root, args.sdk_from, args.wrapper)
-        verify_pins(bindir)
-        print(f'vs2015 update 2 compiler installed at {bindir}: pins match; read {source.fetched} bytes of the image '
-              f'in {time.time() - started:.0f} s')
+        bindir = assemble(work, args.root, args.sdk_from, args.wrapper, image)
+        verify_pins(bindir, image)
+        print(f'vs2015 update {image.update} compiler installed at {bindir}: pins match; read {source.fetched} bytes '
+              f'of the image in {time.time() - started:.0f} s')
         if os.environ.get('GITHUB_OUTPUT'):
             with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
                 out.write(f'bin={bindir}\n')

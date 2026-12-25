@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f47b4ec4c6e92f0240d292ba80be46da6102c7fb251366d5443c43cd2f0bfb7e.json",
+  "versions": [
+    {
+      "sha256": "f47b4ec4c6e92f0240d292ba80be46da6102c7fb251366d5443c43cd2f0bfb7e",
+      "base": null,
+      "added": [
+        "?GetLayout@hkTrackerStringMapLayoutHandler@@UEAAPEAXAEBUTrackedType@@PEAXAEAUTrackedLayout@@@Z",
+        "?g_storageStringMapName@@3QBDB",
+        "??8hkSubString@@QEBA?AUhkBool@@PEBD@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5cfc1ec89cb8e3af06fdfa63b07e5b9bed56e7ed385c461919276d0132efe114.json",
+  "versions": [
+    {
+      "sha256": "5cfc1ec89cb8e3af06fdfa63b07e5b9bed56e7ed385c461919276d0132efe114",
+      "base": null,
+      "added": [
+        "__real@3a83126f",
+        "__real@40a00000",
+        "?Function610590@@YAXPEAUObj_610590@@@Z",
+        "?ReadClock_610590@@YA_JPEAUTimer_610590@@@Z",
+        "?g_freq_610590@@3MA",
+        "?UpdateTimer_610590@@YAXPEAUTimer_610590@@_J@Z",
+        "??_7?$_Func_impl_no_alloc@V<lambda_fba43d8375bda7f95f72f5ffa8c47520>@@XI_KPEBX@std@@6B@",
+        "?g_platform_610590@@3PEAXEA",
+        "?SubmitCallback_610590@@YAXPEAXV?$function@$$A6AXI_KPEBX@Z@std@@@Z"
+      ]
+    }
+  ]
+}

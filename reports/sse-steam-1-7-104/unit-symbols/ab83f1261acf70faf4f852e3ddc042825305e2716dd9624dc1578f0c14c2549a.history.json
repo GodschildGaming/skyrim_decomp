@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ab83f1261acf70faf4f852e3ddc042825305e2716dd9624dc1578f0c14c2549a.json",
+  "versions": [
+    {
+      "sha256": "ab83f1261acf70faf4f852e3ddc042825305e2716dd9624dc1578f0c14c2549a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ExecuteNot@CodeTasklet@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z",
+        "?ExecuteAssign@CodeTasklet@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z",
+        "?ExecuteCast@CodeTasklet@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z",
+        "?ExecuteJumpIfTrue@CodeTasklet@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z",
+        "?ExecuteJumpIfFalse@CodeTasklet@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z",
+        "?ExecuteReturn@CodeTasklet@Internal@BSScript@@QEAA_NAEAVInstructionReader@23@@Z",
+        "?Read@Operand@Internal@BSScript@@QEAA_NAEAVInstructionReader@23@EE@Z",
+        "?LoadOperand@CodeTasklet@Internal@BSScript@@QEAA_NAEBVOperand@23@AEAVVariable@3@@Z",
+        "?IsTrue@CodeTasklet@Internal@BSScript@@QEAA_NAEBVVariable@3@@Z",
+        "?StoreValue@CodeTasklet@Internal@BSScript@@QEAAXAEBVOperand@23@AEBVVariable@3@_N2I@Z",
+        "?Cleanup@Variable@BSScript@@QEAAXXZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1Operand@Internal@BSScript@@QEAA@XZ",
+        "??1Variable@BSScript@@QEAA@XZ",
+        "?GetNoneVariable@BSScript@@YAAEBVVariable@1@XZ",
+        "?StoreCastValue@CodeTasklet@Internal@BSScript@@QEAAXAEBVOperand@23@AEBVVariable@3@@Z",
+        "?ReturnFromFunction@CodeTasklet@Internal@BSScript@@QEAA_NAEBVVariable@3@AEAVInstructionReader@23@@Z"
+      ]
+    }
+  ]
+}

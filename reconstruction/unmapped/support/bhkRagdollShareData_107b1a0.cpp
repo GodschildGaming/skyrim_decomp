@@ -2,7 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x107b1a0 bhkRagdollShareData::~bhkRagdollShareData
+// 0x106bf10 bhkRagdollShareData::~bhkRagdollShareData
 // CI hash: 0x107b1a0 ??_GbhkRagdollShareData@@UEAAPEAXI@Z
+// CI hash: 0x106bf10 ??1bhkRagdollShareData@@UEAA@XZ
 // Adapted bodies: none
 #include "bhkRagdollShareData_107b1a0.h"
 

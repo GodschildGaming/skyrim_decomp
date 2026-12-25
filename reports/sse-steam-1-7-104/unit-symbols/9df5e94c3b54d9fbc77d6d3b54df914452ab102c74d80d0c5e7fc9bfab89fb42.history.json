@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9df5e94c3b54d9fbc77d6d3b54df914452ab102c74d80d0c5e7fc9bfab89fb42.json",
+  "versions": [
+    {
+      "sha256": "9df5e94c3b54d9fbc77d6d3b54df914452ab102c74d80d0c5e7fc9bfab89fb42",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "?SetHandle@Object148fb60@@QEAAX_K@Z",
+        "?g_objectHandlePolicy@@3PEAUIObjectHandlePolicy@BSScript@@EA"
+      ]
+    }
+  ]
+}

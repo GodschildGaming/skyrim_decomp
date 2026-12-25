@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fd101dc33aee20485e373707f087538e674a8443299c8f829c8097affb56a5cd.json",
+  "versions": [
+    {
+      "sha256": "fd101dc33aee20485e373707f087538e674a8443299c8f829c8097affb56a5cd",
+      "base": null,
+      "added": [
+        "?ContactPointCallback@hkpTriggerVolume@@UEAAXAEBUhkpContactPointEvent@@@Z",
+        "?QueueEvent@hkpTriggerVolume@@QEAAXPEAVhkpRigidBody@@H@Z"
+      ]
+    }
+  ]
+}

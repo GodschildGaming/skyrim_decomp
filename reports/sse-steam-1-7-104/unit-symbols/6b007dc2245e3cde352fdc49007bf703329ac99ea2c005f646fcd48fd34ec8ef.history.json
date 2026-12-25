@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6b007dc2245e3cde352fdc49007bf703329ac99ea2c005f646fcd48fd34ec8ef.json",
+  "versions": [
+    {
+      "sha256": "6b007dc2245e3cde352fdc49007bf703329ac99ea2c005f646fcd48fd34ec8ef",
+      "base": null,
+      "added": [
+        "?Function803940@FlameProjectile@@QEAA_NXZ",
+        "?Functioneb1380@Unlockeb1380@@QEAAIXZ",
+        "?Clone@NiAVObject@@QEAAPEAV1@XZ"
+      ]
+    }
+  ]
+}

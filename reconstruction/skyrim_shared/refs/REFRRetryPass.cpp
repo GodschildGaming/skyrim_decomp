@@ -5,7 +5,9 @@
 // GetAnimNoteReceiver: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2f56b0 P2062::REFRRetryPass::GetAnimNoteReceiver
+// CI hash: 0x2f56b0 ?GetAnimNoteReceiver@REFRRetryPass@P2062@@QEAAPEAUBSAnimNoteReceiver@2@XZ
 // 0x2f6310 P2062::REFRRetryPass::Function2f6310
+// CI hash: 0x2f6310 ?Function2f6310@REFRRetryPass@P2062@@QEAAXXZ
 
 #include "REFRRetryPass.h"
 namespace P2062 {

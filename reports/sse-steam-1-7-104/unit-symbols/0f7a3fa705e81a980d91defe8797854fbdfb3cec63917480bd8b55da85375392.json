@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@bf800000": {
+      "rva": 25045024,
+      "size": null
+    },
+    "?GetItemScore@CombatInventory824850@@QEAAMPEAVCombatInventoryItem824850@@@Z": {
+      "rva": 8538192,
+      "size": 117
+    },
+    "?UpdateItemCount@CombatInventory824850@@QEAAXPEAVItemEntry824850@@@Z": {
+      "rva": 8549120,
+      "size": 200
+    },
+    "?IsItemInRange@CombatInventory824850@@QEAA_NPEAVCombatInventoryItem824850@@@Z": {
+      "rva": 8559808,
+      "size": null
+    },
+    "?IsEquipped@CombatInventory824850@@QEBA_NPEAVCombatInventoryItem824850@@@Z": {
+      "rva": 8537968,
+      "size": null
+    },
+    "?g_equippedScoreBonus20a34c0@@3MA": {
+      "rva": 34223296,
+      "size": null
+    },
+    "?GetCountDelta@ItemEntry824850@@QEAAHXZ": {
+      "rva": 2264704,
+      "size": null
+    },
+    "?CalculateCost@EnchantmentForm824850@@QEAAMPEAX@Z": {
+      "rva": 1382272,
+      "size": null
+    },
+    "?GetCharge@ItemExtraList824850@@QEAAMXZ": {
+      "rva": 1460560,
+      "size": null
+    },
+    "?GetCount@ItemExtraList824850@@QEBAFXZ": {
+      "rva": 1460464,
+      "size": null
+    },
+    "?SetAt@ItemCountMap824850@@QEAA_NAEBQEAVWeaponForm824850@@AEBHPEA_N@Z": {
+      "rva": 8562256,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@bf800000",
+        "rva": "0x17e2820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetItemScore@CombatInventory824850@@QEAAMPEAVCombatInventoryItem824850@@@Z",
+        "rva": "0x824850",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateItemCount@CombatInventory824850@@QEAAXPEAVItemEntry824850@@@Z",
+        "rva": "0x827300",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsItemInRange@CombatInventory824850@@QEAA_NPEAVCombatInventoryItem824850@@@Z",
+        "rva": "0x829cc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsEquipped@CombatInventory824850@@QEBA_NPEAVCombatInventoryItem824850@@@Z",
+        "rva": "0x824770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_equippedScoreBonus20a34c0@@3MA",
+        "rva": "0x20a34c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCountDelta@ItemEntry824850@@QEAAHXZ",
+        "rva": "0x228e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalculateCost@EnchantmentForm824850@@QEAAMPEAX@Z",
+        "rva": "0x151780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCharge@ItemExtraList824850@@QEAAMXZ",
+        "rva": "0x164950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCount@ItemExtraList824850@@QEBAFXZ",
+        "rva": "0x1648f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAt@ItemCountMap824850@@QEAA_NAEBQEAVWeaponForm824850@@AEBHPEA_N@Z",
+        "rva": "0x82a650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

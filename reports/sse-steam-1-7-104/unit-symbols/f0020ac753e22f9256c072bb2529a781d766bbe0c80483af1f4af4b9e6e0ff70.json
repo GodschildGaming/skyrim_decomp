@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetState@LoadStateOwnerd82720@@QEAAXI@Z": {
+      "rva": 14165792,
+      "size": 82
+    },
+    "?Wait@StateLockd82720@@QEAAKXZ": {
+      "rva": 14763520,
+      "size": null
+    },
+    "?NotifyAll@StateChangedd82720@@QEAAXXZ": {
+      "rva": 14763808,
+      "size": null
+    },
+    "?Unlock@Mutex@Scaleform@@QEAAXXZ": {
+      "rva": 14765632,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetState@LoadStateOwnerd82720@@QEAAXI@Z",
+        "rva": "0xd82720",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Wait@StateLockd82720@@QEAAKXZ",
+        "rva": "0xe14600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NotifyAll@StateChangedd82720@@QEAAXXZ",
+        "rva": "0xe14720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unlock@Mutex@Scaleform@@QEAAXXZ",
+        "rva": "0xe14e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

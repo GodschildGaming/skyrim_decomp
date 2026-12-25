@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14928d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "an inline state lookup followed by the function loop",
+        "the parent class tried in the loop and by recursion"
+      ],
+      "still_differs": "how the loop keeps the results of the name and the global test",
+      "suspected_cause": "guess: the loop body is an inline search helper shared by four functions",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

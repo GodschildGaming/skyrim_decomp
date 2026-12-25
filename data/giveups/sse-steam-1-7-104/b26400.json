@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb26400",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "measured on this function",
+        "several hundred spellings of the quaternion product, in vector intrinsics and with helper types"
+      ],
+      "still_differs": "the original copies each input vector before it multiplies it with the fourth part of the other; the draft reuses that part's temporary and is a few bytes shorter",
+      "suspected_cause": "the multiplication helper of the vector type takes its inputs in another form",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

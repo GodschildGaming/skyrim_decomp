@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b4a1eca1680a9f7ffefea9f52c0f42b8d371840878ee4e7d3bb1a937df42dced.json",
+  "versions": [
+    {
+      "sha256": "b4a1eca1680a9f7ffefea9f52c0f42b8d371840878ee4e7d3bb1a937df42dced",
+      "base": null,
+      "added": [
+        "?ShouldTerminalBeRemoved@hkpRemoveTerminalsMoppModifier@@UEAA?AUhkBool@@IPEBI@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionfec190@@YAXXZ": {
+      "rva": 16695696,
+      "size": 19
+    },
+    "?HelperFECC00@@YAXXZ": {
+      "rva": 16698368,
+      "size": null
+    },
+    "?g_ctxFec190@@3EA": {
+      "rva": 27697760,
+      "size": null
+    },
+    "?HelperEE5570@@YAXPEAXP6AXXZ@Z": {
+      "rva": 15619440,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionfec190@@YAXXZ",
+        "rva": "0xfec190",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HelperFECC00@@YAXXZ",
+        "rva": "0xfecc00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_ctxFec190@@3EA",
+        "rva": "0x1a6a260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HelperEE5570@@YAXPEAXP6AXXZ@Z",
+        "rva": "0xee5570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/45b8ebb5fb8772127c8ff7e31ec181054a40dec97acc1971c577ec552ab3c92a.json",
+  "versions": [
+    {
+      "sha256": "45b8ebb5fb8772127c8ff7e31ec181054a40dec97acc1971c577ec552ab3c92a",
+      "base": null,
+      "added": [
+        "?GetPrimitives@hkpMoppCachedShapeMediator@@UEBAXPEAUhkpMoppPrimitiveId@@@Z"
+      ]
+    }
+  ]
+}

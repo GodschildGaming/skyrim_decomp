@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ae168d19693d1de5454b249bd62f7ae1ea070ef89f333e4e0b38c3c85e001553.json",
+  "versions": [
+    {
+      "sha256": "ae168d19693d1de5454b249bd62f7ae1ea070ef89f333e4e0b38c3c85e001553",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function935ee0@@YAXPEBUStringHolder_935ee0@@@Z",
+        "?_tls_0x768@@3IA",
+        "?g_queueState_21a05c8@@3PEAUQueueState_935ee0@@EA",
+        "?g_queueManager_21a05c0@@3PEAUQueueManager_935ee0@@EA",
+        "?AllocNode_116e1b0@@YAPEAUQueueNode_935ee0@@PEAUQueueManager_935ee0@@PEA_K@Z",
+        "?SetString_10d710@@YAXPEA_KPEBDI@Z",
+        "?GetDefaultHolder_17eed0@@YAPEAUStringHolder_935ee0@@XZ",
+        "?PostNode_1b47f0@@YAXPEAUQueueManager_935ee0@@PEA_KIPEAUQueueNode_935ee0@@@Z",
+        "??1MemContextGuard_935ee0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

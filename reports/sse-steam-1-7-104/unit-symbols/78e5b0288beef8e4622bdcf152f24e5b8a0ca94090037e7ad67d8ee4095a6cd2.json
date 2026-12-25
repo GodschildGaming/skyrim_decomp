@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_strcpy_s": {
+      "rva": 24941040,
+      "size": null
+    },
+    "__imp_strcat_s": {
+      "rva": 24941016,
+      "size": null
+    },
+    "?Function276140@@YAXPEAUForm276140@@PEAURef276140@@PEAD@Z": {
+      "rva": 2580800,
+      "size": 197
+    },
+    "?GetRefName276140@@YAPEBDPEAURef276140@@@Z": {
+      "rva": 3074928,
+      "size": null
+    },
+    "?GetFormNameWithRef276140@@YAPEBDPEAUForm276140@@PEAURef276140@@@Z": {
+      "rva": 1963856,
+      "size": null
+    },
+    "?GetFallbackName276140@@YAPEBDPEAUForm276140@@@Z": {
+      "rva": 2012144,
+      "size": null
+    },
+    "?g_prefix276140@@3QBDB": {
+      "rva": 25099000,
+      "size": null
+    },
+    "?g_suffix276140@@3QBDB": {
+      "rva": 25251464,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_strcpy_s",
+        "rva": "0x17c91f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_strcat_s",
+        "rva": "0x17c91d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function276140@@YAXPEAUForm276140@@PEAURef276140@@PEAD@Z",
+        "rva": "0x276140",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRefName276140@@YAPEBDPEAURef276140@@@Z",
+        "rva": "0x2eeb70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFormNameWithRef276140@@YAPEBDPEAUForm276140@@PEAURef276140@@@Z",
+        "rva": "0x1df750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFallbackName276140@@YAPEBDPEAUForm276140@@@Z",
+        "rva": "0x1eb3f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prefix276140@@3QBDB",
+        "rva": "0x17efaf8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_suffix276140@@3QBDB",
+        "rva": "0x1814e88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

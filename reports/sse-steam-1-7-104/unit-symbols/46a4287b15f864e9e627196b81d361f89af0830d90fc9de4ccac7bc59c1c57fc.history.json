@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/46a4287b15f864e9e627196b81d361f89af0830d90fc9de4ccac7bc59c1c57fc.json",
+  "versions": [
+    {
+      "sha256": "46a4287b15f864e9e627196b81d361f89af0830d90fc9de4ccac7bc59c1c57fc",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BSTempEffectSPG@@UEAA@XZ",
+        "??_7BSTempEffectSPG@@6B@",
+        "?HashKeyce25f0@@YAXPEAIPEBX@Z",
+        "?g_effectTable20b2f28@@3U?$PointerTable4b4c10@PEAVBGSShaderParticleGeometryData@@PEAVBSTempEffectSPG@@@@A",
+        "??1BSTempEffect@@UEAA@XZ"
+      ]
+    }
+  ]
+}

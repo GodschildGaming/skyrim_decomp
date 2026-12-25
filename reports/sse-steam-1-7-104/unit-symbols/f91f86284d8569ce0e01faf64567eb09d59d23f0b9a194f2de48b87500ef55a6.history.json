@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f91f86284d8569ce0e01faf64567eb09d59d23f0b9a194f2de48b87500ef55a6.json",
+  "versions": [
+    {
+      "sha256": "f91f86284d8569ce0e01faf64567eb09d59d23f0b9a194f2de48b87500ef55a6",
+      "base": null,
+      "added": [
+        "?Update@BSPSysScaleModifier@@UEAA_NMPEAUParticleData@@@Z",
+        "?Function1007700@BSTableCurve@@QEBAMM@Z"
+      ]
+    }
+  ]
+}

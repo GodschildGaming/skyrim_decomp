@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eac19ddecf49eac4999d3aac0a77efc3ce8fa323b083963d967b55129a4846fe.json",
+  "versions": [
+    {
+      "sha256": "eac19ddecf49eac4999d3aac0a77efc3ce8fa323b083963d967b55129a4846fe",
+      "base": null,
+      "added": [
+        "?Function10e28a0@BlockPage@bhkThreadMemorySource@@QEAAXPEAUFreeBlock@2@@Z",
+        "?Function10e29f0@Row@bhkThreadMemorySource@@QEAAXPEAUBlockPage@2@@Z",
+        "?Function10e31a0@bhkThreadMemorySource@@QEAAPEAXPEAUHeapBlock@@AEAH@Z"
+      ]
+    }
+  ]
+}

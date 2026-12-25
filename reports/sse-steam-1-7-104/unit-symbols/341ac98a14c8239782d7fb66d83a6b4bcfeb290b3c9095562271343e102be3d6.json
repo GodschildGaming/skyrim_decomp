@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?HideDamageNodeParent@Actor_698fd0@@QEAA_NH@Z": {
+      "rva": 6918096,
+      "size": 114
+    },
+    "?Function2ef720@Actor_698fd0@@AEAAXI_N@Z": {
+      "rva": 3077920,
+      "size": null
+    },
+    "?GetDamageNode@AIProcess_698fd0@@QEBAPEAVNiAVObject_698fd0@@H@Z": {
+      "rva": 7500832,
+      "size": null
+    },
+    "?MarkCollisionObjectsSyncOnUpdateRecursive@NiAVObject_698fd0@@SA_NPEAV1@_N1@Z": {
+      "rva": 17091184,
+      "size": null
+    },
+    "?g_processLists219e570@@3PEAVProcessLists_698fd0@@EA": {
+      "rva": 35251568,
+      "size": null
+    },
+    "?Function784cc0@ProcessLists_698fd0@@QEAAXPEAVNiAVObject_698fd0@@@Z": {
+      "rva": 7883968,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?HideDamageNodeParent@Actor_698fd0@@QEAA_NH@Z",
+        "rva": "0x698fd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2ef720@Actor_698fd0@@AEAAXI_N@Z",
+        "rva": "0x2ef720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDamageNode@AIProcess_698fd0@@QEBAPEAVNiAVObject_698fd0@@H@Z",
+        "rva": "0x727420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarkCollisionObjectsSyncOnUpdateRecursive@NiAVObject_698fd0@@SA_NPEAV1@_N1@Z",
+        "rva": "0x104ca70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_processLists219e570@@3PEAVProcessLists_698fd0@@EA",
+        "rva": "0x219e570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function784cc0@ProcessLists_698fd0@@QEAAXPEAVNiAVObject_698fd0@@@Z",
+        "rva": "0x784cc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

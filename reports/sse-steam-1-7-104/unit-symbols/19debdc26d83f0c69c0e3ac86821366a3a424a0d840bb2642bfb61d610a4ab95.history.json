@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/19debdc26d83f0c69c0e3ac86821366a3a424a0d840bb2642bfb61d610a4ab95.json",
+  "versions": [
+    {
+      "sha256": "19debdc26d83f0c69c0e3ac86821366a3a424a0d840bb2642bfb61d610a4ab95",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1DownloadProgressBar@@UEAA@XZ",
+        "??_7DownloadProgressBar@@6B@",
+        "??1ProgressItem@@QEAA@XZ",
+        "?DeallocStorage@ProgressEntryArrayBase@@QEAAXXZ",
+        "??1ProgressEntryArrayBase@@QEAA@XZ",
+        "?g_progressMemInitState@@3IA",
+        "?g_progressMemManager@@3UProgressMemManager@@A",
+        "?Initialize@ProgressMemManager@@QEAAXPEAI@Z",
+        "?ReleaseBlock@ProgressMemManager@@QEAAXPEAX_N@Z",
+        "??1ProgressBarBase@@UEAA@XZ"
+      ]
+    }
+  ]
+}

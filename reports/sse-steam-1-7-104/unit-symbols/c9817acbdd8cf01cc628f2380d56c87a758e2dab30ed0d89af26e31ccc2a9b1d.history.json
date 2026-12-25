@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c9817acbdd8cf01cc628f2380d56c87a758e2dab30ed0d89af26e31ccc2a9b1d.json",
+  "versions": [
+    {
+      "sha256": "c9817acbdd8cf01cc628f2380d56c87a758e2dab30ed0d89af26e31ccc2a9b1d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1385f00@@YAXPEAVObject1385f00@@@Z",
+        "??_7Object1385f00@@6BPrimaryBase130a390@@@",
+        "??_7Object1385f00@@6BSecondaryBase130a390@@@",
+        "??_7Object1385f00@@6BOwner1386b48Base178@@@",
+        "??_7Object1385f00@@6BOwner1386cc0@@@",
+        "?Function13875b0@@YAXPEAUOuterNode13875b0@@@Z",
+        "?Function1284e80@@YAXPEAUOwner1284e80@@@Z",
+        "??_7Owner1386cc0@@6B@",
+        "?s_count1303dd0@@3_JA",
+        "??_7Owner1386b48Base178@@6B@",
+        "??1LockedChildList1386b48@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??_7ChildBuffer130a390@@6B@",
+        "??1CompositeBase130a390@@UEAA@XZ",
+        "CallbackGuard3356368",
+        "CallbackSlot3356370"
+      ]
+    }
+  ]
+}

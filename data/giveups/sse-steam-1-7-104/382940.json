@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x382940",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "if and else, conditional value, bit-field, inline helpers, smart pointer view"
+      ],
+      "still_differs": "the last flag update has the object pointer and the flag word in swapped registers",
+      "suspected_cause": "unknown inline helper around the flag",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

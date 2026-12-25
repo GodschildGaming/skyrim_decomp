@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ca55085e713c227853a2e370a24c7f54bf3cb7432f6bd6516943da24411f73d0.json",
+  "versions": [
+    {
+      "sha256": "ca55085e713c227853a2e370a24c7f54bf3cb7432f6bd6516943da24411f73d0",
+      "base": null,
+      "added": [
+        "?Function138ff90@@YAXPEAV?$shared_ptr@UItem_138ff90@@@std@@V12@@Z",
+        "_Lock_shared_ptr_spin_lock",
+        "_Unlock_shared_ptr_spin_lock"
+      ]
+    }
+  ]
+}

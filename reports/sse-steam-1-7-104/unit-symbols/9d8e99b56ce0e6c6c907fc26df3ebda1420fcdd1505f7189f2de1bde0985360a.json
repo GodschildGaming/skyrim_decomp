@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?EntityRemovedCallback@hkpDisableEntityCollisionFilter@@UEAAXPEAVhkpEntity@@@Z": {
+      "rva": 12213936,
+      "size": 79
+    },
+    "?Functionba5e40@hkpDisableEntityCollisionFilter@@QEAA?AUhkBool@@PEAVhkpEntity@@@Z": {
+      "rva": 12213824,
+      "size": null
+    },
+    "?RemoveEntityListener@hkpEntity@@QEAAXPEAVhkpEntityListener@@@Z": {
+      "rva": 11840672,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?EntityRemovedCallback@hkpDisableEntityCollisionFilter@@UEAAXPEAVhkpEntity@@@Z",
+        "rva": "0xba5eb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionba5e40@hkpDisableEntityCollisionFilter@@QEAA?AUhkBool@@PEAVhkpEntity@@@Z",
+        "rva": "0xba5e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveEntityListener@hkpEntity@@QEAAXPEAVhkpEntityListener@@@Z",
+        "rva": "0xb4aca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

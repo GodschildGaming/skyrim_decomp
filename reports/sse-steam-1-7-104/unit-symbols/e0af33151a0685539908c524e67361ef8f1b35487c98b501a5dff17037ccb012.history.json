@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e0af33151a0685539908c524e67361ef8f1b35487c98b501a5dff17037ccb012.json",
+  "versions": [
+    {
+      "sha256": "e0af33151a0685539908c524e67361ef8f1b35487c98b501a5dff17037ccb012",
+      "base": null,
+      "added": [
+        "__xmm@3f8000003f8000003f8000003f800000",
+        "?GetPoint@hkpLinearParametricCurve@@UEBAXMAEAUhkVector4@@@Z",
+        "?FloorToInt@@YAHM@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x75f510",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "cell lookup as an inline CellAtCoordinates helper, which made the size exact",
+        "thread local flag read through a small inline accessor, which fixed the load order",
+        "a local for the parent cell, zone accessors alone and combined, const and non-const callees",
+        "inline free helpers with early returns or a result variable, ternary chains, reversed condition",
+        "explicit null in the final else: singleton colouring right but a tail block grows the size",
+        "inline member returning the cell zone call: right colouring but the cell load is not shared",
+        "inline TESObjectREFR member, which keeps the player in a saved register and is worse",
+        "declaration order of the old and new zone, at function top or in the zone block scope",
+        "the whole zone block as an inline helper or in its own scope, a const singleton pointer",
+        "singleton getters and world space helpers in many combinations in toy compiles",
+        "inline wrappers on the two callees and a separate base class"
+      ],
+      "still_differs": "size, calls, control flow, frame and EH agree; one short block that finds the current encounter zone swaps the registers of the singleton and the parent cell",
+      "suspected_cause": "copy coalescing priority between two equal values; the null on the zero path and the singleton weight come from opposite source forms; needs a permuter",
+      "best_similarity": 97.97,
+      "similarity_basis": "matched bytes of the best compare of the draft",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/75f510.cpp"
+      }
+    }
+  ]
+}

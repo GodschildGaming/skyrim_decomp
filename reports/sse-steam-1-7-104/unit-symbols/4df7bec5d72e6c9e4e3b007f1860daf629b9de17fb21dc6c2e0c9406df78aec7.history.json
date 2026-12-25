@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4df7bec5d72e6c9e4e3b007f1860daf629b9de17fb21dc6c2e0c9406df78aec7.json",
+  "versions": [
+    {
+      "sha256": "4df7bec5d72e6c9e4e3b007f1860daf629b9de17fb21dc6c2e0c9406df78aec7",
+      "base": null,
+      "added": [
+        "crc32_combine",
+        "crc32_combine_"
+      ]
+    }
+  ]
+}

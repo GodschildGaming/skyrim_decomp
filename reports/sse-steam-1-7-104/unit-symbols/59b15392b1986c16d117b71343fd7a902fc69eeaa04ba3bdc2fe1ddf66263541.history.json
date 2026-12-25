@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/59b15392b1986c16d117b71343fd7a902fc69eeaa04ba3bdc2fe1ddf66263541.json",
+  "versions": [
+    {
+      "sha256": "59b15392b1986c16d117b71343fd7a902fc69eeaa04ba3bdc2fe1ddf66263541",
+      "base": null,
+      "added": [
+        "?GetEquippedShield@Shield@P2061@@QEAAPEAXXZ",
+        "?FindShield@P2061@@YAPEAUShieldEntry@1@PEAX@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/79c9ca62cc7cd88930fe69aa9dda3643fb92653bad901fb013bcf705784474f0.json",
+  "versions": [
+    {
+      "sha256": "79c9ca62cc7cd88930fe69aa9dda3643fb92653bad901fb013bcf705784474f0",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "?Function123d670@?$AStarSearch@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@QEAA_NAEAUPathNodes123d670@@AEAUPathLinks123d670@@_N@Z",
+        "?GetSingleton@BSWin32TaskletManager@@SAPEAV1@XZ",
+        "?Step123e800@?$AStarSearch@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@QEAA_NXZ",
+        "?BuildPath123d430@?$AStarSearch@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@QEAAXPEAUBSPathSmootherPOVNode@@AEAUPathNodes123d670@@AEAUPathLinks123d670@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1608c20",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a temporary string passed to the overload that takes a string"
+      ],
+      "still_differs": "the release of the temporary string is the last act of the original",
+      "suspected_cause": "guess: the string is released by a helper of its own",
+      "model": "claude-opus-5-6",
+      "harness": "private compare",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

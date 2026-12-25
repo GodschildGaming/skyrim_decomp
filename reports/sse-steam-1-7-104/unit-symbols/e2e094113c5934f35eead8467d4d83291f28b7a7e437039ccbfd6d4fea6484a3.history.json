@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e2e094113c5934f35eead8467d4d83291f28b7a7e437039ccbfd6d4fea6484a3.json",
+  "versions": [
+    {
+      "sha256": "e2e094113c5934f35eead8467d4d83291f28b7a7e437039ccbfd6d4fea6484a3",
+      "base": null,
+      "added": [
+        "?GetRankTitle@TESFaction@@QEBAPEBDIH@Z",
+        "?GetCrimeGold@TESFaction@@QEBAIPEBVTESNPC@@@Z",
+        "?GetLength@BGSLocalizedString@@QEBAIXZ",
+        "?GetText@BGSLocalizedString@@QEBAPEBDXZ",
+        "?g_text185c0c8@@3QBDB",
+        "?HashKeyce25f0@@YAXPEAIPEBX@Z"
+      ]
+    }
+  ]
+}

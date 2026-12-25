@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e8307817b469301c5007622f4bffafec4c2916f05efbeb155711353f51a7e32c.json",
+  "versions": [
+    {
+      "sha256": "e8307817b469301c5007622f4bffafec4c2916f05efbeb155711353f51a7e32c",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3f000000",
+        "?calcWidths@StrokerAA@@QEBAXAEAUWidthsType@1@@Z"
+      ]
+    }
+  ]
+}

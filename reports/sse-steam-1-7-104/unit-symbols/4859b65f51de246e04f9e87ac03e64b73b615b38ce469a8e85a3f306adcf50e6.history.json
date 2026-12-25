@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4859b65f51de246e04f9e87ac03e64b73b615b38ce469a8e85a3f306adcf50e6.json",
+  "versions": [
+    {
+      "sha256": "4859b65f51de246e04f9e87ac03e64b73b615b38ce469a8e85a3f306adcf50e6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??4TextRecord1364860@@QEAAAEAV0@$$QEAV0@@Z",
+        "??4TextRecord1391970@@QEAAAEAV0@$$QEAV0@@Z",
+        "?Function1420260@TextOwner1420260@@QEAAX$$QEAV?$RecordText1364860@$0CAA@$00@@@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "?append@?$FixedString@$0BAA@$00$0A@V?$StdAllocator@D@impl@bnet@@@impl@bnet@@QEAAXPEBD_K@Z",
+        "?append@?$FixedString@$0IAA@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@QEAAXPEBD_K@Z",
+        "?append@?$FixedString@$0CI@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@QEAAXPEBD_K@Z",
+        "?append@?$FixedString@$0FA@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@QEAAXPEBD_K@Z",
+        "?append@?$FixedString@$0CAA@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@QEAAXPEBD_K@Z"
+      ]
+    }
+  ]
+}

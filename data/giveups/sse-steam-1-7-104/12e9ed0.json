@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12e9ed0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 35 forms of the loop over a by-value list: begin and end, guard, view, closure"
+      ],
+      "still_differs": "the address of the list is also kept in a local slot, which makes the frame larger",
+      "suspected_cause": "a range object that is not optimised away",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

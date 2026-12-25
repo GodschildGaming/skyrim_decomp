@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??$MakeEmpty13c0130@UTextPair13c0130@@@@YAPEAUTextPair13c0130@@PEAX@Z": {
+      "rva": 20709680,
+      "size": 89
+    },
+    "??$MakeEmpty13c0130@UTextRecord14159d0@@@@YAPEAUTextRecord14159d0@@PEAX@Z": {
+      "rva": 21060048,
+      "size": 89
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$MakeEmpty13c0130@UTextPair13c0130@@@@YAPEAUTextPair13c0130@@PEAX@Z",
+        "rva": "0x13c0130",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$MakeEmpty13c0130@UTextRecord14159d0@@@@YAPEAUTextRecord14159d0@@PEAX@Z",
+        "rva": "0x14159d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

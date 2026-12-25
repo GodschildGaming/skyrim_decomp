@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/acb3a6b7f10b21c004770157a01a6ff8f125a28354c9a51b9fe7fbd88b9c749e.json",
+  "versions": [
+    {
+      "sha256": "acb3a6b7f10b21c004770157a01a6ff8f125a28354c9a51b9fe7fbd88b9c749e",
+      "base": null,
+      "added": [
+        "?GetConstraintInfo@hkpPoweredChainData@@UEBAXAEAUConstraintInfo@@@Z"
+      ]
+    }
+  ]
+}

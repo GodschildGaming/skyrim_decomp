@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?UpdateBool@NiBoolTimelineInterpolator@@UEAA_NMPEAVNiObjectNET@@AEA_N@Z": {
+      "rva": 16212784,
+      "size": 418
+    },
+    "?g_invalidBool1a55908@@3EB": {
+      "rva": 27613448,
+      "size": null
+    },
+    "?GenInterp@NiBoolKey@@SA_NMPEBV1@W4KeyType@NiAnimationKey@@IAEAIE@Z": {
+      "rva": 16317952,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?UpdateBool@NiBoolTimelineInterpolator@@UEAA_NMPEAVNiObjectNET@@AEA_N@Z",
+        "rva": "0xf76330",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_invalidBool1a55908@@3EB",
+        "rva": "0x1a55908",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GenInterp@NiBoolKey@@SA_NMPEBV1@W4KeyType@NiAnimationKey@@IAEAIE@Z",
+        "rva": "0xf8fe00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

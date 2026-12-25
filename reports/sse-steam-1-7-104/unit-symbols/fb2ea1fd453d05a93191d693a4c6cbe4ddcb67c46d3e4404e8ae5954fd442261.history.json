@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fb2ea1fd453d05a93191d693a4c6cbe4ddcb67c46d3e4404e8ae5954fd442261.json",
+  "versions": [
+    {
+      "sha256": "fb2ea1fd453d05a93191d693a4c6cbe4ddcb67c46d3e4404e8ae5954fd442261",
+      "base": null,
+      "added": [
+        "?RemoveScriptedDependentManager@ExtraScriptedAnimDependence@@QEAA_NAEAV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?MoveItems@BSTArrayBase18d170@@IEAAXPEAXIIII@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5d5250",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "free function with a switch on the reported kind",
+        "kind switch moved into an inline helper that stores the code number through a reference",
+        "code number chosen with a conditional expression inside the helper",
+        "condition of the code choice reversed"
+      ],
+      "still_differs": "the draft is ten bytes shorter; it lacks a second test of the chosen code number",
+      "suspected_cause": "the shape of the helper that turns the reported kind into a code number",
+      "best_similarity": 73.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/5d5250/1"
+      }
+    }
+  ]
+}

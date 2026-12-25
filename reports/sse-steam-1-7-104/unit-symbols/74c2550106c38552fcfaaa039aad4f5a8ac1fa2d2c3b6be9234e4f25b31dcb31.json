@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp__invalid_parameter_noinfo_noreturn": {
+      "rva": 24940248,
+      "size": null
+    },
+    "?DeleteItemList_113a10@@YAPEAU?$OwnedItemList_113a10@UItem_113a10@@@@PEAU1@@Z": {
+      "rva": 1128976,
+      "size": 212
+    },
+    "?DeleteItemList_1281d0@@YAPEAU?$OwnedItemList_113a10@UItem_1281d0@@@@PEAU1@@Z": {
+      "rva": 1212880,
+      "size": 212
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp__invalid_parameter_noinfo_noreturn",
+        "rva": "0x17c8ed8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DeleteItemList_113a10@@YAPEAU?$OwnedItemList_113a10@UItem_113a10@@@@PEAU1@@Z",
+        "rva": "0x113a10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DeleteItemList_1281d0@@YAPEAU?$OwnedItemList_113a10@UItem_1281d0@@@@PEAU1@@Z",
+        "rva": "0x1281d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

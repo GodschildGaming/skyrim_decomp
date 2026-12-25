@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SendVersion@hkRemoteObjectProcess@@UEAAXXZ": {
+      "rva": 17973744,
+      "size": 114
+    },
+    "?Write32@hkOArchive@@QEAAXH@Z": {
+      "rva": 11237888,
+      "size": null
+    },
+    "?Write8u@hkOArchive@@QEAAXE@Z": {
+      "rva": 11237696,
+      "size": null
+    },
+    "?g_remoteProtocolVersion@@3PAEA": {
+      "rva": 34351240,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SendVersion@hkRemoteObjectProcess@@UEAAXXZ",
+        "rva": "0x11241f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Write32@hkOArchive@@QEAAXH@Z",
+        "rva": "0xab7a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Write8u@hkOArchive@@QEAAXE@Z",
+        "rva": "0xab7940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_remoteProtocolVersion@@3PAEA",
+        "rva": "0x20c2888",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd3a2f0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "explicit instantiation of the container's Add, alone and with Clear and the destructor",
+        "explicit instantiation of up to four base and container members in every combination, in one unit with 0xd2ff80",
+        "nine ways to write the key's hash (branch, conditional expression, early return)",
+        "the value type with declared members and with inline array members"
+      ],
+      "still_differs": "The grow function in the image calls the insert with a known hash and the table's Clear; in the unit of 0xd2ff80 our version holds inlined copies of both, so it is more than twice as long",
+      "suspected_cause": "The members that the file instantiates. A local trial file with only the insert with a known hash and the container's Clear compares equal for 0xd3a2f0 and 0xd2fc20, but 0xd2ff80 then needs a file of its own. Not submitted yet",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

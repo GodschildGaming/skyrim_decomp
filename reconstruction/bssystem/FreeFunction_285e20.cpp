@@ -13,6 +13,8 @@
 // CI hash: 0x6470c0 ??$GetEventSource@U?$UnnamedEvent@$0GEHAMA@@@@@YAPEAV?$BSTEventSource@U?$UnnamedEvent@$0GEHAMA@@@@@XZ
 // 0x662e10 GetEventSource<UnnamedEvent<0x662e10>>
 // CI hash: 0x662e10 ??$GetEventSource@U?$UnnamedEvent@$0GGCOBA@@@@@YAPEAV?$BSTEventSource@U?$UnnamedEvent@$0GGCOBA@@@@@XZ
+// 0x1796030 source
+// CI hash: 0x1796030 ??__Fsource@?1???$GetEventSource@U?$UnnamedEvent@$0GGCOBA@@@@@YAPEAV?$BSTEventSource@U?$UnnamedEvent@$0GGCOBA@@@@@XZ@YAXXZ
 // 0x6c0ae0 GetEventSource<UnnamedEvent<0x6c0ae0>>
 // CI hash: 0x6c0ae0 ??$GetEventSource@U?$UnnamedEvent@$0GMAKOA@@@@@YAPEAV?$BSTEventSource@U?$UnnamedEvent@$0GMAKOA@@@@@XZ
 // 0x6c0cc0 GetEventSource<UnnamedEvent<0x6c0cc0>>
@@ -73,8 +75,12 @@
 // CI hash: 0x986760 ??$GetEventSource@U?$UnnamedEvent@$0JIGHGA@@@@@YAPEAV?$BSTEventSource@U?$UnnamedEvent@$0JIGHGA@@@@@XZ
 // 0xcdeea0 GetEventSource<UnnamedEvent<0xcdeea0>>
 // CI hash: 0xcdeea0 ??$GetEventSource@U?$UnnamedEvent@$0MNOOKA@@@@@YAPEAV?$BSTEventSource@U?$UnnamedEvent@$0MNOOKA@@@@@XZ
+// 0x17b1010 source
+// CI hash: 0x17b1010 ??__Fsource@?1???$GetEventSource@U?$UnnamedEvent@$0MNOOKA@@@@@YAPEAV?$BSTEventSource@U?$UnnamedEvent@$0MNOOKA@@@@@XZ@YAXXZ
 // 0xce1dc0 GetEventSource<UnnamedEvent<0xce1dc0>>
 // CI hash: 0xce1dc0 ??$GetEventSource@U?$UnnamedEvent@$0MOBNMA@@@@@YAPEAV?$BSTEventSource@U?$UnnamedEvent@$0MOBNMA@@@@@XZ
+// 0x17b1030 source
+// CI hash: 0x17b1030 ??__Fsource@?1???$GetEventSource@U?$UnnamedEvent@$0MOBNMA@@@@@YAPEAV?$BSTEventSource@U?$UnnamedEvent@$0MOBNMA@@@@@XZ@YAXXZ
 // Adapted bodies: BSTEventSource::BSTEventSource from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTEvent.h (MIT), without its stores to the padding, which the image does not make
 // The sources whose event types are not identified; same template as FreeFunction_1ef160.cpp.
 #include "FreeFunction_285e20.h"

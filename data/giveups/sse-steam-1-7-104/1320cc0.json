@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1320cc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one member measured, 0x13203c0: the session-call template of this batch with an extra queue push at the end",
+        "the queue as a class with several bases",
+        "the member address passed as a pointer, by reference and in a small wrapper class",
+        "the push as a member template"
+      ],
+      "still_differs": "not measured itself; for 0x13203c0: right size and unwind states; seven lines differ in the final push: one scratch register and the order of two loads",
+      "suspected_cause": "the queue has an inlined method that takes the operation in another form",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

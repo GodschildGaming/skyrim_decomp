@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/10a9ca1db80ba3b2bc13752be8218787434674e4c2f5fb002c9aae263f04140e.json",
+  "versions": [
+    {
+      "sha256": "10a9ca1db80ba3b2bc13752be8218787434674e4c2f5fb002c9aae263f04140e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1?$ConcreteExplosionFactory@VChainExplosion@@$00@@UEAA@XZ",
+        "??_7?$ConcreteExplosionFactory@VChainExplosion@@$00@@6B@",
+        "?UnregisterFactory@IExplosionFactory@@SAXE@Z",
+        "??1TableStoreLeaf7e3530@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -53,6 +53,12 @@ class OriginalAuthorsTests(unittest.TestCase):
         self.land('Rename (#7)', by('third'), a='// 0x1000 A::Better\n// 0x2000 A::G\n')
         self.assertEqual(self.find(x1000=A, x2000=A, x3000=B), {0x1000: ['first'], 0x2000: ['second'], 0x3000: ['first']})
 
+    def test_who_made_a_small_fix_wrote_none_of_the_functions(self):
+        subject, body = pr_bot.squash_message(5, 'author', 1, [0x1000, 0x2000], fixer=('fix-er', 2), fixed=[0x2000])
+        self.assertIn('Co-authored-by: fix-er ', body)  # GitHub still shows the help
+        self.land(subject, body, a='// 0x1000 A::F\n// 0x3000 A::H\n')
+        self.assertEqual(self.find(x1000=A, x2000=None, x3000=A), {0x1000: ['author'], 0x2000: ['author'], 0x3000: ['author']})
+
     def test_only_github_accounts_are_named(self):
         for line in ('Co-authored-by: Claude <noreply@anthropic.com>', 'Co-authored-by: someone <someone@example.invalid>',
                      'Co-authored-by: someone <1+other@users.noreply.github.com>', by('real')):

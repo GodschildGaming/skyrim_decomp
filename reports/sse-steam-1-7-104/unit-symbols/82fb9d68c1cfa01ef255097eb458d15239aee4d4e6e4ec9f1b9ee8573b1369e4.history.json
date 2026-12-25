@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/82fb9d68c1cfa01ef255097eb458d15239aee4d4e6e4ec9f1b9ee8573b1369e4.json",
+  "versions": [
+    {
+      "sha256": "82fb9d68c1cfa01ef255097eb458d15239aee4d4e6e4ec9f1b9ee8573b1369e4",
+      "base": null,
+      "added": [
+        "?RemoveFleeTarget694720@Actor@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?GetPackageThatIsRunning@ActorProcess@@QEAAPEAVTESPackage@@XZ",
+        "?g_nullHandle219e55c@@3IB",
+        "?CreateHandle@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA?AV?$BSPointerHandle@VTESObjectREFR@@@@PEAVTESObjectREFR@@@Z",
+        "?RemoveTarget@FleePackage694720@@QEAAXAEBV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?EndPackage687080@Actor@@QEAAX_N@Z"
+      ]
+    }
+  ]
+}

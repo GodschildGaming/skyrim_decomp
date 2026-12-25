@@ -109,8 +109,8 @@ The model ID can come from the result file alone.
 
 The PR bot, Reviewer subagents, maintainers, operators, their agents and manual reviewers all
 wait for a `ready` self-review for the current head. An older result counts only if every later
-commit stayed outside `reconstruction/` and `drafts/`, merged `main` without changing the PR's own files, or
-only deleted whole units that the PR added.
+commit stayed outside `reconstruction/` and `drafts/`, merged `main` without changing the PR's own files,
+only deleted whole units that the PR added, or is the PR bot's own header trim or licence line.
 If the result is missing, stale or
 `not-ready`, point the author to the command once and move on. Internal drafting agents follow
 the same rule before requesting review. Tooling- and docs-only PRs are exempt. Self-review is an
@@ -149,9 +149,28 @@ measure on the single PR instead.
   approval, integration. Bootstrap CI checks only publication hygiene, metadata and site
   generation; it does not compare against the game. The separate CI-hash job (docs/verification.md, "CI hash check as the second host") does compare compiled functions against published target hashes and counts as the second verifier host.
 - A byte match is not yet readable source. [docs/code-rules.md](docs/code-rules.md) holds the code rules and
-  the project profile; `python3 tools/check_code_rules.py --list <files>` reports a unit's findings. It is
-  advisory and changes no gate.
+  the project profile; `python3 tools/check_code_rules.py --list <files>` reports a unit's findings. R38-R41
+  and wrong vtable slots are refused in the files a PR changes; the rest is advisory.
 - Progress comes only from `data/progress.json`; totals are derived, not manually entered into HTML.
   Unknown scope means no completion percentage. No dummy success records or fake history.
 - The objdiff report may show exact matched bytes as a lower-bound percentage of the pinned
   executable's measured `.text` size, including CRT and import code. See [authorizations](docs/authorizations.md#objdiff-code-section-denominator).
+
+## What enforces each rule
+
+A rule nothing enforces gets skipped. When a mistake in the project's own work repeats, make a tool refuse it and
+add the row here. Drop a row once its mistake can no longer happen.
+
+Only rules every contributor needs belong in this repository. One person's preferences, limits, agent setup and
+session history stay in their own agent's config, and out of files, commit messages, PRs and issues.
+
+| Rule | Enforced by |
+| --- | --- |
+| No personal agent settings, hooks or instruction files | `check.inspect_payload` (`tools/check.py`) refuses the files in CI; wording: nothing |
+| Do not plan, stamp or claim a function someone else holds | `claims.held_by_others` in `twins.py` and `export_pack.py`; `./sr claim`; other generators: nothing, pass them claimed RVAs only |
+| No null test of a loop's own iterator, codegen steering, decompiler leftovers or tool names in comments | `check_code_rules.refusals` (R38-R41) in `./sr submit`, the PR check and the bot |
+| No wrong vtable slot | `check_code_rules.refusals` (R13), same places |
+| Accessed fields are typed members, no class is one opaque array, no code that can never matter | the self-review brief quotes the reviewer's rule, then the review; judgment, since approved units share the shapes |
+| Claim before the PR; a `ready` self-review for the head before review | the PR bot |
+| No game bytes, listings or private paths in anything published | `tools/leakgrep.py` and `tools/check.py` in CI |
+| Bulk work is one PR; report bottlenecks | nothing |

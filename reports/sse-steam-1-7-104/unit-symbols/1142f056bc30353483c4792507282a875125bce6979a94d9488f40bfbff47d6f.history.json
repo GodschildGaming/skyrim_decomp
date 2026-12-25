@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1142f056bc30353483c4792507282a875125bce6979a94d9488f40bfbff47d6f.json",
+  "versions": [
+    {
+      "sha256": "1142f056bc30353483c4792507282a875125bce6979a94d9488f40bfbff47d6f",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "?Wait@Request129c100@@QEAAHXZ",
+        "?Wait_12b2be0@@YAH_K@Z",
+        "?Function1291040@@YAXXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ReleaseShaders@ShaderOwner1589eb0@@QEAAXXZ": {
+      "rva": 22585008,
+      "size": 137
+    },
+    "?g_shaderReleaser3331f40@@3VShaderReleaser1589eb0@@A": {
+      "rva": 53681984,
+      "size": null
+    },
+    "?Release@ShaderReleaser1589eb0@@QEAAXPEAUHeldShader1589eb0@@@Z": {
+      "rva": 16843888,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ReleaseShaders@ShaderOwner1589eb0@@QEAAXXZ",
+        "rva": "0x1589eb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shaderReleaser3331f40@@3VShaderReleaser1589eb0@@A",
+        "rva": "0x3331f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@ShaderReleaser1589eb0@@QEAAXPEAUHeldShader1589eb0@@@Z",
+        "rva": "0x1010470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

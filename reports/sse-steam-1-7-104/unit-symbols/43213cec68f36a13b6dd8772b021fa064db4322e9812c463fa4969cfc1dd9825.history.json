@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/43213cec68f36a13b6dd8772b021fa064db4322e9812c463fa4969cfc1dd9825.json",
+  "versions": [
+    {
+      "sha256": "43213cec68f36a13b6dd8772b021fa064db4322e9812c463fa4969cfc1dd9825",
+      "base": null,
+      "added": [
+        "?ProcessCommand@hkRemoteObjectProcess@@UEAAXE@Z",
+        "??0hkStringPtr@@QEAA@XZ",
+        "?ReadObject@ObjectStream@@QEAAPEAVhkReferencedObject@@AEAUPacketHeader@@@Z",
+        "?g_builtinTypeRegistry@@3PEAVhkBuiltinTypeRegistry@@EA",
+        "?RemoveReference@hkReferencedObject@@QEBAXXZ",
+        "??1hkStringPtr@@QEAA@XZ"
+      ]
+    }
+  ]
+}

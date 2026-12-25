@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/df32497d91a6571127f272b0b58cef7f4e849b6eb8a5170a501355969c11be0b.json",
+  "versions": [
+    {
+      "sha256": "df32497d91a6571127f272b0b58cef7f4e849b6eb8a5170a501355969c11be0b",
+      "base": null,
+      "added": [
+        "__real@41880000",
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "?Function646470@@YAXPEAUTargetObj_646470@@M@Z",
+        "?g_calendar_646470@@3PEAUCalendar_646470@@EA",
+        "??0DateStamp_646470@@QEAA@HGG@Z",
+        "?ApplyDateStamp_646470@@YAXPEAUTargetObj_646470@@AEBUDateStamp_646470@@@Z",
+        "??1DateStamp_646470@@QEAA@XZ",
+        "?ApplyDelta_646470@@YAXPEAUTargetObj_646470@@H@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "c6e2c444fe853b4897c93907677ae563389a1f16dc40ed8336bb3492a6aac99f",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bssystem/AutoRegisterFactory.h",
+          "reconstruction/skyrim_shared/pathfinding/AutoRegisterCreator_88820.cpp",
+          "reconstruction/skyrim_shared/pathfinding/AutoRegisterCreator_88820.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "754e1172a6deb67a927911dcc56cd78ed68732ab",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "71f2dc229c442a1a4ad49cbe8683e9825859bd01",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "fda07b2bda7a763b4e7ce874c0f518882dc40eb8ac0a86dca3339b42130683c0",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "af8a3e7b8fca7c465b3a70cc741f4f9c90b599edd3117b52c22f4a54f41a2390",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51814016611,
+    "rva": "0x88820",
+    "schema": 2,
+    "source_sha256": "196d2d237ffda0a99a306f0490e6e6d0b03aba0e1d0c66c24a2de4eda452e5f3",
+    "status": "pass",
+    "symbols": [
+      "??__Eg_PathingDoorRegistration@@YAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "fda07b2bda7a763b4e7ce874c0f518882dc40eb8ac0a86dca3339b42130683c0",
+      "normalized_sha256": "af8a3e7b8fca7c465b3a70cc741f4f9c90b599edd3117b52c22f4a54f41a2390",
+      "rva": 559136,
+      "size": 267
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/pathfinding/AutoRegisterCreator_88820.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x88820",
+  "match_record_schema": 3,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "cecbd92887ad168f1b3d04924299599c7c3229b9c91ec4f1ae741975f9f87fa4",
+          "code_sections": 2,
+          "object_sha256": "c6e2c444fe853b4897c93907677ae563389a1f16dc40ed8336bb3492a6aac99f"
+        },
+        "comparator": {
+          "source_sha256": "cf7e68c444f92558792952b6032ed3f9aeb48a6264d881ef2946a025bd1ca643",
+          "version": "0.7.1-internal"
+        },
+        "contract_version": 3,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 112,
+          "code_bytes_exact": 155,
+          "code_bytes_total": 267,
+          "eh": {
+            "bytes": 80,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 9,
+            "ref_fields": 9,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 2,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 8,
+          "funclet_bytes_exact": 4,
+          "funclet_bytes_total": 12,
+          "funclet_end_evidence": {
+            "int3-padding": 1
+          },
+          "funclet_ranges": [
+            [
+              23540432,
+              12
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 28,
+            "REL32_1": 1,
+            "SECREL": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 8,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v3 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "internal_identity": {
+            "entry_offset": 0,
+            "identity_schema": 1,
+            "map_key": "local-4ceaaueg-uqkkmpxx-hgqldapm-rbleyzhr-lgxqtcq2-tlviwlwe-q5da",
+            "object_sha256": "c6e2c444fe853b4897c93907677ae563389a1f16dc40ed8336bb3492a6aac99f",
+            "section_name": ".text$di",
+            "section_number": 39,
+            "source_digest_method": "tu-sha256-v1",
+            "source_path": "reconstruction/skyrim_shared/pathfinding/AutoRegisterCreator_88820.cpp",
+            "source_revision": "196d2d237ffda0a99a306f0490e6e6d0b03aba0e1d0c66c24a2de4eda452e5f3",
+            "storage_class": 3,
+            "symbol_type": 32
+          },
+          "rva": 559136,
+          "size": 267,
+          "symbol": "??__Eg_PathingDoorRegistration@@YAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 2,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/pathfinding/AutoRegisterCreator_88820.cpp",
+          "source_revision": "196d2d237ffda0a99a306f0490e6e6d0b03aba0e1d0c66c24a2de4eda452e5f3"
+        },
+        "symbol_map_sha256": "59ceebfd43d94f25c91b71ecefbb17d30a201f9cc001408ef70cc8b20ec7865c",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x88820"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/pathfinding/AutoRegisterCreator_88820.cpp",
+    "digest": "196d2d237ffda0a99a306f0490e6e6d0b03aba0e1d0c66c24a2de4eda452e5f3",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bssystem/AutoRegisterFactory.h",
+      "reconstruction/skyrim_shared/pathfinding/AutoRegisterCreator_88820.cpp",
+      "reconstruction/skyrim_shared/pathfinding/AutoRegisterCreator_88820.h"
+    ]
+  },
+  "submitter": "computergiraffics",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/59ceebfd43d94f25c91b71ecefbb17d30a201f9cc001408ef70cc8b20ec7865c.json",
+    "sha256": "59ceebfd43d94f25c91b71ecefbb17d30a201f9cc001408ef70cc8b20ec7865c"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

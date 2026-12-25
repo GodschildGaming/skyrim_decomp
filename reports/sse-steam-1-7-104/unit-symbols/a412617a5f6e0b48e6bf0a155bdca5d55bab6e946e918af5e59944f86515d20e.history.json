@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a412617a5f6e0b48e6bf0a155bdca5d55bab6e946e918af5e59944f86515d20e.json",
+  "versions": [
+    {
+      "sha256": "a412617a5f6e0b48e6bf0a155bdca5d55bab6e946e918af5e59944f86515d20e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function958de0@MainMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_mainMenu3258220@@3PEAVMainMenu@@EA",
+        "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA",
+        "?Function623410@BGSSaveLoadManager@@QEBA_NXZ",
+        "?g_uiSaveLoadManager31e0140@@3PEAVUISaveLoadManager@@EA",
+        "?Function990c40@UISaveLoadManager@@QEAA_NXZ",
+        "??_7?$FxResponseArgs@$00@@6B@",
+        "??1GFxValue@@QEAA@XZ",
+        "??0GFxValue@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?g_textSetting20ae3e8@@3VSetting@@A",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?ObjectAddRef@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?g_methodName197bac8@@3QBDB",
+        "?Invoke@FxDelegate@@YAXPEAVGFxMovieView@@PEBDAEAVFxResponseArgsBase@@@Z",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$FxResponseArgs@$00@@UEAA@XZ",
+        "??1FxResponseArgsBase@@UEAA@XZ"
+      ]
+    }
+  ]
+}

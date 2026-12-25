@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c2e101afde6e997bafca5036a777ba8dee5a7f3c0bd44fd46bc4965c89a44e23.json",
+  "versions": [
+    {
+      "sha256": "c2e101afde6e997bafca5036a777ba8dee5a7f3c0bd44fd46bc4965c89a44e23",
+      "base": null,
+      "added": [
+        "__xmm@80000000800000008000000080000000",
+        "?GetLength@AngleSinCosArc@@QEBAMM@Z",
+        "atan2f",
+        "?g_twoPi17ed6a0@@3MB"
+      ]
+    }
+  ]
+}

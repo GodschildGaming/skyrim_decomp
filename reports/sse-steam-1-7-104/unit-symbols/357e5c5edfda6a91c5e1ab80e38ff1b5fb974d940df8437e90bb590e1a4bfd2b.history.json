@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/357e5c5edfda6a91c5e1ab80e38ff1b5fb974d940df8437e90bb590e1a4bfd2b.json",
+  "versions": [
+    {
+      "sha256": "357e5c5edfda6a91c5e1ab80e38ff1b5fb974d940df8437e90bb590e1a4bfd2b",
+      "base": null,
+      "added": [
+        "?CalcSizeForSpu@hkpTriSampledHeightFieldCollection@@UEBAHAEBUCalcSizeForSpuInput@@H@Z"
+      ]
+    }
+  ]
+}

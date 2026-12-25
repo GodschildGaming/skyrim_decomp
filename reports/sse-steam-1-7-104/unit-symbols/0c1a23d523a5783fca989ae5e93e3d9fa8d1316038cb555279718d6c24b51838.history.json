@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0c1a23d523a5783fca989ae5e93e3d9fa8d1316038cb555279718d6c24b51838.json",
+  "versions": [
+    {
+      "sha256": "0c1a23d523a5783fca989ae5e93e3d9fa8d1316038cb555279718d6c24b51838",
+      "base": null,
+      "added": [
+        "?Functiondf9850@@YAPEAUOutBuf_df9850@@PEAUContext_df9850@@PEAU1@PEAUArray_df9850@@@Z",
+        "?AllocSlow_df9850@@YAPEAXPEAUBump_df9850@@_K@Z",
+        "memcpy",
+        "?ReserveArray_df9850@@YAXPEAUArray_df9850@@0_K@Z"
+      ]
+    }
+  ]
+}

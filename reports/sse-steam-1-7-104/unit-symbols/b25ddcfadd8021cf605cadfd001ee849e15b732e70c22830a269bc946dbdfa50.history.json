@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b25ddcfadd8021cf605cadfd001ee849e15b732e70c22830a269bc946dbdfa50.json",
+  "versions": [
+    {
+      "sha256": "b25ddcfadd8021cf605cadfd001ee849e15b732e70c22830a269bc946dbdfa50",
+      "base": null,
+      "added": [
+        "?Function14675f0@Obj14675f0@@QEBAGXZ",
+        "?Function1467600@Obj14675f0@@QEBA_KXZ",
+        "ntohs",
+        "?ReverseBytes@Owner146e830@@SA_K_K@Z"
+      ]
+    }
+  ]
+}

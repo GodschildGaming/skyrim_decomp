@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/99f14569cd268967c33d9cb87696ed9f54c60fd6ae4536dd42fbd9395e3ecd13.json",
+  "versions": [
+    {
+      "sha256": "99f14569cd268967c33d9cb87696ed9f54c60fd6ae4536dd42fbd9395e3ecd13",
+      "base": null,
+      "added": [
+        "__imp_WaitForSingleObjectEx",
+        "?RunJobLists@ServingThread@JobListManager@@QEAAXXZ",
+        "?g_jobLists3220a78@@3V?$BSTArrayRange@PEAVJobList@BSJobs@@@@A",
+        "?Submit@JobList@BSJobs@@QEAAXPEAV12@_N@Z",
+        "?IsSubmitted@JobList@BSJobs@@QEBA_NXZ",
+        "?Reset@JobList@BSJobs@@QEAAXXZ"
+      ]
+    }
+  ]
+}

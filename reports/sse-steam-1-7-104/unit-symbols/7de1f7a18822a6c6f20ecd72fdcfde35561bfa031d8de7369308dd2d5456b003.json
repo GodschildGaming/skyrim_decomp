@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_FileTimeToLocalFileTime": {
+      "rva": 24937144,
+      "size": null
+    },
+    "__imp_FileTimeToSystemTime": {
+      "rva": 24937080,
+      "size": null
+    },
+    "?GetSaveDate@UISaveLoadManager990c60@@QEAA_NPEAVSaveFileEntry990c60@@AEAVSaveText990c60@@@Z": {
+      "rva": 10030176,
+      "size": 157
+    },
+    "?PopulateFileEntryData@SaveFileEntry990c60@@QEAAXXZ": {
+      "rva": 6375920,
+      "size": null
+    },
+    "?g_text19852e8@@3QBDB": {
+      "rva": 26759912,
+      "size": null
+    },
+    "?Format@SaveText990c60@@QEAAHPEBDZZ": {
+      "rva": 1208720,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_FileTimeToLocalFileTime",
+        "rva": "0x17c82b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_FileTimeToSystemTime",
+        "rva": "0x17c8278",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSaveDate@UISaveLoadManager990c60@@QEAA_NPEAVSaveFileEntry990c60@@AEAVSaveText990c60@@@Z",
+        "rva": "0x990c60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PopulateFileEntryData@SaveFileEntry990c60@@QEAAXXZ",
+        "rva": "0x6149f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text19852e8@@3QBDB",
+        "rva": "0x19852e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Format@SaveText990c60@@QEAAHPEBDZZ",
+        "rva": "0x127190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

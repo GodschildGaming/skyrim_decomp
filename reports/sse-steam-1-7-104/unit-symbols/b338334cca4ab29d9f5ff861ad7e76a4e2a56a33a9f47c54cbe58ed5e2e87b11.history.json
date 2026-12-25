@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b338334cca4ab29d9f5ff861ad7e76a4e2a56a33a9f47c54cbe58ed5e2e87b11.json",
+  "versions": [
+    {
+      "sha256": "b338334cca4ab29d9f5ff861ad7e76a4e2a56a33a9f47c54cbe58ed5e2e87b11",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?ShiftRight@PageBasics@@SAXPEAUInteriorNode@1@II@Z",
+        "memmove"
+      ]
+    }
+  ]
+}

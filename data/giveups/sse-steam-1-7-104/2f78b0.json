@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2f78b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "scene walk with a flag-setting visitor, shared NiNode header",
+        "walk as a template so the visitor is inlined",
+        "type test moved to a helper, flag written with a conditional expression",
+        "diagnostic: force the visitor inline to see what else differs",
+        "skip result returns continue through a shared exit",
+        "visitor returns through one result local"
+      ],
+      "still_differs": "the draft lacks one test of the answer of the visitor",
+      "suspected_cause": "the type of the answer that tells the walk to leave out the children",
+      "best_similarity": 40.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/2f78b0/1"
+      }
+    }
+  ]
+}

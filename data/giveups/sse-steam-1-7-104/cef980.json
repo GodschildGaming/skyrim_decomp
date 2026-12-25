@@ -24,6 +24,24 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/cef980/2"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "Adapted the reverse search and erase of the Fallout 4 sibling body without its lock",
+        "Used array-base inheritance and an inline remove-at member, which helped most",
+        "Tried named begin and end accessors, a stored found flag, a stack reference and an explicit iterator decrement"
+      ],
+      "still_differs": "Stack slots, registers and the lifetime of a temporary differ",
+      "suspected_cause": "The iterator temporaries in the erase path",
+      "best_similarity": 77.37,
+      "model": "gpt-6.1-sol",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      },
+      "similarity_basis": "aligned matching bytes of the best compare"
     }
   ]
 }

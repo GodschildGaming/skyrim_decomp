@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Clear@CreateEffectFunctor91f720@@QEAAXXZ": {
+      "rva": 9565984,
+      "size": 126
+    },
+    "?g_createdObjectManager219e588@@3PEAVBGSCreatedObjectManager91f720@@EA": {
+      "rva": 35251592,
+      "size": null
+    },
+    "?DestroyEnchantment@BGSCreatedObjectManager91f720@@QEAAXPEAX_N@Z": {
+      "rva": 6550480,
+      "size": null
+    },
+    "??1Effect@@QEAA@XZ": {
+      "rva": 1344384,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Clear@CreateEffectFunctor91f720@@QEAAXXZ",
+        "rva": "0x91f720",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_createdObjectManager219e588@@3PEAVBGSCreatedObjectManager91f720@@EA",
+        "rva": "0x219e588",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyEnchantment@BGSCreatedObjectManager91f720@@QEAAXPEAX_N@Z",
+        "rva": "0x63f3d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Effect@@QEAA@XZ",
+        "rva": "0x148380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

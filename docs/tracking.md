@@ -11,6 +11,7 @@ python3 tools/check.py
 python3 tools/build_site.py
 ```
 
+`build_site.py` reads every old version of the inventory, so it needs a clone made without `--filter`.
 Open `dist/index.html`. `dist/progress.json` is the same validated public metadata. `dist/` is
 ignored; GitHub Actions generates and deploys it. Only that generated directory is uploaded.
 The commit shown on the site identifies the version used to generate the report. CI uses Python

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3df4c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "standard for_each over the entry pointers with a deleting lambda",
+        "plain pointer loop advancing the first pointer",
+        "loop over iterator objects",
+        "each entry deleted by taking it into a standard owning pointer"
+      ],
+      "still_differs": "same steps and length; the position and the element are not kept as in the original",
+      "suspected_cause": "the form of the walk over the array",
+      "best_similarity": 60.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/3df4c0/1"
+      }
+    }
+  ]
+}

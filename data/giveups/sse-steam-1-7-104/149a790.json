@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x149a790",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the inline clear of the thread table",
+        "the walk with a counting-down and a counting-up loop"
+      ],
+      "still_differs": "the walk that clears the table keeps its values in another order",
+      "suspected_cause": "guess: the clear of the table has another loop shape",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

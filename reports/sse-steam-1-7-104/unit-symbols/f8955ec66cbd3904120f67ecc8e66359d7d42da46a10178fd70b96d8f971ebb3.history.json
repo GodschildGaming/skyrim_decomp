@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f8955ec66cbd3904120f67ecc8e66359d7d42da46a10178fd70b96d8f971ebb3.json",
+  "versions": [
+    {
+      "sha256": "f8955ec66cbd3904120f67ecc8e66359d7d42da46a10178fd70b96d8f971ebb3",
+      "base": null,
+      "added": [
+        "??$UnpackArgument@PEAVTESFaction@@@BSScript@@YAPEAVTESFaction@@AEBVStackFrame@0@IIAEAVIVirtualMachine@0@@Z",
+        "?GetStackFrameVariable@Stack@BSScript@@QEAAAEAVVariable@2@PEBVStackFrame@2@II@Z",
+        "?GetObject@Variable@BSScript@@QEAAAEAV?$BSTSmartPointer@VObject@BSScript@@@@XZ",
+        "?g_objectHandlePolicy@@3PEAUIObjectHandlePolicy@BSScript@@EA",
+        "?GetHandle@Object@BSScript@@QEBA_KXZ"
+      ]
+    }
+  ]
+}

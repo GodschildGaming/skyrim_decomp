@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5df10fc24bf59d994a7dc2d7af75647b71734a2031231144f384c6f2eeea07c5.json",
+  "versions": [
+    {
+      "sha256": "5df10fc24bf59d994a7dc2d7af75647b71734a2031231144f384c6f2eeea07c5",
+      "base": null,
+      "added": [
+        "?GetValues@MoppShape10b3250@@QEAAXPEAUMoppShapeValues10b3250@@@Z",
+        "?Function108a330@@YAXPEAUMoppShapeView@@PEAUSubResult@@@Z"
+      ]
+    }
+  ]
+}

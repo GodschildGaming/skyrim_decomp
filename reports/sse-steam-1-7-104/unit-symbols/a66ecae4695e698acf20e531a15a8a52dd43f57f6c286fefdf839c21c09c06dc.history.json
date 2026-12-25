@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a66ecae4695e698acf20e531a15a8a52dd43f57f6c286fefdf839c21c09c06dc.json",
+  "versions": [
+    {
+      "sha256": "a66ecae4695e698acf20e531a15a8a52dd43f57f6c286fefdf839c21c09c06dc",
+      "base": null,
+      "added": [
+        "?Function1216e0@Obj1216e0@@SAPEAXXZ",
+        "?GlobalHeapSlot3275ae0@@3PEAUScaleformGlobalHeap@@EA"
+      ]
+    }
+  ]
+}

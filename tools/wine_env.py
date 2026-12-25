@@ -24,6 +24,7 @@ READY_MARKER = '.sr-prefix-ready'
 # Registry files Wine writes once a prefix is complete; a prefix made before the marker existed
 # counts as ready when all of them and the drive tree are present.
 LEGACY_FILES = ('system.reg', 'user.reg', 'userdef.reg')
+SERVER_IDLE = 600  # seconds an unused server kept by `keep_server` stays, long enough for the gaps within a PR
 
 
 def noninteractive(env):
@@ -99,13 +100,35 @@ def _locked(path, deadline):
             time.sleep(0.25)
 
 
+def _server(wine, env):
+    """The wineserver program that belongs to `wine`, or None."""
+    server = Path(wine).with_name('wineserver')
+    return str(server) if server.is_file() else shutil.which('wineserver', path=env.get('PATH'))
+
+
 def stop_server(wine, env):
     """Best-effort `wineserver -k` for the prefix in `env`, after a prefix creation that failed."""
-    server = Path(wine).with_name('wineserver')
-    server = str(server) if server.is_file() else shutil.which('wineserver', path=env.get('PATH'))
+    server = _server(wine, env)
     if server:
         try:
             subprocess.run([server, '-k'], env=env, capture_output=True, timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            pass
+
+
+def keep_server(wine, env, idle=SERVER_IDLE):
+    """Start the server of the prefix in `env` so that it stays until nothing has used it for `idle` seconds.
+
+    By default the server and Wine's own services end 3 seconds after the last program, so a compile that starts later
+    than that boots Wine again before the compiler runs. Best effort: a server that already runs is left as it is, and
+    without this one each launch starts its own.
+    """
+    server = _server(wine, env)
+    if server:
+        try:
+            # The server goes on as a daemon, so it must not hold the caller's pipes.
+            subprocess.run([server, f'-p{idle}'], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL, timeout=30)
         except (OSError, subprocess.SubprocessError):
             pass
 

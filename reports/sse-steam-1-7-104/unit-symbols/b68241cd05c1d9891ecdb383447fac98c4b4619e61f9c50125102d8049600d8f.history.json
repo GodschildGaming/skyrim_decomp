@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b68241cd05c1d9891ecdb383447fac98c4b4619e61f9c50125102d8049600d8f.json",
+  "versions": [
+    {
+      "sha256": "b68241cd05c1d9891ecdb383447fac98c4b4619e61f9c50125102d8049600d8f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function12f0880@@YAPEAUOut_12f0880@@PEAUSelf_12f0880@@PEAU1@PEAUProvider_12f0880@@@Z",
+        "?IsReady_12f0880@@YA_NXZ",
+        "?MakeErr_12f0880@@YAXPEAUOut_12f0880@@_KAEBUGuardA_12f0880@@@Z",
+        "?MakeGuardB@Self_12f0880@@QEAA?AUGuardB_12f0880@@PEAUProvider_12f0880@@@Z",
+        "?GetMgr_12f0880@@YAPEAUMgr_12f0880@@XZ",
+        "?Submit_12f0880@@YAXPEAXPEAUOut_12f0880@@PEBUGuardB_12f0880@@@Z",
+        "??1GuardA_12f0880@@QEAA@XZ",
+        "??1GuardB_12f0880@@QEAA@XZ"
+      ]
+    }
+  ]
+}

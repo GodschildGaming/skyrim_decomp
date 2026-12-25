@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/58372f2d3f3bd5a65886fb15e0b68fa8efb2f52bdd431985ff77861febb0622b.json",
+  "versions": [
+    {
+      "sha256": "58372f2d3f3bd5a65886fb15e0b68fa8efb2f52bdd431985ff77861febb0622b",
+      "base": null,
+      "added": [
+        "?IsVisiblePastOccluders1514e70@@YA_NAEBVNiPoint3@@AEAUOccluderCuller1514e70@@PEAVBoundShape1514e70@@@Z",
+        "?g_shadowSceneNode20d68b0@@3PEAUOccluderScene1514e70@@EA",
+        "?InsidePlanes@OccluderPlane1514e70@@QEAA_NAEBVNiPoint3@@@Z",
+        "?TestViewPosition@OccluderPlane1514e70@@QEAA_NAEBVNiPoint3@@@Z",
+        "?BuildFrustumPlanes@OccluderPlane1514e70@@QEAAXAEBVNiPoint3@@@Z",
+        "?IsPotentiallyVisible@OccluderBox1514e70@@QEAA_NAEBVNiAVObject@@AEBUOccluderPlanes1514e70@@@Z",
+        "?BuildFrustumPlanes@OccluderBox1514e70@@QEAA_NAEBVNiAVObject@@@Z"
+      ]
+    }
+  ]
+}

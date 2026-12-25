@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6dd527457d12a4bd54f8bd5ddf3b781ebb6cfed8972b673968dc8b30ba92ef32.json",
+  "versions": [
+    {
+      "sha256": "6dd527457d12a4bd54f8bd5ddf3b781ebb6cfed8972b673968dc8b30ba92ef32",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0TESModelAndAnimationHandles@AnimationSystemUtils@@QEAA@EPEAX@Z",
+        "??0QueuedHandles@BShkbHkxDB@@QEAA@EPEAX@Z",
+        "??0BSQueuedResourceCollectionBase@@QEAA@EPEAX@Z",
+        "??_7?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$01@@6BQueuedFile@@@",
+        "??_7?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$01@@6BPostFlushNotify@IEntryDB@BSResource@@@",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7TESModelAndAnimationHandles@AnimationSystemUtils@@6BQueuedFile@@@",
+        "??_7TESModelAndAnimationHandles@AnimationSystemUtils@@6BPostFlushNotify@IEntryDB@BSResource@@@",
+        "??1BSQueuedResourceCollectionBase@@UEAA@XZ",
+        "??_7?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@$01@@6BQueuedFile@@@",
+        "??_7?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@$01@@6BPostFlushNotify@IEntryDB@BSResource@@@",
+        "??_7QueuedHandles@BShkbHkxDB@@6BQueuedFile@@@",
+        "??_7QueuedHandles@BShkbHkxDB@@6BPostFlushNotify@IEntryDB@BSResource@@@"
+      ]
+    }
+  ]
+}

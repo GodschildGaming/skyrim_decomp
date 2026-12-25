@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$UnpackArgument@PEAVTESFaction@@@BSScript@@YAPEAVTESFaction@@AEBVStackFrame@0@IIAEAVIVirtualMachine@0@@Z": {
+      "rva": 10542560,
+      "size": 247
+    },
+    "?GetStackFrameVariable@Stack@BSScript@@QEAAAEAVVariable@2@PEBVStackFrame@2@II@Z": {
+      "rva": 21620832,
+      "size": null
+    },
+    "?GetObject@Variable@BSScript@@QEAAAEAV?$BSTSmartPointer@VObject@BSScript@@@@XZ": {
+      "rva": 21563264,
+      "size": null
+    },
+    "?g_objectHandlePolicy@@3PEAUIObjectHandlePolicy@BSScript@@EA": {
+      "rva": 54343504,
+      "size": null
+    },
+    "?GetHandle@Object@BSScript@@QEBA_KXZ": {
+      "rva": 21553744,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$UnpackArgument@PEAVTESFaction@@@BSScript@@YAPEAVTESFaction@@AEBVStackFrame@0@IIAEAVIVirtualMachine@0@@Z",
+        "rva": "0xa0dde0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetStackFrameVariable@Stack@BSScript@@QEAAAEAVVariable@2@PEBVStackFrame@2@II@Z",
+        "rva": "0x149e860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetObject@Variable@BSScript@@QEAAAEAV?$BSTSmartPointer@VObject@BSScript@@@@XZ",
+        "rva": "0x1490780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_objectHandlePolicy@@3PEAUIObjectHandlePolicy@BSScript@@EA",
+        "rva": "0x33d3750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetHandle@Object@BSScript@@QEBA_KXZ",
+        "rva": "0x148e250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

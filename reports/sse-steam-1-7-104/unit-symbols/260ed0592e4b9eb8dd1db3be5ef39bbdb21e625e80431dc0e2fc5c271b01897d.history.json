@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/260ed0592e4b9eb8dd1db3be5ef39bbdb21e625e80431dc0e2fc5c271b01897d.json",
+  "versions": [
+    {
+      "sha256": "260ed0592e4b9eb8dd1db3be5ef39bbdb21e625e80431dc0e2fc5c271b01897d",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?SetColors@DynamicLines1571670@@QEBAXPEBULineColor1571670@@@Z",
+        "?WriteUnitFloats1019090@@YAXPEAEIPEBMIIMMPEBG@Z"
+      ]
+    }
+  ]
+}

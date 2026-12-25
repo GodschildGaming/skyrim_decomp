@@ -1,11 +1,11 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the FNV sibling decompilation).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the FNV sibling decompilation; fo4-private through the included string header).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the cited sibling body (treated as adapted; see the body label) and the pinned image listing; names as labelled below
 // Script: EXE_RTTI
-// Script::GetFormEditorID, Script::header, Script::data, Script::refObjects, Script::variables, SCRIPT_REFERENCED_OBJECT, SCRIPT_REFERENCED_OBJECT::form, ScriptVariable, BSSimpleList, BSSimpleList::head: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Script::GetFormEditorID, Script::header, Script::data, Script::refObjects, Script::variables, SCRIPT_REFERENCED_OBJECT, SCRIPT_REFERENCED_OBJECT::form, BSSimpleList, BSSimpleList::head: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SCRIPT_HEADER, SCRIPT_HEADER::refObjectCount, SCRIPT_HEADER::dataSize: CRASHLOGGER_PDB(59818@2026.10.24)
 // Script::DiffersFromCompileData, Script::SlotNN, Script::unk08, ::unk10, ::unk14, ::unk18, ::unk38, ::unk48, SCRIPT_HEADER::unk00, ::unk0C, ::unk10: GUESS(low)
-// ScriptVariable::DiffersFrom, SCRIPT_REFERENCED_OBJECT::unk00, ScriptCompileData, ScriptCompileData::unk00, ::name, ::unk20, ::code, ::unk38, ::header, ::variables, ::refObjects: GUESS(low)
+// SCRIPT_REFERENCED_OBJECT::unk00, ScriptCompileData, ScriptCompileData::unk00, ::name, ::unk20, ::code, ::unk38, ::header, ::variables, ::refObjects: GUESS(low)
 // BSString, BSString::text, ::length, ::room, ::CharCount, ::Text, BSSimpleList::Entry, ::value, ::link, ::CountItems, g_emptyText1b58020, g_editorIDQueryBusy21a3788: GUESS(low)
 // Adapted bodies: Script::DiffersFromCompileData
 // body: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); adapted body provenance only: the cited sibling file was opened while drafting, so the Script::DiffersFromCompileData body is treated as adapted from it
@@ -16,6 +16,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+
+#include "ScriptVariable_387520.h"
 
 class TESForm;
 
@@ -56,13 +58,6 @@ struct SCRIPT_REFERENCED_OBJECT
     std::uint8_t unk00[0x10];
     // 10
     TESForm* form;
-};
-
-struct ScriptVariable
-{
-public:
-    // True when the two variables are declared differently.
-    bool DiffersFrom(const ScriptVariable* a_other) const;
 };
 
 template <class T>

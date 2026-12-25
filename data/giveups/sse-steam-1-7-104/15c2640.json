@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15c2640",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the kept list cleared, then filled by an index loop over the found names"
+      ],
+      "still_differs": "the cleanup scopes of the local objects do not nest as in the original",
+      "suspected_cause": "guess: another local object lives over the call",
+      "model": "claude-opus-5-6",
+      "harness": "private compare",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/545622af27d7488a5b85c76e88c3ff5471b82d9a0d25ca8e1ef64705bd3cd72d.json",
+  "versions": [
+    {
+      "sha256": "545622af27d7488a5b85c76e88c3ff5471b82d9a0d25ca8e1ef64705bd3cd72d",
+      "base": null,
+      "added": [
+        "?Function156db70@@YAPEAUCountedString_156db70@@PEAU1@PEBUColorRgb_156db70@@@Z",
+        "?g_colorFormat_156db70@@3QBDB",
+        "?FormatBuffer_156db70@@YAHPEAD_KPEBDZZ",
+        "?AllocCountedString_156db70@@YAPEAD_K@Z",
+        "memcpy"
+      ]
+    }
+  ]
+}

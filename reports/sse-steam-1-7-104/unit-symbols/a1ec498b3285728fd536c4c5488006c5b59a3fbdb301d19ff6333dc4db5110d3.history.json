@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a1ec498b3285728fd536c4c5488006c5b59a3fbdb301d19ff6333dc4db5110d3.json",
+  "versions": [
+    {
+      "sha256": "a1ec498b3285728fd536c4c5488006c5b59a3fbdb301d19ff6333dc4db5110d3",
+      "base": null,
+      "added": [
+        "?Find_OBBvsOBBf22210@@YAHMPEAVNiAVObject@@0AEAURecord@NiCollisionGroup@@1AEA_N@Z",
+        "?Find_OBBvsTRI@@YAHMPEAVNiAVObject@@0AEAURecord@NiCollisionGroup@@1AEA_N@Z",
+        "?Find_OBBvsABV@@YAHMPEAVNiAVObject@@0AEAURecord@NiCollisionGroup@@1_NAEAUCollisionPair@@AEA_N@Z",
+        "?CreateWorldVerticesf23900@@YAXPEAVNiCollisionData@@@Z",
+        "?UpdateWorldVerticesf23910@@YAXPEAVNiCollisionData@@@Z",
+        "?CreateOBB@@YAXPEAVNiCollisionData@@H@Z",
+        "?FindCollisions@NiCollisionData@@QEAAHMPEAV1@PEAVNiAVObject@@111IIPEA_N@Z",
+        "?TriToBndVolFindIntersect@@YAHMPEAVNiAVObject@@0_NAEAUCollisionPair@@AEA_N@Z"
+      ]
+    }
+  ]
+}

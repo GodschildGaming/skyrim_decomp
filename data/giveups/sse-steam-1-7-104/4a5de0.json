@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4a5de0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one condition chain of per-kind accessors",
+        "handle values compared through a two-argument helper",
+        "comparison moved into an inline equality operator",
+        "handle returned as a small struct compared by value",
+        "other target's handle written on the left of the comparison",
+        "handle accessor returns a reference",
+        "comparison written as a two-argument inequality operator"
+      ],
+      "still_differs": "the draft is two bytes shorter; the two targets are not kept as in the original from the first handle test on",
+      "suspected_cause": "the handle type or its comparison",
+      "best_similarity": 28.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/4a5de0/1"
+      }
+    }
+  ]
+}

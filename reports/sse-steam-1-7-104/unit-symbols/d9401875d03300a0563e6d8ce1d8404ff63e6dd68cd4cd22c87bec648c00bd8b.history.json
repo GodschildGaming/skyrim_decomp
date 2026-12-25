@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d9401875d03300a0563e6d8ce1d8404ff63e6dd68cd4cd22c87bec648c00bd8b.json",
+  "versions": [
+    {
+      "sha256": "d9401875d03300a0563e6d8ce1d8404ff63e6dd68cd4cd22c87bec648c00bd8b",
+      "base": null,
+      "added": [
+        "__real@c47a0000",
+        "?IsLastLightCloser@ShaderLightList1568f00@@QEBA_NAEBUBound1568f00@@@Z",
+        "?UpdateDistance@Light1568f00@@QEAAMAEBUBound1568f00@@@Z"
+      ]
+    }
+  ]
+}

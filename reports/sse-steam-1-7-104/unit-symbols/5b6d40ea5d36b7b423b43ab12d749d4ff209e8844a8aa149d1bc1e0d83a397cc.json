@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Modify@hkbExtractRagdollPoseModifier@@UEAAXAEBVhkbContext@@AEAUhkbGeneratorOutput@@@Z": {
+      "rva": 11624016,
+      "size": 142
+    },
+    "?GetRagdoll@RagdollDriver@@QEBAPEBURagdollInterface@@XZ": {
+      "rva": 11300016,
+      "size": null
+    },
+    "?ExtractRagdollPose@RagdollDriver@@QEBAXAEBVhkbContext@@AEAUhkbGeneratorOutput@@_NHHH@Z": {
+      "rva": 11300624,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Modify@hkbExtractRagdollPoseModifier@@UEAAXAEBVhkbContext@@AEAUhkbGeneratorOutput@@@Z",
+        "rva": "0xb15e50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRagdoll@RagdollDriver@@QEBAPEBURagdollInterface@@XZ",
+        "rva": "0xac6cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ExtractRagdollPose@RagdollDriver@@QEBAXAEBVhkbContext@@AEAUhkbGeneratorOutput@@_NHHH@Z",
+        "rva": "0xac6f10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

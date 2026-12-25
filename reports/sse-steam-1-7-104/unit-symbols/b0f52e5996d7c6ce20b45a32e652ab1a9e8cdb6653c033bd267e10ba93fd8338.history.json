@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b0f52e5996d7c6ce20b45a32e652ab1a9e8cdb6653c033bd267e10ba93fd8338.json",
+  "versions": [
+    {
+      "sha256": "b0f52e5996d7c6ce20b45a32e652ab1a9e8cdb6653c033bd267e10ba93fd8338",
+      "base": null,
+      "added": [
+        "?GetRecentLocation@CombatGroup81aab0@@QEBA_NPEAVActor@@AEAUWorldLocation81aab0@@M@Z",
+        "?GetActorHandle81aab0@@YAAEBIPEAVActor@@AEAI@Z",
+        "?g_currentTime324430c@@3MA"
+      ]
+    }
+  ]
+}

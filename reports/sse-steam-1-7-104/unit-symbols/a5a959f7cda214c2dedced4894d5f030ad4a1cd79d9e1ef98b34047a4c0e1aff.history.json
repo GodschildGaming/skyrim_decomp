@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a5a959f7cda214c2dedced4894d5f030ad4a1cd79d9e1ef98b34047a4c0e1aff.json",
+  "versions": [
+    {
+      "sha256": "a5a959f7cda214c2dedced4894d5f030ad4a1cd79d9e1ef98b34047a4c0e1aff",
+      "base": null,
+      "added": [
+        "?CalcContentStatistics@hkArrayStreamWriter@@UEBAXPEAVhkStatisticsCollector@@PEBVhkClass@@@Z",
+        "?GetAllocatedSize@@YAHPEBXH@Z",
+        "?g_elementsName@@3QBDB"
+      ]
+    }
+  ]
+}

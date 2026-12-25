@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0hkpBallSocketChainData_b76830@@QEAA@XZ": {
+      "rva": 12019760,
+      "size": 103
+    },
+    "??0hkpStiffSpringChainData_b77c70@@QEAA@XZ": {
+      "rva": 12024944,
+      "size": 96
+    },
+    "??0hkpPoweredChainData_c35580@@QEAA@XZ": {
+      "rva": 12801408,
+      "size": 124
+    },
+    "??_7hkpBallSocketChainData_b76830@@6B@": {
+      "rva": 27220840,
+      "size": null
+    },
+    "?init@hkpBridgeConstraintAtom_b70360@@QEAAXPEAVhkpConstraintData_b76830@@@Z": {
+      "rva": 11993952,
+      "size": null
+    },
+    "??_7hkpStiffSpringChainData_b77c70@@6B@": {
+      "rva": 27221008,
+      "size": null
+    },
+    "??_7hkpPoweredChainData_c35580@@6B@": {
+      "rva": 27336264,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0hkpBallSocketChainData_b76830@@QEAA@XZ",
+        "rva": "0xb76830",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpStiffSpringChainData_b77c70@@QEAA@XZ",
+        "rva": "0xb77c70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpPoweredChainData_c35580@@QEAA@XZ",
+        "rva": "0xc35580",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpBallSocketChainData_b76830@@6B@",
+        "rva": "0x19f5b68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?init@hkpBridgeConstraintAtom_b70360@@QEAAXPEAVhkpConstraintData_b76830@@@Z",
+        "rva": "0xb70360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpStiffSpringChainData_b77c70@@6B@",
+        "rva": "0x19f5c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpPoweredChainData_c35580@@6B@",
+        "rva": "0x1a11e48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

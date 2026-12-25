@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the listing of the pinned image; CrashLogger PDB names).
+// Source exposure: mixed (community headers; the listing of the pinned image; CrashLogger PDB names; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original, with the BSTEventSource constructor adapted from CommonLibSSE-NG (Adapted bodies below); the instances are the ones the image holds
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1ef160 GetEventSource<TESHarvestedEvent::ItemHarvested>

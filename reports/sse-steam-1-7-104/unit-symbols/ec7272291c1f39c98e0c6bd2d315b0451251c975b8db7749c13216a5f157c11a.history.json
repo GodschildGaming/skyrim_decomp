@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ec7272291c1f39c98e0c6bd2d315b0451251c975b8db7749c13216a5f157c11a.json",
+  "versions": [
+    {
+      "sha256": "ec7272291c1f39c98e0c6bd2d315b0451251c975b8db7749c13216a5f157c11a",
+      "base": null,
+      "added": [
+        "__imp_WinHttpWriteData",
+        "__imp_GetLastError",
+        "?SendNextChunk@HttpUpload1447770@@QEAA_NXZ",
+        "?Function1446a90@@YAXPEAVHttpUpload1447770@@@Z"
+      ]
+    }
+  ]
+}

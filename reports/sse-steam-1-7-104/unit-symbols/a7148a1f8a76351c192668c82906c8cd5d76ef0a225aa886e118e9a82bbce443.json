@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function15edf00@Host15edf00@@QEAAXPEBDAEBV?$vector@PEAXV?$allocator@PEAX@std@@@std@@@Z": {
+      "rva": 22994688,
+      "size": 17
+    },
+    "?Function15ee4e0@Host15edf00@@QEAAXUPickResult15ee4e0@@@Z": {
+      "rva": 22996192,
+      "size": 56
+    },
+    "?Function15ee590@Host15edf00@@QEBAPEAXXZ": {
+      "rva": 22996368,
+      "size": 36
+    },
+    "?Function15f1280@Host15edf00@@QEBAIXZ": {
+      "rva": 23007872,
+      "size": 28
+    },
+    "?Function1615970@SearchResultsPage@@QEAAXPEBDAEBV?$vector@PEAXV?$allocator@PEAX@std@@@std@@@Z": {
+      "rva": 23157104,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function15edf00@Host15edf00@@QEAAXPEBDAEBV?$vector@PEAXV?$allocator@PEAX@std@@@std@@@Z",
+        "rva": "0x15edf00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function15ee4e0@Host15edf00@@QEAAXUPickResult15ee4e0@@@Z",
+        "rva": "0x15ee4e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function15ee590@Host15edf00@@QEBAPEAXXZ",
+        "rva": "0x15ee590",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function15f1280@Host15edf00@@QEBAIXZ",
+        "rva": "0x15f1280",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1615970@SearchResultsPage@@QEAAXPEBDAEBV?$vector@PEAXV?$allocator@PEAX@std@@@std@@@Z",
+        "rva": "0x1615970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

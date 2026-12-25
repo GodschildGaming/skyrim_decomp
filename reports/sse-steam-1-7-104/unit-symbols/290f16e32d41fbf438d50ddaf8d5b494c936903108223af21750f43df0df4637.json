@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function1569380@@YAIPEBULightMask1569380@@PEAUShaderProperty1569380@@@Z": {
+      "rva": 22451072,
+      "size": 203
+    },
+    "?gSceneNode1569380@@3PEAUSceneNode1569380@@EA": {
+      "rva": 34433200,
+      "size": null
+    },
+    "?GetLight@SceneNode1569380@@QEAAPEAVLight1569380@@I@Z": {
+      "rva": 22085344,
+      "size": null
+    },
+    "?IsValidLight@ShaderProperty1569380@@QEAA_NPEAVLight1569380@@@Z": {
+      "rva": 21922640,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function1569380@@YAIPEBULightMask1569380@@PEAUShaderProperty1569380@@@Z",
+        "rva": "0x1569380",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gSceneNode1569380@@3PEAUSceneNode1569380@@EA",
+        "rva": "0x20d68b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLight@SceneNode1569380@@QEAAPEAVLight1569380@@I@Z",
+        "rva": "0x150fee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsValidLight@ShaderProperty1569380@@QEAA_NPEAVLight1569380@@@Z",
+        "rva": "0x14e8350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

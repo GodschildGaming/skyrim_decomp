@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "?HalfSpaceBoxTestIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z": {
+      "rva": 15966528,
+      "size": 363
+    },
+    "?HalfSpaceCapsuleTestIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z": {
+      "rva": 15966912,
+      "size": 250
+    },
+    "__xmm@7fffffff7fffffff7fffffff7fffffff": {
+      "rva": 25089728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HalfSpaceBoxTestIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z",
+        "rva": "0xf3a140",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HalfSpaceCapsuleTestIntersect@NiHalfSpaceBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z",
+        "rva": "0xf3a2c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "rva": "0x17ed6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

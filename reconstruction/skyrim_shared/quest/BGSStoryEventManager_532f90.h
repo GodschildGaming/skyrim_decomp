@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BGSStoryEventManager, BGSStoryEventManager::BGSStoryEventManager, registeredEventIDs, events, eventArrayLock: CRASHLOGGER_PDB(59818@2026.10.24)
 // StoryEventIdTable532f90, StoryEventIdTable532f90::~StoryEventIdTable532f90, StoryEventIdTable532f90::StoryEventIdTable532f90, unk00, unk08, capacity, freeCount, freeIndex, sentinel, unk20, entries, StoryEventLock532f90, StoryEventLock532f90::StoryEventLock532f90, owningThread, lockCount: GUESS(low) STANDIN
-// g_storyEventManager, g_scatterSentinel207b65c: GUESS(low)
+// RegisterAsCurrent, g_storyEventManager, g_scatterSentinel207b65c: GUESS(low)
 #pragma once
 
 #include "../../bscore/IOManager.h"
@@ -46,11 +46,17 @@ struct StoryEventLock532f90
     std::uint32_t lockCount;     // 04
 };
 
+class BGSStoryEventManager;
+extern BGSStoryEventManager* g_storyEventManager;  // 0x32043b0
+
 // Keeps the story events waiting to be handled and the ids registered for them.
 class BGSStoryEventManager
 {
 public:
     BGSStoryEventManager();  // compared: 0x532f90
+
+    // Stores this object in the global of the story event manager.
+    void RegisterAsCurrent() { g_storyEventManager = this; }
 
     BSTArray                unk00;               // 00
     StoryEventIdTable532f90 registeredEventIDs;  // 18
@@ -58,5 +64,3 @@ public:
     StoryEventLock532f90    eventArrayLock;      // 60
 };
 static_assert(sizeof(BGSStoryEventManager) == 0x68, "BGSStoryEventManager size");
-
-extern BGSStoryEventManager* g_storyEventManager;  // 0x32043b0

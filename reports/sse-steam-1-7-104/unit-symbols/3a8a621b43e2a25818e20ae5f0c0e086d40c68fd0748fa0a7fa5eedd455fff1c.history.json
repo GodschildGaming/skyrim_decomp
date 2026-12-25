@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3a8a621b43e2a25818e20ae5f0c0e086d40c68fd0748fa0a7fa5eedd455fff1c.json",
+  "versions": [
+    {
+      "sha256": "3a8a621b43e2a25818e20ae5f0c0e086d40c68fd0748fa0a7fa5eedd455fff1c",
+      "base": null,
+      "added": [
+        "?isClosedManifold@hkgpMesh_1140160@@QEBA_NXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/81f720d9d3d2a68aaa0dff84377993c13f24b6e04ff2d68ca61546c93cd5005c.json",
+  "versions": [
+    {
+      "sha256": "81f720d9d3d2a68aaa0dff84377993c13f24b6e04ff2d68ca61546c93cd5005c",
+      "base": null,
+      "added": [
+        "?SetFramesFromBodies@hkRagdollLimitsConstraintCinfo_10ba270@@QEAAXAEBVhkpEntity_10b96b0@@0AEBUhkVector4_109fe20@@1@Z",
+        "?Functionb776f0@hkpRagdollLimitsData_10ba270@@QEAAXAEBUhkTransform@@0AEBUhkVector4_109fe20@@1@Z"
+      ]
+    }
+  ]
+}

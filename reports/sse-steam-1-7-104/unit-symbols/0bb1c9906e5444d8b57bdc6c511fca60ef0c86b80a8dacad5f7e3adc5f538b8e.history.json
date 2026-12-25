@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0bb1c9906e5444d8b57bdc6c511fca60ef0c86b80a8dacad5f7e3adc5f538b8e.json",
+  "versions": [
+    {
+      "sha256": "0bb1c9906e5444d8b57bdc6c511fca60ef0c86b80a8dacad5f7e3adc5f538b8e",
+      "base": null,
+      "added": [
+        "?IsBlocking@Blocking@P2061@@QEAA_NXZ",
+        "?GetGraphNames@P2061@@YAPEAUGraphNames@1@XZ"
+      ]
+    }
+  ]
+}

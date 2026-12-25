@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function935ee0@@YAXPEBUStringHolder_935ee0@@@Z": {
+      "rva": 9658080,
+      "size": 199
+    },
+    "?_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?g_queueState_21a05c8@@3PEAUQueueState_935ee0@@EA": {
+      "rva": 35259848,
+      "size": null
+    },
+    "?g_queueManager_21a05c0@@3PEAUQueueManager_935ee0@@EA": {
+      "rva": 35259840,
+      "size": null
+    },
+    "?AllocNode_116e1b0@@YAPEAUQueueNode_935ee0@@PEAUQueueManager_935ee0@@PEA_K@Z": {
+      "rva": 18276784,
+      "size": null
+    },
+    "?SetString_10d710@@YAXPEA_KPEBDI@Z": {
+      "rva": 1103632,
+      "size": null
+    },
+    "?GetDefaultHolder_17eed0@@YAPEAUStringHolder_935ee0@@XZ": {
+      "rva": 1568464,
+      "size": null
+    },
+    "?PostNode_1b47f0@@YAXPEAUQueueManager_935ee0@@PEA_KIPEAUQueueNode_935ee0@@@Z": {
+      "rva": 1787888,
+      "size": null
+    },
+    "??1MemContextGuard_935ee0@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function935ee0@@YAXPEBUStringHolder_935ee0@@@Z",
+        "rva": "0x935ee0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_queueState_21a05c8@@3PEAUQueueState_935ee0@@EA",
+        "rva": "0x21a05c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_queueManager_21a05c0@@3PEAUQueueManager_935ee0@@EA",
+        "rva": "0x21a05c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocNode_116e1b0@@YAPEAUQueueNode_935ee0@@PEAUQueueManager_935ee0@@PEA_K@Z",
+        "rva": "0x116e1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetString_10d710@@YAXPEA_KPEBDI@Z",
+        "rva": "0x10d710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDefaultHolder_17eed0@@YAPEAUStringHolder_935ee0@@XZ",
+        "rva": "0x17eed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PostNode_1b47f0@@YAXPEAUQueueManager_935ee0@@PEA_KIPEAUQueueNode_935ee0@@@Z",
+        "rva": "0x1b47f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1MemContextGuard_935ee0@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

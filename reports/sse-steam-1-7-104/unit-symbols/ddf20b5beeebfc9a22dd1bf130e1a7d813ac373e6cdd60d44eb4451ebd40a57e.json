@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??1BGSProcedureKeepAnEyeOnExecState@@UEAA@XZ": {
+      "rva": 4678256,
+      "size": 198
+    },
+    "??_7BGSProcedureKeepAnEyeOnExecState@@6B@": {
+      "rva": 25982704,
+      "size": null
+    },
+    "?Get449860@StatePools@@SAPEAV1@XZ": {
+      "rva": 4495456,
+      "size": null
+    },
+    "?Find461a70@StatePools@@QEAAPEAVStatePool@@AEBQEBX@Z": {
+      "rva": 4594288,
+      "size": null
+    },
+    "??_7IProcedureTreeExecState@@6B@": {
+      "rva": 25979152,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BGSProcedureKeepAnEyeOnExecState@@UEAA@XZ",
+        "rva": "0x476270",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BGSProcedureKeepAnEyeOnExecState@@6B@",
+        "rva": "0x18c76f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Get449860@StatePools@@SAPEAV1@XZ",
+        "rva": "0x449860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Find461a70@StatePools@@QEAAPEAVStatePool@@AEBQEBX@Z",
+        "rva": "0x461a70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7IProcedureTreeExecState@@6B@",
+        "rva": "0x18c6910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

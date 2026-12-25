@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/de7c69c5ddcb07875ab515f2d66556dd2b5b0a12e3a47ec30c42753495349ea6.json",
+  "versions": [
+    {
+      "sha256": "de7c69c5ddcb07875ab515f2d66556dd2b5b0a12e3a47ec30c42753495349ea6",
+      "base": null,
+      "added": [
+        "__imp_strcpy_s",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function10002a0@@YAXPEAUObj_10002a0@@PEBD@Z",
+        "?g_poolState_10002a0@@3IA",
+        "?g_pool_10002a0@@3PAEA",
+        "?InitPool_10002a0@@YAXPEAXPEAI@Z",
+        "?FreeFromPool_10002a0@@YAXPEAX0I@Z",
+        "?AllocFromPool_10002a0@@YAPEADPEAX_KII@Z"
+      ]
+    }
+  ]
+}

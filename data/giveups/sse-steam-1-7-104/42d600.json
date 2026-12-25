@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x42d600",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "loading a queued entry of a resource database written as one template over the five databases; measured on this function",
+        "14 variants of the entry lookup, the state change and the error path",
+        "the body of the callee 0x151e20 visible, so that it is inlined"
+      ],
+      "still_differs": "for 0x42d600: control flow, calls and stack layout agree; the registers of the entry, the database, the zero and the control word differ, and one padding byte",
+      "suspected_cause": "one inlined helper of the entry class takes its arguments in another form or order",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

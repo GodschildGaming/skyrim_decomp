@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x113b8a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "measured on its sibling 0x113b7d0 only",
+        "about 40 hand-written forms of the two box corners: locals, a struct, a vector wrapper, unions, arrays, by value or by reference",
+        "four recipes and 61 random combinations"
+      ],
+      "still_differs": "inferred from the sibling, not measured here: same instructions in the same order; only the vector registers of the two corners and of their whole-number forms differ",
+      "suspected_cause": "the corners live in a vector or box type of the library whose conversion helpers are not identified",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

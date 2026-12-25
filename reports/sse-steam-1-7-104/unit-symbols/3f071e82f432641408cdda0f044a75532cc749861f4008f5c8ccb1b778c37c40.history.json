@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3f071e82f432641408cdda0f044a75532cc749861f4008f5c8ccb1b778c37c40.json",
+  "versions": [
+    {
+      "sha256": "3f071e82f432641408cdda0f044a75532cc749861f4008f5c8ccb1b778c37c40",
+      "base": null,
+      "added": [
+        "??1FunctionHoldercf3380@@UEAA@XZ",
+        "??_7FunctionHoldercf3380@@6B@",
+        "?Releasecf6c80@GCNode@@QEAAXXZ",
+        "??_7FunctionHolderBasecf3380@@6B@"
+      ]
+    }
+  ]
+}

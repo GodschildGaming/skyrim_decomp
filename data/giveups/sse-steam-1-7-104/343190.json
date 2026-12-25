@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x343190",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "by reference and pointer based swap helpers, a generic byte reversing template, a sized switch swap",
+        "the merged pointer cast swap shape, a shift and or expression, a memcpy swap, a counted swap loop",
+        "read and swap helpers taking the address: template, out parameter, by value return, buffer struct",
+        "the ID wrapped in a struct, class with constructor or destructor, array, union with a pointer",
+        "loop scope, case scope and function scope declarations, pointer local, extra named swapped value",
+        "inline list add helpers, an inline ReadName member on the variable, case order for the EH states",
+        "all standard recipes and many flag variants; the default is best and all still hoist the load",
+        "compiler 19.00 and a two object link time code generation build with the helper in the other object",
+        "volatile on the two ID locals as a diagnostic only: full match, but not allowed and not kept"
+      ],
+      "still_differs": "the target keeps two form IDs memory resident through the big endian swap and reloads them; ours hoists one load and keeps the value in a register",
+      "suspected_cause": "promotion of address taken locals; only volatile blocks it; cookbook note 3222c0 records the same endian swap reload wall; the frame slot shift follows",
+      "best_similarity": 82.68,
+      "similarity_basis": "matched bytes of the best compare of the draft",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/343190.cpp"
+      }
+    }
+  ]
+}

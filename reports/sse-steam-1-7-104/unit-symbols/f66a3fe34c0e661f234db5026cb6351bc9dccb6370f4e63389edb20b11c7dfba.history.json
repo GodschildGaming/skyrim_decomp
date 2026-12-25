@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f66a3fe34c0e661f234db5026cb6351bc9dccb6370f4e63389edb20b11c7dfba.json",
+  "versions": [
+    {
+      "sha256": "f66a3fe34c0e661f234db5026cb6351bc9dccb6370f4e63389edb20b11c7dfba",
+      "base": null,
+      "added": [
+        "__real@3ff0000000000000",
+        "?Function33eb50@ConditionFunctions@@SA_NPEAXPEAVBGSKeyword@@0AEAN@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function1d8a50@@YAPEAVBGSKeywordForm@@PEAVTESBoundObject@@@Z"
+      ]
+    }
+  ]
+}

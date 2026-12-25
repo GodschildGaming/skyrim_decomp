@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10bd870",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "getters returning the point by value and by reference",
+        "copying the components through a setter and through the assignment operator",
+        "the o2-fpfast recipe"
+      ],
+      "still_differs": "the order in which the two points are read while they are copied",
+      "suspected_cause": "the two points are read through a helper of another form",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

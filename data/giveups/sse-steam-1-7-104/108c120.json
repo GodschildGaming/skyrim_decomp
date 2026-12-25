@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x108c120",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the form of the other shape wrappers",
+        "the settings constructor with member initialisers and with assignments"
+      ],
+      "still_differs": "how the thread-local memory context is reached when the function switches it and restores it",
+      "suspected_cause": "not known; the sibling shape wrappers match with the same context switch",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x25b1d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "13 measured spellings of the list walk"
+      ],
+      "still_differs": "the original loads the next node into a temporary, copies it to the node variable and tests the temporary; every draft loads straight into the node variable",
+      "suspected_cause": "an iterator or accessor that returns the node by value",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

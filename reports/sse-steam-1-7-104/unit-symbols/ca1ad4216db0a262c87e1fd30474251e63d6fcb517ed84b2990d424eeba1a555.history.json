@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ca1ad4216db0a262c87e1fd30474251e63d6fcb517ed84b2990d424eeba1a555.json",
+  "versions": [
+    {
+      "sha256": "ca1ad4216db0a262c87e1fd30474251e63d6fcb517ed84b2990d424eeba1a555",
+      "base": null,
+      "added": [
+        "?GetLightDistance@TESObjectLIGH@@SA_NPEAVNiAVObject@@AEBVNiPoint3@@AEAM@Z"
+      ]
+    }
+  ]
+}

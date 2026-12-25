@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d478f91ec2f3bb06f35ecc0549249766818acfee0df8d1d715f0eb9c79a19abd.json",
+  "versions": [
+    {
+      "sha256": "d478f91ec2f3bb06f35ecc0549249766818acfee0df8d1d715f0eb9c79a19abd",
+      "base": null,
+      "added": [
+        "?Partition793f80@@YAIAEAV?$IndexedScrapArray@U?$BSTTuple@UAvoidanceData@IMovementAvoidanceManager@@M@@@@AEBU?$SecondObjectSortingFunctor@UAvoidanceData@IMovementAvoidanceManager@@M@TupleUtils@@II@Z",
+        "?Functionce0f40@Unlockce0f40@@SAXPEAX00I@Z"
+      ]
+    }
+  ]
+}

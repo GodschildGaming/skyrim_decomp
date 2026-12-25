@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1ca4682895b0ac292f457ea103357402eab76025030aafd161d50ef43dc8ce62.json",
+  "versions": [
+    {
+      "sha256": "1ca4682895b0ac292f457ea103357402eab76025030aafd161d50ef43dc8ce62",
+      "base": null,
+      "added": [
+        "?Function1383430@@YAXPEAUQueue1383430@@PEAUEntry1383430@@@Z",
+        "?Enter@Lock1383430@@QEAAXXZ",
+        "?EmplaceReallocate@EntryVec1383430@@QEAAPEAUEntry1383430@@PEAU2@$$QEAU2@@Z",
+        "?Leave@Lock1383430@@QEAAXXZ",
+        "?GetCount@Queue1383430@@QEAA_KXZ"
+      ]
+    }
+  ]
+}

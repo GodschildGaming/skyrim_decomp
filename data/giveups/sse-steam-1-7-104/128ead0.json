@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x128ead0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "measured on its sibling 0x128d6b0 only",
+        "1 scored form and about 25 variants of the reset, among them a temporary passed on by value"
+      ],
+      "still_differs": "the code agrees except for a much larger, unused frame; the unwind data has three nested states without a clean-up",
+      "suspected_cause": "a chain of moved temporaries of the callback holder that the compiler removed",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "a token with a destructor",
+        "extra members that clear themselves",
+        "callees that cannot throw"
+      ],
+      "still_differs": "the code agrees; the exception data differs: the target has three more nested states without an action",
+      "suspected_cause": "three more members with destructors that leave no code; 0x128d6b0 shows the same",
+      "best_similarity": 99.99,
+      "similarity_basis": "all code bytes agree; the number is only a cap, since the exception data differs",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

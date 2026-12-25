@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/999814ffe3f8604d4578284a13b1ceeaff0c78d4d761890dc59e0e7d6a65ee8b.json",
+  "versions": [
+    {
+      "sha256": "999814ffe3f8604d4578284a13b1ceeaff0c78d4d761890dc59e0e7d6a65ee8b",
+      "base": null,
+      "added": [
+        "?addType@hkBuiltinTypeRegistry@@UEAAXPEBVhkTypeInfo@@PEBVhkClass@@@Z",
+        "?init@hkDefaultBuiltinTypeRegistry@@QEAAXXZ",
+        "?g_classNames3270918@@3PEAVhkClassNameRegistry@@EA",
+        "?getName@hkClass@@QEBAPEBDXZ",
+        "?g_typeInfos3270908@@3PEAVhkTypeInfoRegistry@@EA",
+        "?getNumInterfaces@hkClass@@QEBAHXZ",
+        "?g_vtableClasses3270910@@3PEAVhkVtableClassRegistry@@EA",
+        "?g_builtinClassList3260f78@@3PAPEBVhkClass@@A",
+        "?g_builtinTypeInfos1a866c0@@3PAPEBVhkTypeInfo@@A",
+        "?g_builtinClasses1a877f0@@3PAPEBVhkClass@@A",
+        "?registerList@hkVtableClassRegistry@@QEAAXPEBQEBVhkTypeInfo@@PEBQEBVhkClass@@@Z"
+      ]
+    }
+  ]
+}

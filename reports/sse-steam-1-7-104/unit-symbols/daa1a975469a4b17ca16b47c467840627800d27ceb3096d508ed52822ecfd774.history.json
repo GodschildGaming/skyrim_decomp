@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/daa1a975469a4b17ca16b47c467840627800d27ceb3096d508ed52822ecfd774.json",
+  "versions": [
+    {
+      "sha256": "daa1a975469a4b17ca16b47c467840627800d27ceb3096d508ed52822ecfd774",
+      "base": null,
+      "added": [
+        "?Functiona75970@@YA_JPEAUFileBuf_a75970@@PEBD_J@Z",
+        "__imp_?BaseXsputn_17c86b8@@YA_JPEAUFileBuf_a75970@@PEBD_J@Z",
+        "__imp_?GetAvail_17c8768@@YA_JPEAUFileBuf_a75970@@@Z",
+        "__imp_?GetWritePtr_17c85e0@@YAPEADPEAUFileBuf_a75970@@@Z",
+        "memcpy",
+        "__imp_?AdvanceWrite_17c8760@@YAXPEAUFileBuf_a75970@@H@Z",
+        "__imp_?WriteFile_17c90a0@@YA_KPEBX_K1PEAX@Z"
+      ]
+    }
+  ]
+}

@@ -265,7 +265,7 @@ void Wrapper11875b0::Call02()
     }
 }
 
-// Passes the call on to the object it holds, if there is one.
+// Passes the call on to the object it holds. Does nothing when it holds none.
 void Wrapper11875c0::Call02()
 {
     if (target) {

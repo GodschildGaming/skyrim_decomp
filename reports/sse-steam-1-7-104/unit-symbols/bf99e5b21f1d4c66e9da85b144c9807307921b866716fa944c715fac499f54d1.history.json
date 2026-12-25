@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bf99e5b21f1d4c66e9da85b144c9807307921b866716fa944c715fac499f54d1.json",
+  "versions": [
+    {
+      "sha256": "bf99e5b21f1d4c66e9da85b144c9807307921b866716fa944c715fac499f54d1",
+      "base": null,
+      "added": [
+        "?TransformPoints@hkpLinearParametricCurve@@UEAAXAEBUhkTransform@@@Z",
+        "?SetTransformedPosition@@YAXAEAUhkVector4@@AEBUhkTransform@@AEBU1@@Z"
+      ]
+    }
+  ]
+}

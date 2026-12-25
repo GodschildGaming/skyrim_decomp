@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0a7d931d0e0ef7e92404675c4a8db519da718182f2764112f60d71fd07dbfb5a.json",
+  "versions": [
+    {
+      "sha256": "0a7d931d0e0ef7e92404675c4a8db519da718182f2764112f60d71fd07dbfb5a",
+      "base": null,
+      "added": [
+        "__xmm@7fffffffffffffff7fffffffffffffff",
+        "?IsSmallBump@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?IsRotating@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?Script_tls_0x600@@3_NA",
+        "?IsSmallBump@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z",
+        "?g_format1839840@@3QBDB",
+        "?g_format1839848@@3QBDB",
+        "?g_double1829418@@3NB",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?g_format183ef38@@3QBDB",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "?Function33e6e0@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z",
+        "?g_format183ef50@@3QBDB"
+      ]
+    }
+  ]
+}

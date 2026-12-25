@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-k2tuasiq-igbvmite-uxcqpl4k-nqne7qmv-f345r3me-o5gyuvpa-dmza": {
+      "rva": 1033360,
+      "size": 12
+    },
+    "local-esqt62n7-3vdn2fvb-d5ggfeph-2g5bz22l-ts2wi2cc-u6d5vxb7-i7qq": {
+      "rva": 24896640,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-k2tuasiq-igbvmite-uxcqpl4k-nqne7qmv-f345r3me-o5gyuvpa-dmza",
+        "rva": "0xfc490",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-esqt62n7-3vdn2fvb-d5ggfeph-2g5bz22l-ts2wi2cc-u6d5vxb7-i7qq",
+        "rva": "0x17be480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

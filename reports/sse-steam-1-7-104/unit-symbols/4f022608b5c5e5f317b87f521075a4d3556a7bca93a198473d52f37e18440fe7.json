@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?EvaluateReferenceforGuardorFriend@FleePackage@@SA_NPEAVTESObjectREFR@@_J@Z": {
+      "rva": 8105936,
+      "size": 349
+    },
+    "?Function5610d0@CombatController@@QEBA_NPEAVActor@@@Z": {
+      "rva": 5640400,
+      "size": null
+    },
+    "?gActor31df300@@3PEAVActor@@EA": {
+      "rva": 52294400,
+      "size": null
+    },
+    "?Function673b00@SwimActor7bafd0@@QEBA_NXZ": {
+      "rva": 6765312,
+      "size": null
+    },
+    "?Function674540@SwimActor7bafd0@@QEBA_NXZ": {
+      "rva": 6767936,
+      "size": null
+    },
+    "?SwimsOnly@SwimActor7bafd0@@QEBA_NXZ": {
+      "rva": 6765248,
+      "size": null
+    },
+    "?GetWaterHeight@TESObjectREFR@@QEBAMXZ": {
+      "rva": 3102816,
+      "size": null
+    },
+    "?g_guardOrFriend3250798@@3PEAVTESObjectREFR@@EA": {
+      "rva": 52758424,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?EvaluateReferenceforGuardorFriend@FleePackage@@SA_NPEAVTESObjectREFR@@_J@Z",
+        "rva": "0x7bafd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5610d0@CombatController@@QEBA_NPEAVActor@@@Z",
+        "rva": "0x5610d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gActor31df300@@3PEAVActor@@EA",
+        "rva": "0x31df300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function673b00@SwimActor7bafd0@@QEBA_NXZ",
+        "rva": "0x673b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function674540@SwimActor7bafd0@@QEBA_NXZ",
+        "rva": "0x674540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SwimsOnly@SwimActor7bafd0@@QEBA_NXZ",
+        "rva": "0x673ac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWaterHeight@TESObjectREFR@@QEBAMXZ",
+        "rva": "0x2f5860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_guardOrFriend3250798@@3PEAVTESObjectREFR@@EA",
+        "rva": "0x3250798",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

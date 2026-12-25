@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/23cbabb5b89adce54651e57a7451d9e3c6d8bcb33c145fe17a7f4f5ac23a1a8e.json",
+  "versions": [
+    {
+      "sha256": "23cbabb5b89adce54651e57a7451d9e3c6d8bcb33c145fe17a7f4f5ac23a1a8e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0SleepWaitMenu@@QEAA@XZ",
+        "??0IMenu@@QEAA@XZ",
+        "??_7SleepWaitMenu@@6B@",
+        "?g_movieName197f530@@3QBDB",
+        "?g_scaleformManager369b060@@3PEAVBSScaleformManager@@EA",
+        "?LoadMovie@BSScaleformManager@@QEAA_NPEAVIMenu@@AEAV?$GPtr@VGFxMovieView@@@@PEBDW4ScaleModeType@@M@Z",
+        "?g_inputDeviceManager3204b30@@3PEAVBSInputDeviceManager@@EA",
+        "?Functioncf97b0@BSInputDeviceManager@@QEAA_NXZ",
+        "?g_rootPath197f540@@3QBDB",
+        "?Function975470@SleepWaitMenu@@QEAAXXZ",
+        "?g_global3230018@@3PEAVUIBlurManager@@EA",
+        "?IncrementBlurCount@UIBlurManager@@QEAAXXZ",
+        "?kModeName197f558@@3QBDB",
+        "?PushHUDMode@SendHUDMessage@@YAXPEBD@Z",
+        "??1IMenu@@UEAA@XZ",
+        "??1GFxValue@@QEAA@XZ"
+      ]
+    }
+  ]
+}

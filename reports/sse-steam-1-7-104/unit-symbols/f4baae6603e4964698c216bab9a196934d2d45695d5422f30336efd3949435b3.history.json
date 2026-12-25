@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f4baae6603e4964698c216bab9a196934d2d45695d5422f30336efd3949435b3.json",
+  "versions": [
+    {
+      "sha256": "f4baae6603e4964698c216bab9a196934d2d45695d5422f30336efd3949435b3",
+      "base": null,
+      "added": [
+        "?Slot03@?$SequentialComposite130a960@VSingleBuffer130a960@@@@UEAAXXZ",
+        "?Slot03@?$SequentialComposite130a960@VOtherBuffer13b6a60@@@@UEAAXXZ",
+        "?Slot03@JobComposite130a960@@UEAAXXZ"
+      ]
+    }
+  ]
+}

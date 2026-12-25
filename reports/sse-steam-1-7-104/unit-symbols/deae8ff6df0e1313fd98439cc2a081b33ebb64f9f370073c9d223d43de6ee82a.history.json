@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/deae8ff6df0e1313fd98439cc2a081b33ebb64f9f370073c9d223d43de6ee82a.json",
+  "versions": [
+    {
+      "sha256": "deae8ff6df0e1313fd98439cc2a081b33ebb64f9f370073c9d223d43de6ee82a",
+      "base": null,
+      "added": [
+        "??0Proto_dc25f0@@QEAA@PEAUEnv_dc25f0@@@Z",
+        "?g_ctorFn_dc25f0@@3PEAXEA",
+        "??0ProtoBase_dc25f0@@QEAA@PEAUEnv_dc25f0@@PEAX@Z",
+        "??_7Proto_dc25f0@@6BPrimaryBase_dc25f0@@@",
+        "?g_memberName_dc25f0@@3QBDB",
+        "??_7Proto_dc25f0@@6BObjectBase_dc25f0@@@",
+        "?CreateStr@Pool_dc25f0@@QEAAPEAUStrNode_dc25f0@@PEBDII@Z",
+        "?ReleaseStr_dc25f0@@YAXPEAUStrNode_dc25f0@@@Z",
+        "?DestroyVal_dc25f0@@YAXPEAUVal_dc25f0@@@Z",
+        "?g_methods_dc25f0@@3PEBXEB",
+        "?InitMethods_dc25f0@@YAXPEAVObjectBase_dc25f0@@PEAUEnv_dc25f0@@PEBXE@Z"
+      ]
+    }
+  ]
+}

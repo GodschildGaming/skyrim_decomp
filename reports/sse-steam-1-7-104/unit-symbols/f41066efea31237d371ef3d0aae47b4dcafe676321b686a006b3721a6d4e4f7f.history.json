@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f41066efea31237d371ef3d0aae47b4dcafe676321b686a006b3721a6d4e4f7f.json",
+  "versions": [
+    {
+      "sha256": "f41066efea31237d371ef3d0aae47b4dcafe676321b686a006b3721a6d4e4f7f",
+      "base": null,
+      "added": [
+        "?SetArray@ScriptValue1490a30@@QEAAXAEBUScriptArrayPointer1490a30@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Cleanup@ScriptValue1490a30@@AEAAXXZ"
+      ]
+    }
+  ]
+}

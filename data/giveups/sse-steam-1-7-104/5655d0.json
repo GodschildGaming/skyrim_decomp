@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5655d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "plain scalar point-to-segment distance, early return for the projected case",
+        "past-the-end branch first, projected return in the else",
+        "dot product sums the y term first; vector arrays with a dot-product helper",
+        "direction passed first to the dot product",
+        "closest point kept as one array that starts at the segment origin",
+        "start point copied y first; differences computed by a subtract helper",
+        "start point copied after the dot product; projection written out with the y term first",
+        "projection accumulated term by term, y first",
+        "projection accumulated term by term, x first",
+        "point type with operators, early returns",
+        "same source with the fast floating point recipe",
+        "fast floating point, projection written out y first"
+      ],
+      "still_differs": "same steps and length; the two first products of the projection are not kept as in the original",
+      "suspected_cause": "the vector type and its dot product",
+      "best_similarity": 93.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/5655d0/1"
+      }
+    }
+  ]
+}

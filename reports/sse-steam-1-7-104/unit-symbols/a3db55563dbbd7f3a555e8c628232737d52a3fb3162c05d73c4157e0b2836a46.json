@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetFirstKey@hkpMeshShape@@UEBAIXZ": {
+      "rva": 12935632,
+      "size": 118
+    },
+    "?g_degenerateTriangleTolerance@@3MA": {
+      "rva": 34352440,
+      "size": null
+    },
+    "?IsDegenerate@@YA?AUhkBool@@AEBUhkVector4@@00M@Z": {
+      "rva": 11790624,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetFirstKey@hkpMeshShape@@UEBAIXZ",
+        "rva": "0xc561d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_degenerateTriangleTolerance@@3MA",
+        "rva": "0x20c2d38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsDegenerate@@YA?AUhkBool@@AEBUhkVector4@@00M@Z",
+        "rva": "0xb3e920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

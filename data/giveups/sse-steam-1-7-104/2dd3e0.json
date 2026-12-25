@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2dd3e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft: interior test, one inline world-space lookup for both references, parent worlds when flagged",
+        "use the parent cell already read when there is one, look up the save parent cell only when there is none",
+        "the helper for a known parent cell returns null early for interiors; the lookup helper tests the cell itself",
+        "one helper taking the parent cell already read, world starting at null",
+        "conditional-expression helper for a known parent cell; lookup helper starts its result at null",
+        "interior flag test moved to a small predicate used everywhere",
+        "swapped the two arms of the conditional that picks the lookup",
+        "the choice between known cell and lookup moved into one helper",
+        "non-const cell locals and the interior-case comparison written the other way round",
+        "both world locals start at null and are assigned in if and else branches",
+        "declare the other reference's cell before this one's; tried recipe o2-os with unchanged source",
+        "tried recipe msvc-19.00.23918-o2 with unchanged source"
+      ],
+      "still_differs": "the draft is two bytes shorter; it shares one null assignment where two are needed",
+      "suspected_cause": "the lookup of the world of each reference",
+      "best_similarity": 85.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/2dd3e0/2"
+      }
+    }
+  ]
+}

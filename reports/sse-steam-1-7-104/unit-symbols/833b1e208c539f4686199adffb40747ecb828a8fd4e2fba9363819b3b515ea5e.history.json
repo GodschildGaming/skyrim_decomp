@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/833b1e208c539f4686199adffb40747ecb828a8fd4e2fba9363819b3b515ea5e.json",
+  "versions": [
+    {
+      "sha256": "833b1e208c539f4686199adffb40747ecb828a8fd4e2fba9363819b3b515ea5e",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?Convert@DoubleFormatter@Scaleform@@UEAAXXZ",
+        "__security_cookie",
+        "?SFsprintf@Scaleform@@YA_KPEAD_KPEBDZZ",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12fcd80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the choice in an inline helper",
+        "the arguments kept first",
+        "arguments packed before the choice"
+      ],
+      "still_differs": "the two calls return to the function in the target and become jumps in the candidate",
+      "suspected_cause": "an object whose address escapes lives until the end of the function",
+      "best_similarity": 94.5,
+      "similarity_basis": "best matching code bytes over the task compares",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

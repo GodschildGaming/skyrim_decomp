@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/edbfb983af54b165a482ba6eaaae6a7cbdf850356cba89a6aa9057961e5b4ae7.json",
+  "versions": [
+    {
+      "sha256": "edbfb983af54b165a482ba6eaaae6a7cbdf850356cba89a6aa9057961e5b4ae7",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "??0WideTextPair1384130@@QEAA@XZ",
+        "??8WideText1384130@@QEBA_NAEBV0@@Z",
+        "?CompareWide1384130@@YAHPEB_W0_K@Z"
+      ]
+    }
+  ]
+}

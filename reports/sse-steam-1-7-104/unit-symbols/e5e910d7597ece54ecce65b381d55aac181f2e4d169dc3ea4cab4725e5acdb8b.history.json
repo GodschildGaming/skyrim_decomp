@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e5e910d7597ece54ecce65b381d55aac181f2e4d169dc3ea4cab4725e5acdb8b.json",
+  "versions": [
+    {
+      "sha256": "e5e910d7597ece54ecce65b381d55aac181f2e4d169dc3ea4cab4725e5acdb8b",
+      "base": null,
+      "added": [
+        "?Function3827b0@@YAIPEAUGlobalForm_3827b0@@@Z",
+        "?g_console_3827b0@@3PEAUConsoleLog_3827b0@@EA",
+        "?g_fmtInt_3827b0@@3QBDB",
+        "?Print_3827b0@ConsoleLog_3827b0@@QEAAXPEBDZZ",
+        "?g_fmtFloat_3827b0@@3QBDB"
+      ]
+    }
+  ]
+}

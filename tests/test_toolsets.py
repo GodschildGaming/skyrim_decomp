@@ -24,20 +24,21 @@ import runners
 import toolsets
 
 HAVOK_PIN = 'tools/verifier/pinned/19.00.23918.sha256'
+SECOND = (toolsets.HAVOK, toolsets.VS2015_U1)
 
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def tree(default_cl='a' * 64, second_cl='b' * 64):
+def tree(default_cl='a' * 64, second_cl='b' * 64, second=toolsets.HAVOK):
     """A minimal checkout: the default pin file, one second pin file and one recipe for each."""
     root = Path(tempfile.mkdtemp())
     (root / 'tools/verifier/pinned').mkdir(parents=True)
     (root / 'reconstruction/recipes').mkdir(parents=True)
     names = ('cl.exe', 'c1xx.dll', 'c2.dll', 'link.exe')
     (root / toolsets.PIN_DEFAULT).write_text(''.join(f'{default_cl if n == "cl.exe" else sha(n.encode())}  {n}\n' for n in names))
-    (root / HAVOK_PIN).write_text(''.join(f'{second_cl if n == "cl.exe" else sha(b"u2" + n.encode())}  {n}\n' for n in names))
+    (root / toolsets.pin_path(second)).write_text(''.join(f'{second_cl if n == "cl.exe" else sha(b"u2" + n.encode())}  {n}\n' for n in names))
     for name, digest in (('default', default_cl), ('second', second_cl)):
         (root / f'reconstruction/recipes/{name}.json').write_text(json.dumps(
             {'compiler': {'binary_sha256': digest, 'version': '19'}, 'flags': ['/O2'], 'sdk': '10.0.19041.0'}))
@@ -80,8 +81,22 @@ class RecipeToolset(unittest.TestCase):
             self.assertEqual(old['flags'], new['flags'])
             self.assertEqual(old['sdk'], new['sdk'])
 
-    def test_the_gate_accepts_exactly_the_registered_second_pin(self):
-        self.assertEqual(check.SECOND_TOOLCHAIN_PINS, (toolsets.pin_path(toolsets.HAVOK),))
+    def test_the_update_1_recipes_are_their_default_twins_with_only_the_compiler_changed(self):
+        names = sorted(p.name for p in (ROOT / 'reconstruction/recipes').glob('msvc-19.00.23506-*.json'))
+        self.assertEqual(names, sorted(f'msvc-19.00.23506-{shape}{suffix}.json' for shape in ('o2-gs', 'o2-gs-c')
+                                       for suffix in ('', '-reconstruction', '-root-includes')))
+        for name in names:
+            new = json.loads((ROOT / 'reconstruction/recipes' / name).read_text())
+            old = json.loads((ROOT / 'reconstruction/recipes' / name.replace('19.00.23506', '19.16.27054')).read_text())
+            self.assertEqual(dict(old, compiler=new['compiler']), new)
+            self.assertEqual(toolsets.toolset_of_recipe(ROOT, f'reconstruction/recipes/{name}', strict=True),
+                             toolsets.VS2015_U1)
+
+    def test_the_gate_accepts_exactly_the_registered_second_pins(self):
+        self.assertEqual(check.SECOND_TOOLCHAIN_PINS, tuple(toolsets.pin_path(toolset) for toolset in SECOND))
+        self.assertEqual(set(contrib.SECOND_TOOLCHAINS), set(SECOND))
+        self.assertEqual(check.recipe_toolchain_pin(ROOT, 'reconstruction/recipes/msvc-19.00.23506-o2-gs.json'),
+                         toolsets.pin_path(toolsets.VS2015_U1))
         cl = toolsets.known(ROOT)[toolsets.HAVOK]['cl.exe']
         self.assertEqual(check.toolchain_pin_for(ROOT, cl), HAVOK_PIN)
         self.assertEqual(check.recipe_toolchain_pin(ROOT, 'reconstruction/recipes/msvc-19.00.23918-o2.json'), HAVOK_PIN)
@@ -218,7 +233,8 @@ class RunnerConfig(unittest.TestCase):
         one, two = cfg['hosts']['one'], cfg['hosts']['two']
         self.assertIs(runners.for_toolset(cfg, one, toolsets.DEFAULT), one)
         self.assertIs(runners.for_toolset(cfg, one, '19.00.23918'), two)
-        with self.assertRaisesRegex(runners.RunnerError, 'no configured runner host has a toolchain for compiler 19.00.24247'):
+        with self.assertRaisesRegex(runners.RunnerError, 'toolset 19.00.24247 not installed: no configured runner host '
+                                                         'has a toolchain for compiler 19.00.24247'):
             runners.for_toolset(cfg, one, '19.00.24247')
 
     def test_the_ci_host_decides_for_itself(self):
@@ -242,8 +258,22 @@ class CiRouting(unittest.TestCase):
         manifest = {'functions': [], 'recipe_sha256': {'reconstruction/recipes/msvc-19.00.23918-o2.json': 'x'}}
         ref = dict(rva=None, unit='reconstruction/a/B.cpp', symbol=None,
                    recipe='reconstruction/recipes/msvc-19.00.23918-o2.json')
-        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(ValueError, 'toolchain unavailable'):
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(
+                toolsets.ToolsetMissing, '^toolset 19.00.23918 not installed$'):
             cth.compile_requests(ROOT, Path(tmp), [ref], {toolsets.DEFAULT: Path('/nowhere')}, Path(tmp), manifest)
+
+    def test_the_hash_job_says_which_toolset_is_not_installed_and_lists_no_function(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict('os.environ', GITHUB_STEP_SUMMARY=f'{tmp}/s.md'), \
+                mock.patch.object(cth, 'base_view', side_effect=toolsets.ToolsetMissing('19.00.23506')), \
+                mock.patch('builtins.print'):
+            out, hashes = Path(tmp) / 'target-result.json', Path(tmp) / 'hash-result.json'
+            self.assertEqual(cth.main(['regress', '--base', 'a', '--head', 'b', '--bin', tmp, '--work', tmp,
+                                       '--out', str(out), '--map-out', str(hashes)]), 1)
+            report = json.loads(out.read_text())
+            self.assertEqual(report['error'], 'toolset 19.00.23506 not installed')
+            self.assertNotIn('functions', report)
+            self.assertFalse(hashes.exists())
+            self.assertIn('toolset 19.00.23506 not installed. No strike.', (Path(tmp) / 's.md').read_text())
 
     def test_the_probe_measures_the_pins_of_the_toolset_it_is_given(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -287,37 +317,77 @@ class ContribRouting(unittest.TestCase):
     def test_the_second_compiler_has_an_alias_and_a_licence_that_a_person_accepts(self):
         self.assertEqual(contrib.second_toolchain_id('havok'), '19.00.23918')
         self.assertEqual(contrib.second_toolchain_id('19.00.23918'), '19.00.23918')
+        self.assertEqual(contrib.second_toolchain_id('vs2015u1'), '19.00.23506')
         self.assertIsNone(contrib.second_toolchain_id('other'))
-        info = contrib.SECOND_TOOLCHAINS['19.00.23918']
-        self.assertTrue(info['licence'].startswith('https://visualstudio.microsoft.com/license-terms/'))
         ctx = contrib.Ctx(repo=ROOT, platform='linux', interactive=False, env={})
-        with mock.patch.object(contrib, 'check_toolchain', return_value={'status': 'ok', 'root': '/x'}), \
-                self.assertRaises(contrib.Stop) as caught:
-            contrib.install_second_toolchain(ctx, '19.00.23918', accept=False)
-        self.assertEqual(caught.exception.code, contrib.CONSENT)
-        self.assertIn('--accept-vs2015-license', caught.exception.next_action)
+        for toolset, info in contrib.SECOND_TOOLCHAINS.items():
+            self.assertTrue(info['licence'].startswith('https://visualstudio.microsoft.com/license-terms/'))
+            self.assertEqual(toolsets.toolset_of_recipe(ROOT, info['recipe'], strict=True), toolset)
+            with mock.patch.object(contrib, 'check_toolchain', return_value={'status': 'ok', 'root': '/x'}), \
+                    self.assertRaises(contrib.Stop) as caught:
+                contrib.install_second_toolchain(ctx, toolset, accept=False)
+            self.assertEqual(caught.exception.code, contrib.CONSENT)
+            self.assertIn(f'--toolchain {info["alias"]} --accept-vs2015-license', caught.exception.next_action)
+
+    def test_setup_asks_the_installer_for_the_toolset_it_was_given(self):
+        for toolset in SECOND:
+            with tempfile.TemporaryDirectory() as tmp:
+                ctx = contrib.Ctx(repo=ROOT, platform='win32', interactive=False, env={'SR_LOCAL_DIR': tmp})
+                ctx.run = mock.Mock(return_value=mock.Mock(returncode=0))
+                with mock.patch.object(contrib, 'check_toolchain', return_value={'status': 'ok', 'root': '/x'}) as state:
+                    contrib.install_second_toolchain(ctx, toolset, accept=True)
+                cmd = ctx.run.call_args.args[0]
+                self.assertEqual(cmd[cmd.index('--toolset') + 1], toolset)
+                self.assertEqual(Path(cmd[cmd.index('--root') + 1]).name, f'msvc-{toolset}')
+                self.assertEqual(state.call_args.args[2], contrib.SECOND_TOOLCHAINS[toolset]['recipe'])
+
+    def test_a_unit_whose_compiler_is_not_installed_stops_with_the_setup_command_not_a_mismatch(self):
+        for toolset in SECOND:
+            root = tree(second=toolset)
+            (root / 'u.cpp').write_text('int x;\n')
+            ctx = contrib.Ctx(repo=root, platform='win32', interactive=False, env={})
+            for status in ('missing', 'mismatch'):
+                with self.assertRaises(contrib.Stop) as caught:
+                    contrib.compile_unit(ctx, root, 'u.cpp', 'reconstruction/recipes/second.json', root / 'out',
+                                         {'status': status})
+                self.assertEqual(caught.exception.code, contrib.MISSING)
+                self.assertTrue(caught.exception.message.startswith(f'toolset {toolset} not installed: '))
+                self.assertNotIn('mismatch', caught.exception.message)
+                self.assertIn(f'setup --toolchain {contrib.SECOND_TOOLCHAINS[toolset]["alias"]} --accept-vs2015-license',
+                              caught.exception.next_action)
+            self.assertIsNone(contrib.second_toolchain_missing(ctx, root, 'reconstruction/recipes/default.json'))
 
 
 class InstallerPins(unittest.TestCase):
     def test_the_package_table_covers_the_compiler_packages_and_nothing_else(self):
         import vs2015_u2
-        table = json.loads((ROOT / 'tools/verifier/vs2015-u2-packages.json').read_text())
-        self.assertEqual(table['toolset'], toolsets.HAVOK)
-        self.assertTrue(table['image_url'].startswith('https://download.microsoft.com/'))
-        paths = [row['path'] for row in table['packages']]
-        self.assertEqual(len(paths), len(set(paths)))
-        for row in table['packages']:
-            self.assertRegex(row['sha256'], r'^[0-9a-f]{64}$')
-            self.assertTrue(any(row['path'].startswith(d + '/') for d in vs2015_u2.PACKAGE_DIRS), row['path'])
-        self.assertEqual(vs2015_u2.ISO_URL, table['image_url'])
-        self.assertEqual(vs2015_u2.TOOLSET, toolsets.HAVOK)
+        self.assertEqual(tuple(vs2015_u2.IMAGES), SECOND)
+        for toolset, image in vs2015_u2.IMAGES.items():
+            table = json.loads((ROOT / f'tools/verifier/vs2015-u{image.update}-packages.json').read_text())
+            self.assertEqual((table['toolset'], table['image_url']), (toolset, image.url))
+            self.assertTrue(image.url.startswith('https://download.microsoft.com/'))
+            paths = [row['path'] for row in table['packages']]
+            self.assertEqual(len(paths), len(set(paths)))
+            for row in table['packages']:
+                self.assertRegex(row['sha256'], r'^[0-9a-f]{64}$')
+                self.assertTrue(any(row['path'].startswith(d + '/') for d in vs2015_u2.PACKAGE_DIRS), row['path'])
 
     def test_the_four_binaries_are_pinned(self):
-        self.assertEqual(sorted(toolsets.known(ROOT)[toolsets.HAVOK]), ['c1xx.dll', 'c2.dll', 'cl.exe', 'link.exe'])
+        for toolset in SECOND:
+            self.assertEqual(sorted(toolsets.known(ROOT)[toolset]), ['c1xx.dll', 'c2.dll', 'cl.exe', 'link.exe'])
+
+    def test_update_2_stays_the_default_and_the_other_updates_image_is_refused(self):
+        import vs2015_u2
+        self.assertIs(vs2015_u2.Source(__file__).image, vs2015_u2.UPDATE2)
+        rows = json.loads(vs2015_u2.UPDATE2.packages.read_text())['packages']
+        source = mock.Mock(image=vs2015_u2.UPDATE1, stream_to=lambda offset, size, dest: dest.write_bytes(b''))
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(vs2015_u2.SetupError, 'differs from the pin'), \
+                mock.patch.object(vs2015_u2, 'package_files', return_value={r['path']: (0, r['size']) for r in rows}):
+            vs2015_u2.fetch_packages(source, tmp)
 
     def test_an_empty_pin_file_would_not_pass_verification(self):
         import vs2015_u2
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(vs2015_u2, 'PINS', Path(tmp) / 'p.sha256'):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(vs2015_u2.UPDATE2, 'pins', Path(tmp) / 'p.sha256'):
             (Path(tmp) / 'p.sha256').write_text('')
             with self.assertRaises(vs2015_u2.SetupError):
                 vs2015_u2.verify_pins(Path(tmp))
@@ -333,7 +403,9 @@ class InstallerPins(unittest.TestCase):
     def test_installing_requires_the_licence_flag(self):
         import vs2015_u2
         with tempfile.TemporaryDirectory() as tmp:
-            self.assertEqual(vs2015_u2.main(['install', '--root', tmp, '--iso', str(Path(tmp) / 'x')]), 7)
+            for toolset in SECOND:
+                self.assertEqual(vs2015_u2.main(['install', '--toolset', toolset, '--root', tmp,
+                                                 '--iso', str(Path(tmp) / 'x')]), 7)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c6865daacb9450bab7bc1b615f5e05de7e227cc69cc71d455a920906d8694a35.json",
+  "versions": [
+    {
+      "sha256": "c6865daacb9450bab7bc1b615f5e05de7e227cc69cc71d455a920906d8694a35",
+      "base": null,
+      "added": [
+        "?Read@BSPathingLocation@@QEAAXAEAVBSPathingStreamRead@@@Z",
+        "?ReadPathingCell11b8ac0@@YA_NAEAVBSPathingStreamRead@@AEAV?$BSTSmartPointer@VBSPathingCell@@@@@Z",
+        "bsNavmeshInfoMapInstance",
+        "?g_navmeshInfoSource31ec8d8@@3PEAVBSPathing@@EA"
+      ]
+    }
+  ]
+}

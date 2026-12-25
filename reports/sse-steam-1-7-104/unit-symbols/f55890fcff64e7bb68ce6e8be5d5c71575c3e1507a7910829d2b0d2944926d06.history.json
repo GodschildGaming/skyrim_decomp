@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f55890fcff64e7bb68ce6e8be5d5c71575c3e1507a7910829d2b0d2944926d06.json",
+  "versions": [
+    {
+      "sha256": "f55890fcff64e7bb68ce6e8be5d5c71575c3e1507a7910829d2b0d2944926d06",
+      "base": null,
+      "added": [
+        "?ReleaseShaders@ShaderOwner1589eb0@@QEAAXXZ",
+        "?g_shaderReleaser3331f40@@3VShaderReleaser1589eb0@@A",
+        "?Release@ShaderReleaser1589eb0@@QEAAXPEAUHeldShader1589eb0@@@Z"
+      ]
+    }
+  ]
+}

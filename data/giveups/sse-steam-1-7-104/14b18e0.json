@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14b18e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the result set in both branches of the test and set before it",
+        "the second half as an inline helper that returns the state",
+        "the state read through both inline state tests"
+      ],
+      "still_differs": "the class pointer is read again from its local for every use, the candidate keeps it; the state is tested as a byte",
+      "suspected_cause": "guess: the state is read through another inline member of the class",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bcfd9d9f7bb17e676caab578cf5b6d50c869b1bad95827ac2aad51f13267baf1.json",
+  "versions": [
+    {
+      "sha256": "bcfd9d9f7bb17e676caab578cf5b6d50c869b1bad95827ac2aad51f13267baf1",
+      "base": null,
+      "added": [
+        "?ReadFontInfo@FontData@@QEAAXPEAVStreame1e770@@W4TagType@@@Z",
+        "?g_scaleformHeap3275ae0@@3PEAVScaleformHeape43af0@@EA",
+        "?ReadStringWithLength@Streame1e770@@QEAAPEADPEAVScaleformHeape43af0@@@Z",
+        "?PopulateBuffer1@Streame1e770@@QEAA_NXZ",
+        "?IsVerboseParse@Streame1e770@@QEBA_NXZ",
+        "?g_text1a3e3b0@@3QBDB",
+        "?g_text1a3e398@@3QBDB",
+        "?LogParse@Streame1e770@@QEBAXPEBDZZ",
+        "?g_text18c5708@@3QBDB",
+        "?g_text1a3e3d0@@3QBDB",
+        "?g_text1a3e250@@3QBDB",
+        "?g_text1a3e258@@3QBDB",
+        "?g_text1a3e264@@3QBDB",
+        "?g_text1a3e3e0@@3QBDB",
+        "?g_text1a3e2b0@@3QBDB",
+        "?ReadCodeTable@FontData@@AEAAXPEAVStreame1e770@@@Z"
+      ]
+    }
+  ]
+}

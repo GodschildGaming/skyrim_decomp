@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9027049b8abfc98b5939c984e7d0979cc20f6626b5d8f5c34fbba1947ec16b99.json",
+  "versions": [
+    {
+      "sha256": "9027049b8abfc98b5939c984e7d0979cc20f6626b5d8f5c34fbba1947ec16b99",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?MatchesFunctionOf@LinkerProcessor@BSScript@@QEBA_NPEBVIFunction@2@PEBVObjectTypeInfo@2@_N@Z",
+        "?HaveSameSignature@LinkerProcessor@BSScript@@QEBA_NPEBVIFunction@2@0@Z",
+        "??RCheckOverriddenFunction@BSScript@@QEAA?AW4ForEachResult@BSContainer@@PEBVIFunction@1@@Z",
+        "??RCheckStateFunction@BSScript@@QEAA?AW4ForEachResult@BSContainer@@PEBVIFunction@1@@Z",
+        "?emptyStateName33d3b50@@3VBSFixedString@@B",
+        "?GetMemberFunction@ObjectTypeInfo@BSScript@@QEBA_NAEBVBSFixedString@@0AEAV?$BSTSmartPointer@VIFunction@BSScript@@@@_N@Z",
+        "??1ObjectTypeInfo@BSScript@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTSmartPointer@VIFunction@BSScript@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@QEAA@XZ",
+        "?QClassType@ClassTypeLeaf17eed0@@SAAEBVBSFixedString@@XZ",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1NonNullString@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?overriddenSignatureMessage@@3QBDB",
+        "?FormatString@@YAHPEAD_KPEBDZZ",
+        "?PostError@ErrorLogger@BSScript@@QEAAXPEBDW4Severity@12@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "?stateFunctionMessage@@3QBDB"
+      ]
+    }
+  ]
+}

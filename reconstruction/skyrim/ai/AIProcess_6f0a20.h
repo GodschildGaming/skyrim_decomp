@@ -11,7 +11,7 @@
 // TESCondition::IsTrue, BSFixedString::Copy, ActionInput, BGSDefaultObjectManager::GetDefaultObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::IsKnockedDown: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the task's symbol map binds this name at the callee
 // TESActionData, BGSActionData: EXE_RTTI
-// ActorState1::unk00, ActorState1::unk25, Actor::unk30, Actor::unkCC, Actor::CanPlayIdle673760, Actor::Function673d00, Actor::IsPostAnimationLocked, TESForm::unk18, TESIdleForm::unk28, TESIdleForm::unk58: GUESS(low)
+// ActorState1::unk00, ActorState1::unk25, Actor::unk30, Actor::unkCC, Actor::CanPlayIdle673760, Actor::Function673d00, Actor::IsPostAnimationLocked, TESForm::unk18, TESIdleForm::unk28, TESIdleForm::unk58, TESIdleForm::PassesOwnConditions: GUESS(low)
 // ActionInput::unk24, ActionOutput::unk14, ActionOutput::unk2C, BGSActionData::unk5C, Setting::unk00: GUESS(low)
 // AIProcess::Function703360, AIProcess::SetIdleTimer, IdleTargetSource, IdleTargetSource::GetIdleTarget, SlotNN: GUESS(low)
 // HighProcessData::unk000, HighProcessData::unk320, HighProcessData::unk34C, HighProcessData::unk457: GUESS(low)
@@ -261,14 +261,13 @@ public:
 class TESIdleForm : public TESForm
 {
 public:
-    // The idle's condition list, as a pointer.
-    TESCondition* GetConditions() { return &conditions; }
-
-    // Whether the idle's conditions, if it has any, hold for the two references.
-    bool ConditionsHold(TESObjectREFR* subject, TESObjectREFR* other)
+    // True unless the idle's own condition list rejects this pair of references.
+    bool PassesOwnConditions(TESObjectREFR* runOn, TESObjectREFR* targetRef)
     {
-        TESCondition* list = GetConditions();
-        return !list || list->IsTrue(subject, other);
+        if (TESCondition* const rules = &conditions) {
+            return rules->IsTrue(runOn, targetRef);
+        }
+        return true;
     }
 
     // 20

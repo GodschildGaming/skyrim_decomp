@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c4d4128a233d7b89c119123c3246d6c3323a0a45a954e54ddc018776f6d62130.json",
+  "versions": [
+    {
+      "sha256": "c4d4128a233d7b89c119123c3246d6c3323a0a45a954e54ddc018776f6d62130",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Clone@CompiledScriptLoader14a4130@BSScript@@UEBAPEAVLoaderBase14a4130@2@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7CompiledScriptLoader14a4130@BSScript@@6B@",
+        "??0StringTable14aa4e0@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1LoaderBase14a4130@BSScript@@UEAA@XZ",
+        "??1ScriptStorePointer14a4130@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f49906270e15d326e8f49476ab4504b7e47929cb70bed04492f95150215836ba.json",
+  "versions": [
+    {
+      "sha256": "f49906270e15d326e8f49476ab4504b7e47929cb70bed04492f95150215836ba",
+      "base": null,
+      "added": [
+        "?ReturnToAll9cdd90@LatentCallList@@QEAAXAEBVVariable@BSScript@@@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ"
+      ]
+    }
+  ]
+}

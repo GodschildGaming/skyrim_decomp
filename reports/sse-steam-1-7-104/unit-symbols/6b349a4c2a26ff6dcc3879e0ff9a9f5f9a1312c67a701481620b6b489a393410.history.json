@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6b349a4c2a26ff6dcc3879e0ff9a9f5f9a1312c67a701481620b6b489a393410.json",
+  "versions": [
+    {
+      "sha256": "6b349a4c2a26ff6dcc3879e0ff9a9f5f9a1312c67a701481620b6b489a393410",
+      "base": null,
+      "added": [
+        "?Write@Obje61d70@@QEAAXPEAUStream_e606c0@@@Z",
+        "writePayload_e606c0"
+      ]
+    }
+  ]
+}

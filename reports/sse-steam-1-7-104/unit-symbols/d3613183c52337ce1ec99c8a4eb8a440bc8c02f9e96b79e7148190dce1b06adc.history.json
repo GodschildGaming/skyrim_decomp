@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d3613183c52337ce1ec99c8a4eb8a440bc8c02f9e96b79e7148190dce1b06adc.json",
+  "versions": [
+    {
+      "sha256": "d3613183c52337ce1ec99c8a4eb8a440bc8c02f9e96b79e7148190dce1b06adc",
+      "base": null,
+      "added": [
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "?EmplaceReallocate@VectorGrowth43dc30@@QEAAPEAMPEAMAEBM@Z",
+        "?Function10ec50@@YAPEAX_K@Z",
+        "memmove",
+        "??3@YAXPEAX_K@Z",
+        "?Function43e210@@YAXXZ"
+      ]
+    }
+  ]
+}

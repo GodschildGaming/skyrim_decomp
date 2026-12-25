@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/605be32c3f6cd4e606a8c9f19f39fdec26c3ecf91eee8b67e869aed2f583a418.json",
+  "versions": [
+    {
+      "sha256": "605be32c3f6cd4e606a8c9f19f39fdec26c3ecf91eee8b67e869aed2f583a418",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "??0Pool_ce9710@@QEAA@PEAUAllocator_ce9710@@II@Z",
+        "??_7Pool_ce9710@@6B@",
+        "?AllocPage_ce9710@@YAPEAXPEAUAllocator_ce9710@@PEA_K_N@Z",
+        "?AddPage_ce9710@@YAXPEAUSub_ce9710@@PEAX_K@Z"
+      ]
+    }
+  ]
+}

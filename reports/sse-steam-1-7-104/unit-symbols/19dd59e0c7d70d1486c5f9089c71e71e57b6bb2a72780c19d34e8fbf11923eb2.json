@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RemoveAll@ScriptedMusicState@TESAudio@@QEAAXXZ": {
+      "rva": 6202080,
+      "size": 158
+    },
+    "?g_musicEventSink31a57a0@@3PEAV?$BSTEventSink@UBSMusicEvent5ea2e0@@@@EA": {
+      "rva": 52058016,
+      "size": null
+    },
+    "?Free@MusicTypeArray5ea2e0@@AEAAXXZ": {
+      "rva": 13510912,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RemoveAll@ScriptedMusicState@TESAudio@@QEAAXXZ",
+        "rva": "0x5ea2e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_musicEventSink31a57a0@@3PEAV?$BSTEventSink@UBSMusicEvent5ea2e0@@@@EA",
+        "rva": "0x31a57a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Free@MusicTypeArray5ea2e0@@AEAAXXZ",
+        "rva": "0xce2900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

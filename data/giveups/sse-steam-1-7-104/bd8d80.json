@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbd8d80",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "about 9 measured drafts; all code bytes agree"
+      ],
+      "still_differs": "the original has two more unwind states without an action",
+      "suspected_cause": "inlined constructor layers of the array members",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b7a237045056fddc0802c5304e55b17b0ce667b1098d600bb40f35ebe7880446.json",
+  "versions": [
+    {
+      "sha256": "b7a237045056fddc0802c5304e55b17b0ce667b1098d600bb40f35ebe7880446",
+      "base": null,
+      "added": [
+        "?png_get_cHRM@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAN2222222@Z",
+        "?png_get_pCAL@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAPEADPEAJ3PEAH42PEAPEAPEAD@Z",
+        "?png_get_pHYs@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAK2PEAH@Z",
+        "?png_get_pixel_aspect_ratio@@YAMPEAUpng_struct_def@@PEAUpng_info_struct@@@Z",
+        "?png_get_sPLT@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAPEAUpng_sPLT_struct@@@Z",
+        "?png_get_tRNS@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAPEAEPEAHPEAPEAUpng_color_16_struct@@@Z",
+        "?png_get_unknown_chunks@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@PEAPEAUpng_unknown_chunk_t@@@Z",
+        "?png_get_x_pixels_per_meter@@YAKPEAUpng_struct_def@@PEAUpng_info_struct@@@Z"
+      ]
+    }
+  ]
+}

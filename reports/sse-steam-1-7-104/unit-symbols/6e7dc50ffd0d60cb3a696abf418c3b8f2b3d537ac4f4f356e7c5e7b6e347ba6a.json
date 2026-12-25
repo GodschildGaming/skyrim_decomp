@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function68be20@ActorPass@P2061@@QEAAPEAXXZ": {
+      "rva": 6864416,
+      "size": 35
+    },
+    "?GetEquippedWeapon@ActorPass@P2061@@QEAAPEAX_N@Z": {
+      "rva": 7119168,
+      "size": 41
+    },
+    "?Function690b20@ActorPass@P2061@@QEAA_NXZ": {
+      "rva": 6884128,
+      "size": 46
+    },
+    "?unk_IsInDialogue@ActorPass@P2061@@QEAA_NXZ": {
+      "rva": 6952416,
+      "size": 46
+    },
+    "?Inventory@ExtraDataList@P2061@@QEAAPEAUInventoryData@2@XZ": {
+      "rva": 1461280,
+      "size": null
+    },
+    "?UnknownValue@InventoryData@P2061@@QEAAPEAXXZ": {
+      "rva": 2332848,
+      "size": null
+    },
+    "?EquippedWeapon@AIProcess@P2061@@QEAAPEAUEquippedEntry@2@_N@Z": {
+      "rva": 7472736,
+      "size": null
+    },
+    "?RunningPackage@AIProcess@P2061@@QEAAPEAUPackageData@2@XZ": {
+      "rva": 7248512,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function68be20@ActorPass@P2061@@QEAAPEAXXZ",
+        "rva": "0x68be20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEquippedWeapon@ActorPass@P2061@@QEAAPEAX_N@Z",
+        "rva": "0x6ca140",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function690b20@ActorPass@P2061@@QEAA_NXZ",
+        "rva": "0x690b20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?unk_IsInDialogue@ActorPass@P2061@@QEAA_NXZ",
+        "rva": "0x6a15e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Inventory@ExtraDataList@P2061@@QEAAPEAUInventoryData@2@XZ",
+        "rva": "0x164c20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnknownValue@InventoryData@P2061@@QEAAPEAXXZ",
+        "rva": "0x2398b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EquippedWeapon@AIProcess@P2061@@QEAAPEAUEquippedEntry@2@_N@Z",
+        "rva": "0x720660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RunningPackage@AIProcess@P2061@@QEAAPEAUPackageData@2@XZ",
+        "rva": "0x6e9a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -62,6 +62,15 @@ class LintTests(unittest.TestCase):
         found = self.problems()
         self.assertTrue(any(needle in p for p in found), f'{needle!r} not in {found}')
 
+    def test_several_processes_give_the_same_findings_in_the_same_order(self):
+        for number in range(5):
+            (self.root / f'reconstruction/misc/Bad{number}.cpp').write_text(f'int bad{number};\n')
+        self.write(header=HEADER.replace('// Widget', '// SPDX-License-Identifier: GPL-3.0-only\n// Widget'))
+        alone = lint.lint_tree(self.root)
+        self.assertGreater(len(alone), 4)
+        with mock.patch.object(lint, 'LINT_CHUNK', 2):
+            self.assertEqual(lint.lint_tree(self.root, jobs=2), alone)
+
     def test_good_unit_passes(self):
         self.assertEqual(self.problems(), [])
 
@@ -347,6 +356,14 @@ class LintTests(unittest.TestCase):
         self.assertEqual(self.problems(), [])
         self.assert_problem('evidence', source=SOURCE.replace('#include', '// Evidence: findings/none.md\n#include'))
         self.assert_problem('Recipe:', source=SOURCE.replace('#include', '// Recipe: reconstruction/recipes/none.json\n#include'))
+        # The Update 1 compiler is admitted for library code only.
+        (self.root / 'reconstruction/recipes/msvc-19.00.23506-o2-gs.json').write_text('{}\n')
+        update1 = SOURCE.replace('#include', '// Recipe: reconstruction/recipes/msvc-19.00.23506-o2-gs.json\n#include', 1)
+        self.assert_problem('recorded libraries only', source=update1)
+        self.assert_problem('recorded libraries only',
+                            source=SOURCE + '// reconstruction/recipes/msvc-19.00.23506-o2-gs.json\n')
+        self.write(source=update1 + '// COMMUNITY(lz4/lz4@d86dc916, BSD-2-Clause)\n')
+        self.assertFalse(any('recorded libraries only' in p for p in self.problems()))
         self.write(source=SOURCE)
         self.assert_problem('name origin', header=HEADER.replace('GUESS(low)', 'guessed'))
         # The legacy form of the compared-function line still passes.

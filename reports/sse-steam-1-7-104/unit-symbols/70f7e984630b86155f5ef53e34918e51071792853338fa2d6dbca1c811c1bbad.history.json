@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/70f7e984630b86155f5ef53e34918e51071792853338fa2d6dbca1c811c1bbad.json",
+  "versions": [
+    {
+      "sha256": "70f7e984630b86155f5ef53e34918e51071792853338fa2d6dbca1c811c1bbad",
+      "base": null,
+      "added": [
+        "?GetLoc@NiPathController_f84050@@QEAAXMAEAI0AEAM@Z",
+        "?GetLocByDistance@NiPathController_f84050@@QEAAXMAEAI0AEAM@Z"
+      ]
+    }
+  ]
+}

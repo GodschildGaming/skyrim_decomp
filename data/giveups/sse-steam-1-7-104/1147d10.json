@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1147d10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the edge loop of the Fallout 4 sibling body with the Havok compiler",
+        "Restored the constructor assignment order and copied the link by value, the two changes that helped most",
+        "Tried a typed clear helper, building the edge before the null test, and signed, unsigned and wide indices",
+        "Ran 153 permuter candidates without improvement"
+      ],
+      "still_differs": "Two load and store positions are ordered differently; the size and the logic agree",
+      "suspected_cause": "The order in which the detached link fields are read and cleared",
+      "best_similarity": 89.57,
+      "model": "gpt-6.1-sol",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      },
+      "similarity_basis": "aligned matching bytes of the best compare"
+    }
+  ]
+}

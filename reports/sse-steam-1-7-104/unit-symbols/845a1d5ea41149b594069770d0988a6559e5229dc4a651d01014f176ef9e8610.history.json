@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/845a1d5ea41149b594069770d0988a6559e5229dc4a651d01014f176ef9e8610.json",
+  "versions": [
+    {
+      "sha256": "845a1d5ea41149b594069770d0988a6559e5229dc4a651d01014f176ef9e8610",
+      "base": null,
+      "added": [
+        "?GetWindVector@@YAXMMAEAVNiPoint3@@@Z",
+        "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "__libm_sse2_sincosf_"
+      ]
+    }
+  ]
+}

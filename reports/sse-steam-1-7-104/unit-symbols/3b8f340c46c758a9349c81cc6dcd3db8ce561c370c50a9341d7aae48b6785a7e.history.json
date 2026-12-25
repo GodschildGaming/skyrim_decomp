@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3b8f340c46c758a9349c81cc6dcd3db8ce561c370c50a9341d7aae48b6785a7e.json",
+  "versions": [
+    {
+      "sha256": "3b8f340c46c758a9349c81cc6dcd3db8ce561c370c50a9341d7aae48b6785a7e",
+      "base": null,
+      "added": [
+        "??$make_shared@Vmake_EventHandlerEnabler@MarketplaceEvent@@$$V@std@@YA?AV?$shared_ptr@Vmake_EventHandlerEnabler@MarketplaceEvent@@@0@XZ",
+        "?MakeHandlerEnabler@@YA?AV?$shared_ptr@Vmake_EventHandlerEnabler@MarketplaceEvent@@@std@@XZ",
+        "?g_memoryManagerState369ac98@@3IA",
+        "?g_memoryManager369a810@@3VMemoryManager@@A",
+        "?EnsureInit@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAXII_N@Z",
+        "??_7?$_Ref_count_obj@Vmake_EventHandlerEnabler@MarketplaceEvent@@@std@@6B@"
+      ]
+    }
+  ]
+}

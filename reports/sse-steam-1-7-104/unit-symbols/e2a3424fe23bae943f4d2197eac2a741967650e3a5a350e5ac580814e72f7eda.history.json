@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e2a3424fe23bae943f4d2197eac2a741967650e3a5a350e5ac580814e72f7eda.json",
+  "versions": [
+    {
+      "sha256": "e2a3424fe23bae943f4d2197eac2a741967650e3a5a350e5ac580814e72f7eda",
+      "base": null,
+      "added": [
+        "__real@ff7fffff",
+        "__real@3f800000",
+        "?GenInterp@NiFloatKey@@SAMMPEBV1@W4KeyType@NiAnimationKey@@IAEAIE@Z",
+        "?GenInterp@NiColorKey@@SA?AVNiColorA@@MPEBV1@W4KeyType@NiAnimationKey@@IAEAIE@Z",
+        "?GenInterp@NiRotKey@@SA?AVNiQuaternion@@MPEBV1@W4KeyType@NiAnimationKey@@IAEAIE@Z",
+        "?g_keyInterpFunctions331e040@@3PAY05P6AXMPEBVNiAnimationKey@@0PEAX@ZA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_malloc": {
+      "rva": 24939872,
+      "size": null
+    },
+    "?AllocateBlock15b88d0@@YAPEAXXZ": {
+      "rva": 22776016,
+      "size": 12
+    },
+    "?AllocateBlock15b8dd0@@YAPEAXXZ": {
+      "rva": 22777296,
+      "size": 12
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_malloc",
+        "rva": "0x17c8d60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocateBlock15b88d0@@YAPEAXXZ",
+        "rva": "0x15b88d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocateBlock15b8dd0@@YAPEAXXZ",
+        "rva": "0x15b8dd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

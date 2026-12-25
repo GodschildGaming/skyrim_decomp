@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/34e6ff7a88c72f4b3a98e9fef21f8f90f3e827eccd8358a0cd689de68c2697b0.json",
+  "versions": [
+    {
+      "sha256": "34e6ff7a88c72f4b3a98e9fef21f8f90f3e827eccd8358a0cd689de68c2697b0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BSPathEventManager_1211750@@UEAA@XZ",
+        "??_GBSPathEventManager_1211750@@UEAAPEAXI@Z",
+        "??_7BSPathEventManager_1211750@@6B@",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTScatterTableBase@PEBXPEAV?$BSTArray@I@@@@QEAA@XZ",
+        "??1?$BSTEventSource@UBSPathEvent@@@@QEAA@XZ",
+        "?liveInstance@?$BSTSingletonSDM@VBSPathEventManager_1211750@@@@2PEAVBSPathEventManager_1211750@@EA"
+      ]
+    }
+  ]
+}

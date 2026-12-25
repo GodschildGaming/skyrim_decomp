@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??$_Emplace_reallocate@AEBD@?$vector@DV?$AcquiringAllocator1302e30@D@@@std@@QEAAPEADPEADAEBD@Z": {
+      "rva": 20831280,
+      "size": 371
+    },
+    "?g_allocator3356368@@3UAllocator3356368@@A": {
+      "rva": 53830504,
+      "size": null
+    },
+    "?_Change_array@?$vector@DV?$AcquiringAllocator1302e30@D@@@std@@AEAAXQEAD_K1@Z": {
+      "rva": 19453824,
+      "size": null
+    },
+    "?_Xlength@?$vector@DV?$AcquiringAllocator1302e30@D@@@std@@CAXXZ": {
+      "rva": 19349792,
+      "size": null
+    },
+    "?deallocate@?$AcquiringAllocator1302e30@D@@QEAAXPEAD_K@Z": {
+      "rva": 19351856,
+      "size": null
+    },
+    "_CxxThrowException": {
+      "rva": 22714396,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Emplace_reallocate@AEBD@?$vector@DV?$AcquiringAllocator1302e30@D@@@std@@QEAAPEADPEADAEBD@Z",
+        "rva": "0x13ddc30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator3356368@@3UAllocator3356368@@A",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Change_array@?$vector@DV?$AcquiringAllocator1302e30@D@@@std@@AEAAXQEAD_K1@Z",
+        "rva": "0x128d780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Xlength@?$vector@DV?$AcquiringAllocator1302e30@D@@@std@@CAXXZ",
+        "rva": "0x1274120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?deallocate@?$AcquiringAllocator1302e30@D@@QEAAXPEAD_K@Z",
+        "rva": "0x1274930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_CxxThrowException",
+        "rva": "0x15a981c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

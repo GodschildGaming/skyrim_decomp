@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d6b5425973a81321a2ff6f3419b460f363da47842ac9a5f95838f70c16c7537e.json",
+  "versions": [
+    {
+      "sha256": "d6b5425973a81321a2ff6f3419b460f363da47842ac9a5f95838f70c16c7537e",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "__CxxFrameHandler3",
+        "?Function1291a00@@YAXPEAUObj_1291a00@@@Z",
+        "?g_emptyString_1291a00@@3QBDB",
+        "CopyStr_1291a00",
+        "?InitObj_1291a00@@YAXPEAUObj_1291a00@@0@Z",
+        "??1LockGuard_1291a00@@QEAA@XZ"
+      ]
+    }
+  ]
+}

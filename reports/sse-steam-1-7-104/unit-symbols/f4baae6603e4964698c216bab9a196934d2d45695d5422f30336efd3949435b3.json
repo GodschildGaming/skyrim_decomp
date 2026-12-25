@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Slot03@?$SequentialComposite130a960@VSingleBuffer130a960@@@@UEAAXXZ": {
+      "rva": 19966304,
+      "size": 179
+    },
+    "?Slot03@?$SequentialComposite130a960@VOtherBuffer13b6a60@@@@UEAAXXZ": {
+      "rva": 20671072,
+      "size": 179
+    },
+    "?Slot03@JobComposite130a960@@UEAAXXZ": {
+      "rva": 20458816,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Slot03@?$SequentialComposite130a960@VSingleBuffer130a960@@@@UEAAXXZ",
+        "rva": "0x130a960",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Slot03@?$SequentialComposite130a960@VOtherBuffer13b6a60@@@@UEAAXXZ",
+        "rva": "0x13b6a60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Slot03@JobComposite130a960@@UEAAXXZ",
+        "rva": "0x1382d40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

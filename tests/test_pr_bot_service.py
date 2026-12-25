@@ -52,14 +52,14 @@ class ServiceTests(unittest.TestCase):
         with patch.object(service.os, 'cpu_count', return_value=12):
             self.assertEqual(service.runners_template('linux')['hosts']['local']['max_parallel'], 6)
 
-    def test_configuration_rejects_invalid_limits_and_shared_auto_deploy_checkout(self):
+    def test_configuration_takes_an_old_sample_limit_and_rejects_a_shared_auto_deploy_checkout(self):
         self.config()
         text = self.path.read_text()
-        for changed, expected in ((text.replace('dry_run_sample = 10', 'dry_run_sample = 0'), 'positive'),
-                                  (text.replace('auto_deploy = false', 'auto_deploy = true'), 'separate')):
-            self.path.write_text(changed)
-            with self.assertRaisesRegex(ValueError, expected):
-                service.load_config(self.path)
+        self.path.write_text(text.replace('auto_deploy = false', 'auto_deploy = false\ndry_run_sample = 10'))
+        service.load_config(self.path)  # configs from before the replay was dropped still have this line
+        self.path.write_text(text.replace('auto_deploy = false', 'auto_deploy = true'))
+        with self.assertRaisesRegex(ValueError, 'separate'):
+            service.load_config(self.path)
 
     def mock_git(self, user='maintainer', identity=True):
         def run(argv, **kwargs):
@@ -165,6 +165,7 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(mac['ProgramArguments'], args)
         self.assertTrue(mac['KeepAlive'])
         self.assertEqual(mac['ThrottleInterval'], 30)
+        self.assertEqual(mac['ProcessType'], 'Interactive', 'any other type is throttled, with every compile under it')
         linux = service.service_definition('linux', 'fake-service', args + ['%i/$TEST']).decode()
         self.assertIn('"path with a space/service.py"', linux)
         self.assertIn('"%%i/$$TEST"', linux)
@@ -294,7 +295,7 @@ class ServiceTests(unittest.TestCase):
         with patch.object(subprocess, 'run', side_effect=run):
             return service.start_command(config, config.env())
 
-    def test_startup_replays_a_newer_main_before_running_the_new_pin(self):
+    def test_startup_deploys_a_newer_main_before_running_the_new_pin(self):
         config, src, sha, newer = self._stale_pin_config()
         deployed = []
 
@@ -323,30 +324,6 @@ class ServiceTests(unittest.TestCase):
         self.assertIn(newer, err.getvalue())
         self.assertIn('CalledProcessError', err.getvalue())
         self.assertIn(sha, err.getvalue())
-
-    def test_startup_deploy_validates_dry_run_timeout_and_keeps_pin_on_bad_env(self):
-        config, _, sha, newer = self._stale_pin_config()
-        seen_timeouts = []
-        real_run = subprocess.run
-
-        def run(argv, *args, **kwargs):
-            if any('pr_bot_deploy.py' in str(part) for part in argv):
-                seen_timeouts.append(kwargs.get('timeout'))
-                config.pin.write_text(newer + '\n', encoding='utf-8')
-                return subprocess.CompletedProcess(argv, 0)
-            return real_run(argv, *args, **kwargs)
-
-        err = io.StringIO()
-        with contextlib.redirect_stderr(err), patch.object(subprocess, 'run', side_effect=run):
-            service.start_command(config, {**config.env(), 'SR_BOT_DRY_RUN_TIMEOUT': '0'})
-        self.assertEqual(seen_timeouts, [])
-        self.assertEqual(config.pin.read_text().strip(), sha)
-        self.assertIn('ValueError', err.getvalue())
-
-        with patch.object(subprocess, 'run', side_effect=run):
-            service.start_command(config, {**config.env(), 'SR_BOT_DRY_RUN_TIMEOUT': '7200'})
-        self.assertEqual(seen_timeouts, [7500])
-        self.assertEqual(config.pin.read_text().strip(), newer)
 
 
 class SampleTests(unittest.TestCase):

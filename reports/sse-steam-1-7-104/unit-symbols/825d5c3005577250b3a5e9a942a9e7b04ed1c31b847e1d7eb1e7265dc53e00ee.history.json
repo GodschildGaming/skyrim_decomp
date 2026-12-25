@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/825d5c3005577250b3a5e9a942a9e7b04ed1c31b847e1d7eb1e7265dc53e00ee.json",
+  "versions": [
+    {
+      "sha256": "825d5c3005577250b3a5e9a942a9e7b04ed1c31b847e1d7eb1e7265dc53e00ee",
+      "base": null,
+      "added": [
+        "?MakeSharedPairNode138cb20@@YAPEAUSharedPairNode138cb20@@XZ",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "??_7CountedObject138cb20@@6B@",
+        "?s_count1303dd0@@3_JA",
+        "??_7SharedPair138cb20@@6B@"
+      ]
+    }
+  ]
+}

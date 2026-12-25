@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function673cc0@ActorGraphFlags@P2062@@QEAAX_N@Z": {
+      "rva": 6765760,
+      "size": 51
+    },
+    "?Function6aec10@ActorGraphFlags@P2062@@QEAAX_N@Z": {
+      "rva": 7007248,
+      "size": 51
+    },
+    "?GetKeyTable@P2062@@YAPEAUKeyTable@1@XZ": {
+      "rva": 1393904,
+      "size": null
+    },
+    "?SetBool@GraphHolder@P2062@@QEAAXAEBUGraphKey@2@_N@Z": {
+      "rva": 5584224,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function673cc0@ActorGraphFlags@P2062@@QEAAX_N@Z",
+        "rva": "0x673cc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6aec10@ActorGraphFlags@P2062@@QEAAX_N@Z",
+        "rva": "0x6aec10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetKeyTable@P2062@@YAPEAUKeyTable@1@XZ",
+        "rva": "0x1544f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetBool@GraphHolder@P2062@@QEAAXAEBUGraphKey@2@_N@Z",
+        "rva": "0x553560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

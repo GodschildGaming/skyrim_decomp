@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/00060bd0c8194e4eb7ecb2805d6f53554f103c50f28314c5585bf30067c353b6.json",
+  "versions": [
+    {
+      "sha256": "00060bd0c8194e4eb7ecb2805d6f53554f103c50f28314c5585bf30067c353b6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1263460@@YAPEAUTextRecord1263460@@PEAXAEBU1@@Z",
+        "?Function1263540@@YAPEAUTextRecord1263540@@PEAXAEBU1@@Z",
+        "?Function12637c0@@YAPEAUTextRecord12637c0@@PEAXAEBU1@@Z",
+        "?Function12638b0@@YAPEAUTextRecord12638b0@@PEAXAEBU1@@Z",
+        "?Function1418e50@@YAPEAUTextRecord1418e50@@PEAXAEBU1@@Z",
+        "?Append@InlineText1270cc0@@QEAAXPEBD_K@Z",
+        "??0?$TextBody1263460@VInlineText13fc410@@@@QEAA@AEBV0@@Z",
+        "?Append@InlineText12716a0@@QEAAXPEBD_K@Z",
+        "??1?$RecordText1263460@VInlineText1270cc0@@@@QEAA@XZ",
+        "??1?$RecordText1263460@VInlineText13fc410@@@@QEAA@XZ",
+        "??1TextStorage1263460@@QEAA@XZ",
+        "?Append@InlineText12702c0@@QEAAXPEBD_K@Z",
+        "?Append@InlineText1271060@@QEAAXPEBD_K@Z",
+        "??1?$RecordText1263460@VInlineText12702c0@@@@QEAA@XZ",
+        "?Append@InlineText1270740@@QEAAXPEBD_K@Z",
+        "?Append@InlineText1270500@@QEAAXPEBD_K@Z",
+        "??0?$TextBody1263460@VInlineText13fc280@@@@QEAA@AEBV0@@Z",
+        "??1?$RecordText1263460@VInlineText1270740@@@@QEAA@XZ",
+        "??1?$RecordText1263460@VInlineText1270500@@@@QEAA@XZ",
+        "?Append@InlineText1270a00@@QEAAXPEBD_K@Z"
+      ]
+    }
+  ]
+}

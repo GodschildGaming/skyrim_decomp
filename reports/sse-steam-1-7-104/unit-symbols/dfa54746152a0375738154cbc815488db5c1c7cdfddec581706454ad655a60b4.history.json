@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dfa54746152a0375738154cbc815488db5c1c7cdfddec581706454ad655a60b4.json",
+  "versions": [
+    {
+      "sha256": "dfa54746152a0375738154cbc815488db5c1c7cdfddec581706454ad655a60b4",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?GetScriptObjectType2@VirtualMachine@Internal@BSScript@@UEAA_NIAEAV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@@Z",
+        "?GetScriptObjectTypeNoLoad2@VirtualMachine@Internal@BSScript@@UEBA_NIAEAV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@@Z",
+        "?GetScriptObjectTypeNoLoad1@VirtualMachine@Internal@BSScript@@UEBA_NAEBVBSFixedString@@AEAV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@@Z",
+        "?TypeCanBeBound@VirtualMachine@Internal@BSScript@@UEAA_NAEBVBSFixedString@@_K@Z",
+        "?BindObject@VirtualMachine@Internal@BSScript@@UEAAXAEAV?$BSTSmartPointer@VObject@BSScript@@@@_K_N@Z",
+        "?FindFunction@VirtualMachine@Internal@BSScript@@QEAA_NPEBD0AEAV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@AEAV?$BSTSmartPointer@VIFunction@BSScript@@@@@Z",
+        "?FindMemberFunction@VirtualMachine@Internal@BSScript@@QEAA_NAEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@AEBVBSFixedString@@1AEAV4@AEAV?$BSTSmartPointer@VIFunction@BSScript@@@@@Z",
+        "??1ObjectTypeInfo@BSScript@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?QClassType@ClassTypeLeaf17eed0@@SAAEBVBSFixedString@@XZ",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "?GetCRC32@@YAXAEAII@Z",
+        "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+        "?FindOrLoadType@VirtualMachine@Internal@BSScript@@QEAA_NAEBVBSFixedString@@AEAV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??1NonNullString@@QEAA@XZ",
+        "?Lookup@?$BSTHashMap@VBSFixedString@@V?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@@@QEBA_NAEBVBSFixedString@@AEAV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@QEAA@XZ",
+        "?SetHandle@Object@BSScript@@QEAAX_K@Z",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "?GetFunction@ObjectTypeInfo@BSScript@@QEBA_NAEBVBSFixedString@@AEAV?$BSTSmartPointer@VIFunction@BSScript@@@@_N@Z",
+        "?GetMemberFunction@ObjectTypeInfo@BSScript@@QEBA_NAEBVBSFixedString@@0AEAV?$BSTSmartPointer@VIFunction@BSScript@@@@_N@Z",
+        "?emptyStateName33d3aa8@@3VBSFixedString@@B"
+      ]
+    }
+  ]
+}

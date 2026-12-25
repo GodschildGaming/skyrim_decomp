@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5b6d40ea5d36b7b423b43ab12d749d4ff209e8844a8aa149d1bc1e0d83a397cc.json",
+  "versions": [
+    {
+      "sha256": "5b6d40ea5d36b7b423b43ab12d749d4ff209e8844a8aa149d1bc1e0d83a397cc",
+      "base": null,
+      "added": [
+        "?Modify@hkbExtractRagdollPoseModifier@@UEAAXAEBVhkbContext@@AEAUhkbGeneratorOutput@@@Z",
+        "?GetRagdoll@RagdollDriver@@QEBAPEBURagdollInterface@@XZ",
+        "?ExtractRagdollPose@RagdollDriver@@QEBAXAEBVhkbContext@@AEAUhkbGeneratorOutput@@_NHHH@Z"
+      ]
+    }
+  ]
+}

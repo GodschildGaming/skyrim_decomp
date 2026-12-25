@@ -172,6 +172,9 @@ class _MsvcNameScanner:
         self.n = len(s)
         self.pos = 0
         self.tags = set()
+        self.returns = None  # (start, end) of the return type
+        self.has_function_pointer = False
+        self.params = []  # (start, end) of each parameter of the function itself
 
     def _peek(self):
         return self.s[self.pos] if self.pos < self.n else ''
@@ -297,6 +300,7 @@ class _MsvcNameScanner:
             self.pos += 1
             if self._peek() == '6':
                 # Function pointer: P6<cc><ret><params>@Z
+                self.has_function_pointer = True
                 self.pos += 1
                 if self._peek() not in self._CC_CHARS:
                     return False
@@ -323,7 +327,7 @@ class _MsvcNameScanner:
             return True
         return False
 
-    def _parse_params(self):
+    def _parse_params(self, spans=None):
         if self._eat('X'):
             return self._eat('Z')
         while self.pos < self.n:
@@ -331,8 +335,11 @@ class _MsvcNameScanner:
                 return self._eat('Z')
             if self._eat('Z'):
                 return True
+            start = self.pos
             if not self._parse_type():
                 return False
+            if spans is not None:
+                spans.append((start, self.pos))
         return False
 
     def parse_function(self):
@@ -343,9 +350,12 @@ class _MsvcNameScanner:
         if not self._parse_func_props():
             return None
         # Constructors/destructors omit the return type and start params after '@'.
-        if not self._eat('@') and not self._parse_type():
-            return None
-        if not self._parse_params():
+        if not self._eat('@'):
+            start = self.pos
+            if not self._parse_type():
+                return None
+            self.returns = (start, self.pos)
+        if not self._parse_params(self.params):
             return None
         return self.tags if self.pos == self.n else None
 
@@ -368,8 +378,71 @@ def _is_keyword_only_variant(old_symbol, new_symbol):
     return all(i in tags for i in diffs)
 
 
-def _keyword_only_match(blob, symbol, target, hashes):
-    """The unique code-section symbol differing only by `class`/`struct` mangling that still hash-matches, else None."""
+_PLAIN_TYPES = _MsvcNameScanner._SIMPLE_PRIMS | {'_J', '_K', '_N', '_W'}  # void, bool, integers, floats
+
+
+def _is_return_type_only_variant(old_symbol, new_symbol):
+    """True when two MSVC decorated names differ only in the return type, plain on both sides (#4487).
+
+    Pointers, references and class types are not plain: they stay a blocked symbol change.
+    A conversion operator (`??B`) is excluded: its return type is its name.
+    """
+    if old_symbol.startswith('??B') or new_symbol.startswith('??B'):
+        return False
+    parts = []
+    for symbol in (old_symbol, new_symbol):
+        scanner = _MsvcNameScanner(symbol)
+        if scanner.parse_function() is None or scanner.returns is None:
+            return False
+        start, end = scanner.returns
+        parts.append((symbol[:start], symbol[start:end], symbol[end:]))
+    (head, old, tail), (new_head, new, new_tail) = parts
+    return head == new_head and tail == new_tail and old != new and {old, new} <= _PLAIN_TYPES
+
+
+def _is_added_parameters_variant(old_symbol, new_symbol):
+    """True when the new name only has more trailing parameters than the old one (#4699).
+
+    Added parameters are plain types, pointers or references: none that the callee would have to destroy.
+    """
+    found = []
+    nested = False  # a function pointer's own parameters are numbered too, so `seen` below cannot resolve a digit
+    for symbol in (old_symbol, new_symbol):
+        scanner = _MsvcNameScanner(symbol)
+        if scanner.parse_function() is None:
+            return False
+        params = [symbol[start:end] for start, end in scanner.params]
+        start = scanner.params[0][0] if params else len(symbol) - 2  # no parameters: 'XZ'
+        if symbol[start + sum(map(len, params)):] != ('@Z' if params else 'XZ'):
+            return False  # variadic
+        nested = nested or scanner.has_function_pointer
+        found.append((symbol[:start], params))
+    (head, old), (new_head, new) = found
+    if head != new_head or len(new) <= len(old) or new[:len(old)] != old:
+        return False
+    # A digit repeats an earlier parameter type that is longer than one letter, counted in order.
+    seen = [p for p in new if len(p) > 1 and not p.isdigit()]
+    for param in new[len(old):]:
+        if param.isdigit():
+            if nested or int(param) >= len(seen):
+                return False
+            param = seen[int(param)]
+        if param not in _PLAIN_TYPES - {'X'} and param[0] not in 'PQRSA':
+            return False
+    return True
+
+
+def _is_allowed_symbol_change(old_symbol, new_symbol):
+    """A recorded symbol of an accepted function may move this way, if the bytes still match."""
+    return (_is_keyword_only_variant(old_symbol, new_symbol) or _is_return_type_only_variant(old_symbol, new_symbol)
+            or _is_added_parameters_variant(old_symbol, new_symbol))
+
+
+def _moved_symbol_match(blob, symbol, target, hashes, recorded=()):
+    """The one code-section symbol that is an allowed change of `symbol` and still hash-matches, else None.
+
+    `recorded` symbols belong to the unit's accepted functions already and are no candidates.
+    """
     from pecoff import CoffObject, Reject, SCN_CNT_CODE, STORAGE_EXTERNAL
     try:
         obj = CoffObject(blob)
@@ -379,18 +452,13 @@ def _keyword_only_match(blob, symbol, target, hashes):
                 continue
             if not (obj.section(sym.section).flags & SCN_CNT_CODE):
                 continue
-            if _is_keyword_only_variant(symbol, sym.name):
+            if sym.name not in recorded and _is_allowed_symbol_change(symbol, sym.name):
                 matches.append(sym.name)
+        # An unrelated overload can be an allowed change too; only the bytes tell them apart.
+        matches = [name for name in matches if hashes.candidate(blob, name, target) == 'hash-match']
     except (ValueError, Reject):
         return None
-    if len(matches) != 1:
-        return None
-    alt = matches[0]
-    try:
-        verdict = hashes.candidate(blob, alt, target)
-    except (ValueError, Reject):
-        return None
-    return alt if verdict == 'hash-match' else None
+    return matches[0] if len(matches) == 1 else None
 
 
 def compare_units(ctx, root, work, units, manifest):
@@ -422,7 +490,7 @@ def compare_units(ctx, root, work, units, manifest):
 
     def check(job):
         index, (unit, refs, causes, _closure) = job
-        failure = failures.get(unit)
+        failure, lacking = failures.get(unit), None
         if failure is None:
             try:
                 if unit in prefetched:
@@ -431,12 +499,16 @@ def compare_units(ctx, root, work, units, manifest):
                     recipe = recipes[unit]
                     obj = compile_unit(ctx, root, unit, recipe, work / str(index), tools[recipe])['object']
                 blob = obj.read_bytes() if obj is not None else None
-            except (OSError, Stop, ValueError):
-                failure = 'compile or include check failed'
+            except (OSError, Stop, ValueError) as exc:
+                lacking = getattr(exc, 'data', {}).get('toolset')
+                failure = f'toolset {lacking} not installed' if lacking else 'compile or include check failed'
         rows = []
+        recorded = {run['report'].get('function', {}).get('symbol')
+                    for _fn, record in refs for run in (record.get('runs') or [])[:1]}
         for fn, record in refs:
             rva = fn['rva']
-            row = dict(rva=hex(rva), name=fn.get('name'), unit=unit, includes=causes, result='mismatch')
+            row = dict(rva=hex(rva), name=fn.get('name'), unit=unit, includes=causes,
+                       result='not-checked' if lacking else 'mismatch')
             if failure:
                 row['reason'] = failure
             else:
@@ -451,12 +523,12 @@ def compare_units(ctx, root, work, units, manifest):
                     try:
                         verdict = hashes.candidate(blob, symbol, target)
                     except (ValueError, Reject) as exc:
-                        alt = (_keyword_only_match(blob, symbol, target, hashes)
+                        alt = (_moved_symbol_match(blob, symbol, target, hashes, recorded)
                                if isinstance(exc, Reject) and exc.reason == 'function-symbol-missing'
                                else None)
                         if alt is not None:
                             row.update(result='hash-match', re_recorded=True, old_symbol=symbol, new_symbol=alt,
-                                       reason='symbol keyword changed (mangling only); bytes match')
+                                       reason='symbol changed (keyword, return type or added parameters); bytes match')
                         else:
                             row['reason'] = 'accepted symbol or object layout changed'
                     else:

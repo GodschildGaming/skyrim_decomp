@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/09d5c7638802f0e22d400aa5d08d9a8e6a8399059386a35ad74935b11a795678.json",
+  "versions": [
+    {
+      "sha256": "09d5c7638802f0e22d400aa5d08d9a8e6a8399059386a35ad74935b11a795678",
+      "base": null,
+      "added": [
+        "?PollChannelUpdateImpl@?$BSTAnimationGraphDataChannel@VActor@@HVActorWantBlockChannel@@@@UEAAX_N@Z",
+        "?Poll@ActorWantBlockChannel@@QEAAXPEBI_NPEAVActor@@PEAH@Z"
+      ]
+    }
+  ]
+}

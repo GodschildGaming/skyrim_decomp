@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5d2f14f96be9b5885e8196e63c63d4d8ad11675eb91055cda1237e8bcf0f7eae.json",
+  "versions": [
+    {
+      "sha256": "5d2f14f96be9b5885e8196e63c63d4d8ad11675eb91055cda1237e8bcf0f7eae",
+      "base": null,
+      "added": [
+        "?IsValid@hkbDetectCloseToGroundModifier@@UEBA_NAEAVhkStringPtr@@@Z",
+        "?g_ragdollBonePath@@3QBDB",
+        "?FindBindingForMember@hkbVariableBindingSet@@QEBAPEAXPEBD@Z",
+        "?g_animationBonePath@@3QBDB",
+        "?g_noBoneText@@3QBDB",
+        "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
+        "?g_twoBonesText@@3QBDB"
+      ]
+    }
+  ]
+}

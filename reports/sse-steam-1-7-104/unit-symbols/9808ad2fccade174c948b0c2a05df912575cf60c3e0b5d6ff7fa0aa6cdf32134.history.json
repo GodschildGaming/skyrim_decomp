@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9808ad2fccade174c948b0c2a05df912575cf60c3e0b5d6ff7fa0aa6cdf32134.json",
+  "versions": [
+    {
+      "sha256": "9808ad2fccade174c948b0c2a05df912575cf60c3e0b5d6ff7fa0aa6cdf32134",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?Functione70840@Ownere70840@@QEAAXXZ",
+        "?ClearHighFlags_e9f7a0@RecordUpdates@@SAXPEAUFlagChain@RecordUpdateData@@@Z"
+      ]
+    }
+  ]
+}

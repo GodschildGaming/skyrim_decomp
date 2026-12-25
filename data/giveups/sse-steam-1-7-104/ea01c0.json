@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xea01c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "14 rounds: indexed loops, two running pointers, one table pointer"
+      ],
+      "still_differs": "the input pointer is addressed relative to the output pointer",
+      "suspected_cause": "unrolled filter loop with another induction variable",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

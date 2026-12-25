@@ -5,6 +5,17 @@
 __pycache__/
 *.py[cod]
 .DS_Store
+# One person's agent config: keep in step with PERSONAL_AGENT_CONFIG in tools/check.py
+**/.claude/settings*.json
+**/.claude/hooks/
+**/.claude/rules/
+**/.claude/projects/
+**/.claude/CLAUDE.md
+.codex/
+.agents/
+CLAUDE.local.md
+AGENTS.override.md
+MEMORY.md
 .env
 .env.*
 *.exe

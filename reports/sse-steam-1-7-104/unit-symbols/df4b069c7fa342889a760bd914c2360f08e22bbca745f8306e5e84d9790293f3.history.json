@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/df4b069c7fa342889a760bd914c2360f08e22bbca745f8306e5e84d9790293f3.json",
+  "versions": [
+    {
+      "sha256": "df4b069c7fa342889a760bd914c2360f08e22bbca745f8306e5e84d9790293f3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Functionec7f70@@YAXXZ",
+        "?g_instanceEc7f70@@3PEAUSingletonEc7f70@@EA",
+        "?g_storageEc7f70@@3TSingletonStorageEc7f70@@A",
+        "??0BaseEc7f70@@QEAA@XZ",
+        "??0SubObjectEc7f70@@QEAA@I@Z",
+        "?InitNodeEc7f70@@YA_NPEAUSubObjectEc7f70@@PEAPEAUNodeEc7f70@@PEAUFieldPairEc7f70@@PEAI@Z",
+        "??1SubObjectEc7f70@@QEAA@XZ"
+      ]
+    }
+  ]
+}

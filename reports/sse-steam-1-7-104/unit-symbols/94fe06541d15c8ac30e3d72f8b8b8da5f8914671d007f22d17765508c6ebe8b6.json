@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?PostSimulationCallback@hkpBroadPhaseBorder@@UEAAXPEAVhkpWorld@@@Z": {
+      "rva": 12045296,
+      "size": 156
+    },
+    "?Functionb7cd00@@YA_NPEAVhkpEntity@@0@Z": {
+      "rva": 12045568,
+      "size": null
+    },
+    "?SortEntities@@YAXPEAPEAVhkpEntity@@HHP6A_NPEAV1@1@Z@Z": {
+      "rva": 12045584,
+      "size": null
+    },
+    "?RemoveReferences@@YAXPEBQEAVhkpEntity@@HH@Z": {
+      "rva": 11151792,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?PostSimulationCallback@hkpBroadPhaseBorder@@UEAAXPEAVhkpWorld@@@Z",
+        "rva": "0xb7cbf0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb7cd00@@YA_NPEAVhkpEntity@@0@Z",
+        "rva": "0xb7cd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SortEntities@@YAXPEAPEAVhkpEntity@@HHP6A_NPEAV1@1@Z@Z",
+        "rva": "0xb7cd10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReferences@@YAXPEBQEAVhkpEntity@@HH@Z",
+        "rva": "0xaa29b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

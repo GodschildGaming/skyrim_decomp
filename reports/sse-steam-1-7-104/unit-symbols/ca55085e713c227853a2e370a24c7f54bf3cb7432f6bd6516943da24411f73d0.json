@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function138ff90@@YAXPEAV?$shared_ptr@UItem_138ff90@@@std@@V12@@Z": {
+      "rva": 20512656,
+      "size": 212
+    },
+    "_Lock_shared_ptr_spin_lock": {
+      "rva": 22703862,
+      "size": null
+    },
+    "_Unlock_shared_ptr_spin_lock": {
+      "rva": 22703868,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function138ff90@@YAXPEAV?$shared_ptr@UItem_138ff90@@@std@@V12@@Z",
+        "rva": "0x138ff90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Lock_shared_ptr_spin_lock",
+        "rva": "0x15a6ef6",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Unlock_shared_ptr_spin_lock",
+        "rva": "0x15a6efc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

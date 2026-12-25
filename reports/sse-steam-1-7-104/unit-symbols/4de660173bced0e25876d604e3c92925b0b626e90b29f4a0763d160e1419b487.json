@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?ConvertVertexIdsToVertices@hkpTriangleShape@@UEBAXPEBGHPEAUhkVector4@@@Z": {
+      "rva": 11812112,
+      "size": 99
+    },
+    "?g_triangleVertexCorner@@3PAHA": {
+      "rva": 34352888,
+      "size": null
+    },
+    "?g_triangleVertexExtrusion@@3PAMA": {
+      "rva": 34352840,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConvertVertexIdsToVertices@hkpTriangleShape@@UEBAXPEBGHPEAUhkVector4@@@Z",
+        "rva": "0xb43d10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_triangleVertexCorner@@3PAHA",
+        "rva": "0x20c2ef8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_triangleVertexExtrusion@@3PAMA",
+        "rva": "0x20c2ec8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -10,6 +10,7 @@
 // 0x2372c0 InventoryChanges::VisitInventory
 // 0x237300 InventoryChanges::VisitWornItems
 // 0x234340 InventoryChanges::Function234340
+// CI hash: 0x234340 ?Function234340@InventoryChanges@@QEAA_NXZ
 #include "InventoryChanges.h"
 
 // The community name for RVA 0x22b710 (InventoryChanges::GetItemCount) does not fit a function

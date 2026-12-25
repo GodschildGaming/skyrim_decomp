@@ -97,11 +97,14 @@ def first_host_check(record, c):
 
 def unit_pins(root, recipe_rel):
     """(pin file digest, {binary: sha256}) of the compiler the recipe names; a recipe no pin file holds is refused."""
-    try:
+    def read():
         _, path, pins = toolsets.pins_for_recipe(root, recipe_rel, strict=True)
+        return sha((root / path).read_bytes()), pins
+
+    try:
+        return memoized(('ci_unit_pins', str(root), recipe_rel), read)
     except toolsets.ToolsetError as exc:
         raise ValueError('CI confirmation: ' + str(exc)) from exc
-    return sha((root / path).read_bytes()), pins
 
 
 def is_sha(value):
@@ -151,12 +154,14 @@ def _manifest(root):
 
 
 def _require_ancestor(root, base):
-    def is_ancestor():
-        result = subprocess.run(['git', '-C', str(root), 'merge-base', '--is-ancestor', base, 'HEAD'],
-                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        return result.returncode == 0
+    # One walk of the history answers every record; a git process per base revision, again in every
+    # validation worker, was the largest single cost of a full check.
+    def history():
+        result = subprocess.run(['git', '-C', str(root), 'rev-list', 'HEAD'],
+                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        return frozenset(result.stdout.decode('ascii').split()) if result.returncode == 0 else frozenset()
 
-    require(memoized(('ci_ancestor', str(root), base), is_ancestor), 'CI tools revision is not an ancestor')
+    require(base in memoized(('ci_history', str(root)), history), 'CI tools revision is not an ancestor')
 
 
 def validate_pr_check(root, record, fn, target, c):

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b91a5d14aca72aa06469db8a0a3f60464c038729c629567ece74e6e7538dfa47.json",
+  "versions": [
+    {
+      "sha256": "b91a5d14aca72aa06469db8a0a3f60464c038729c629567ece74e6e7538dfa47",
+      "base": null,
+      "added": [
+        "__imp_BinkPause",
+        "?Function11b39d0@Obj11b39d0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

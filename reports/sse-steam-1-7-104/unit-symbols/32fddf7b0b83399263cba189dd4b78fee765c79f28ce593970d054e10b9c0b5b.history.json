@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/32fddf7b0b83399263cba189dd4b78fee765c79f28ce593970d054e10b9c0b5b.json",
+  "versions": [
+    {
+      "sha256": "32fddf7b0b83399263cba189dd4b78fee765c79f28ce593970d054e10b9c0b5b",
+      "base": null,
+      "added": [
+        "?HideProgress@StorageSpaceBar@@QEAAXXZ",
+        "?HasMoreFreeThan@StorageSpaceBar@@QEBA_NM@Z",
+        "?MoveTop@StorageSpaceBar@@QEAAXM@Z",
+        "?SetNeededSize@StorageSpaceBar@@QEAAX_K@Z",
+        "?StartProgress@StorageSpaceBar@@QEAAXXZ",
+        "__real@5f800000"
+      ]
+    }
+  ]
+}

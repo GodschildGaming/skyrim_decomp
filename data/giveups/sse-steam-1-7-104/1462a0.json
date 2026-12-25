@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1462a0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "Plain copy followed by an in-place byte swap",
+        "Copy through memcpy, a fixed-size helper and a small struct",
+        "Swap through a pointer, a reference, a union, shifts and a size switch",
+        "Float, long and enum value types"
+      ],
+      "still_differs": "The target reads the stored value back from memory before the swap; the candidate keeps it in a register",
+      "suspected_cause": "Unknown. The same reload is the open question of the byte order readers in pull request 1956 of this repository. This function is one of 18 of one shape, and the attempts were made on that shape, not separately on each",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

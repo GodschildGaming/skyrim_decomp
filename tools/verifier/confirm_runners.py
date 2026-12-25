@@ -345,8 +345,8 @@ def run(base, task_dirs, replace=False, out=None, log=print, hosts=None, resume=
     for task, _, _ in prepared:
         lacking = [h['host_id'] for h in hosts if not runners.supports(h, task.get('toolset', toolsets.DEFAULT))]
         if lacking:
-            raise PipelineError(f'{task["task_id"]}: confirm host(s) {", ".join(lacking)} have no toolchain for compiler '
-                                f'{task["toolset"]} (runners.json "toolchains")')
+            raise PipelineError(f'{task["task_id"]}: {toolsets.ToolsetMissing(task["toolset"])} on confirm host(s) '
+                                f'{", ".join(lacking)}: no toolchain for that compiler (runners.json "toolchains")')
     log, handle, log_path = open_log(log)
     try:
         return _run(base, prepared, hosts, replace, out, log, log_path, resume, probe_fn, started)

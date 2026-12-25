@@ -17,15 +17,20 @@ account. The bot loads the repository's maintain and admin collaborators at star
 collaborators; otherwise leave it unset. Its logins are added to GitHub's list and never replace it.
 
 Run one bot process per GitHub login. The bot self-assigns when it starts work on a PR.
-For manual work, self-assign in GitHub before writing to the PR.
+For manual work, self-assign in GitHub before writing to the PR. After 6 hours without activity from you on the PR, that
+assignment is removed too; a comment keeps it.
 Only a maintainer assignment counts, and each bot skips PRs held by another maintainer.
-The default cap is 10 open claims per operator. Set `SR_PR_CLAIM_LIMIT` to change it. The bot returns the
+The bot works on up to three PRs at a time, or the number its operator set, with two more waiting for CI or a review ([service setup](pr-bot-service.md)).
+Separately, an operator holds at most 5 open
+claims (two more than the PRs at a time when that is above three), those assigned by hand included. Set `SR_PR_CLAIM_LIMIT` to change that ceiling. The bot returns the
 claim of a PR that only waits on its author, so the cap counts PRs that need work.
 Fix deadline: each poll, `close_overdue_prs` looks at every PR whose current head waits on its author with positive
 evidence of something to fix:
 - a rejected check (a header, lint, notes, duplicate-RVA, RVA-header or function-count rejection);
 - a self-review or claim-link hold the author was told about, unless it names a claim issue the bot could not read;
 - a conflict the bot recorded (`CONFLICT_LOGIC` 3) as not being its own failure to merge main or push the merge;
+- a refusal only because the CI run compiled an older main, when the bot could not merge main into the branch itself (no
+  maintainer edits, or a conflict). Where it can, it merges main and checks the new head, up to 3 times in 12 hours;
 - a finished decision with no bot-side verdict at all and with a review finding (`fail:review`), a review-found leak,
   or a `scope`, `review`, `regression` or `rerecord` block.
 
@@ -54,7 +59,9 @@ gets the status it waited on back in its sticky and starts again.
 PRs are processed oldest first by PR number so no backlog item starves behind newer pushes.
 A bot under the service pins each new `origin/main` by itself. To keep a hand-deployed revision that is not on
 `origin/main` yet, set `SR_BOT_WATCH_MAIN=0` in the service's `extra_env`; remove it to follow `main` again.
-The assignment lapses after 24 hours without activity from its holder. A sticky edit, a bot
+An hourly GitHub job removes an assignment after 6 hours without activity from its holder, by hand or by a bot, so a bot
+that was switched off holds no PR (`tools/pr_claims.py remove-idle`). If that job does not run, the assignment still
+lapses after 24 hours and another bot may take it over. A sticky edit, a bot
 review run or a bot branch push renews it. GitHub reviews and visible push activity count too.
 GitHub can delay ordinary push events, so use `claim N` to renew immediately after a manual push.
 A takeover after lapse leaves a note in the single bot sticky.
@@ -167,7 +174,8 @@ three times backs that head off; read the bot's log before re-triggering.
 - Mechanical autofixes restore an accepted definition only when its surrounding base code is still
   present. Before committing, the bot compiles each repaired unit at the contributor's head with the
   pinned recipe. If the compile gate fails, the bot drops the unit's repairs and proceeds with the
-  repairs that pass.
+  repairs that pass. A header trim or licence line keeps the author's self-review valid; a restored
+  function changes code and needs a new one ([self-review](self-review.md)).
 - Fix the bot, not the PR: if a verdict is wrong, land a tooling PR; do not patch around it.
 - Post the author's self-review as its own comment. Use the bot's single sticky for intake status.
 - Never `--admin` merge a PR that touches `reconstruction/**`; only the bot merges those, because the
@@ -216,9 +224,10 @@ changed on open PRs for well over an hour although new heads or PRs exist. Repor
 maintainer once; do not try to compare or accept by hand. Host-specific restart steps live in the
 maintainer's private notes.
 
-A bot fix that has merged reaches an auto-deploying service within minutes (it pins `origin/main` itself and
-drains onto it; see [the service setup](pr-bot-service.md#updates-logs-and-handover)); do not restart it by hand
-to speed that up, and do not expect it to restart mid-PR. A `gh failed (<cause>: ...)` line in the log names why
+A bot fix that has merged reaches an idle auto-deploying service within minutes and a busy one within about three
+hours (it pins `origin/main` itself; see [the service setup](pr-bot-service.md#updates-logs-and-handover)). When a fix
+cannot wait, comment `/update` on [the status board](pr-bot-service.md#status-board) instead of restarting it by hand,
+and do not expect it to restart mid-PR. A `gh failed (<cause>: ...)` line in the log names why
 GitHub calls backed off; the `gh calls in N min` line shows the call rate.
 
 ## Permitted sources and labels

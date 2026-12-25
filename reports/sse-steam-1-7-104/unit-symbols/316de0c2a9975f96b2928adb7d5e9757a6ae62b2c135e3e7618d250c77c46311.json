@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function149c050@@YA_NPEAUOwner_149c050@@PEAXPEAUValidator_149c050@@PEAULogger_149c050@@@Z": {
+      "rva": 21610576,
+      "size": 195
+    },
+    "?ValidateItem_1490c60@@YA_NPEAUItem_149c050@@PEAXPEAUValidator_149c050@@@Z": {
+      "rva": 21564512,
+      "size": null
+    },
+    "?g_fmt_149c050@@3QBDB": {
+      "rva": 28459016,
+      "size": null
+    },
+    "?Format_118990@@YAXPEAD_KPEBDZZ": {
+      "rva": 1149328,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function149c050@@YA_NPEAUOwner_149c050@@PEAXPEAUValidator_149c050@@PEAULogger_149c050@@@Z",
+        "rva": "0x149c050",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ValidateItem_1490c60@@YA_NPEAUItem_149c050@@PEAXPEAUValidator_149c050@@@Z",
+        "rva": "0x1490c60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fmt_149c050@@3QBDB",
+        "rva": "0x1b24008",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Format_118990@@YAXPEAD_KPEBDZZ",
+        "rva": "0x118990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

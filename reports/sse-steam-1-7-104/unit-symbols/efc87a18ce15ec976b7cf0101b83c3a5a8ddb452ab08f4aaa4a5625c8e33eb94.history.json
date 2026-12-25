@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/efc87a18ce15ec976b7cf0101b83c3a5a8ddb452ab08f4aaa4a5625c8e33eb94.json",
+  "versions": [
+    {
+      "sha256": "efc87a18ce15ec976b7cf0101b83c3a5a8ddb452ab08f4aaa4a5625c8e33eb94",
+      "base": null,
+      "added": [
+        "__real@40400000",
+        "__real@40c00000",
+        "__real@7f7fffff",
+        "?FindTangentAndAccelerationOnSpline@BSPathingSpline@@QEBAXMAEAVNiPoint3@@0@Z"
+      ]
+    }
+  ]
+}

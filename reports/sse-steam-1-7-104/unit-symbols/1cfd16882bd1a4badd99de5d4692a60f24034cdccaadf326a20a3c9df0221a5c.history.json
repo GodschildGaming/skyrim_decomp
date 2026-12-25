@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1cfd16882bd1a4badd99de5d4692a60f24034cdccaadf326a20a3c9df0221a5c.json",
+  "versions": [
+    {
+      "sha256": "1cfd16882bd1a4badd99de5d4692a60f24034cdccaadf326a20a3c9df0221a5c",
+      "base": null,
+      "added": [
+        "?GetTriangleData@BSNavmeshGrid@@QEBAXAEBVNiPoint3@@AEAPEBV?$BSTArray@G@@@Z"
+      ]
+    }
+  ]
+}

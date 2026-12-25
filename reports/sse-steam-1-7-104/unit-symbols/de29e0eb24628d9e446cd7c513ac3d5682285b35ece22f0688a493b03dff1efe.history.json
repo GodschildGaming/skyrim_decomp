@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/de29e0eb24628d9e446cd7c513ac3d5682285b35ece22f0688a493b03dff1efe.json",
+  "versions": [
+    {
+      "sha256": "de29e0eb24628d9e446cd7c513ac3d5682285b35ece22f0688a493b03dff1efe",
+      "base": null,
+      "added": [
+        "?GetRemoveOnBreak@hkBreakableConstraintCinfo_10bc1e0@@QEBA_NXZ"
+      ]
+    }
+  ]
+}

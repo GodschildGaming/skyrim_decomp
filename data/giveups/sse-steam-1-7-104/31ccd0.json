@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x31ccd0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "flagged loop over the typed array with iterator objects",
+        "iterator declared before a while loop",
+        "comparison with the end iterator on the left",
+        "test: own copy of the array view with the inequality taking a reference",
+        "test view: end iterator on the left of the inequality",
+        "test view: inequality compares the argument first",
+        "test view: end computed without a count local",
+        "test view: inequality written through equality"
+      ],
+      "still_differs": "same length; the position and the end of the walk are not kept as in the original",
+      "suspected_cause": "the iterator comparison of the shared array header",
+      "best_similarity": 64.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/31ccd0/1"
+      }
+    }
+  ]
+}

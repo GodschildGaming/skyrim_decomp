@@ -17,10 +17,19 @@ PIN_DEFAULT = 'tools/verifier/pinned.sha256'
 PIN_DIR = 'tools/verifier/pinned'
 # The compiler the Havok objects of the target were built with (Rich header: VS2015 Update 2).
 HAVOK = '19.00.23918'
+# VS2015 Update 1, admitted for units of the libraries recorded in PROVENANCE.md (docs/authorizations.md).
+VS2015_U1 = '19.00.23506'
 
 
 class ToolsetError(ValueError):
     """A recipe or pin file is unreadable, or no pin file matches the recipe's compiler."""
+
+
+class ToolsetMissing(ToolsetError):
+    """This machine lacks the compiler a recipe names: a refusal by the machine, never a result about the unit."""
+
+    def __init__(self, toolset):
+        super().__init__(f'toolset {toolset} not installed')
 
 
 def pin_path(toolset):

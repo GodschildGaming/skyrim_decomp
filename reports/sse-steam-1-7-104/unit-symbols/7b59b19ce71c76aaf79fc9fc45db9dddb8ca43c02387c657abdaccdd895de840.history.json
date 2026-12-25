@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7b59b19ce71c76aaf79fc9fc45db9dddb8ca43c02387c657abdaccdd895de840.json",
+  "versions": [
+    {
+      "sha256": "7b59b19ce71c76aaf79fc9fc45db9dddb8ca43c02387c657abdaccdd895de840",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "??1hkMemoryTrackStreamWriter_aaf590@@UEAA@XZ",
+        "??1hkMemoryTrackStreamReader_ab65b0@@UEAA@XZ",
+        "??_7hkMemoryTrackStreamWriter_aaf590@@6B@",
+        "??1hkMemoryTrack_ab6050@@QEAA@XZ",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "??_7hkBaseObject@@6B@",
+        "??_7hkMemoryTrackStreamReader_ab65b0@@6B@"
+      ]
+    }
+  ]
+}

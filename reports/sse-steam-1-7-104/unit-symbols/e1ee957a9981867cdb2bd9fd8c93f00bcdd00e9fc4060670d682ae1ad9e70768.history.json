@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e1ee957a9981867cdb2bd9fd8c93f00bcdd00e9fc4060670d682ae1ad9e70768.json",
+  "versions": [
+    {
+      "sha256": "e1ee957a9981867cdb2bd9fd8c93f00bcdd00e9fc4060670d682ae1ad9e70768",
+      "base": null,
+      "added": [
+        "?CastRay@hkpMultiSphereShape@@UEBA?AUhkBool@@AEBURayCastInput@@AEAURayCastOutput@@@Z",
+        "?FindNearestSphere@@YAHAEBURayCastInput@@PEBUhkVector4@@HAEAUSphereDistances@@2@Z",
+        "?FillRayOutput@@YAHPEBUhkVector4@@HAEBUSphereDistances@@1HAEBURayCastInput@@AEAURayCastOutput@@@Z"
+      ]
+    }
+  ]
+}

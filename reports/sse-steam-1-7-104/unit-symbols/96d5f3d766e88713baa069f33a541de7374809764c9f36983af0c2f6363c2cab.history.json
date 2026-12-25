@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/96d5f3d766e88713baa069f33a541de7374809764c9f36983af0c2f6363c2cab.json",
+  "versions": [
+    {
+      "sha256": "96d5f3d766e88713baa069f33a541de7374809764c9f36983af0c2f6363c2cab",
+      "base": null,
+      "added": [
+        "?FindLineAtYOffset@LineBuffer@Text@Render@Scaleform@@QEAA?AVIterator@1234@M@Z"
+      ]
+    }
+  ]
+}

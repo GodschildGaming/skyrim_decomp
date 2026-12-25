@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1612df0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "quotient and remainder of the tile count, a new row and a new column, the compares as floats"
+      ],
+      "still_differs": "the same steps in another order when the short last row is handled",
+      "suspected_cause": "guess: the row and column are computed by a small helper",
+      "model": "claude-opus-5-6",
+      "harness": "private compare",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

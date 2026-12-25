@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetWorld1@bhkCharacterProxy@@UEAAPEAVhkpWorld@@XZ": {
+      "rva": 17689392,
+      "size": 39
+    },
+    "?getShapePhantom@hkpCharacterProxy@@QEAAPEAVhkpShapePhantom@@XZ": {
+      "rva": 12180976,
+      "size": null
+    },
+    "?SaveBinary@bhkCharacterProxy@@UEAAXAEAVNiStream@@@Z": {
+      "rva": 17687728,
+      "size": 73
+    },
+    "?SaveBinary@bhkSerializable@@UEAAXAEAVNiStream@@@Z": {
+      "rva": 17311696,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetWorld1@bhkCharacterProxy@@UEAAPEAVhkpWorld@@XZ",
+        "rva": "0x10deb30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?getShapePhantom@hkpCharacterProxy@@QEAAPEAVhkpShapePhantom@@XZ",
+        "rva": "0xb9ddf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveBinary@bhkCharacterProxy@@UEAAXAEAVNiStream@@@Z",
+        "rva": "0x10de4b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveBinary@bhkSerializable@@UEAAXAEAVNiStream@@@Z",
+        "rva": "0x10827d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

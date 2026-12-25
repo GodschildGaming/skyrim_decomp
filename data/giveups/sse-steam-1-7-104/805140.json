@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x805140",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft from the listing",
+        "swapped the operands of the add",
+        "read the vectors through load and store intrinsics on float arrays",
+        "moved the zero test into a helper",
+        "unaligned load, byte mask",
+        "result pointer first, unaligned store",
+        "aligned base load, int mask",
+        "base first in the sum, aligned",
+        "early return",
+        "recipe o2-os, first source",
+        "recipe VS2015 o2"
+      ],
+      "still_differs": "the draft does not reproduce how the original keeps the object and the base vector at hand for the sum",
+      "suspected_cause": "the inline vector helpers of the original",
+      "best_similarity": 55.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/805140/1"
+      }
+    }
+  ]
+}

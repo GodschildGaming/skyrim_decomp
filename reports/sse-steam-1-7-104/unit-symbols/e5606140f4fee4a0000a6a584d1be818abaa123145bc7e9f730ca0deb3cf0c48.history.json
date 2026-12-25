@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e5606140f4fee4a0000a6a584d1be818abaa123145bc7e9f730ca0deb3cf0c48.json",
+  "versions": [
+    {
+      "sha256": "e5606140f4fee4a0000a6a584d1be818abaa123145bc7e9f730ca0deb3cf0c48",
+      "base": null,
+      "added": [
+        "?AdjustLimits@RangeSolver112d620@@QEAAXPEBURangeInput112d620@@PEBURange112d620@@PEAU3@@Z"
+      ]
+    }
+  ]
+}

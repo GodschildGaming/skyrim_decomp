@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function1136040@Tree1136040@@QEAAPEAUElement1135e50@@PEBUNode1136040@@@Z": {
+      "rva": 18047040,
+      "size": 23
+    },
+    "?Function1136080@Tree1136080@@QEAAPEAUElement1135e90@@PEBUNode1136080@@@Z": {
+      "rva": 18047104,
+      "size": 23
+    },
+    "?Function1135e50@Unlock1135e50@@QEAAPEAUElement1135e50@@H@Z": {
+      "rva": 18046544,
+      "size": null
+    },
+    "?Function1135e90@Unlock1135e90@@QEAAPEAUElement1135e90@@H@Z": {
+      "rva": 18046608,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function1136040@Tree1136040@@QEAAPEAUElement1135e50@@PEBUNode1136040@@@Z",
+        "rva": "0x1136040",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1136080@Tree1136080@@QEAAPEAUElement1135e90@@PEBUNode1136080@@@Z",
+        "rva": "0x1136080",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1135e50@Unlock1135e50@@QEAAPEAUElement1135e50@@H@Z",
+        "rva": "0x1135e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1135e90@Unlock1135e90@@QEAAPEAUElement1135e90@@H@Z",
+        "rva": "0x1135e90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

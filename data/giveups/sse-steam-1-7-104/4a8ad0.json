@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4a8ad0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "compare function with string-parameter helper",
+        "mismatched-function return moved to the end",
+        "local reference to the script function entry; non-string comparison operands swapped",
+        "all loop tests in the for condition; parameter count kept in a local",
+        "helper takes a 32-bit function index",
+        "helper uses an early return and a combined type test",
+        "recipe trial: o2-fpfast; recipe trial: o2-os"
+      ],
+      "still_differs": "two registers are swapped in the draft, and it lacks a separate exit for a function without parameters",
+      "suspected_cause": "the order of the tests before the parameter loop",
+      "best_similarity": 39.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/4a8ad0/1"
+      }
+    }
+  ]
+}

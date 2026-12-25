@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/318fd1964ea33aa48320c634ce70b4843435749de9ac8550e9a3cce80704a924.json",
+  "versions": [
+    {
+      "sha256": "318fd1964ea33aa48320c634ce70b4843435749de9ac8550e9a3cce80704a924",
+      "base": null,
+      "added": [
+        "?FixupNumericIDs@BSNavmesh11e0870@@QEAAXPEAVNumericIDFixup11e0870@@@Z",
+        "?FixupNumericID@EdgeExtraInfo11e0870@@QEAAXPEAVNumericIDFixup11e0870@@@Z",
+        "?FixupNumericID@DoorPortal11e0870@@QEAAXPEAVNumericIDFixup11e0870@@@Z"
+      ]
+    }
+  ]
+}

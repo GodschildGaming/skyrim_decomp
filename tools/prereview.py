@@ -55,6 +55,8 @@ BINDING_ADVICE = {
         'the CI hash run used a different recipe than the unit names: check the `Recipe:` line and '
         'push again so the run compiles with the recipe you compared locally',
 }
+# Findings that say only that the CI run compiled an older main: a newer head cures them, and nothing else does.
+OLD_BASE_ADVICE = (BINDING_ADVICE['second-host source digest equals the tu digest'], BINDING_ADVICE[HOSTS_AGREE])
 BOT_SIDE_FACTS = ('result pass', 'compiler hash equals the pinned cl.exe', 'target image equals builds/target.json')
 
 

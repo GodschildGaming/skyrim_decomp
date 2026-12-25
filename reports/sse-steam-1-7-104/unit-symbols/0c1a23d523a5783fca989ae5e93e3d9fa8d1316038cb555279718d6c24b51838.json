@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiondf9850@@YAPEAUOutBuf_df9850@@PEAUContext_df9850@@PEAU1@PEAUArray_df9850@@@Z": {
+      "rva": 14653520,
+      "size": 197
+    },
+    "?AllocSlow_df9850@@YAPEAXPEAUBump_df9850@@_K@Z": {
+      "rva": 14162096,
+      "size": null
+    },
+    "memcpy": {
+      "rva": 22714348,
+      "size": null
+    },
+    "?ReserveArray_df9850@@YAXPEAUArray_df9850@@0_K@Z": {
+      "rva": 13817872,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiondf9850@@YAPEAUOutBuf_df9850@@PEAUContext_df9850@@PEAU1@PEAUArray_df9850@@@Z",
+        "rva": "0xdf9850",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocSlow_df9850@@YAPEAXPEAUBump_df9850@@_K@Z",
+        "rva": "0xd818b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memcpy",
+        "rva": "0x15a97ec",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReserveArray_df9850@@YAXPEAUArray_df9850@@0_K@Z",
+        "rva": "0xd2d810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

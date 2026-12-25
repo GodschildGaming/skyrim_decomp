@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9f12c0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the element passed by value through one and through two inline helpers",
+        "an early return against one block with a result flag, and the tail link written through a pointer against two branches"
+      ],
+      "still_differs": "The number of nested by-value copies of the smart pointer and where the returned one is kept.",
+      "suspected_cause": "One more inline layer between the push and the node allocation that passes the smart pointer by value.",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

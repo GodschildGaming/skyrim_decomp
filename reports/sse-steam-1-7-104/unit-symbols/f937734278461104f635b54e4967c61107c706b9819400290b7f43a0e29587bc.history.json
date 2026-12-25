@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f937734278461104f635b54e4967c61107c706b9819400290b7f43a0e29587bc.json",
+  "versions": [
+    {
+      "sha256": "f937734278461104f635b54e4967c61107c706b9819400290b7f43a0e29587bc",
+      "base": null,
+      "added": [
+        "?Modify@hkbFootIkSceneModifier@@UEAAXAEBUSceneMap@@@Z",
+        "?Functionad2300@FootIkDriver@@QEAAXPEAX0@Z"
+      ]
+    }
+  ]
+}

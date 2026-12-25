@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3062d684dea9e01afc8e83680d1e258fba332a779579f2b5452242f5c91cba96.json",
+  "versions": [
+    {
+      "sha256": "3062d684dea9e01afc8e83680d1e258fba332a779579f2b5452242f5c91cba96",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1OutputInfoStream@@UEAA@XZ",
+        "??_7OutputInfoStream@@6B@",
+        "?DoWrite@BSSystemFile@@AEBA?AW4ErrorCode@1@PEBX_KAEA_K@Z",
+        "??1BSSystemFile@@QEAA@XZ",
+        "??1NiBinaryStream@@UEAA@XZ"
+      ]
+    }
+  ]
+}

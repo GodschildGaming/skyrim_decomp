@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6080d36bf10800dc4d434c1b6784c2f59c7536da29e32ff999653f466caa51f0.json",
+  "versions": [
+    {
+      "sha256": "6080d36bf10800dc4d434c1b6784c2f59c7536da29e32ff999653f466caa51f0",
+      "base": null,
+      "added": [
+        "?SetMood@BSFaceGenAnimationData_424950@@QEAAXIM@Z",
+        "?Function4246c0@BSFaceGenAnimationData_424950@@QEAAXPEBM@Z"
+      ]
+    }
+  ]
+}

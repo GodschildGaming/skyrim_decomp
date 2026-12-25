@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/37c5b844df7f05e041b054122d068e858270ea573a56771b462bfa91aace2907.json",
+  "versions": [
+    {
+      "sha256": "37c5b844df7f05e041b054122d068e858270ea573a56771b462bfa91aace2907",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1FavoriteSpellHandler@@UEAA@XZ",
+        "??_7FavoriteSpellHandler@@6B@",
+        "?Function7ad400@FavoriteSpellHandler@@QEAAXXZ",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??_7?$BSTEventSink@UEvent@SpellAttack@@@@6B@",
+        "?ProcessEvent@FavoriteSpellHandler@@UEAA?AW4BSEventNotifyControl@@PEBUEvent@SpellAttack@@PEAV?$BSTEventSource@UEvent@SpellAttack@@@@@Z",
+        "?Functionce0980@Unlockce0980@@SAXPEAX0IIII@Z",
+        "?Function9a4b10@?$ItemArray@PEAVMagicItem@@@@QEAAIAEBQEAVMagicItem@@@Z"
+      ]
+    }
+  ]
+}

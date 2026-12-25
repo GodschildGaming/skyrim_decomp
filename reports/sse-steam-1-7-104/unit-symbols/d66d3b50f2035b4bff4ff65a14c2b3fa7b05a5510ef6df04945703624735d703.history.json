@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d66d3b50f2035b4bff4ff65a14c2b3fa7b05a5510ef6df04945703624735d703.json",
+  "versions": [
+    {
+      "sha256": "d66d3b50f2035b4bff4ff65a14c2b3fa7b05a5510ef6df04945703624735d703",
+      "base": null,
+      "added": [
+        "?GetValues@BhkConvexTransformShape_10ad330@@QEAAXPEAUConvexTransformShapeValues_10ad330@@@Z",
+        "?sub_140DDD770@BhkConvexShape@@QEAAXPEAUShapeValues@@@Z",
+        "?g_identityTransform325a850@@3UChildTransform10ad330@@B"
+      ]
+    }
+  ]
+}

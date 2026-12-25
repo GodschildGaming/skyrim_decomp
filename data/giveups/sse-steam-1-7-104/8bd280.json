@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8bd280",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "centre of the triangle from its three corners, both blocked flags tested first",
+        "one pointer level fewer on the way to the record",
+        "record read through an accessor",
+        "record accessor on the object itself"
+      ],
+      "still_differs": "same size and steps; two loads in the draft use another register",
+      "suspected_cause": "the access path to the triangle record",
+      "best_similarity": 92.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/8bd280/1"
+      }
+    }
+  ]
+}

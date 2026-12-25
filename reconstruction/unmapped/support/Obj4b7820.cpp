@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (CrashLogger PDB names; community declarations and Fallout sibling material in the included headers, only declarations used; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSTerrainEffect, Update_140453E30, Update: CRASHLOGGER_PDB(59818@2026.10.24)

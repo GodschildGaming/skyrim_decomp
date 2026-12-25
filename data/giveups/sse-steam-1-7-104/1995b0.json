@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1995b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft from the listing",
+        "moved the two counts into accessor methods",
+        "total accumulated in one local",
+        "tried recipe o2-fpfast",
+        "tried recipe o2-os",
+        "tried recipe msvc-19.00.23918-o2",
+        "sum written as one expression, pending count first",
+        "unsigned locals for the two counts",
+        "queued count accumulated inside its accessor",
+        "signed locals, queued count accumulated in its accessor",
+        "total accumulated, queued count accumulated in its accessor"
+      ],
+      "still_differs": "the draft gives the same steps and length; the queued and the pending count are not kept as in the original",
+      "suspected_cause": "the accessor the counts are read through",
+      "best_similarity": 76.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/1995b0/1"
+      }
+    }
+  ]
+}

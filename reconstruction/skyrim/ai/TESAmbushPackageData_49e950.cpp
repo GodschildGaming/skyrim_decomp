@@ -11,15 +11,9 @@
 // like the matched TESPatrolPackageData::Copy before its Compare); copyForm is not used here.
 void TESAmbushPackageData::Copy(TESPackageData* otherData, TESForm* copyForm)
 {
-    TESAmbushPackageData* other = dynamic_cast<TESAmbushPackageData*>(otherData);
-    if (other) {
-        if (payload) {
-            delete payload;
-            payload = nullptr;
-        }
-        if (other->payload) {
-            payload = new Payload49e950();
-            payload->Function4a37a0(other->payload, false);
-        }
+    const TESAmbushPackageData* source = dynamic_cast<const TESAmbushPackageData*>(otherData);
+    if (!source) {
+        return;
     }
+    ReplacePayloadFrom(*source);
 }

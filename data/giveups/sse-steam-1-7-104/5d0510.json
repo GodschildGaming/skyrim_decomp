@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5d0510",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "handle lookup adapted from the shared smart-pointer lookup, handle left unchanged",
+        "validity written as one negated condition",
+        "flags test and index test written as two branches",
+        "index on the left of the last test, pointer member read directly",
+        "found reference kept in a local for the last test",
+        "fast float recipe, as the matched neighbour uses",
+        "conditions and result written as in the matched neighbour"
+      ],
+      "still_differs": "the draft is two bytes shorter; the test that the reference still belongs to the handle has another shape",
+      "suspected_cause": "the handle lookup of the shared smart pointer",
+      "best_similarity": 90.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/5d0510/1"
+      }
+    }
+  ]
+}

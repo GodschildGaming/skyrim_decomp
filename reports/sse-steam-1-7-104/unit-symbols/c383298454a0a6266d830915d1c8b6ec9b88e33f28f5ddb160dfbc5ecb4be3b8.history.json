@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c383298454a0a6266d830915d1c8b6ec9b88e33f28f5ddb160dfbc5ecb4be3b8.json",
+  "versions": [
+    {
+      "sha256": "c383298454a0a6266d830915d1c8b6ec9b88e33f28f5ddb160dfbc5ecb4be3b8",
+      "base": null,
+      "added": [
+        "?Function113770@Obj113770@@SAPEBDPEBD_KAEBD@Z",
+        "memchr"
+      ]
+    }
+  ]
+}

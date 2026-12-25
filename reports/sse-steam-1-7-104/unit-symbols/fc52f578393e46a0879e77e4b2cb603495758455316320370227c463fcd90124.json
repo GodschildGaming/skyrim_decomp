@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?QueueChildren@ASGCQueued15900@@QEAAXPEAUGASRefCountCollector@@@Z": {
+      "rva": 13719808,
+      "size": 208
+    },
+    "?QueueBaseChildrend0fbb0@ASGCQueueBased0fbb0@@QEAAXPEAUGASRefCountCollector@@@Z": {
+      "rva": 13695920,
+      "size": null
+    },
+    "?QueueChildren@FunctionReferenced15850@@QEAAXPEAUGASRefCountCollector@@@Z": {
+      "rva": 13719632,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?QueueChildren@ASGCQueued15900@@QEAAXPEAUGASRefCountCollector@@@Z",
+        "rva": "0xd15900",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueBaseChildrend0fbb0@ASGCQueueBased0fbb0@@QEAAXPEAUGASRefCountCollector@@@Z",
+        "rva": "0xd0fbb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueChildren@FunctionReferenced15850@@QEAAXPEAUGASRefCountCollector@@@Z",
+        "rva": "0xd15850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

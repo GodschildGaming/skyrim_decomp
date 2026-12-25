@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7d8e2b59082daf13bf4d9a53b8aae3eab847d255d2a55fc875b69cca8420c3a1.json",
+  "versions": [
+    {
+      "sha256": "7d8e2b59082daf13bf4d9a53b8aae3eab847d255d2a55fc875b69cca8420c3a1",
+      "base": null,
+      "added": [
+        "?Functionec6750@@YAXPEAUHolder_ec6750@@PEBQEAURefObjectec6750@@@Z",
+        "?Destroyec6750@@YAXPEAURefObjectec6750@@I@Z"
+      ]
+    }
+  ]
+}

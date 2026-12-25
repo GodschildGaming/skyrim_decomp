@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d168812ce81922712ee7d0413ae556cad9d69c4659b23fab2d8bb7691878512c.json",
+  "versions": [
+    {
+      "sha256": "d168812ce81922712ee7d0413ae556cad9d69c4659b23fab2d8bb7691878512c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??$_Emplace_reallocate@$$V@?$vector@UItem13ce870@@V?$HookAllocator13ce870@UItem13ce870@@@@@std@@QEAAPEAUItem13ce870@@QEAU2@@Z",
+        "?_Reallocate_exactly@?$vector@UItem1403290@@V?$HookAllocator13ce870@UItem1403290@@@@@std@@AEAAX_K@Z",
+        "?_Reallocate_exactly@?$vector@UItem1403360@@V?$HookAllocator13ce870@UItem1403360@@@@@std@@AEAAX_K@Z",
+        "?_Reallocate_exactly@?$vector@UItem1411e80@@V?$HookAllocator13ce870@UItem1411e80@@@@@std@@AEAAX_K@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "memset",
+        "??0Part13ceff0@@QEAA@XZ",
+        "??$_Uninitialized_move@PEAUItem13ce870@@PEAU1@V?$HookAllocator13ce870@UItem13ce870@@@@@std@@YAPEAUItem13ce870@@QEAU1@0PEAU1@AEAV?$HookAllocator13ce870@UItem13ce870@@@@@Z",
+        "?_Change_array@?$vector@UItem13ce870@@V?$HookAllocator13ce870@UItem13ce870@@@@@std@@AEAAXQEAUItem13ce870@@_K1@Z",
+        "?_Xlength@?$vector@UItem13ce870@@V?$HookAllocator13ce870@UItem13ce870@@@@@std@@CAXXZ",
+        "?_Destroy@?$vector@UItem13ce870@@V?$HookAllocator13ce870@UItem13ce870@@@@@std@@AEAAXPEAUItem13ce870@@0@Z",
+        "?deallocate@?$HookAllocator1382db0@UItem13ce870@@@@QEAAXPEAUItem13ce870@@_K@Z",
+        "_CxxThrowException",
+        "??$_Uninitialized_move@PEAUItem1403290@@PEAU1@V?$HookAllocator13ce870@UItem1403290@@@@@std@@YAPEAUItem1403290@@QEAU1@0PEAU1@AEAV?$HookAllocator13ce870@UItem1403290@@@@@Z",
+        "??$_Destroy_range@V?$HookAllocator13ce870@UItem1403290@@@@@std@@YAXPEAUItem1403290@@0AEAV?$HookAllocator13ce870@UItem1403290@@@@@Z",
+        "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@UItem1403290@@V?$HookAllocator13ce870@UItem1403290@@@@@std@@@std@@QEAAAEAV?$HookAllocator13ce870@UItem1403290@@@@XZ",
+        "?deallocate@?$HookAllocator1382db0@UItem1403290@@@@QEAAXPEAUItem1403290@@_K@Z",
+        "??$_Uninitialized_move@PEAUItem1403360@@PEAU1@V?$HookAllocator13ce870@UItem1403360@@@@@std@@YAPEAUItem1403360@@QEAU1@0PEAU1@AEAV?$HookAllocator13ce870@UItem1403360@@@@@Z",
+        "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@UItem1403360@@V?$HookAllocator13ce870@UItem1403360@@@@@std@@@std@@QEAAAEAV?$HookAllocator13ce870@UItem1403360@@@@XZ",
+        "?deallocate@?$HookAllocator1382db0@UItem1403360@@@@QEAAXPEAUItem1403360@@_K@Z",
+        "??$_Uninitialized_move@PEAUItem1411e80@@PEAU1@V?$HookAllocator13ce870@UItem1411e80@@@@@std@@YAPEAUItem1411e80@@QEAU1@0PEAU1@AEAV?$HookAllocator13ce870@UItem1411e80@@@@@Z",
+        "??$_Destroy_range@V?$HookAllocator13ce870@UItem1411e80@@@@@std@@YAXPEAUItem1411e80@@0AEAV?$HookAllocator13ce870@UItem1411e80@@@@@Z",
+        "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@UItem1411e80@@V?$HookAllocator13ce870@UItem1411e80@@@@@std@@@std@@QEAAAEAV?$HookAllocator13ce870@UItem1411e80@@@@XZ",
+        "?deallocate@?$HookAllocator1382db0@UItem1411e80@@@@QEAAXPEAUItem1411e80@@_K@Z"
+      ]
+    }
+  ]
+}

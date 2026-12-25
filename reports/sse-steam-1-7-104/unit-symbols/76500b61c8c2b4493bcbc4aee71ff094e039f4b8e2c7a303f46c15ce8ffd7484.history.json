@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/76500b61c8c2b4493bcbc4aee71ff094e039f4b8e2c7a303f46c15ce8ffd7484.json",
+  "versions": [
+    {
+      "sha256": "76500b61c8c2b4493bcbc4aee71ff094e039f4b8e2c7a303f46c15ce8ffd7484",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function2633f0@@YA_NPEAUObj_2633f0@@PEAUTESFile_2633f0@@@Z",
+        "?GetCurrentSubRecordType_2633f0@@YAIPEAUTESFile_2633f0@@@Z",
+        "?SeekNextSubrecord_2633f0@@YAXPEAUTESFile_2633f0@@@Z",
+        "?LoadField48_2633f0@@YAXPEAXPEAUTESFile_2633f0@@@Z",
+        "?AllocSubBuf_2633f0@@YAXPEAUSubBuf_2633f0@@@Z",
+        "?ReadSubrecord_2633f0@@YA_NPEAUTESFile_2633f0@@PEAXI@Z",
+        "?ProcessSubBuf_2633f0@@YAXPEAXPEAUSubBuf_2633f0@@@Z",
+        "?FreeSubBuf_2633f0@@YAXPEAUSubBuf_2633f0@@@Z",
+        "??1SubBuf_2633f0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

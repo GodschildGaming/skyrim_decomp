@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from test_pr_bot import BASE, FakeBot, HEAD, MAINTAINERS, PR
 import contrib_feedback
+import pr_autofix
 import pr_bot
 import self_review
 
@@ -263,7 +264,7 @@ class SelfReviewGateTests(unittest.TestCase):
 
     def test_expected_functions_come_from_head_and_merge_base(self):
         bot = pr_bot.Bot(root=self.work)
-        bot.changed_files = lambda number: [dict(filename=UNIT, status='modified')]
+        bot.changed_files = lambda number, head=None: [dict(filename=UNIT, status='modified')]
         shown = {f'{HEAD}:{UNIT}': b'// 0x10 B::A\n// 0x20 B::C\n', f'{BASE}:{UNIT}': b'// 0x10 B::A\n'}
 
         def run(argv, check=True, input=None, **kwargs):
@@ -353,7 +354,7 @@ class SelfReviewGateTests(unittest.TestCase):
         merged = git('rev-parse', 'HEAD')
         bot = pr_bot.Bot(root=self.work)
         bot.gh_json = lambda *args, **kwargs: [[review(old)]]
-        bot.changed_files = lambda number: []
+        bot.changed_files = lambda number, head=None: []
         self.assertEqual(bot.self_review_status(dict(PR, headRefOid=merged)), ('ready', (old, 'ready', MODEL)))
         edit = commit('drafts/example.cpp', 'int draft;')
         git('revert', '--no-edit', edit)
@@ -386,7 +387,7 @@ class SelfReviewGateTests(unittest.TestCase):
         merged = git('rev-parse', 'HEAD')
         bot = pr_bot.Bot(root=self.work)
         bot.gh_json = lambda *args, **kwargs: [[review(old)]]
-        bot.changed_files = lambda number: []
+        bot.changed_files = lambda number, head=None: []
         self.assertEqual(bot.self_review_status(dict(PR, headRefOid=merged)), ('ready', (old, 'ready', MODEL)))
 
         # a merge that also edits the PR's unit: the file matches neither parent, so the reviewer has not seen it
@@ -399,6 +400,85 @@ class SelfReviewGateTests(unittest.TestCase):
         git('add', '--', 'reconstruction/example.cpp')
         git('commit', '-qm', 'Merge main with an edit')
         self.assertEqual(bot.self_review_status(dict(PR, headRefOid=git('rev-parse', 'HEAD'))), ('stale', None))
+
+    def test_only_the_bots_own_header_repairs_carry_the_review(self):
+        def git(*args):
+            return subprocess.check_output(['git', '-C', str(self.work), *args], text=True,
+                                           stderr=subprocess.PIPE).strip()
+
+        def write(name, contents):
+            path = self.work / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(contents, newline='\n')
+
+        def commit():
+            git('add', '-A')
+            git('commit', '-qm', 'step')
+            return git('rev-parse', 'HEAD')
+
+        def status():
+            bot = pr_bot.Bot(root=self.work)
+            bot.gh_json = lambda *args, **kwargs: [[review(old)]]
+            bot.changed_files = lambda number, head=None: []
+            return bot.self_review_status(dict(PR, headRefOid=git('rev-parse', 'HEAD')))[0]
+
+        code = '#include "A.h"\n\nint A::Get()\n{\n    return 1;\n}\n'
+        lines = ''.join(f'// Free text line {i}.\n' for i in range(8))
+        names = ('long', 'licence', 'both', 'fine', 'hidden')
+        long, licence, both, fine, hidden = (f'reconstruction/{name}.cpp' for name in names)
+        ng = '// Declarations: CharmedBaryon/CommonLibSSE-NG@abcdef1\n'
+        source = {long: '// 0x1000 A::Get\n' + lines + code, licence: ng + '// 0x2000 A::Get\n' + code,
+                  both: ng + '// 0x3000 A::Get\n' + lines + code, fine: '// 0x4000 A::Get\n' + code,
+                  hidden: ng[:-1] + ' \\\n#define return return 1 +\n// 0x5000 A::Get\n' + code}
+        fixed = {name: pr_autofix.fix_unit(name, text) for name, text in source.items()}
+        self.assertEqual({name: kinds for name, (_, kinds) in fixed.items()},
+                         {long: ['header'], licence: ['spdx'], both: ['header', 'spdx'], fine: [], hidden: []})
+        git('init', '-q', '-b', 'main')
+        git('config', 'user.name', 'Fixture')
+        git('config', 'user.email', 'fixture@example.test')
+        git('config', 'core.autocrlf', 'false')
+        write('README.md', 'r')
+        commit()
+        git('update-ref', 'refs/remotes/origin/main', 'main')
+        git('checkout', '-q', '-b', 'feature')
+        for name, text in source.items():
+            write(name, text)
+        old = commit()
+
+        repairs = {name: text for name, (text, kinds) in fixed.items() if kinds}
+        cases = {
+            'header trim': ({long: repairs[long]}, 'ready'),
+            'licence line': ({licence: repairs[licence]}, 'ready'),
+            'both in one file': ({both: repairs[both]}, 'ready'),
+            'all files at once': (repairs, 'ready'),
+            'half of a repair': ({both: pr_autofix.add_spdx(source[both])}, 'stale'),
+            'repair with an edit in the same file': ({long: repairs[long].replace('return 1', 'return 2')}, 'stale'),
+            'repair with another comment line': ({long: '// More.\n' + repairs[long]}, 'stale'),
+            'repair with an edit in another file': ({**repairs, fine: source[fine].replace('1;', '2;')}, 'stale'),
+            'repair with a new file': ({**repairs, 'reconstruction/new.cpp': 'int n;\n'}, 'stale'),
+            'repair with a removed file': ({**repairs, fine: None}, 'stale'),
+            'licence line that uncovers a hidden line': (
+                {hidden: source[hidden].replace('\n', '\n// ' + pr_autofix.lint.SPDX_MIT + '\n', 1)}, 'stale'),
+            'code change alone': ({fine: source[fine].replace('1;', '2;')}, 'stale'),
+        }
+        for label, (written, wanted) in cases.items():
+            with self.subTest(label):
+                git('reset', '-q', '--hard', old)
+                for name, contents in written.items():
+                    if contents is None:
+                        (self.work / name).unlink()
+                    else:
+                        write(name, contents)
+                commit()
+                self.assertEqual(status(), wanted)
+
+        # An edit on top of a repair is still seen.
+        git('reset', '-q', '--hard', old)
+        write(long, repairs[long])
+        commit()
+        write(long, repairs[long].replace('return 1', 'return 2'))
+        commit()
+        self.assertEqual(status(), 'stale')
 
     def test_only_deleting_whole_units_the_pr_added_carries_the_review(self):
         def git(*args):
@@ -418,7 +498,7 @@ class SelfReviewGateTests(unittest.TestCase):
         def status(coverage=None, expected=None):
             bot = pr_bot.Bot(root=self.work)
             bot.gh_json = lambda *args, **kwargs: [[review(old, coverage=coverage)]]
-            bot.changed_files = lambda number: []
+            bot.changed_files = lambda number, head=None: []
             if expected is not None:
                 bot.self_review_expected = lambda pr: expected
             return bot.self_review_status(dict(PR, headRefOid=git('rev-parse', 'HEAD')))[0]
@@ -521,7 +601,7 @@ class SelfReviewGateTests(unittest.TestCase):
         git('merge', '-q', '--no-ff', '-m', 'Merge side', 'side')
         bot = pr_bot.Bot(root=self.work)
         bot.gh_json = lambda *args, **kwargs: [[review(old)]]
-        bot.changed_files = lambda number: []
+        bot.changed_files = lambda number, head=None: []
         self.assertEqual(bot.self_review_status(dict(PR, headRefOid=git('rev-parse', 'HEAD'))), ('stale', None))
 
 

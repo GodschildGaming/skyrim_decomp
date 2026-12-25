@@ -1,0 +1,196 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "local-native": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "36fb9a3dc918d5336895b7f19be84a06fbc0550797d33234644b4ced0ed816c3",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/CompressedMeshBuilder10e7a90.cpp",
+          "reconstruction/bshavok/CompressedMeshBuilder10e7a90.h",
+          "reconstruction/bshavok/hkArray.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "19412b441e19008e0ed4a97e23f712a92bf4c984",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "local-native",
+      "loader": "native",
+      "machine": "operator-workstation",
+      "os": "windows"
+    },
+    "head_sha": "b86c29e8dfd53be048db29a51d37de3c11e6176c",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "7d65a3fcae03b8779aaee4e2da53ab911abf17663b46e92ceb0c4ddb2e716e4e",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "28047bbbc649c4fe9e746fa54eea68b1b7876d55bc6a8a5e0c9c3b381fe71ba2",
+    "os": "windows",
+    "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51809645901,
+    "rva": "0x10e7a90",
+    "schema": 2,
+    "source_sha256": "80590601784aff72b78dc1cd2f56d2fb42dfe04802cb8647e6881478d9f3e442",
+    "status": "pass",
+    "symbols": [
+      "?FinishLastPart@CompressedMeshBuilder10e7a90@@QEAAXPEBUCompressedMesh10e7a90@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "7d65a3fcae03b8779aaee4e2da53ab911abf17663b46e92ceb0c4ddb2e716e4e",
+      "normalized_sha256": "28047bbbc649c4fe9e746fa54eea68b1b7876d55bc6a8a5e0c9c3b381fe71ba2",
+      "rva": 17726096,
+      "size": 91
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/CompressedMeshBuilder10e7a90.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x10e7a90",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json",
+    "sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "local-native",
+      "compiled_on": "local-native",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "0f27daff1dd61ddeb9d554caafa1624bc9e8db6ce9105acf9f1063ca1635308d",
+          "code_sections": 1,
+          "object_sha256": "36fb9a3dc918d5336895b7f19be84a06fbc0550797d33234644b4ced0ed816c3"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 0,
+          "code_bytes_exact": 91,
+          "code_bytes_total": 91,
+          "eh": {
+            "bytes": 0,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {},
+          "self_rva_fields": 0,
+          "unwind": "none-in-range",
+          "unwind_bytes_exact": 0,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 0
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 17726096,
+          "size": 91,
+          "symbol": "?FinishLastPart@CompressedMeshBuilder10e7a90@@QEAAXPEBUCompressedMesh10e7a90@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "6eb5a82907d122084c992c75c3f5700da764aebee8fa5371fb816a9bff770902",
+          "compiler_version": "19.00.23918 for x64 (toolset dir 14.00.23918, VS 2015 Update 2 packages of Microsoft's vs2015.2.com_enu image)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/CompressedMeshBuilder10e7a90.cpp",
+          "source_revision": "80590601784aff72b78dc1cd2f56d2fb42dfe04802cb8647e6881478d9f3e442"
+        },
+        "symbol_map_sha256": "686c26e0a16f37cc939e88336164843e088999227b68577b5efba5fdacae30ac",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x10e7a90"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/CompressedMeshBuilder10e7a90.cpp",
+    "digest": "80590601784aff72b78dc1cd2f56d2fb42dfe04802cb8647e6881478d9f3e442",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/CompressedMeshBuilder10e7a90.cpp",
+      "reconstruction/bshavok/CompressedMeshBuilder10e7a90.h",
+      "reconstruction/bshavok/hkArray.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/686c26e0a16f37cc939e88336164843e088999227b68577b5efba5fdacae30ac.json",
+    "sha256": "686c26e0a16f37cc939e88336164843e088999227b68577b5efba5fdacae30ac"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned/19.00.23918.sha256",
+    "sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84"
+  }
+}

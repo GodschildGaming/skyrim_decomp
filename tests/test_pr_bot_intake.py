@@ -5,6 +5,7 @@ Git is real here (local bare repositories); GitHub, the hosts and the reviewer a
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -14,7 +15,9 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tests'))
+import header_check  # noqa: E402
 import lint_reconstruction as lint  # noqa: E402
+import pr_autofix  # noqa: E402
 import pr_bot  # noqa: E402
 from test_pr_bot import FakeBot, HEAD, PR  # noqa: E402
 
@@ -150,6 +153,31 @@ class AutofixTests(WorkDir):
         self.assertTrue(bot.autofix(PR, pr_bot.State(self.dir / 'state', 5, HEAD), bot.files))
         self.assertEqual(bot.pushed[0][0][self.NAME], main + added)
 
+    def test_the_comment_says_whether_the_self_review_still_counts(self):
+        main = '// 0x1000 Thing::Alpha\n' + BODY
+        added = '\n// 0x2000 Thing::Gamma\nint Thing::Gamma() { return 3; }\n'
+        cases = {'trim': ((self.header() + BODY,), pr_bot.AUTOFIX_KEEPS_REVIEW, pr_bot.AUTOFIX_NEEDS_REVIEW),
+                 'restore': ((main.replace('a_x + 1', 'a_x + 2') + added, main, ['Thing::Alpha']),
+                             pr_bot.AUTOFIX_NEEDS_REVIEW, pr_bot.AUTOFIX_KEEPS_REVIEW)}
+        for label, (args, said, unsaid) in cases.items():
+            with self.subTest(label):
+                shutil.rmtree(self.dir / 'tree', ignore_errors=True)
+                bot = self.tree_bot(*args)
+                self.assertTrue(bot.autofix(PR, pr_bot.State(self.dir / label, 5, HEAD), bot.files))
+                self.assertIn(said, bot.comments[0]['body'])
+                self.assertNotIn(unsaid, bot.comments[0]['body'])
+
+    def test_a_repair_that_adds_a_header_problem_is_not_pushed(self):
+        # Main's own header breaks the GPL line rule, which applies to a header only once somebody edits it.
+        text = self.header() + '// GPL. COMMUNITY(alandtse/CommonLibVR@abcdef1, GPL-3.0)\n' + BODY
+        self.assertEqual(header_check.file_problems(self.NAME, text, text), [])
+        fixed, kinds = pr_autofix.fix_unit(self.NAME, text)
+        self.assertEqual(kinds, ['header'])
+        self.assertNotEqual(header_check.file_problems(self.NAME, fixed, text), [])
+        bot = self.tree_bot(text, text)
+        self.assertFalse(bot.autofix(PR, pr_bot.State(self.dir / 'state', 5, HEAD), bot.files))
+        self.assertEqual((bot.pushed, bot.comments), ([], []))
+
     def test_an_edit_to_only_accepted_functions_is_left_for_the_stale_gate(self):
         main = '// 0x1000 Thing::Alpha\n' + BODY
         bot = self.tree_bot(main.replace('a_x + 1', 'a_x + 2'), main, ['Thing::Alpha'])
@@ -242,6 +270,8 @@ if root.joinpath('refuse').exists():
 (root / 'reports').mkdir(exist_ok=True)
 if '--drafter' in args:
     (root / 'drafter').write_text(args[args.index('--drafter') + 1])
+if '--untouched' in args:
+    (root / 'untouched').write_text(Path(args[args.index('--untouched') + 1]).read_text())
 if '--credits' in args:
     (root / 'credits').write_text(Path(args[args.index('--credits') + 1]).read_text())
 for r in rvas:
@@ -316,6 +346,67 @@ class LandWithRecordsTests(WorkDir):
         self.assertEqual(sorted(names), ['reconstruction/U.cpp', 'reports/0x1000.json'])
         self.assertTrue(git(self.origin, 'log', '-1', '--format=%s', squash).startswith('Reconstruct 1 function'))
         self.assertIn('Co-authored-by: a', git(self.origin, 'log', '-1', '--format=%B', squash))
+
+    def racing(self, name, times=1):
+        """Someone else pushes `name` to main right before each of the first `times` pushes; returns the record runs."""
+        ran, plain, left = [], self.bot.run, [times]
+
+        def run(argv, **kw):
+            if 'tools/record.py' in [str(a) for a in argv]:
+                ran.append(1)
+            if 'HEAD:main' in argv and left[0]:
+                left[0] -= 1
+                (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+                (self.root / name).write_text(f'{left[0]}\n')
+                git(self.root, 'add', '-A')
+                git(self.root, 'commit', '-q', '-m', 'race')
+                git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+            return plain(argv, **kw)
+        self.bot.run = run
+        return ran
+
+    def test_a_landing_that_lost_to_new_charts_keeps_its_records(self):
+        ran = self.racing('docs/summary.svg', times=3)
+        self.assertTrue(self.land())
+        self.assertEqual(len(ran), 1)
+        self.assertEqual(git(self.origin, 'rev-parse', 'main~2'), git(self.root, 'rev-parse', 'main'))
+        self.assertEqual(git(self.origin, 'rev-parse', 'main^2'), self.head)
+        names = git(self.origin, 'show', '--name-only', '--format=', 'main^1').split()
+        self.assertEqual(sorted(names), ['reconstruction/U.cpp', 'reports/0x1000.json'])
+        self.assertIn('Co-authored-by: a', git(self.origin, 'log', '-1', '--format=%B', 'main^1'))
+
+    def test_a_landing_that_lost_to_docs_or_tests_keeps_its_records(self):
+        for i, name in enumerate(('docs/code-rules.md', 'tests/test_x.py')):
+            with self.subTest(name=name):
+                if i:
+                    self.setUp()
+                ran = self.racing(name)
+                self.assertTrue(self.land())
+                self.assertEqual(len(ran), 1)
+                self.assertIn(name, git(self.origin, 'ls-tree', '-r', '--name-only', 'main').split())
+
+    def test_only_files_the_record_step_cannot_read_keep_the_records(self):
+        root = Path(__file__).resolve().parents[1]
+        for names in ([], ['docs/summary.svg', 'docs/go.md', 'tests/test_x.py'], ['tools/pr_bot.py'], ['tools/callers.py'],
+                      ['tools/check_code_rules.py']):
+            self.assertTrue(pr_bot.keeps_records(names, root), names)
+        for name in ('tools/record.py', 'tools/record_store.py', 'tools/check.py', 'tools/symbol_map.py', 'tools/ci_confirmation.py',
+                     'tools/build_progress_svg.py', 'tools/cookbook_rank.py', 'tools/verifier/bind.py',
+                     'tools/ghidra/export_pack.py', 'tools/literal_content.py', 'tools/contrib.py', 'tools/placeholder_names.py', 'tools/toolsets.json', 'docs/progress.svg',
+                     'docs/progress-map.svg', 'docs/cookbook-hits.json', 'docs/matching-cookbook.md', 'docs/verification.md',
+                     'data/progress.json', 'reports/b/packs/match-000.xz', 'reconstruction/INDEX.md', 'builds/target.json',
+                     'licenses/x.txt', '.github/workflows/pr-check.yml'):
+            self.assertFalse(pr_bot.keeps_records(['docs/go.md', name], root), name)
+        self.assertFalse(pr_bot.keeps_records(['tools/callers.py'], root / 'docs'))  # no record.py to judge by
+
+    def test_a_landing_that_lost_to_anything_else_builds_its_records_again(self):
+        for i, name in enumerate(('reconstruction/W.cpp', 'data/other.json')):
+            with self.subTest(name=name):
+                if i:
+                    self.setUp()
+                ran = self.racing(name)
+                self.assertTrue(self.land())
+                self.assertEqual(len(ran), 2)
 
     def test_a_revert_that_only_shows_once_the_other_pr_landed_is_refused(self):
         """#3590 held #3588's commit and a revert of it, and merged seconds after #3588 landed."""
@@ -452,11 +543,25 @@ class LandWithRecordsTests(WorkDir):
         self.state.set('comment_only_pr', True)
         self.assertTrue(self.land())
         self.assertEqual(json.loads((self.tree / 'credits').read_text()), {'0x1000': ['writer']})
+        self.assertEqual(json.loads((self.tree / 'untouched').read_text()), ['0x1000'])
 
-    def test_a_pr_that_changes_code_credits_only_its_author(self):
+    def test_functions_whose_code_the_pr_left_alone_are_listed_for_the_record(self):
+        for key in ('unchanged', 'unchanged-c', 'credit-unchanged', 'credit-unchanged-c'):
+            with self.subTest(key):
+                self.state.set(key, [0x1000, 0x2000])
+                args = self.bot.credit_args(self.pr, self.state, [0x1000, 0x3000])
+                self.assertEqual(args[0], '--untouched')
+                self.assertEqual(json.loads(Path(args[1]).read_text()), ['0x1000'])
+                self.state.drop(key)
+        self.state.set('unchanged-c', [0x1000])
+        self.assertTrue(self.land())
+        self.assertEqual(json.loads((self.tree / 'untouched').read_text()), ['0x1000'])
+
+    def test_a_pr_that_changes_code_lists_nothing_as_untouched(self):
         self.accept_on_main()
         self.assertTrue(self.land())
         self.assertFalse((self.tree / 'credits').exists())
+        self.assertFalse((self.tree / 'untouched').exists())
 
     def test_a_failed_look_at_the_authors_does_not_hold_up_the_record(self):
         self.state.set('comment_only_pr', True)

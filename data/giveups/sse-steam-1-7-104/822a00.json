@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x822a00",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "name the assignment symbol on the header",
+        "member-by-member assignment written out"
+      ],
+      "still_differs": "the draft copies six floats as integers",
+      "suspected_cause": "the types of the copied members",
+      "best_similarity": 67.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/822a00/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x190d30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "11 measured drafts; code and unwind map agree apart from the slots"
+      ],
+      "still_differs": "two stack home slots are swapped, that of the counted reference and that of the allocation temporary",
+      "suspected_cause": "another order of the declarations or an inlined factory",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

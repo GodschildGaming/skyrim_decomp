@@ -25,7 +25,7 @@ from source_digest import INCLUDE_ROOTS, include_closure, quoted_includes
 REPO = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {'attempts', 'packs', 'out', 'reconstruction', 'sources', 'toolchains', 'wineprefix', 'worktrees'}
 NEAR_MISS = re.compile(r'^- (0x[0-9a-f]+)\b', re.I)
-HANDOFF_PATH = re.compile(r'`((?:/|\.local/)[^`]+)`|(?:^|\s)(/[^\s`(),;]+)')
+HANDOFF_PATH = re.compile(r'`((?:/|[A-Za-z]:[\\/]|\.local/)[^`]+)`|(?:^|\s)((?:/|[A-Za-z]:[\\/])[^\s`(),;]+)')
 
 
 def read_json(path):

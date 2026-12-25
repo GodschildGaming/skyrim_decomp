@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8fdd1404e42b2d07f1fe59a71b6cba125b395de712cdce3b9fd0f971af7513e2.json",
+  "versions": [
+    {
+      "sha256": "8fdd1404e42b2d07f1fe59a71b6cba125b395de712cdce3b9fd0f971af7513e2",
+      "base": null,
+      "added": [
+        "?SetDefaults@TextParams1182e40@@QEAAXXZ",
+        "??_7GRefCountImplCore@@6B@",
+        "??_7TextFilterState1182e40@@6B@",
+        "??1GRefCountImplCore@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3f1080",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the sibling body with a plain declaration of the called ClearResponseList: the exception data has one more state entry at that call",
+        "the callee declared noexcept: everything agrees, but the callee's own data does not support the attribute"
+      ],
+      "still_differs": "only the table that maps addresses to exception states: ours has an extra entry at the first call",
+      "suspected_cause": "the callee was visible to the compiler in the original file and found not to throw; needs the callee in the same unit",
+      "best_similarity": 100.0,
+      "similarity_basis": "code bytes of the best compare; the exception data differs without the attribute",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

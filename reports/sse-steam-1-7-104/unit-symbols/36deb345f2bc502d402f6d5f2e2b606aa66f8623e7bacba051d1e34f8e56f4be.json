@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetKeyDown@GFxKeyboardStateded650@@QEAAXIEUKeyModifiersded650@@@Z": {
+      "rva": 14603856,
+      "size": 97
+    },
+    "?SetKeyUp@GFxKeyboardStateded650@@QEAAXIEUKeyModifiersded650@@@Z": {
+      "rva": 14604016,
+      "size": 97
+    },
+    "?PushEvent_ded4e0@DataOperations@@SAXPEAUEventQueue@DataOperationsData@@GEIIE@Z": {
+      "rva": 14603488,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetKeyDown@GFxKeyboardStateded650@@QEAAXIEUKeyModifiersded650@@@Z",
+        "rva": "0xded650",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetKeyUp@GFxKeyboardStateded650@@QEAAXIEUKeyModifiersded650@@@Z",
+        "rva": "0xded6f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PushEvent_ded4e0@DataOperations@@SAXPEAUEventQueue@DataOperationsData@@GEIIE@Z",
+        "rva": "0xded4e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

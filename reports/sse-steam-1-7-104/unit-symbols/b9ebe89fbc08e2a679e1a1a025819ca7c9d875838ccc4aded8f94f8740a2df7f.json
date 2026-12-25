@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0NiPSysVolumeEmitter_fc0500@@QEAA@PEBDPEAVNiAVObject@@MMMMMMUNiColorA_fc0500@@MMMM@Z": {
+      "rva": 16516352,
+      "size": 225
+    },
+    "??0NiPSysEmitter_fc0500@@IEAA@PEBDIMMMMMMUNiColorA_fc0500@@MMMM@Z": {
+      "rva": 16385936,
+      "size": null
+    },
+    "??_7NiPSysVolumeEmitter_fc0500@@6B@": {
+      "rva": 27687736,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0NiPSysVolumeEmitter_fc0500@@QEAA@PEBDPEAVNiAVObject@@MMMMMMUNiColorA_fc0500@@MMMM@Z",
+        "rva": "0xfc0500",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NiPSysEmitter_fc0500@@IEAA@PEBDIMMMMMMUNiColorA_fc0500@@MMMM@Z",
+        "rva": "0xfa0790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7NiPSysVolumeEmitter_fc0500@@6B@",
+        "rva": "0x1a67b38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

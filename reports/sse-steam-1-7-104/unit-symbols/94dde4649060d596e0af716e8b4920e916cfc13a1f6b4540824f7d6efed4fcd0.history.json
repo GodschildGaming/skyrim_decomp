@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/94dde4649060d596e0af716e8b4920e916cfc13a1f6b4540824f7d6efed4fcd0.json",
+  "versions": [
+    {
+      "sha256": "94dde4649060d596e0af716e8b4920e916cfc13a1f6b4540824f7d6efed4fcd0",
+      "base": null,
+      "added": [
+        "??1hkpConstraintChainInstance@@UEAA@XZ",
+        "??_7hkpConstraintChainInstance@@6B@",
+        "?RemoveReference@Sharedaa2770@@QEAAXXZ",
+        "?unk@Global20bce08@@2VHeapAllocator20bce08@@A",
+        "??1hkpConstraintInstance@@UEAA@XZ"
+      ]
+    }
+  ]
+}

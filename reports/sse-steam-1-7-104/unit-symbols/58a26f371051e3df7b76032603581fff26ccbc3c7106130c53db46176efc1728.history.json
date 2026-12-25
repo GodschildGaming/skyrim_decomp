@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/58a26f371051e3df7b76032603581fff26ccbc3c7106130c53db46176efc1728.json",
+  "versions": [
+    {
+      "sha256": "58a26f371051e3df7b76032603581fff26ccbc3c7106130c53db46176efc1728",
+      "base": null,
+      "added": [
+        "?Function140bff0@Timer140bff0@@QEAAXXZ",
+        "?Frequency1305750@@YA_JXZ",
+        "?Counter1305750@@YA_JXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function98ddd0@@YAXMPEAURefObject_98ddd0@@M@Z": {
+      "rva": 10018256,
+      "size": 202
+    },
+    "?gManager_98ddd0@@3PEAUManager_98ddd0@@EA": {
+      "rva": 35259848,
+      "size": null
+    },
+    "?AllocItem_98ddd0@@YAPEAUItem_98ddd0@@PEAUPool_98ddd0@@@Z": {
+      "rva": 6481568,
+      "size": null
+    },
+    "?SubmitItem_98ddd0@@YAXPEAUItem_98ddd0@@@Z": {
+      "rva": 10022400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function98ddd0@@YAXMPEAURefObject_98ddd0@@M@Z",
+        "rva": "0x98ddd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gManager_98ddd0@@3PEAUManager_98ddd0@@EA",
+        "rva": "0x21a05c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocItem_98ddd0@@YAPEAUItem_98ddd0@@PEAUPool_98ddd0@@@Z",
+        "rva": "0x62e6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SubmitItem_98ddd0@@YAXPEAUItem_98ddd0@@@Z",
+        "rva": "0x98ee00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

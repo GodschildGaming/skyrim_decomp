@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/73e76ce27e979102b00df21acd0eb909b6c1d952d738c166616b4ea36d54da87.json",
+  "versions": [
+    {
+      "sha256": "73e76ce27e979102b00df21acd0eb909b6c1d952d738c166616b4ea36d54da87",
+      "base": null,
+      "added": [
+        "?Functionad1ae0@hkbVariableValueSet@@QEAAXXZ",
+        "?Functionb9bab0@hkpDisplayBindingData@@QEAAXXZ",
+        "?Functionc47db0@hkxMeshSection@@QEAAXXZ",
+        "??1hkxMesh@@UEAA@XZ",
+        "?RemoveReference@hkReferencedObject@@QEAAXXZ",
+        "?unk@Global20bce08@@2VHeapAllocator20bce08@@A",
+        "??_7hkBaseObject@@6B@",
+        "??_7hkxMesh@@6B@"
+      ]
+    }
+  ]
+}

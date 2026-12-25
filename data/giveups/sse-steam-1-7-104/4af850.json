@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4af850",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft from the listing",
+        "read the child count once and kept the larger value with a negated test",
+        "kept the larger value through a reference-returning helper",
+        "made the helper prefer the left value on equality",
+        "took the larger child value with the standard library's maximum"
+      ],
+      "still_differs": "the draft gives the right result, but it does not have the form in which the original takes the larger lifetime of the child nodes",
+      "suspected_cause": "the form of the maximum over the child nodes",
+      "best_similarity": 74.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/4af850/1"
+      }
+    }
+  ]
+}

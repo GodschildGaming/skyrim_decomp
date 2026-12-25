@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x259830",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft: point to segment distance test",
+        "squared tolerance computed first",
+        "squared tolerance computed first inside the guard",
+        "guard returns and a return per case",
+        "far-end distance computed before near-end distance",
+        "segment test split into an inline helper taking the squared tolerance",
+        "helper form with the squared tolerance computed at entry"
+      ],
+      "still_differs": "the draft squares the tolerance later than it should",
+      "suspected_cause": "the order of the helper steps at the start",
+      "best_similarity": 86.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/259830/1"
+      }
+    }
+  ]
+}

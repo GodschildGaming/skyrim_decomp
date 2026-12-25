@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/04453f36eb54e681b53fd00b6d5d2dbaf37857ca8958b83fbe5ed69dc82f2750.json",
+  "versions": [
+    {
+      "sha256": "04453f36eb54e681b53fd00b6d5d2dbaf37857ca8958b83fbe5ed69dc82f2750",
+      "base": null,
+      "added": [
+        "?Function15447a0@@YAXPEAUShaderHost_15447a0@@HHMM@Z",
+        "?SetShaderParams_15447a0@@YAXPEAXPEBUShaderParams_15447a0@@@Z",
+        "?g_renderTargets_15447a0@@3PAURenderTargetSlot_15447a0@@A",
+        "?g_currentTarget_15447a0@@3PEAXEA",
+        "?g_stateFlagsA_15447a0@@3IA",
+        "?g_stateFlagsB_15447a0@@3IA",
+        "?g_targetDirty_15447a0@@3_NA",
+        "?g_renderer_15447a0@@3PAEA",
+        "?ApplyRendererState_15447a0@@YAXPEAXHHH_N@Z",
+        "?DispatchShader_15447a0@@YAXPEAXH@Z"
+      ]
+    }
+  ]
+}

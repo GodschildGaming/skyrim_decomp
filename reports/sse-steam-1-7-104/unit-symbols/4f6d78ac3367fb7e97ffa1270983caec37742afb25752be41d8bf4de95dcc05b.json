@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0?$EmptyText13f22f0@$0CI@@@QEAA@XZ": {
+      "rva": 20914928,
+      "size": 31
+    },
+    "??0?$EmptyText13f22f0@$0EA@@@QEAA@XZ": {
+      "rva": 20914992,
+      "size": 31
+    },
+    "??0?$EmptyText13f22f0@$0IA@@@QEAA@XZ": {
+      "rva": 20915040,
+      "size": 31
+    },
+    "??0?$EmptyText13f22f0@$0CA@@@QEAA@XZ": {
+      "rva": 21032656,
+      "size": 31
+    },
+    "??0?$EmptyText13f22f0@$0BA@@@QEAA@XZ": {
+      "rva": 21273856,
+      "size": 31
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0?$EmptyText13f22f0@$0CI@@@QEAA@XZ",
+        "rva": "0x13f22f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$EmptyText13f22f0@$0EA@@@QEAA@XZ",
+        "rva": "0x13f2330",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$EmptyText13f22f0@$0IA@@@QEAA@XZ",
+        "rva": "0x13f2360",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$EmptyText13f22f0@$0CA@@@QEAA@XZ",
+        "rva": "0x140eed0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$EmptyText13f22f0@$0BA@@@QEAA@XZ",
+        "rva": "0x1449d00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

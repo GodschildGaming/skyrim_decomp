@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0588d3ccc85fc86f941c3f2a1c9e23cc373203b8d6d6ae3df8c2e082dab42090.json",
+  "versions": [
+    {
+      "sha256": "0588d3ccc85fc86f941c3f2a1c9e23cc373203b8d6d6ae3df8c2e082dab42090",
+      "base": null,
+      "added": [
+        "?SetTransformAndLinearCast@hkpSimpleShapePhantom@@UEAAXAEBUhkTransform@@AEBUhkpLinearCastInput@@AEAVhkpCdPointCollector@@PEAV4@@Z",
+        "?SetPositionAndLinearCast@hkpSimpleShapePhantom@@UEAAXAEBUhkVector4@@AEBUhkpLinearCastInput@@AEAVhkpCdPointCollector@@PEAV4@@Z"
+      ]
+    }
+  ]
+}

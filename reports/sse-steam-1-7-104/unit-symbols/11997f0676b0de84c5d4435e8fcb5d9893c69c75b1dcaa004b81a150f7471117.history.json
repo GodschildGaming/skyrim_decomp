@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/11997f0676b0de84c5d4435e8fcb5d9893c69c75b1dcaa004b81a150f7471117.json",
+  "versions": [
+    {
+      "sha256": "11997f0676b0de84c5d4435e8fcb5d9893c69c75b1dcaa004b81a150f7471117",
+      "base": null,
+      "added": [
+        "??0hkpBallSocketChainData_b76830@@QEAA@XZ",
+        "??0hkpStiffSpringChainData_b77c70@@QEAA@XZ",
+        "??0hkpPoweredChainData_c35580@@QEAA@XZ",
+        "??_7hkpBallSocketChainData_b76830@@6B@",
+        "?init@hkpBridgeConstraintAtom_b70360@@QEAAXPEAVhkpConstraintData_b76830@@@Z",
+        "??_7hkpStiffSpringChainData_b77c70@@6B@",
+        "??_7hkpPoweredChainData_c35580@@6B@"
+      ]
+    }
+  ]
+}

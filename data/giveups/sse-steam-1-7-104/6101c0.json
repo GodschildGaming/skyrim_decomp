@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6101c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "2 scored forms and 5 small experiments"
+      ],
+      "still_differs": "two registers are swapped in the search loop",
+      "suspected_cause": "another order of the loop variables in an inlined search helper",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

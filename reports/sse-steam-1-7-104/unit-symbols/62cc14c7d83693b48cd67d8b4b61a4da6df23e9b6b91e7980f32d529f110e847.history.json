@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/62cc14c7d83693b48cd67d8b4b61a4da6df23e9b6b91e7980f32d529f110e847.json",
+  "versions": [
+    {
+      "sha256": "62cc14c7d83693b48cd67d8b4b61a4da6df23e9b6b91e7980f32d529f110e847",
+      "base": null,
+      "added": [
+        "?setNodeProperty@hkbBehaviorClient@@QEAAX_KPEBD1UhkbVariableValue@@@Z",
+        "??_7hkbSetNodePropertyCommand@@6B@",
+        "??0hkStringPtr@@QEAA@XZ",
+        "??0hkStringBuf@@QEAA@PEBD@Z",
+        "?g_text1a97e90@@3QBDB",
+        "?startsWith@hkStringBuf@@QEBAHPEBD@Z",
+        "?chompStart@hkStringBuf@@QEAAXH@Z",
+        "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
+        "?g_tempAllocator20bce00@@3VhkMemoryAllocator@@A",
+        "?Receive@CommandReceiver1123fe0@@QEAAXPEAVhkReferencedObject@@@Z",
+        "??1hkStringPtr@@QEAA@XZ"
+      ]
+    }
+  ]
+}

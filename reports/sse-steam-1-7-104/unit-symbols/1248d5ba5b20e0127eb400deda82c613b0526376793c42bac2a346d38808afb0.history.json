@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1248d5ba5b20e0127eb400deda82c613b0526376793c42bac2a346d38808afb0.json",
+  "versions": [
+    {
+      "sha256": "1248d5ba5b20e0127eb400deda82c613b0526376793c42bac2a346d38808afb0",
+      "base": null,
+      "added": [
+        "?LoadSave@UISaveLoadManager990d10@@QEAAXPEAVBGSSaveLoadFileEntry@@@Z",
+        "?PopulateFileEntryData@BGSSaveLoadFileEntry@@QEAAXXZ",
+        "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager990d10@@EA",
+        "?g_shownProgress20baf10@@3UShownProgress20baf10@@A",
+        "?Function625a10@BGSSaveLoadManager990d10@@QEAAXPEAVBGSSaveLoadFileEntry@@@Z"
+      ]
+    }
+  ]
+}

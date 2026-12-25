@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x539830",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "inline search with the item by value: a while loop, a for loop and an early break",
+        "conditional assignment of the index, by value and by reference",
+        "index assigned first and cleared on a mismatch",
+        "item taken by reference with a plain equality test; the draft then keeps the not-found value ready as the original does",
+        "item by reference with a signed result",
+        "element read through an accessor, a local copy or a typed pointer; item on either side of the test",
+        "start index as a parameter; the found test first in the condition"
+      ],
+      "still_differs": "the draft steps through the elements by address where the original indexes them",
+      "suspected_cause": "the array search helper of the original",
+      "best_similarity": 26.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/539830/2"
+      }
+    }
+  ]
+}

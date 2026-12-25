@@ -95,7 +95,7 @@ class FifoQueueTests(unittest.TestCase):
                 already_rejected=lambda _pr: False,
                 bot_error_blocked=lambda _pr: False,
                 adopt_peer_sticky=lambda _pr, _state: False,
-                changed_files=lambda _n: [{'filename': 'reconstruction/a.cpp'}],
+                changed_files=lambda _n, _head=None: [{'filename': 'reconstruction/a.cpp'}],
             )
             bot.for_slot = lambda _slot: SimpleNamespace(
                 work=work,
